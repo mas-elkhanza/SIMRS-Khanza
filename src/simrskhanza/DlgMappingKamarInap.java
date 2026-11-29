@@ -6,6 +6,9 @@
  * Data disimpan di tabel mapping_kelompok_ranap (lihat 07_mapping_kelompok_ranap.sql).
  * Aturan: mapping manual menang; bila belum dimapping, bangsal otomatis masuk HCU/ICU/NICU/PICU jika NAMA bangsalnya memuat kata itu;
  * selain itu masuk "KAMAR LAINNYA" (hanya kamar aktif).
+ * Hanya user Admin Utama yang boleh mengatur mapping dan mengganti nama tombol (konstanta ATUR_HANYA_ADMIN).
+ * Nama tombol di DlgKamarInap boleh diganti (klik kanan tombol); nama tampilan disimpan di tabel mapping_kelompok_ranap_nama,
+ * sedangkan kunci kelompok di database tetap (RANAP ATAS, RANAP BAWAH, ICU, NICU, PICU, HCU).
  */
 
 package simrskhanza;
@@ -32,8 +35,14 @@ import javax.swing.table.TableColumn;
 public final class DlgMappingKamarInap extends javax.swing.JDialog {
     /** Daftar kelompok (urutan = urutan tombol di DlgKamarInap). Harus sama dengan ENUM tabel mapping_kelompok_ranap. */
     public static final String[] KELOMPOK = {"RANAP ATAS", "RANAP BAWAH", "ICU", "NICU", "PICU", "HCU"};
-    /** Bangsal tanpa kelompok tetapi punya kamar aktif -> masuk tombol KAMAR LAINNYA di DlgKamarInap. */
-    private static final String LAINNYA = "KAMAR LAINNYA";
+    /** Kunci semua tombol di DlgKamarInap (6 kelompok, KAMAR LAINNYA, SEMUA KAMAR, MAPPING KAMAR). Nama TAMPILAN tombol boleh diganti,
+     *  kuncinya tidak berubah. Bangsal tanpa kelompok tetapi punya kamar aktif masuk tombol KAMAR LAINNYA. */
+    public static final String[] KUNCI = {"RANAP ATAS", "RANAP BAWAH", "ICU", "NICU", "PICU", "HCU", "KAMAR LAINNYA", "SEMUA KAMAR", "MAPPING KAMAR"};
+    public static final int IDX_LAINNYA = 6;
+    public static final int IDX_SEMUA = 7;
+    public static final int IDX_MAPPING = 8;
+    /** Panjang maksimal nama tombol. */
+    public static final int NAMA_MAKS = 24;
     /** Bangsal tanpa kelompok dan semua kamarnya nonaktif (tidak masuk kelompok mana pun, termasuk KAMAR LAINNYA). */
     private static final String BELUM = "BELUM DIMAPPING (kamar nonaktif)";
     /** Kolom tersembunyi pada model tabel: isi mapping manual dan isi aturan nama. */
@@ -52,6 +61,8 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
 
     private final DefaultTableModel tabMode;
     private final Connection koneksi = koneksiDB.condb();
+    /** Nama tampilan semua tombol (urutan = KUNCI). */
+    private final String[] nama = muatNama(koneksi);
     private final validasi Valid = new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
@@ -68,6 +79,56 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
         } catch (Exception e) {
             System.out.println("Notifikasi : " + e);
             return -1;
+        }
+    }
+
+    /** Muat nama tampilan semua tombol (urutan = KUNCI). Tabel mapping_kelompok_ranap_nama belum ada / kosong -> nama awal. */
+    public static String[] muatNama(Connection con) {
+        String[] hasil = KUNCI.clone();
+        try (PreparedStatement p = con.prepareStatement("select kunci,nama from mapping_kelompok_ranap_nama"); ResultSet r = p.executeQuery()) {
+            while (r.next()) {
+                String kunci = r.getString(1);
+                String nm = r.getString(2) == null ? "" : r.getString(2).trim();
+                for (int k = 0; k < KUNCI.length; k++) {
+                    if (KUNCI[k].equals(kunci) && !nm.equals("")) {
+                        hasil[k] = nm;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+        }
+        return hasil;
+    }
+
+    /** Simpan nama tampilan satu tombol. Nama kosong / sama dengan nama awal = hapus (kembali ke nama awal).
+     *  @return null bila berhasil, selain itu pesan kesalahan untuk ditampilkan. */
+    public static String simpanNama(Connection con, int idx, String nama) {
+        if (!bolehMengatur()) {
+            return pesanTidakBoleh("mengubah nama tombol");
+        }
+        String baru = nama == null ? "" : nama.trim();
+        try {
+            if (baru.equals("") || baru.equals(KUNCI[idx])) {
+                try (PreparedStatement p = con.prepareStatement("delete from mapping_kelompok_ranap_nama where kunci=?")) {
+                    p.setString(1, KUNCI[idx]);
+                    p.executeUpdate();
+                }
+            } else {
+                try (PreparedStatement p = con.prepareStatement("insert into mapping_kelompok_ranap_nama(kunci,nama) values(?,?) on duplicate key update nama=values(nama)")) {
+                    p.setString(1, KUNCI[idx]);
+                    p.setString(2, baru);
+                    p.executeUpdate();
+                }
+            }
+            return null;
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+            String m = e.getMessage() == null ? "" : e.getMessage();
+            if (m.contains("doesn't exist") || m.contains("does not exist")) {
+                return "Maaf, tabel mapping_kelompok_ranap_nama belum ada di database.\nSilahkan jalankan dulu file 07_mapping_kelompok_ranap.sql...!!!!";
+            }
+            return "Maaf, nama tombol gagal disimpan...!!!!\n" + m;
         }
     }
 
@@ -110,21 +171,37 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
         tbBangsal.removeColumn(tbBangsal.getColumnModel().getColumn(KOL_MANUAL));
         tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
 
-        CmbKelompok.setModel(new DefaultComboBoxModel(KELOMPOK));
+        // isi combo memakai nama tampilan (nama tombol); kunci kelompok diambil dari urutan (indeks) pilihan
+        String[] namaKelompok = java.util.Arrays.copyOf(nama, KELOMPOK.length);
+        CmbKelompok.setModel(new DefaultComboBoxModel(namaKelompok));
         String[] tampilan = new String[KELOMPOK.length + 2];
         tampilan[0] = "Semua";
-        tampilan[1] = LAINNYA;
-        System.arraycopy(KELOMPOK, 0, tampilan, 2, KELOMPOK.length);
+        tampilan[1] = nama[IDX_LAINNYA];
+        System.arraycopy(namaKelompok, 0, tampilan, 2, KELOMPOK.length);
         CmbTampil.setModel(new DefaultComboBoxModel(tampilan));
 
         // tombol ESC menutup jendela
         getRootPane().registerKeyboardAction(e -> dispose(), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_IN_FOCUSED_WINDOW);
     }
 
-    /** Hak akses: hanya user yang boleh mengelola Kamar yang boleh mengubah mapping. */
+    /** true : hanya user "Admin Utama" yang boleh mengatur mapping dan mengganti nama tombol ;
+     *  false : semua user yang punya hak akses Data Kamar. */
+    public static final boolean ATUR_HANYA_ADMIN = true;
+
+    /** Apakah user yang sedang login boleh mengatur mapping kamar dan mengganti nama tombol. */
+    public static boolean bolehMengatur() {
+        return ATUR_HANYA_ADMIN ? "Admin Utama".equals(akses.getkode()) : akses.getkamar();
+    }
+
+    /** Kalimat penolakan untuk user yang tidak boleh mengatur. */
+    public static String pesanTidakBoleh(String yang) {
+        return "Maaf, " + (ATUR_HANYA_ADMIN ? "hanya user Admin Utama" : "hanya user dengan hak akses Data Kamar") + " yang boleh " + yang + "...!!!!";
+    }
+
+    /** Hak akses: hanya admin (lihat ATUR_HANYA_ADMIN) yang boleh mengubah mapping. */
     public void isCek() {
-        BtnTerapkan.setEnabled(akses.getkamar());
-        BtnHapus.setEnabled(akses.getkamar());
+        BtnTerapkan.setEnabled(bolehMengatur());
+        BtnHapus.setEnabled(bolehMengatur());
     }
 
     @SuppressWarnings("unchecked")
@@ -333,7 +410,17 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
         simpan(true);
     }
 
-    /** Kelompok yang berlaku untuk satu baris tabel: mapping manual, bila tidak ada -> aturan nama, bila tidak ada -> "" (KAMAR LAINNYA / nonaktif). */
+    /** Nama TAMPILAN sebuah kelompok (sesuai nama tombol yang sudah diganti, bila ada). Kunci di database tetap nama asli. */
+    private String namaKelompok(String kunci) {
+        for (int k = 0; k < KELOMPOK.length; k++) {
+            if (KELOMPOK[k].equals(kunci)) {
+                return nama[k];
+            }
+        }
+        return kunci;
+    }
+
+    /** Kelompok yang berlaku untuk satu baris tabel (kunci): mapping manual, bila tidak ada -> aturan nama, bila tidak ada -> "" (KAMAR LAINNYA / nonaktif). */
     private String kelompokBaris(int baris) {
         String manual = String.valueOf(tabMode.getValueAt(baris, KOL_MANUAL));
         if (!manual.equals("")) {
@@ -349,6 +436,10 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
      * dihapus dulu (setelah dihapus bangsal kembali ke KAMAR LAINNYA, atau ke kelompok otomatis dari nama).
      */
     private void simpan(boolean hapus) {
+        if (!bolehMengatur()) {
+            JOptionPane.showMessageDialog(null, pesanTidakBoleh("mengubah mapping kamar"));
+            return;
+        }
         int[] baris = tbBangsal.getSelectedRows();
         if (baris.length == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, silahkan pilih dulu bangsal pada tabel (boleh lebih dari satu dengan Ctrl/Shift)...!!!!");
@@ -358,7 +449,11 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
         if (hapus) {
             hapusMapping(baris);
         } else {
-            terapkanMapping(baris, CmbKelompok.getSelectedItem().toString());
+            int pilih = CmbKelompok.getSelectedIndex();
+            if (pilih < 0 || pilih >= KELOMPOK.length) {
+                pilih = 0;
+            }
+            terapkanMapping(baris, KELOMPOK[pilih]);
         }
     }
 
@@ -376,11 +471,11 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
                 kodeBaru.add(kd);                       // belum punya kelompok -> boleh
             } else if (!ada.equals(kelompok)) {
                 jmlTerkunci++;
+                boolean otomatis = String.valueOf(tabMode.getValueAt(baris[b], KOL_MANUAL)).equals("");
                 if (jmlTerkunci <= 15) {
-                    boolean otomatis = String.valueOf(tabMode.getValueAt(baris[b], KOL_MANUAL)).equals("");
-                    terkunci.append("\n- ").append(nm).append(" (").append(kd).append(") : sudah di ").append(ada).append(otomatis ? " (otomatis dari nama)" : "");
+                    terkunci.append("\n- ").append(nm).append(" (").append(kd).append(") : sudah di ").append(namaKelompok(ada)).append(otomatis ? " (otomatis dari nama)" : "");
                 }
-                if (String.valueOf(tabMode.getValueAt(baris[b], KOL_MANUAL)).equals("")) {
+                if (otomatis) {
                     adaOtomatis = true;
                 }
             }                                           // sudah di kelompok yang sama -> tidak ada yang perlu disimpan
@@ -389,8 +484,8 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
             if (jmlTerkunci > 15) {
                 terkunci.append("\n- ... dan ").append(jmlTerkunci - 15).append(" bangsal lainnya");
             }
-            JOptionPane.showMessageDialog(null, "Maaf, bangsal berikut sudah masuk kelompok lain dan tidak bisa langsung dipindah ke " + kelompok + " :" + terkunci
-                    + "\n\nHapus dulu mappingnya (tombol 'Hapus mapping'), setelah itu bangsal kembali ke KAMAR LAINNYA dan bisa dimasukkan ke kelompok baru."
+            JOptionPane.showMessageDialog(null, "Maaf, bangsal berikut sudah masuk kelompok lain dan tidak bisa langsung dipindah ke " + namaKelompok(kelompok) + " :" + terkunci
+                    + "\n\nHapus dulu mappingnya (tombol 'Hapus mapping'), setelah itu bangsal kembali ke " + nama[IDX_LAINNYA] + " dan bisa dimasukkan ke kelompok baru."
                     + (adaOtomatis ? "\nBangsal bertanda 'otomatis dari nama' tidak punya mapping manual; kelompoknya mengikuti nama bangsal (HCU/ICU/NICU/PICU)." : "")
                     + "\n\nTidak ada data yang diubah...!!!!");
             tbBangsal.requestFocus();
@@ -469,7 +564,7 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
                 m += "\n" + otomatis + " bangsal masuk kelompok otomatis dari nama (HCU/ICU/NICU/PICU), tidak ada mapping manual yang bisa dihapus.";
             }
             if (kosong > 0) {
-                m += "\n" + kosong + " bangsal memang belum punya kelompok (sudah di KAMAR LAINNYA / kamar nonaktif).";
+                m += "\n" + kosong + " bangsal memang belum punya kelompok (sudah di " + nama[IDX_LAINNYA] + " / kamar nonaktif).";
             }
             JOptionPane.showMessageDialog(null, m);
         }
@@ -487,17 +582,17 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
     /** Muat daftar bangsal (yang punya kamar) beserta kelompoknya. */
     public void tampil() {
         Valid.tabelKosong(tabMode);
-        String pilih = CmbTampil.getSelectedItem() == null ? "Semua" : CmbTampil.getSelectedItem().toString();
+        int pilih = CmbTampil.getSelectedIndex();       // 0 = Semua, 1 = KAMAR LAINNYA, 2.. = kelompok sesuai urutan KELOMPOK
         String syarat = "";
         String having = "";
-        boolean pakaiKelompok = false;
-        if (pilih.equals(LAINNYA)) {
+        String kunciKelompok = null;
+        if (pilih == 1) {
             // belum dimapping, namanya tidak cocok aturan nama, dan punya kamar aktif
             syarat = " and mapping_kelompok_ranap.kd_bangsal is null and " + SQL_DARI_NAMA + " is null ";
             having = " having sum(kamar.statusdata='1')>0 ";
-        } else if (!pilih.equals("Semua")) {
+        } else if (pilih >= 2 && pilih - 2 < KELOMPOK.length) {
             syarat = " and ifnull(mapping_kelompok_ranap.kelompok," + SQL_DARI_NAMA + ")=? ";
-            pakaiKelompok = true;
+            kunciKelompok = KELOMPOK[pilih - 2];
         }
         try {
             ps = koneksi.prepareStatement(
@@ -511,8 +606,8 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
                 int p = 1;
                 ps.setString(p++, "%" + TCari.getText().trim() + "%");
                 ps.setString(p++, "%" + TCari.getText().trim() + "%");
-                if (pakaiKelompok) {
-                    ps.setString(p++, pilih);
+                if (kunciKelompok != null) {
+                    ps.setString(p++, kunciKelompok);
                 }
                 rs = ps.executeQuery();
                 while (rs.next()) {
@@ -520,11 +615,11 @@ public final class DlgMappingKamarInap extends javax.swing.JDialog {
                     String otomatis = rs.getString("dari_nama") == null ? "" : rs.getString("dari_nama");
                     String tampilKel;
                     if (!manual.equals("")) {
-                        tampilKel = manual;                                  // mapping manual (menang atas aturan nama)
+                        tampilKel = namaKelompok(manual);                    // mapping manual (menang atas aturan nama)
                     } else if (!otomatis.equals("")) {
-                        tampilKel = otomatis + " (otomatis dari nama)";
+                        tampilKel = namaKelompok(otomatis) + " (otomatis dari nama)";
                     } else if (rs.getInt("aktif") > 0) {
-                        tampilKel = LAINNYA;                                 // belum dimapping, ada kamar aktif
+                        tampilKel = nama[IDX_LAINNYA];                       // belum dimapping, ada kamar aktif
                     } else {
                         tampilKel = BELUM;
                     }

@@ -21080,48 +21080,174 @@ public class DlgKamarInap extends javax.swing.JDialog {
     //   2) kesamaan NAMA bangsal : memuat NICU / PICU / HCU / ICU (otomatis), bila tidak cocok
     //   3) masuk "KAMAR LAINNYA" (khusus kamar aktif).
     // "SEMUA KAMAR" menampilkan semua pasien tanpa filter kelompok. Pasien di kamar NONAKTIF tidak pernah ditampilkan (HANYA_KAMAR_AKTIF).
+    // Hanya user Admin Utama yang boleh membuka MAPPING KAMAR dan mengganti nama tombol (DlgMappingKamarInap.ATUR_HANYA_ADMIN); user lain tidak melihat tombol MAPPING KAMAR.
+    // Nama tulisan semua tombol bisa diganti (klik kanan tombol -> Ubah nama tombol). Nama baru disimpan di tabel mapping_kelompok_ranap_nama,
+    // hanya tulisannya yang berubah; kelompok di database tetap memakai nama aslinya sehingga mapping yang sudah ada tidak terpengaruh.
     // Blok ini sengaja dibuat di luar initComponents() supaya tidak hilang bila form dibuka/disimpan ulang di NetBeans.
-    private static final boolean KELOMPOK_PILIH_BANYAK=true;    // true : boleh klik lebih dari satu kelompok sekaligus ; false : hanya satu tombol aktif
+    private static final boolean KELOMPOK_PILIH_BANYAK=false;   // false : hanya SATU tombol aktif, klik tombol lain memindahkan pilihan (tombol sebelumnya otomatis tidak hijau lagi) ; true : boleh klik beberapa kelompok sekaligus (digabung)
     private static final boolean INGAT_PILIHAN_KELOMPOK=true;   // true : pilihan tombol diingat saat jendela ditutup lalu dibuka lagi (seperti filter tanggal/keyword)
     private static final boolean HANYA_KAMAR_AKTIF=true;        // true : pasien di kamar NONAKTIF (Data Kamar : statusdata <> 1) tidak pernah ditampilkan, termasuk di SEMUA KAMAR ; false : semua kamar ikut
-    // indeks 0..5 = kelompok, 6 = KAMAR LAINNYA, 7 = SEMUA KAMAR
+    private static final boolean LOG_KELOMPOK=false;            // true : cetak status tombol ke console tiap klik (untuk menelusuri masalah)
+    private static final int LEBAR_TOMBOL=78;                   // semua tombol (9 buah) berukuran sama ; tulisan lebih dari satu kata otomatis dibagi 2 baris (RANAP / ATAS)
+    private static final int TINGGI_TOMBOL=32;
+    private static final int TINGGI_BARIS=TINGGI_TOMBOL+8;      // tinggi baris tombol kelompok (tombol + jarak atas bawah)
+    // indeks 0..5 = kelompok, 6 = KAMAR LAINNYA, 7 = SEMUA KAMAR (indeks 8 = MAPPING KAMAR, bukan pilihan)
     private static final boolean[] CACHE_KELOMPOK=new boolean[DlgMappingKamarInap.KELOMPOK.length+2];
     private TombolKelompok[] tombolKelompok;
-    private TombolKelompok tombolLainnya,tombolSemua;
-    private TombolMapping btnMappingKamar;
+    private TombolKelompok tombolLainnya,tombolSemua,btnMappingKamar;
+    private String[] namaTombol=DlgMappingKamarInap.KUNCI.clone();   // tulisan tiap tombol (urutan = DlgMappingKamarInap.KUNCI)
     private boolean tampilUlang=false;
 
-    private static void gambarTombol(java.awt.Graphics g,javax.swing.AbstractButton b,boolean aktif){
+    private static java.awt.Color gelapkan(java.awt.Color c){
+        return new java.awt.Color((int)(c.getRed()*0.85),(int)(c.getGreen()*0.85),(int)(c.getBlue()*0.85));
+    }
+
+    private static String potongTeks(java.awt.FontMetrics fm,String teks,int lebar){
+        if(fm.stringWidth(teks)<=lebar){
+            return teks;
+        }
+        String s=teks;
+        while(s.length()>1&&fm.stringWidth(s+"\u2026")>lebar){
+            s=s.substring(0,s.length()-1);
+        }
+        return s.trim()+"\u2026";
+    }
+
+    private static String gabungKata(String[] kata,int dari,int sampai){
+        StringBuilder s=new StringBuilder();
+        for(int i=dari;i<sampai;i++){
+            if(s.length()>0){
+                s.append(" ");
+            }
+            s.append(kata[i]);
+        }
+        return s.toString();
+    }
+
+    /** Bagi tulisan menjadi maksimal 2 baris supaya tombol tidak lebar : tulisan lebih dari satu kata (lebih dari 6 karakter) dibagi di spasi
+     *  pada titik yang paling seimbang (RANAP ATAS -> RANAP / ATAS). Satu kata atau nama sangat pendek tetap satu baris.
+     *  null bila ada baris yang lebih lebar dari lebar yang tersedia (pemanggil lalu mengecilkan huruf). */
+    private static String[] bungkusTeks(java.awt.FontMetrics fm,String teks,int lebar,int maksBaris){
+        String[] kata=teks.trim().split("\\s+");
+        if(kata.length==0||kata[0].length()==0){
+            return new String[]{""};
+        }
+        for(String k : kata){
+            if(fm.stringWidth(k)>lebar){
+                return null;
+            }
+        }
+        String semua=gabungKata(kata,0,kata.length);
+        if(kata.length==1||maksBaris<2||(semua.length()<=6&&fm.stringWidth(semua)<=lebar)){
+            return fm.stringWidth(semua)<=lebar?new String[]{semua}:null;
+        }
+        String[] terbaik=null;
+        int lebarTerbaik=Integer.MAX_VALUE;
+        for(int i=1;i<kata.length;i++){
+            String a1=gabungKata(kata,0,i),a2=gabungKata(kata,i,kata.length);
+            int m=Math.max(fm.stringWidth(a1),fm.stringWidth(a2));
+            if(m<=lebar&&m<lebarTerbaik){
+                lebarTerbaik=m;
+                terbaik=new String[]{a1,a2};
+            }
+        }
+        if(terbaik!=null){
+            return terbaik;
+        }
+        return fm.stringWidth(semua)<=lebar?new String[]{semua}:null;
+    }
+
+    /** Gambar tombol: hijau tua bertulisan putih bila aktif, putih berbingkai tebal bila tidak aktif, biru untuk tombol aksi (MAPPING KAMAR).
+     *  Tulisan lebih dari satu kata dibagi 2 baris; bila masih tidak muat (hasil rename) huruf dikecilkan, lalu dipotong dengan "...". */
+    private static void gambarTombol(java.awt.Graphics g,javax.swing.AbstractButton b,boolean toggle,boolean aktif){
         java.awt.Graphics2D g2=(java.awt.Graphics2D)g.create();
         g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING,java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         int w=b.getWidth(),h=b.getHeight();
-        boolean sorot=b.getModel().isRollover()||b.getModel().isArmed();
-        java.awt.Color isi=aktif?new java.awt.Color(50,150,50):(sorot?new java.awt.Color(222,236,212):new java.awt.Color(244,247,240));
-        java.awt.Color garis=aktif?new java.awt.Color(30,110,30):new java.awt.Color(165,180,155);
-        if(!b.isEnabled()){
-            isi=new java.awt.Color(235,235,235);
-            garis=new java.awt.Color(200,200,200);
+        boolean hidup=b.isEnabled();
+        boolean sorot=hidup&&b.getModel().isRollover();
+        boolean tekan=hidup&&b.getModel().isArmed();
+        java.awt.Color atas,bawah,garis,huruf;
+        if(!hidup){
+            atas=new java.awt.Color(240,240,240);
+            bawah=new java.awt.Color(226,226,226);
+            garis=new java.awt.Color(190,190,190);
+            huruf=new java.awt.Color(140,140,140);
+        }else if(!toggle){
+            atas=sorot?new java.awt.Color(92,158,236):new java.awt.Color(66,133,220);
+            bawah=sorot?new java.awt.Color(52,115,196):new java.awt.Color(30,90,170);
+            garis=new java.awt.Color(18,60,120);
+            huruf=java.awt.Color.WHITE;
+        }else if(aktif){
+            atas=sorot?new java.awt.Color(96,190,100):new java.awt.Color(76,175,80);
+            bawah=sorot?new java.awt.Color(52,138,57):new java.awt.Color(40,120,45);
+            garis=new java.awt.Color(20,83,24);
+            huruf=java.awt.Color.WHITE;
+        }else{
+            atas=sorot?new java.awt.Color(238,249,234):java.awt.Color.WHITE;
+            bawah=sorot?new java.awt.Color(200,228,192):new java.awt.Color(226,234,222);
+            garis=sorot?new java.awt.Color(46,125,50):new java.awt.Color(84,110,84);
+            huruf=new java.awt.Color(25,55,25);
         }
-        g2.setColor(isi);
-        g2.fillRoundRect(0,0,w-1,h-1,10,10);
+        if(tekan){
+            atas=gelapkan(atas);
+            bawah=gelapkan(bawah);
+        }
+        g2.setPaint(new java.awt.GradientPaint(0,0,atas,0,h,bawah));
+        g2.fillRoundRect(1,1,w-2,h-2,12,12);
+        g2.setStroke(new java.awt.BasicStroke(2f));
         g2.setColor(garis);
-        g2.drawRoundRect(0,0,w-1,h-1,10,10);
+        g2.drawRoundRect(1,1,w-3,h-3,12,12);
         if(b.hasFocus()){
-            g2.setColor(new java.awt.Color(90,90,90,140));
-            g2.drawRoundRect(2,2,w-5,h-5,7,7);
+            g2.setStroke(new java.awt.BasicStroke(1f,java.awt.BasicStroke.CAP_BUTT,java.awt.BasicStroke.JOIN_MITER,10f,new float[]{2f,2f},0f));
+            g2.setColor(aktif||!toggle?new java.awt.Color(255,255,255,230):new java.awt.Color(60,60,60,180));
+            g2.drawRoundRect(3,3,w-7,h-7,9,9);
         }
-        g2.setFont(b.getFont());
-        java.awt.FontMetrics fm=g2.getFontMetrics();
-        String teks=b.getText();
-        g2.setColor(!b.isEnabled()?new java.awt.Color(140,140,140):(aktif?java.awt.Color.WHITE:new java.awt.Color(50,50,50)));
-        g2.drawString(teks,(w-fm.stringWidth(teks))/2,(h-fm.getHeight())/2+fm.getAscent());
+        // tulisan : maksimal 2 baris ; bila belum muat huruf dikecilkan bertahap, terakhir dipotong dengan "..."
+        java.awt.Font dasar=b.getFont();
+        int x0=6;
+        int lebarTeks=w-x0-5;
+        String teks=b.getText()==null?"":b.getText().trim();
+        java.awt.Font f=dasar;
+        java.awt.FontMetrics fm=g2.getFontMetrics(f);
+        float uk=dasar.getSize2D();
+        String[] baris=bungkusTeks(fm,teks,lebarTeks,2);
+        while((baris==null||baris.length*fm.getHeight()>h-4)&&uk>8.5f){
+            uk-=0.5f;
+            f=dasar.deriveFont(uk);
+            fm=g2.getFontMetrics(f);
+            baris=bungkusTeks(fm,teks,lebarTeks,2);
+        }
+        if(baris==null){
+            int sp=-1;
+            for(int i=0;i<teks.length();i++){
+                if(teks.charAt(i)==' '&&(sp<0||Math.abs(i-teks.length()/2)<Math.abs(sp-teks.length()/2))){
+                    sp=i;
+                }
+            }
+            if(sp>0){
+                baris=new String[]{potongTeks(fm,teks.substring(0,sp),lebarTeks),potongTeks(fm,teks.substring(sp+1),lebarTeks)};
+            }else{
+                baris=new String[]{potongTeks(fm,teks,lebarTeks)};
+            }
+        }
+        g2.setFont(f);
+        g2.setColor(huruf);
+        int y=(h-baris.length*fm.getHeight())/2+fm.getAscent();
+        for(int i=0;i<baris.length;i++){
+            g2.drawString(baris[i],x0+(lebarTeks-fm.stringWidth(baris[i]))/2,y+i*fm.getHeight());
+        }
         g2.dispose();
     }
 
-    private static final class TombolKelompok extends javax.swing.JToggleButton {
-        TombolKelompok(String teks){
+    /** Tombol kelompok / aksi. Untuk tombol pilihan (toggle) status terpilih disimpan di field sendiri (bukan di model JToggleButton / ButtonGroup / look and feel),
+     *  setiap klik membalik statusnya sendiri; tombol lain tidak pernah ikut berubah kecuali lewat kode di bawah ini. */
+    private static final class TombolKelompok extends javax.swing.JButton {
+        private final boolean toggle;
+        private boolean terpilih=false;
+        TombolKelompok(String teks,boolean toggle){
             super(teks);
+            this.toggle=toggle;
             setFont(new java.awt.Font("Tahoma",1,11));
             setFocusPainted(false);
             setContentAreaFilled(false);
@@ -21129,68 +21255,196 @@ public class DlgKamarInap extends javax.swing.JDialog {
             setOpaque(false);
             setRolloverEnabled(true);
             setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+            setPreferredSize(new java.awt.Dimension(LEBAR_TOMBOL,TINGGI_TOMBOL));
+            setMinimumSize(new java.awt.Dimension(LEBAR_TOMBOL,TINGGI_TOMBOL));
+            setMaximumSize(new java.awt.Dimension(LEBAR_TOMBOL,TINGGI_TOMBOL));
+        }
+        @Override public boolean isSelected(){
+            return toggle&&terpilih;
+        }
+        @Override public void setSelected(boolean b){
+            if(toggle&&terpilih!=b){
+                terpilih=b;
+                repaint();
+            }
+        }
+        @Override protected void fireActionPerformed(java.awt.event.ActionEvent e){
+            if(toggle){
+                terpilih=KELOMPOK_PILIH_BANYAK?!terpilih:true;     // mode satu tombol : klik = tombol ini aktif (klik lagi tetap aktif) ; mode banyak : klik = balik status tombol ini saja
+                repaint();
+            }
+            super.fireActionPerformed(e);
         }
         @Override protected void paintComponent(java.awt.Graphics g){
-            gambarTombol(g,this,isSelected());
+            gambarTombol(g,this,toggle,terpilih);
         }
     }
 
-    private static final class TombolMapping extends javax.swing.JButton {
-        TombolMapping(String teks){
-            super(teks);
-            setFont(new java.awt.Font("Tahoma",1,11));
-            setFocusPainted(false);
-            setContentAreaFilled(false);
-            setBorderPainted(false);
-            setOpaque(false);
-            setRolloverEnabled(true);
-            setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+    private TombolKelompok buatTombol(final int indeks,boolean toggle){
+        TombolKelompok t=new TombolKelompok(namaTombol[indeks],toggle);
+        t.setName("BtnKelompok"+DlgMappingKamarInap.KUNCI[indeks].replace(" ",""));
+        if(DlgMappingKamarInap.bolehMengatur()){
+            t.setComponentPopupMenu(buatMenuNama(indeks));      // klik kanan -> ubah nama : hanya untuk admin
         }
-        @Override protected void paintComponent(java.awt.Graphics g){
-            gambarTombol(g,this,false);
+        if(toggle&&indeks<CACHE_KELOMPOK.length){
+            t.setSelected(INGAT_PILIHAN_KELOMPOK&&CACHE_KELOMPOK[indeks]);
         }
-    }
-
-    private TombolKelompok buatTombol(String teks,String tip,int lebar,int indeksCache){
-        TombolKelompok t=new TombolKelompok(teks);
-        t.setName("BtnKelompok"+teks.replace(" ",""));
-        t.setPreferredSize(new java.awt.Dimension(lebar,25));
-        t.setToolTipText(tip);
-        t.setSelected(INGAT_PILIHAN_KELOMPOK&&CACHE_KELOMPOK[indeksCache]);
         return t;
     }
 
-    private void initKelompokRanap(){
-        final String[] nama=DlgMappingKamarInap.KELOMPOK;
-        final int[] lebar={88,100,44,50,50,44};
-        tombolKelompok=new TombolKelompok[nama.length];
-        javax.swing.JLabel jarak1=new javax.swing.JLabel();
-        jarak1.setPreferredSize(new java.awt.Dimension(14,23));
-        panelCari.add(jarak1);
-        for(int k=0;k<nama.length;k++){
-            final int idx=k;
-            tombolKelompok[k]=buatTombol(nama[k],"Klik untuk menampilkan pasien "+nama[k]+" (klik lagi untuk menyembunyikan)",lebar[k],k);
-            tombolKelompok[k].addActionListener(e -> kelompokDiklik(idx));
-            panelCari.add(tombolKelompok[k]);
+    private javax.swing.JPopupMenu buatMenuNama(final int indeks){
+        javax.swing.JPopupMenu menu=new javax.swing.JPopupMenu();
+        javax.swing.JMenuItem ubah=new javax.swing.JMenuItem("Ubah nama tombol...");
+        ubah.setName("MnUbahNama");
+        ubah.addActionListener(e -> ubahNamaTombol(indeks));
+        javax.swing.JMenuItem awal=new javax.swing.JMenuItem("Kembalikan ke nama awal ("+DlgMappingKamarInap.KUNCI[indeks]+")");
+        awal.setName("MnNamaAwal");
+        awal.addActionListener(e -> terapkanNamaTombol(indeks,""));
+        menu.add(ubah);
+        menu.add(awal);
+        return menu;
+    }
+
+    /** Semua tombol, urutan = DlgMappingKamarInap.KUNCI (6 kelompok, KAMAR LAINNYA, SEMUA KAMAR, MAPPING KAMAR). */
+    private TombolKelompok[] semuaTombol(){
+        TombolKelompok[] semua=new TombolKelompok[DlgMappingKamarInap.KUNCI.length];
+        System.arraycopy(tombolKelompok,0,semua,0,tombolKelompok.length);
+        semua[DlgMappingKamarInap.IDX_LAINNYA]=tombolLainnya;
+        semua[DlgMappingKamarInap.IDX_SEMUA]=tombolSemua;
+        semua[DlgMappingKamarInap.IDX_MAPPING]=btnMappingKamar;
+        return semua;
+    }
+
+    /** Pasang tulisan dan keterangan (tooltip) semua tombol sesuai namaTombol. */
+    private void perbaruiTulisanTombol(){
+        TombolKelompok[] semua=semuaTombol();
+        final String ubah=DlgMappingKamarInap.bolehMengatur()?" Klik kanan tombol untuk mengganti namanya.":"";
+        StringBuilder daftar=new StringBuilder();
+        for(int k=0;k<tombolKelompok.length;k++){
+            if(k>0){
+                daftar.append(", ");
+            }
+            daftar.append(namaTombol[k]);
         }
-        tombolLainnya=buatTombol("KAMAR LAINNYA","Pasien di kamar AKTIF pada bangsal yang belum masuk kelompok mana pun (belum dimapping dan namanya bukan HCU/ICU/NICU/PICU)",112,nama.length);
+        for(int k=0;k<semua.length;k++){
+            semua[k].setText(namaTombol[k]);
+            String tip;
+            if(k<tombolKelompok.length){
+                tip="Klik untuk menampilkan pasien "+namaTombol[k]+(KELOMPOK_PILIH_BANYAK?" (klik lagi untuk menyembunyikan).":".");
+            }else if(k==DlgMappingKamarInap.IDX_LAINNYA){
+                tip="Pasien di kamar AKTIF pada bangsal yang belum masuk kelompok mana pun (belum dimapping dan namanya bukan HCU/ICU/NICU/PICU).";
+            }else if(k==DlgMappingKamarInap.IDX_SEMUA){
+                tip="Tampilkan semua pasien (kamar aktif) tanpa filter kelompok.";
+            }else{
+                tip="Atur bangsal mana yang masuk "+daftar+" (satu bangsal hanya boleh di satu kelompok).";
+            }
+            semua[k].setToolTipText(tip+ubah);
+        }
+    }
+
+    private void ubahNamaTombol(int indeks){
+        if(!DlgMappingKamarInap.bolehMengatur()){
+            JOptionPane.showMessageDialog(null,DlgMappingKamarInap.pesanTidakBoleh("mengubah nama tombol"));
+            return;
+        }
+        Object hasil=JOptionPane.showInputDialog(null,
+                "Nama baru untuk tombol \""+namaTombol[indeks]+"\"\n(maksimal "+DlgMappingKamarInap.NAMA_MAKS+" karakter, kosongkan untuk kembali ke nama awal \""+DlgMappingKamarInap.KUNCI[indeks]+"\")",
+                "Ubah nama tombol",JOptionPane.PLAIN_MESSAGE,null,null,namaTombol[indeks]);
+        if(hasil!=null){
+            terapkanNamaTombol(indeks,hasil.toString());
+        }
+    }
+
+    /** Simpan dan pasang nama baru sebuah tombol. Nama kosong = kembali ke nama awal. Hanya tulisan yang berubah, kelompok di database tetap. */
+    private void terapkanNamaTombol(int indeks,String nama){
+        if(!DlgMappingKamarInap.bolehMengatur()){
+            JOptionPane.showMessageDialog(null,DlgMappingKamarInap.pesanTidakBoleh("mengubah nama tombol"));
+            return;
+        }
+        String baru=nama==null?"":nama.trim().replaceAll("\\s+"," ");
+        if(baru.equals("")){
+            baru=DlgMappingKamarInap.KUNCI[indeks];
+        }
+        if(baru.length()>DlgMappingKamarInap.NAMA_MAKS){
+            JOptionPane.showMessageDialog(null,"Maaf, nama tombol maksimal "+DlgMappingKamarInap.NAMA_MAKS+" karakter...!!!!");
+            return;
+        }
+        for(int k=0;k<namaTombol.length;k++){
+            if(k!=indeks&&namaTombol[k].equalsIgnoreCase(baru)){
+                JOptionPane.showMessageDialog(null,"Maaf, nama \""+baru+"\" sudah dipakai tombol lain...!!!!");
+                return;
+            }
+        }
+        if(baru.equals(namaTombol[indeks])){
+            return;
+        }
+        String gagal=DlgMappingKamarInap.simpanNama(koneksi,indeks,baru);
+        if(gagal!=null){
+            JOptionPane.showMessageDialog(null,gagal);
+            return;
+        }
+        namaTombol[indeks]=baru;
+        perbaruiTulisanTombol();
+    }
+
+    private void initKelompokRanap(){
+        namaTombol=DlgMappingKamarInap.muatNama(koneksi);
+        final int jmlKelompok=DlgMappingKamarInap.KELOMPOK.length;
+        tombolKelompok=new TombolKelompok[jmlKelompok];
+        for(int k=0;k<jmlKelompok;k++){
+            final int idx=k;
+            tombolKelompok[k]=buatTombol(k,true);
+            tombolKelompok[k].addActionListener(e -> kelompokDiklik(idx));
+        }
+        tombolLainnya=buatTombol(DlgMappingKamarInap.IDX_LAINNYA,true);
         tombolLainnya.addActionListener(e -> lainnyaDiklik());
-        panelCari.add(tombolLainnya);
+        tombolSemua=buatTombol(DlgMappingKamarInap.IDX_SEMUA,true);
+        tombolSemua.addActionListener(e -> semuaDiklik());
+        btnMappingKamar=buatTombol(DlgMappingKamarInap.IDX_MAPPING,false);
+        btnMappingKamar.addActionListener(e -> bukaMappingKamar());
+        btnMappingKamar.setVisible(DlgMappingKamarInap.bolehMengatur());     // user non-admin tidak melihat tombol MAPPING KAMAR
+        perbaruiTulisanTombol();
+
+        // tombol kelompok ada di baris sendiri tepat di bawah baris pilihan tanggal (tidak berebut tempat dengan baris pilihan tanggal)
+        java.awt.Container baris=panelCari;
+        java.awt.Container induk=panelCari.getParent();
+        if(induk!=null){
+            widget.panelisi panelKelompok=new widget.panelisi();
+            panelKelompok.setName("panelKelompok");
+            panelKelompok.setPreferredSize(new java.awt.Dimension(44,TINGGI_BARIS));
+            panelKelompok.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT,3,4));
+            javax.swing.JPanel atas=new javax.swing.JPanel(new java.awt.BorderLayout(0,0));
+            atas.setName("panelCariAtas");
+            atas.setOpaque(false);
+            induk.remove(panelCari);
+            atas.add(panelCari,java.awt.BorderLayout.PAGE_START);
+            atas.add(panelKelompok,java.awt.BorderLayout.PAGE_END);
+            induk.add(atas,java.awt.BorderLayout.PAGE_START);
+            java.awt.Dimension d=induk.getPreferredSize();
+            induk.setPreferredSize(new java.awt.Dimension(d.width,d.height+TINGGI_BARIS));
+            baris=panelKelompok;
+        }else{
+            javax.swing.JLabel jarak1=new javax.swing.JLabel();
+            jarak1.setPreferredSize(new java.awt.Dimension(14,23));
+            panelCari.add(jarak1);
+        }
+        for(int k=0;k<jmlKelompok;k++){
+            baris.add(tombolKelompok[k]);
+        }
+        baris.add(tombolLainnya);
 
         javax.swing.JLabel jarak2=new javax.swing.JLabel();
-        jarak2.setPreferredSize(new java.awt.Dimension(13,23));
+        jarak2.setPreferredSize(new java.awt.Dimension(8,23));
         panelGlass11.add(jarak2);
-        tombolSemua=buatTombol("SEMUA KAMAR","Tampilkan semua pasien (kamar aktif) tanpa filter kelompok",115,nama.length+1);
-        tombolSemua.addActionListener(e -> semuaDiklik());
         panelGlass11.add(tombolSemua);
-        btnMappingKamar=new TombolMapping("MAPPING KAMAR");
-        btnMappingKamar.setName("btnMappingKamar");
-        btnMappingKamar.setPreferredSize(new java.awt.Dimension(130,25));
-        btnMappingKamar.setToolTipText("Atur bangsal mana yang masuk RANAP ATAS, RANAP BAWAH, ICU, NICU, PICU, HCU (satu bangsal hanya boleh di satu kelompok)");
-        btnMappingKamar.addActionListener(e -> bukaMappingKamar());
         panelGlass11.add(btnMappingKamar);
+        if(induk!=null){
+            induk.revalidate();
+            induk.repaint();
+        }
         panelCari.revalidate();
         panelGlass11.revalidate();
+        baris.revalidate();
     }
 
     private void simpanCacheKelompok(){
@@ -21262,6 +21516,14 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }
 
     private void muatUlangKelompok(){
+        if(LOG_KELOMPOK){
+            StringBuilder s=new StringBuilder("[Kelompok]");
+            for(int k=0;k<tombolKelompok.length;k++){
+                s.append(" ").append(DlgMappingKamarInap.KELOMPOK[k]).append("=").append(tombolKelompok[k].isSelected()?1:0);
+            }
+            s.append(" KAMAR LAINNYA=").append(tombolLainnya.isSelected()?1:0).append(" SEMUA KAMAR=").append(tombolSemua.isSelected()?1:0).append(" memuat=").append(ceksukses);
+            System.out.println(s);
+        }
         if(ceksukses){
             tampilUlang=true;
         }else{
@@ -21282,7 +21544,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(null,"Maaf, tabel mapping_kelompok_ranap belum ada di database.\nSilahkan jalankan dulu file 07_mapping_kelompok_ranap.sql...!!!!");
                 return;
             }else if(jml==0){
-                JOptionPane.showMessageDialog(null,"Belum ada bangsal yang dimapping ke "+DlgMappingKamarInap.KELOMPOK[idx]+".\nSilahkan klik MAPPING KAMAR untuk mengaturnya...!!!!");
+                JOptionPane.showMessageDialog(null,"Belum ada bangsal yang dimapping ke "+namaTombol[idx]+"."+(DlgMappingKamarInap.bolehMengatur()?"\nSilahkan klik "+namaTombol[DlgMappingKamarInap.IDX_MAPPING]+" untuk mengaturnya...!!!!":"\nSilahkan hubungi admin untuk mengaturnya...!!!!"));
             }
         }
         muatUlangKelompok();
@@ -21311,6 +21573,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }
 
     private void bukaMappingKamar(){
+        if(!DlgMappingKamarInap.bolehMengatur()){
+            JOptionPane.showMessageDialog(null,DlgMappingKamarInap.pesanTidakBoleh("membuka mapping kamar"));
+            return;
+        }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         DlgMappingKamarInap form=new DlgMappingKamarInap(null,true);
         form.isCek();
@@ -21324,7 +21590,6 @@ public class DlgKamarInap extends javax.swing.JDialog {
             muatUlangKelompok();
         }
     }
-
     private void initKamarInap(){
         MnPenilaianPreInduksi = new widget.MenuItem();
         MnPenilaianPreInduksi.setBackground(new java.awt.Color(255, 255, 254));
