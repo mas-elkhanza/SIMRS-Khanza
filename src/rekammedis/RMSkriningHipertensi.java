@@ -1309,6 +1309,7 @@ public final class RMSkriningHipertensi extends javax.swing.JDialog {
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataSkriningHipertensi.html");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1388,6 +1389,7 @@ public final class RMSkriningHipertensi extends javax.swing.JDialog {
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataSkriningHipertensi.wps");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1420,6 +1422,7 @@ public final class RMSkriningHipertensi extends javax.swing.JDialog {
                             f = new File("DataSkriningHipertensi.csv");            
                             bw = new BufferedWriter(new FileWriter(f));            
                             bw.write(htmlContent.toString());
+                            htmlContent=null;
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());
                         break; 

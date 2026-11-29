@@ -571,6 +571,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                                         "</body>"+                   
                                      "</html>"
                             );
+                            htmlContent=null;
 
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());
@@ -647,6 +648,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                                         "</body>"+                   
                                      "</html>"
                             );
+                            htmlContent=null;
 
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());
@@ -665,6 +667,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                             f = new File("PembayaranRanap.csv");            
                             bw = new BufferedWriter(new FileWriter(f));            
                             bw.write(htmlContent.toString());
+                            htmlContent=null;
 
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());

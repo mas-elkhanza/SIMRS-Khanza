@@ -85,7 +85,10 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         initComponents();
         
         tabMode=new DefaultTableModel(null,new Object[]{
-                "No.Pengkajian","No.Proyek","Nama Proyek","Lokasi Proyek","Mulai","Selesai","Deskripsi Pekerjaan","Penanggung Jawab Proyek(Pelaksana)","Pelaksana/Kontraktor","Kode Aktivitas","Jenis Aktivitas Proyek","Deskripsi Lokasi Proyek","Penyebab Risiko Lainnya","Kode Risiko","Kelas Risiko/Pencegahan","ICRA","Rekomendasi Selama Pengerjaan","Rekomendasi Setelah Pengerjaan","Hal-hal Yang Perlu Dimonitor Secara Khusus","Catatan Tim PPI/K3/Lainnya","NIP Tim K3","Nama Tim K3","NIP P.J. Proyek","P.J. Proyek","NIP Manajer","Nama Manajer","NIP Direktur","Nama Direktur","Tanggal Pengkajian"
+                "No.Pengkajian","No.Proyek","Nama Proyek","Lokasi Proyek","Mulai","Selesai","Deskripsi Pekerjaan","Penanggung Jawab Proyek(Pelaksana)","Pelaksana/Kontraktor",
+                "Kode Aktivitas","Jenis Aktivitas Proyek","Deskripsi Lokasi Proyek","Penyebab Risiko Lainnya","Kode Risiko","Kelas Risiko/Pencegahan","ICRA","Rekomendasi Selama Pengerjaan",
+                "Rekomendasi Setelah Pengerjaan","Hal-hal Yang Perlu Dimonitor Secara Khusus","Catatan Tim PPI/K3/Lainnya","NIP Tim K3","Nama Tim K3","NIP P.J. Proyek","P.J. Proyek",
+                "NIP Manajer","Nama Manajer","NIP Direktur","Nama Direktur","Tanggal Pengkajian"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -634,7 +637,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         TCariKelompokRisikoArea = new widget.TextBox();
         BtnCariKelompokRisiko = new widget.Button();
         BtnAllKelomokRisiko = new widget.Button();
-        BtnTambahMasalah = new widget.Button();
+        BtnTambahKelompokArea = new widget.Button();
         label17 = new widget.Label();
         jSeparator3 = new javax.swing.JSeparator();
         jLabel44 = new widget.Label();
@@ -1132,7 +1135,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         label11.setBounds(468, 40, 90, 23);
 
         TanggalMulai.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalMulai.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026" }));
+        TanggalMulai.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2026" }));
         TanggalMulai.setDisplayFormat("dd-MM-yyyy");
         TanggalMulai.setName("TanggalMulai"); // NOI18N
         TanggalMulai.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1177,7 +1180,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         label12.setBounds(650, 40, 110, 23);
 
         PerkiraanSelesai.setForeground(new java.awt.Color(50, 70, 50));
-        PerkiraanSelesai.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026" }));
+        PerkiraanSelesai.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2026" }));
         PerkiraanSelesai.setDisplayFormat("dd-MM-yyyy");
         PerkiraanSelesai.setName("PerkiraanSelesai"); // NOI18N
         PerkiraanSelesai.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1350,18 +1353,18 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         FormInput.add(BtnAllKelomokRisiko);
         BtnAllKelomokRisiko.setBounds(787, 340, 28, 23);
 
-        BtnTambahMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
-        BtnTambahMasalah.setMnemonic('3');
-        BtnTambahMasalah.setToolTipText("Alt+3");
-        BtnTambahMasalah.setName("BtnTambahMasalah"); // NOI18N
-        BtnTambahMasalah.setPreferredSize(new java.awt.Dimension(28, 23));
-        BtnTambahMasalah.addActionListener(new java.awt.event.ActionListener() {
+        BtnTambahKelompokArea.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
+        BtnTambahKelompokArea.setMnemonic('3');
+        BtnTambahKelompokArea.setToolTipText("Alt+3");
+        BtnTambahKelompokArea.setName("BtnTambahKelompokArea"); // NOI18N
+        BtnTambahKelompokArea.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnTambahKelompokArea.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnTambahMasalahActionPerformed(evt);
+                BtnTambahKelompokAreaActionPerformed(evt);
             }
         });
-        FormInput.add(BtnTambahMasalah);
-        BtnTambahMasalah.setBounds(819, 340, 28, 23);
+        FormInput.add(BtnTambahKelompokArea);
+        BtnTambahKelompokArea.setBounds(819, 340, 28, 23);
 
         label17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         label17.setText("III. IDENTIFIKASI RISIKO");
@@ -2184,7 +2187,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         label31.setBounds(448, 1470, 70, 23);
 
         TanggalPengkajian.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPengkajian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026 20:02:49" }));
+        TanggalPengkajian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2026 21:20:17" }));
         TanggalPengkajian.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPengkajian.setName("TanggalPengkajian"); // NOI18N
         TanggalPengkajian.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2386,7 +2389,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2399,7 +2402,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-11-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2739,6 +2742,8 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
                       "</table>"+
                     "</html>"
                 );
+                
+                htmlContent=null;
 
                 File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
@@ -3275,7 +3280,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         }
     }//GEN-LAST:event_BtnAllKelomokRisikoKeyPressed
 
-    private void BtnTambahMasalahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahMasalahActionPerformed
+    private void BtnTambahKelompokAreaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahKelompokAreaActionPerformed
         if (kelompokrisikoarea == null || !kelompokrisikoarea.isDisplayable()) {
             kelompokrisikoarea=new PCRAICRALokasiKelompokRisikoArea(null,false);
             kelompokrisikoarea.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -3295,7 +3300,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             return;
         }
         kelompokrisikoarea.setVisible(true); 
-    }//GEN-LAST:event_BtnTambahMasalahActionPerformed
+    }//GEN-LAST:event_BtnTambahKelompokAreaActionPerformed
 
     private void TCariRisikoInfeksiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariRisikoInfeksiKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
@@ -3867,7 +3872,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     private widget.Button BtnPrint;
     private widget.Button BtnRisiko;
     private widget.Button BtnSimpan;
-    private widget.Button BtnTambahMasalah;
+    private widget.Button BtnTambahKelompokArea;
     private widget.Button BtnTambahPersyaratanDipenuhi;
     private widget.Button BtnTambahRisikoInfeksi;
     private widget.Button BtnTambahRisikoKebakaran;
@@ -4583,6 +4588,13 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         BtnSimpan.setEnabled(akses.getpcra_icra_pengkajian_risiko_prakonstruksi());
         BtnHapus.setEnabled(akses.getpcra_icra_pengkajian_risiko_prakonstruksi());
         BtnEdit.setEnabled(akses.getpcra_icra_pengkajian_risiko_prakonstruksi());
+        BtnTambahKelompokArea.setEnabled(akses.getpcra_icra_lokasi_kelompok_risiko_area());
+        BtnTambahRisikoInfeksi.setEnabled(akses.getpcra_icra_identifkasi_risiko_infeksi());
+        BtnTambahRisikoKebakaran.setEnabled(akses.getpcra_icra_identifkasi_risiko_kebakaran());
+        BtnTambahRisikoKeselamatan.setEnabled(akses.getpcra_icra_identifkasi_risiko_keselamatan());
+        BtnTambahRisikoUtilitas.setEnabled(akses.getpcra_icra_identifkasi_risiko_utilitas());
+        BtnTambahTindakanPengendalian.setEnabled(akses.getpcra_icra_tindakan_pengendalian());
+        BtnTambahPersyaratanDipenuhi.setEnabled(akses.getpcra_icra_persyaratan_harus_dipenuhi());
         if(akses.getjml2()>=1){
             KodeTimK3.setEditable(false);
             BtnTimK3.setEnabled(false);

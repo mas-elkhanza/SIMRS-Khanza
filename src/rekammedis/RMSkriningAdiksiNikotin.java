@@ -1256,6 +1256,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
                       "</table>"+
                     "</html>"
                 );
+                htmlContent=null;
 
                 File g = new File("file2.css");            
                 try (BufferedWriter bg = new BufferedWriter(new FileWriter(g))) {

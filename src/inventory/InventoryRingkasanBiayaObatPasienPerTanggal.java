@@ -860,6 +860,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                     "</body>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());
@@ -916,6 +917,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                     "</body>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());
@@ -936,6 +938,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             f = new File("RingkasanBiayaObat.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
+                            htmlContent=null;
 
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());

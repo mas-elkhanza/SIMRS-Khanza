@@ -5211,6 +5211,7 @@ public final class RMLaporanPemantauanAnastesi extends javax.swing.JDialog {
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -5588,6 +5589,7 @@ public final class RMLaporanPemantauanAnastesi extends javax.swing.JDialog {
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -5605,6 +5607,7 @@ public final class RMLaporanPemantauanAnastesi extends javax.swing.JDialog {
                                 f = new File("RMPenilaianAwalKeperawatanKebidananRanap.csv");            
                                 bw = new BufferedWriter(new FileWriter(f));            
                                 bw.write(htmlContent.toString());
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());

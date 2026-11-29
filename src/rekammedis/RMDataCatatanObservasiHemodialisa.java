@@ -1136,6 +1136,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataCatatanObservasiHemodialisa.html");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1217,6 +1218,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataCatatanObservasiHemodialisa.wps");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1249,6 +1251,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
                             f = new File("DataCatatanObservasiHemodialisa.csv");            
                             bw = new BufferedWriter(new FileWriter(f));            
                             bw.write(htmlContent.toString());
+                            htmlContent=null;
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());
                         break; 

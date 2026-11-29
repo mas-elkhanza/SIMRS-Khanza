@@ -1371,6 +1371,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataAdmisiSkoringTOLAC.html");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1462,6 +1463,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataAdmisiSkoringTOLAC.wps");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1494,6 +1496,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
                             f = new File("DataAdmisiSkoringTOLAC.csv");            
                             bw = new BufferedWriter(new FileWriter(f));            
                             bw.write(htmlContent.toString());
+                            htmlContent=null;
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());
                         break; 

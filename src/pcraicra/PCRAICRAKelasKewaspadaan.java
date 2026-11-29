@@ -415,6 +415,7 @@ public final class PCRAICRAKelasKewaspadaan extends javax.swing.JDialog {
         if(tbJabatan.getSelectedRow()!= -1){
             if(Sequel.meghapustf("pcra_icra_kelas_kewaspadaan","kode_kewaspadaan",tbJabatan.getValueAt(tbJabatan.getSelectedRow(),0).toString())==true){
                 tabMode.removeRow(tbJabatan.getSelectedRow());
+                new java.io.File("./cache/pcramatrikskelaskewaspadaan.iyem").delete();
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
             }
@@ -444,6 +445,7 @@ public final class PCRAICRAKelasKewaspadaan extends javax.swing.JDialog {
                     tabMode.setValueAt(KodeKewaspadaan.getText(),tbJabatan.getSelectedRow(),0);
                     tabMode.setValueAt(NamaKewaspadaan.getText(),tbJabatan.getSelectedRow(),1);
                     tabMode.setValueAt(PerluIzin.getSelectedItem().toString(),tbJabatan.getSelectedRow(),2);
+                    new java.io.File("./cache/pcramatrikskelaskewaspadaan.iyem").delete();
                     emptTeks();
                 }
             }else{

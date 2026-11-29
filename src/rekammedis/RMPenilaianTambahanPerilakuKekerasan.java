@@ -1797,6 +1797,7 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
                       "</table>"+
                     "</html>"
                 );
+                htmlContent=null;
 
                 File g = new File("file2.css");            
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));

@@ -1474,6 +1474,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                        htmlContent.toString()+
                       "</table>"+totaljual+
                     "</html>");
+            htmlContent=null;
             LTotal.setText(df2.format(ttljual+ttlppn+ttlongkir));
         }catch (Exception e) {
             System.out.println("Notif : "+e);

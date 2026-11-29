@@ -5252,6 +5252,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -5629,6 +5630,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -5646,6 +5648,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
                                 f = new File("RMPenilaianAwalKeperawatanKebidananRanap.csv");            
                                 bw = new BufferedWriter(new FileWriter(f));            
                                 bw.write(htmlContent.toString());
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());

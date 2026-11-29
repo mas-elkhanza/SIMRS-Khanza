@@ -644,6 +644,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         "</body>"+                   
                                      "</html>"
                             );
+                            htmlContent=null;
 
                             bw.close();                         
                             Desktop.getDesktop().browse(f.toURI());
@@ -2340,6 +2341,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -3832,6 +3834,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -5306,6 +5309,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -6746,6 +6750,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -8186,6 +8191,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(SQLException e){
              System.out.println("Notifikasi : "+e);
          }

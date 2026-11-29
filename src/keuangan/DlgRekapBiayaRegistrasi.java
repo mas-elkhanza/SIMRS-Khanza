@@ -892,6 +892,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                            htmlContent.toString()+
                           "</table>"+
                         "</html>");
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }

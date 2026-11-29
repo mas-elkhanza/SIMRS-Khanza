@@ -1238,6 +1238,7 @@ public final class SuratPersetujuanPenundaanPelayanan extends javax.swing.JDialo
                       "</table>"+
                     "</html>"
                 );
+                htmlContent=null;
 
                 File g = new File("file2.css");            
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));

@@ -506,6 +506,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -570,6 +571,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -590,6 +592,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
                                 f = new File("KepatuhanKelengkapanKeselamatanBedah.csv");            
                                 bw = new BufferedWriter(new FileWriter(f));            
                                 bw.write(htmlContent.toString());
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());

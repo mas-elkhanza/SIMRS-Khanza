@@ -998,6 +998,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                htmlContent.toString()+
                               "</table>"+
                             "</html>");
+                htmlContent=null;
             }
                 
         } catch (Exception e) {

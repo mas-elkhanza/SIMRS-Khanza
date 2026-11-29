@@ -1293,6 +1293,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
                       "</table>"+
                     "</html>"
                 );
+                htmlContent=null;
 
                 File g = new File("file2.css");            
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));

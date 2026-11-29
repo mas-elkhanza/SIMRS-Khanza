@@ -1944,6 +1944,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
                       "</table>"+
                     "</html>"
                 );
+                htmlContent=null;
 
                 File g = new File("file2.css");            
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
