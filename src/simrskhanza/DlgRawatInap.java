@@ -11089,6 +11089,13 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 return b;
             }
         });
+        // tombol Cetak Grafik memakai report Jasper (report/rptGrafikTTV.jasper)
+        panelGrafikTTV.setAksiCetak(new Runnable(){
+            @Override
+            public void run(){
+                cetakGrafikTTVReport();
+            }
+        });
         internalFrame5.remove(Scroll3);
         TabGrafikTTV.addTab("Data",Scroll3);
         TabGrafikTTV.addTab("Grafik TTV",panelGrafikTTV);
@@ -11116,6 +11123,41 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         };
         TabGrafikTTV.addChangeListener(saatTabBerganti);
         TabRawat.addChangeListener(saatTabBerganti);
+    }
+
+    /**
+     * Cetak Grafik TTV memakai report Jasper report/rptGrafikTTV.jasper (satu halaman A4 per lembar, 1 lembar = 7 hari)
+     * lewat Valid.MyReportqry seperti report Khanza yang lain. Bila file report belum ada di folder report aplikasi,
+     * grafik dicetak langsung ke printer (dialog cetak sistem).
+     */
+    private void cetakGrafikTTVReport(){
+        rekammedis.GrafikTTV.Data dt=panelGrafikTTV.getData();
+        if(dt.kosong()){
+            JOptionPane.showMessageDialog(null,"Maaf, belum ada data TTV pada pasien ini yang bisa dicetak...!!!!");
+            return;
+        }
+        if(!(new java.io.File("./report/rptGrafikTTV.jasper")).isFile()){
+            JOptionPane.showMessageDialog(null,"File report/rptGrafikTTV.jasper belum ada di folder report aplikasi,\ngrafik dicetak langsung ke printer.");
+            panelGrafikTTV.cetakLangsung();
+            return;
+        }
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        try{
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.putAll(rekammedis.GrafikTTV.paramLaporan(dt));
+            Valid.MyReportqry("rptGrafikTTV.jasper","report","::[ Grafik Tanda Vital ]::",rekammedis.GrafikTTV.sqlLembar(dt),param);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+        }
     }
 
     /**

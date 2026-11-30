@@ -110,6 +110,34 @@ public class GrafikTTV {
     static final double CELLW = (LEBAR - ML - MR - LABW) / (double) KOL;
     static final int TOP = 172, H_HDR = 16, H_ROW = 18, BAND = 6, ROW_BAND = 5, H_DATA = 16, H_BLOK = 38;
 
+    // ------------------------------------------------------------------ geometri report Jasper (report/rptGrafikTTV.jrxml)
+    // Jasper hanya menerima koordinat bulat (satuan point = 1/72 inci), sehingga report memakai geometri sendiri.
+    // Garis, kotak dan tulisan formulir ada di jrxml (bisa diubah di Jaspersoft Studio / iReport). Titik, garis Nadi/Suhu dan
+    // angka di luar skala berupa gambar transparan dari renderLapisanData() yang ditempatkan tepat di atas kotak grafik.
+    public static final int RP_LEBAR = 555, RP_LABW = 84, RP_NADIW = 36;
+    public static final int RP_YH1 = 98, RP_H_HDR = 12, RP_H_ROW = 13, RP_H_DATA = 12, RP_H_BLOK = 28;
+    /** ketajaman gambar lapisan data : piksel per point (3 = 216 dpi) */
+    public static final int RP_SKALA = 3;
+
+    /** batas x (point) tiap kolom P/S/S/M pada report : KOL + 1 nilai, dibulatkan ke bilangan bulat */
+    public static int[] rpBatasKolom() {
+        int[] b = new int[KOL + 1];
+        for (int c = 0; c <= KOL; c++) {
+            b[c] = RP_LABW + (int) Math.floor(c * (RP_LEBAR - RP_LABW) / (double) KOL + 0.5);
+        }
+        return b;
+    }
+
+    /** y atas area grafik pada report (point) */
+    public static int rpYG() {
+        return RP_YH1 + 3 * RP_H_HDR;
+    }
+
+    /** y bawah area grafik pada report (point) */
+    public static int rpYGE() {
+        return rpYG() + BAND * ROW_BAND * RP_H_ROW;
+    }
+
     private static final Color MERAH = new Color(0xD0, 0x1F, 0x1F);
     private static final Color BIRU = new Color(0x1F, 0x3F, 0xC8);
     private static final Color GARIS_TIPIS = new Color(0x8C, 0x8C, 0x8C);
@@ -568,11 +596,7 @@ public class GrafikTTV {
         final double yBE = yDE + BLOK.length * H_BLOK;
 
         // tanggal terakhir yang perlu dicetak pada baris tanggal
-        LocalDate batas = d.tglTerakhir();
-        LocalDate akhirRawat = d.info.tglKeluar != null ? d.info.tglKeluar : LocalDate.now();
-        if (akhirRawat.isAfter(batas)) {
-            batas = akhirRawat;
-        }
+        LocalDate batas = batasTanggal(d);
 
         // ---- sel judul
         g.setStroke(new BasicStroke(0.8f));
@@ -649,66 +673,13 @@ public class GrafikTTV {
         kotak(g, ML + NADIW, yH3, LABW - NADIW, H_HDR, GARIS_TEBAL, 0.8f);
         kotak(g, ML, yG, xR - ML, yDE - yG, GARIS_TEBAL, 1.2f);
 
-        // ---- titik data pada lembar ini
-        List<Titik> hal = new ArrayList<Titik>();
-        Titik[] akhirKolom = new Titik[KOL];
-        for (Titik t : d.titik) {
-            int c = kolom(d, t, lembar);
-            if (c < 0) {
-                continue;
-            }
-            hal.add(t);
-            akhirKolom[c] = t;
+        // ---- titik data dan garis penghubung Nadi/Suhu pada lembar ini
+        double[] bx = new double[KOL + 1];
+        for (int c = 0; c <= KOL; c++) {
+            bx[c] = xG + c * CELLW;
         }
-        Stroke tebalGaris = new BasicStroke(1.3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
-        // garis penghubung
-        Point2D.Double pn = null, ps = null;
-        for (Titik t : hal) {
-            double x = xG + (kolom(d, t, lembar) + 0.14 + 0.72 * t.fr) * CELLW;
-            if (t.nadi != null) {
-                Point2D.Double p = new Point2D.Double(x, yNadi(t.nadi, yG, yGE));
-                if (pn != null) {
-                    g.setColor(new Color(MERAH.getRed(), MERAH.getGreen(), MERAH.getBlue(), 200));
-                    g.setStroke(tebalGaris);
-                    g.draw(new Line2D.Double(pn, p));
-                }
-                pn = p;
-            }
-            if (t.suhu != null) {
-                Point2D.Double p = new Point2D.Double(x, ySuhu(t.suhu, yG, yGE));
-                if (ps != null) {
-                    g.setColor(new Color(BIRU.getRed(), BIRU.getGreen(), BIRU.getBlue(), 200));
-                    g.setStroke(tebalGaris);
-                    g.draw(new Line2D.Double(ps, p));
-                }
-                ps = p;
-            }
-        }
-        // simbol
-        for (Titik t : hal) {
-            double x = xG + (kolom(d, t, lembar) + 0.14 + 0.72 * t.fr) * CELLW;
-            if (t.nadi != null) {
-                double yy = yNadi(t.nadi, yG, yGE);
-                g.setColor(MERAH);
-                g.fill(new java.awt.geom.Ellipse2D.Double(x - 3, yy - 3, 6, 6));
-                if (t.nadi > NADI_MAX || t.nadi < NADI_MIN) {
-                    // angka nilai di luar skala : Nadi di kiri titik, Suhu di kanan titik (supaya tidak bertumpuk)
-                    Font fo = new Font("SansSerif", Font.BOLD, 7);
-                    g.setFont(fo);
-                    teks(g, fmt(t.nadi), x - 4 - g.getFontMetrics().stringWidth(fmt(t.nadi)), yy + (t.nadi > NADI_MAX ? 9 : -2), fo, MERAH);
-                }
-            }
-            if (t.suhu != null) {
-                double yy = ySuhu(t.suhu, yG, yGE);
-                g.setColor(BIRU);
-                g.setStroke(new BasicStroke(1.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-                g.draw(new Line2D.Double(x - 3, yy - 3, x + 3, yy + 3));
-                g.draw(new Line2D.Double(x - 3, yy + 3, x + 3, yy - 3));
-                if (t.suhu > SUHU_MAX || t.suhu < SUHU_MIN) {
-                    teks(g, fmtSuhu(t.suhu), x + 4, yy + (t.suhu > SUHU_MAX ? 9 : -2), new Font("SansSerif", Font.BOLD, 7), BIRU);
-                }
-            }
-        }
+        seri(g, d, lembar, bx, yG, yGE, 1.0);
+        Titik[] akhirKolom = akhirKolom(d, lembar);
         // angka pada baris isian (pemeriksaan terakhir pada kolom itu)
         double yb = yGE;
         for (Object[] b : BARIS) {
@@ -748,6 +719,110 @@ public class GrafikTTV {
         }
 
         legenda(g, yBE + 14, lembar, jml);
+    }
+
+    /** pemeriksaan terakhir pada tiap kolom P/S/S/M lembar ini (null = kolom kosong) */
+    static Titik[] akhirKolom(Data d, int lembar) {
+        Titik[] a = new Titik[KOL];
+        for (Titik t : d.titik) {
+            int c = kolom(d, t, lembar);
+            if (c >= 0) {
+                a[c] = t;
+            }
+        }
+        return a;
+    }
+
+    /** tanggal terakhir yang perlu dicetak pada baris tanggal */
+    static LocalDate batasTanggal(Data d) {
+        LocalDate batas = d.tglTerakhir();
+        LocalDate akhirRawat = d.info.tglKeluar != null ? d.info.tglKeluar : LocalDate.now();
+        if (akhirRawat.isAfter(batas)) {
+            batas = akhirRawat;
+        }
+        return batas;
+    }
+
+    /**
+     * Gambar garis penghubung, titik Nadi (merah), tanda Suhu (biru) dan angka di luar skala untuk satu lembar.
+     * Dipakai bersama oleh tampilan layar (sk = 1, satuan piksel) dan lapisan data report Jasper (sk = 0,75, satuan point).
+     * @param bx batas x tiap kolom (KOL + 1 nilai) ; yG, yGE = tepi atas dan bawah area grafik ; sk = faktor ukuran simbol dan huruf
+     */
+    private static void seri(Graphics2D g, Data d, int lembar, double[] bx, double yG, double yGE, double sk) {
+        List<Titik> hal = new ArrayList<Titik>();
+        for (Titik t : d.titik) {
+            if (kolom(d, t, lembar) >= 0) {
+                hal.add(t);
+            }
+        }
+        Stroke tebalGaris = new BasicStroke((float) (1.3 * sk), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+        // garis penghubung
+        Point2D.Double pn = null, ps = null;
+        for (Titik t : hal) {
+            int c = kolom(d, t, lembar);
+            double x = bx[c] + (bx[c + 1] - bx[c]) * (0.14 + 0.72 * t.fr);
+            if (t.nadi != null) {
+                Point2D.Double p = new Point2D.Double(x, yNadi(t.nadi, yG, yGE));
+                if (pn != null) {
+                    g.setColor(new Color(MERAH.getRed(), MERAH.getGreen(), MERAH.getBlue(), 200));
+                    g.setStroke(tebalGaris);
+                    g.draw(new Line2D.Double(pn, p));
+                }
+                pn = p;
+            }
+            if (t.suhu != null) {
+                Point2D.Double p = new Point2D.Double(x, ySuhu(t.suhu, yG, yGE));
+                if (ps != null) {
+                    g.setColor(new Color(BIRU.getRed(), BIRU.getGreen(), BIRU.getBlue(), 200));
+                    g.setStroke(tebalGaris);
+                    g.draw(new Line2D.Double(ps, p));
+                }
+                ps = p;
+            }
+        }
+        // simbol
+        final double r = 3 * sk;
+        final Font fo = new Font("SansSerif", Font.BOLD, 7).deriveFont((float) (7 * sk));
+        for (Titik t : hal) {
+            int c = kolom(d, t, lembar);
+            double x = bx[c] + (bx[c + 1] - bx[c]) * (0.14 + 0.72 * t.fr);
+            if (t.nadi != null) {
+                double yy = yNadi(t.nadi, yG, yGE);
+                g.setColor(MERAH);
+                g.fill(new java.awt.geom.Ellipse2D.Double(x - r, yy - r, 2 * r, 2 * r));
+                if (t.nadi > NADI_MAX || t.nadi < NADI_MIN) {
+                    // angka nilai di luar skala : Nadi di kiri titik, Suhu di kanan titik (supaya tidak bertumpuk)
+                    g.setFont(fo);
+                    teks(g, fmt(t.nadi), x - 4 * sk - g.getFontMetrics().stringWidth(fmt(t.nadi)), yy + (t.nadi > NADI_MAX ? 9 * sk : -2 * sk), fo, MERAH);
+                }
+            }
+            if (t.suhu != null) {
+                double yy = ySuhu(t.suhu, yG, yGE);
+                g.setColor(BIRU);
+                g.setStroke(new BasicStroke((float) (1.6 * sk), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.draw(new Line2D.Double(x - r, yy - r, x + r, yy + r));
+                g.draw(new Line2D.Double(x - r, yy + r, x + r, yy - r));
+                if (t.suhu > SUHU_MAX || t.suhu < SUHU_MIN) {
+                    teks(g, fmtSuhu(t.suhu), x + 4 * sk, yy + (t.suhu > SUHU_MAX ? 9 * sk : -2 * sk), fo, BIRU);
+                }
+            }
+        }
+    }
+
+    /** keterangan jam tiap kolom, mis. "P = Pagi (05.00-10.59)   S = Siang (...) ..." */
+    public static String teksShift() {
+        String sh = "";
+        for (int i = 0; i < 4; i++) {
+            sh += (i > 0 ? "   " : "") + SHIFT_HURUF[i] + " = " + SHIFT_NAMA[i] + " ("
+                    + String.format("%02d.00", SHIFT_MULAI_JAM[i]) + "-" + String.format("%02d.59", (SHIFT_MULAI_JAM[(i + 1) % 4] + 23) % 24) + ")";
+        }
+        return sh;
+    }
+
+    /** keterangan skala di bawah grafik */
+    public static String teksSkala() {
+        return "Skala : Nadi 40-160 x/menit (1 kotak besar = 20, 1 kotak kecil = 4) ; Suhu 35-41 \u00b0C (1 kotak besar = 1 \u00b0C, 1 kotak kecil = 0,2 \u00b0C). "
+                + "Nilai di luar skala digambar di tepi grafik disertai angkanya.";
     }
 
     private static void kepala(Graphics2D g, Data d, int lembar, int jml) {
@@ -820,14 +895,8 @@ public class GrafikTTV {
         g.draw(new Line2D.Double(x, y, x + 7, y - 7));
         teks(g, "Suhu (\u00b0C)", x + 11, y, F_KECIL, Color.BLACK);
         x += 70;
-        String sh = "";
-        for (int i = 0; i < 4; i++) {
-            sh += (i > 0 ? "   " : "") + SHIFT_HURUF[i] + " = " + SHIFT_NAMA[i] + " ("
-                    + String.format("%02d.00", SHIFT_MULAI_JAM[i]) + "-" + String.format("%02d.59", (SHIFT_MULAI_JAM[(i + 1) % 4] + 23) % 24) + ")";
-        }
-        teks(g, sh, x, y, F_KECIL, Color.BLACK);
-        teks(g, "Skala : Nadi 40-160 x/menit (1 kotak besar = 20, 1 kotak kecil = 4) ; Suhu 35-41 \u00b0C (1 kotak besar = 1 \u00b0C, 1 kotak kecil = 0,2 \u00b0C). "
-                + "Nilai di luar skala digambar di tepi grafik disertai angkanya.", ML, y + 12, new Font("SansSerif", Font.PLAIN, 7), Color.DARK_GRAY);
+        teks(g, teksShift(), x, y, F_KECIL, Color.BLACK);
+        teks(g, teksSkala(), ML, y + 12, new Font("SansSerif", Font.PLAIN, 7), Color.DARK_GRAY);
         String ft = "Lembar " + (lembar + 1) + " / " + jml + "   |   Dicetak " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
         g.setFont(new Font("SansSerif", Font.PLAIN, 7));
         FontMetrics fm = g.getFontMetrics();
@@ -846,6 +915,95 @@ public class GrafikTTV {
         gambar(g, d, lembar, false);
         g.dispose();
         return im;
+    }
+
+    // ------------------------------------------------------------------ bahan untuk report Jasper (report/rptGrafikTTV.jrxml)
+    /**
+     * Gambar transparan berisi garis, titik Nadi/Suhu dan angka di luar skala untuk satu lembar, persis seukuran kotak grafik
+     * pada report (RP_LEBAR - RP_LABW) x (rpYGE - rpYG) point, dikali skalaPx piksel per point.
+     */
+    public static BufferedImage renderLapisanData(Data d, int lembar, int skalaPx) {
+        int[] b = rpBatasKolom();
+        double yGE = rpYGE() - rpYG();
+        int w = (RP_LEBAR - RP_LABW) * skalaPx;
+        int h = (int) Math.round(yGE * skalaPx);
+        BufferedImage im = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = im.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        g.scale(skalaPx, skalaPx);
+        double[] bx = new double[KOL + 1];
+        for (int c = 0; c <= KOL; c++) {
+            bx[c] = b[c] - RP_LABW;
+        }
+        seri(g, d, lembar, bx, 0, yGE, 0.75);
+        g.dispose();
+        return im;
+    }
+
+    /** teks SQL untuk Valid.MyReportqry : satu baris per lembar (kolom "lembar" = 1, 2, 3 ...), satu lembar report per baris */
+    public static String sqlLembar(Data d) {
+        StringBuilder sb = new StringBuilder();
+        int jml = d.jumlahLembar();
+        for (int l = 1; l <= jml; l++) {
+            sb.append(l > 1 ? " union all " : "").append("select '").append(l).append("' as lembar");
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Parameter report rptGrafikTTV.jasper (di luar parameter RS : namars, alamatrs, kotars, propinsirs, kontakrs, emailrs, logo
+     * yang diisi pemanggil sesuai kebiasaan Khanza). Parameter "nilai" dan "gambar" berisi data semua lembar dengan kunci
+     * "lembar|jenis|nomor", mis. "2|r0|13" = Respirasi kolom ke-13 pada lembar 2.
+     */
+    public static java.util.Map<String, Object> paramLaporan(Data d) {
+        java.util.Map<String, Object> p = new java.util.HashMap<String, Object>();
+        Info f = d.info;
+        p.put("norawat", f.noRawat);
+        p.put("norm", f.noRM);
+        p.put("nmpasien", f.nama);
+        p.put("umur", f.umur);
+        p.put("dokter", f.dokter);
+        p.put("kelas", f.kelas);
+        p.put("kamar", f.kamar);
+        p.put("tglmasuk", f.tglMasuk == null ? "" : f.tglMasuk.format(FMT_TGL_LENGKAP));
+        final int jml = d.jumlahLembar();
+        p.put("jumlah", String.valueOf(jml));
+        p.put("ketshift", teksShift());
+        p.put("ketskala", teksSkala());
+        java.util.Map<String, String> nilai = new java.util.HashMap<String, String>();
+        java.util.Map<String, Object> gambar = new java.util.HashMap<String, Object>();
+        LocalDate batas = batasTanggal(d);
+        for (int l = 0; l < jml; l++) {
+            String k = String.valueOf(l + 1);
+            LocalDate awal = d.tglAwal.plusDays((long) l * HARI_PER_LEMBAR);
+            for (int h = 0; h < HARI_PER_LEMBAR; h++) {
+                LocalDate tg = awal.plusDays(h);
+                if (!tg.isAfter(batas)) {
+                    nilai.put(k + "|t|" + h, tg.format(FMT_TGL));
+                    nilai.put(k + "|h|" + h, String.valueOf(ChronoUnit.DAYS.between(d.tglAwal, tg) + 1));
+                }
+            }
+            Titik[] ak = akhirKolom(d, l);
+            for (int c = 0; c < KOL; c++) {
+                Titik t = ak[c];
+                if (t == null) {
+                    continue;
+                }
+                String[] v = {fmt(t.resp), t.sistole == null ? "" : String.valueOf(t.sistole),
+                    t.diastole == null ? "" : String.valueOf(t.diastole), fmt(t.spo2)};
+                for (int j = 0; j < v.length; j++) {
+                    if (!v[j].isEmpty()) {
+                        nilai.put(k + "|r" + j + "|" + c, v[j]);
+                    }
+                }
+            }
+            gambar.put(k, renderLapisanData(d, l, RP_SKALA));
+        }
+        p.put("nilai", nilai);
+        p.put("gambar", gambar);
+        return p;
     }
 
     /** teks tooltip untuk titik (x,y) pada koordinat logis, null bila di luar kolom */
@@ -970,6 +1128,7 @@ public class GrafikTTV {
         private Data data = kosong();
         private int lembar = 0;
         private String noRawatSekarang = "";
+        private Runnable aksiCetak;
 
         public PanelGrafik(Connection koneksi, Supplier<AbstractButton> pabrik) {
             this.koneksi = koneksi;
@@ -1085,8 +1244,26 @@ public class GrafikTTV {
             }
         }
 
+        /** ganti cara mencetak (mis. memakai report Jasper). null = cetak langsung ke printer memakai dialog cetak sistem */
+        public void setAksiCetak(Runnable aksi) {
+            this.aksiCetak = aksi;
+        }
+
         /** cetak (dipanggil juga oleh tombol Cetak di bagian bawah dialog) */
         public void cetak() {
+            if (data.kosong()) {
+                JOptionPane.showMessageDialog(this, "Maaf, belum ada data TTV pada pasien ini yang bisa dicetak...!!!!");
+                return;
+            }
+            if (aksiCetak != null) {
+                aksiCetak.run();
+                return;
+            }
+            cetakLangsung();
+        }
+
+        /** cetak langsung ke printer (dialog cetak sistem, kertas A4) tanpa report Jasper */
+        public void cetakLangsung() {
             if (data.kosong()) {
                 JOptionPane.showMessageDialog(this, "Maaf, belum ada data TTV pada pasien ini yang bisa dicetak...!!!!");
                 return;
