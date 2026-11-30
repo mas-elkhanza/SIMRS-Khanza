@@ -1,0 +1,31 @@
+<?php
+    // Proxy ebook: browser tidak bisa menjangkau server RS, jadi file diambil
+    // oleh server web lewat host() (tunnel) lalu diteruskan ke browser.
+    session_start();
+    require_once('conf/conf.php');
+
+    if(!isset($_SESSION["ses_pasien"])){
+        exit(header("Location:index.php"));
+    }
+
+    $kode   = cleankar(isset($_GET["kode"])?$_GET["kode"]:"");
+    $berkas = ($kode=="")?"":getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where perpustakaan_ebook.kode_ebook='".$kode."'");
+    if(($berkas=="")||(strpos($berkas,"..")!==false)){
+        http_response_code(404);
+        exit("Ebook tidak ditemukan");
+    }
+
+    $url  = "http://".host()."/webapps/ebook/".str_replace("%2F","/",rawurlencode($berkas));
+    $data = @file_get_contents($url,false,stream_context_create(["http"=>["timeout"=>30]]));
+    if($data===false){
+        http_response_code(404);
+        exit("Ebook tidak dapat diambil dari server");
+    }
+
+    $ext  = strtolower(pathinfo($berkas,PATHINFO_EXTENSION));
+    $mime = ["pdf"=>"application/pdf","epub"=>"application/epub+zip","jpg"=>"image/jpeg","jpeg"=>"image/jpeg","png"=>"image/png"];
+    header("Content-Type: ".(isset($mime[$ext])?$mime[$ext]:"application/octet-stream"));
+    header("Content-Disposition: inline; filename=\"".basename($berkas)."\"");
+    header("Content-Length: ".strlen($data));
+    echo $data;
+?>

@@ -4148,8 +4148,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         Valid.tabelKosong(tabModePersyaratanDipenuhi);
         tampilPersyaratanDipenuhi2();
         CatatanProyek.setText("");
-        KodeTimK3.setText("");
-        NamaTimK3.setText("");
         KodePJProyek.setText("");
         NamaPJProyek.setText("");
         KodeManajer.setText("");
@@ -4188,8 +4186,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             RekomendasiSetelahPengerjaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
             MonotoringHalKhusus.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
             CatatanProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
-            KodeTimK3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
-            NamaTimK3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
             KodePJProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString());
             NamaPJProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
             KodeManajer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
@@ -4577,8 +4573,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             Valid.tabelKosong(tabModeIdentifikasiRisikoUtilitasData);
             Valid.tabelKosong(tabModeTindakanPengendalianData);
             Valid.tabelKosong(tabModePersyaratanDipenuhiData);
-            emptTeks();
-            TabRawat.setSelectedIndex(1);
         }else{
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
         }

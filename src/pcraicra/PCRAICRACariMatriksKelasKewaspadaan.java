@@ -48,6 +48,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private String kodeaktivitas;
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -57,7 +58,9 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         this.setLocation(10,2);
         setSize(900,300);
 
-        tabMode=new DefaultTableModel(null,new Object[]{"Kode Aktivitas","Tipe Aktivitas","Kode Risiko","Kelompok Risiko","Kode Waspada","Kelas Kewaspadaan","Perlu Izin"}){
+        tabMode=new DefaultTableModel(null,new Object[]{
+            "Kode Aktivitas","Tipe Aktivitas","Kode Risiko","Kelompok Risiko","Kode Waspada","Kelas Kewaspadaan","Perlu Izin"
+            }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         
@@ -310,6 +313,21 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
             }
         } catch (Exception e) {
         }
+        
+        if(!kodeaktivitas.equals("")){
+            try {
+                for(int i=0;i<tbKamar.getRowCount();i++){ 
+                    if(!tbKamar.getValueAt(i,0).toString().equals(kodeaktivitas)){
+                        tabMode.removeRow(i);
+                        i--;
+                    }
+                } 
+            } catch (Exception ex) {
+                System.out.println("Notifikasi : "+ex);
+            }
+            LCount.setText(""+tabMode.getRowCount());
+        }
+        
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -464,12 +482,15 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         }
         LCount.setText(""+tabMode.getRowCount());
     }
+    
+    public void setKode(String KodeAktivitas) {
+        kodeaktivitas=KodeAktivitas;
+    }
 
     public void emptTeks() {
         TCari.requestFocus();
     }
-
-
+    
     public JTable getTable(){
         return tbKamar;
     }

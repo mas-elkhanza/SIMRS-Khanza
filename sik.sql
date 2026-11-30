@@ -19280,7 +19280,7 @@ CREATE TABLE `pcra_icra_pengkajian_risiko_infeksi` (
   `kode_aktivitas` varchar(5) DEFAULT NULL,
   `kode_kewaspadaan` varchar(3) DEFAULT NULL,
   `alasan_kelas` varchar(250) DEFAULT NULL,
-  `keputusan` enum('Disetujui','Disetujui dengan persyaratan','Ditunda') DEFAULT NULL,
+  `keputusan` enum('Disetujui','Disetujui Dengan Persyaratan','Ditunda') DEFAULT NULL,
   `persyaratan` varchar(250) DEFAULT NULL,
   `nik_pemohon` varchar(20) DEFAULT NULL,
   `nik_ipsrs` varchar(20) DEFAULT NULL,
@@ -45745,4 +45745,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-29 12:48:33
+-- Dump completed on 2026-12-01  5:32:28

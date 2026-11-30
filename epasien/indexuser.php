@@ -21,7 +21,7 @@
                         $_SESSION["photo"]  = "images/userperempuan.png";
                     }
                 }else{
-                    $_SESSION["photo"]      = "http://".$_SERVER['HTTP_HOST']."/webapps/photopasien/".$rsqueryuser["gambar"];
+                    $_SESSION["photo"]      = "http://".host()."/webapps/photopasien/".$rsqueryuser["gambar"];
                 }
             }
         }

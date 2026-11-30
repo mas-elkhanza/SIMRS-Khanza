@@ -100,7 +100,7 @@
                                 ?>
                                 <tbody>
                                 <?php 
-                                    $querypasien = bukaquery("select pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,pasien.no_ktp,pasien.nip,pasien.alamat from pasien where pasien.perusahaan_pasien='$perusahaan' and pasien.no_rkm_medis not in (select distinct booking_mcu_perusahaan.no_rkm_medis from booking_mcu_perusahaan where booking_mcu_perusahaan.status<>'Selesai')");
+                                    $querypasien = bukaquery("select pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,pasien.no_ktp,pasien.nip,pasien.alamat from pasien where pasien.perusahaan_pasien='$perusahaan' and not exists(select 1 from booking_mcu_perusahaan where booking_mcu_perusahaan.no_rkm_medis=pasien.no_rkm_medis and booking_mcu_perusahaan.status <> 'Selesai')");
                                     while($rsquerypasien = mysqli_fetch_array($querypasien)) {
                                         echo "<tr>
                                                  <td align='center' valign='middle'>".$rsquerypasien["no_rkm_medis"]."</td>

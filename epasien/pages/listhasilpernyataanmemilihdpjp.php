@@ -16,8 +16,8 @@
             "where surat_pernyataan_memilih_dpjp.no_pernyataan='$nopernyataan'"
         );
         if($rsquerypernyataan= mysqli_fetch_array($querypernyataan)){
-            @$src  = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".$_SERVER['HTTP_HOST']."/webapps/pernyataanmemilihdpjp/".$photo));
-            @$src2 = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".$_SERVER['HTTP_HOST']."/webapps/pernyataanmemilihdpjp/".$photo2));
+            @$src  = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/pernyataanmemilihdpjp/".$photo));
+            @$src2 = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/pernyataanmemilihdpjp/".$photo2));
             echo "<div class='row clearfix'>
                     <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                         <div class='card'>

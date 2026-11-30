@@ -79,11 +79,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         initComponents();
         
         tabMode=new DefaultTableModel(null,new Object[]{
-                "No.ICRA","No.PCRA","Nama Proyek","Lokasi Proyek","Pelaksana","Mulai","Selesai","Uraian Pekerjaan",
-                "Tgl.Pengkajian","Lokasi/Ruang Sekitar","Rute Pekerja/Material","Jam Mulai","Jam Selesai","Waktu Kerja","Area Beroperasi","Ket. Operasi",
-                "Kode Risiko","Risiko Pasien","Kode Aktivitas","Tipe Pekerjaan","Kode Kewaspadaan","Kelas ICRA","Perlu Izin","Alasan Penetapan Kelas",
-                "Keputusan","Persyaratan/Catatan","NIP Pemohon","Pemohon","NIP IPSRS","IPSRS","NIP K3RS","K3RS",
-                "NIP PPI","Tim PPI","NIP Manajemen","Manajemen"
+                "No.ICRA","No.PCRA","Nama Proyek","Lokasi Proyek","Pelaksana","Mulai","Selesai","Uraian Pekerjaan","Tgl.Pengkajian","Lokasi/Ruang Sekitar",
+                "Rute Pekerja/Material","Jam Mulai","Jam Selesai","Waktu Kerja","Area Beroperasi","Ket. Operasi","Kode Risiko","Risiko Pasien",
+                "Kode Aktivitas","Tipe Pekerjaan","Kode Kewaspadaan","Kelas ICRA","Perlu Izin","Alasan Penetapan Kelas","Keputusan","Persyaratan/Catatan",
+                "NIP Pemohon","Pemohon","NIP IPSRS","IPSRS","NIP K3RS","K3RS","NIP PPI","Tim PPI","NIP Manajemen","Manajemen"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -190,7 +189,9 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         }
         tbAreaData.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabModePengendalianData=new DefaultTableModel(null,new Object[]{"Kode","Tindakan Pengendalian","Rencana Pengendalian","PIC"}){
+        tabModePengendalianData=new DefaultTableModel(null,new Object[]{
+                "Kode","Tindakan Pengendalian","Rencana Pengendalian","PIC"
+            }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
 
@@ -203,9 +204,9 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==1){
-                column.setPreferredWidth(130);
+                column.setPreferredWidth(120);
             }else if(i==2){
-                column.setPreferredWidth(190);
+                column.setPreferredWidth(180);
             }else if(i==3){
                 column.setPreferredWidth(90);
             }
@@ -215,8 +216,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         ChkAccor.setSelected(false);
         isMenu();
 
-        tabModeArea=new DefaultTableModel(null,new Object[]{"P","Kode","Kelompok Pasien / Area","Keterangan"}){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+        tabModeArea=new DefaultTableModel(null,new Object[]{
+                "P","Kode","Kelompok Pasien / Area","Keterangan"
+            }){
+            @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
                 if (colIndex==0||colIndex==3) {
                     a=true;
@@ -251,8 +254,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         }
         tbArea.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabModePengendalian=new DefaultTableModel(null,new Object[]{"P","Kode","Tindakan Pengendalian","Rencana Pengendalian","PIC"}){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+        tabModePengendalian=new DefaultTableModel(null,new Object[]{
+                "P","Kode","Tindakan Pengendalian","Rencana Pengendalian","PIC"
+            }){
+             @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
                 if (colIndex==0||colIndex==3||colIndex==4) {
                     a=true;
@@ -280,9 +285,9 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==2){
-                column.setPreferredWidth(220);
+                column.setPreferredWidth(210);
             }else if(i==3){
-                column.setPreferredWidth(400);
+                column.setPreferredWidth(387);
             }else if(i==4){
                 column.setPreferredWidth(180);
             }
@@ -415,10 +420,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         AlasanKelas = new widget.TextBox();
         icSep4 = new javax.swing.JSeparator();
         icLabel41 = new widget.Label();
-        icLabel42 = new widget.Label();
         ScrollPengendalian = new widget.ScrollPane();
         tbPengendalian = new widget.Table();
-        icLabel43 = new widget.Label();
         TCariPengendalian = new widget.TextBox();
         BtnCariPengendalian = new widget.Button();
         BtnAllPengendalian = new widget.Button();
@@ -429,7 +432,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         icLabel46 = new widget.Label();
         Keputusan = new widget.ComboBox();
         icLabel47 = new widget.Label();
-        icLabel48 = new widget.Label();
         Persyaratan = new widget.TextBox();
         icLabel49 = new widget.Label();
         KodePemohon = new widget.TextBox();
@@ -453,6 +455,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         BtnManajemen = new widget.Button();
         icLabel21 = new widget.Label();
         icLabel23 = new widget.Label();
+        icLabel35 = new widget.Label();
+        icLabel26 = new widget.Label();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -507,7 +511,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pengkajian Risiko Pengendalian Infeksi/ICRA (Infection Control Risk Assessment) ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pengkajian Risiko Pengendalian Infeksi/ICRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
@@ -658,7 +662,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 1027));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 863));
         FormInput.setLayout(null);
 
         icLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -688,7 +692,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         icLabel3.setBounds(190, 10, 65, 23);
 
         TanggalPengkajian.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPengkajian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-11-2026 11:48:57" }));
+        TanggalPengkajian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-11-2026 15:23:17" }));
         TanggalPengkajian.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPengkajian.setName("TanggalPengkajian"); // NOI18N
         TanggalPengkajian.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -746,11 +750,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         NamaProyek.setEditable(false);
         NamaProyek.setHighlighter(null);
         NamaProyek.setName("NamaProyek"); // NOI18N
-        NamaProyek.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaProyekKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaProyek);
         NamaProyek.setBounds(90, 40, 400, 23);
 
@@ -762,11 +761,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         LokasiProyek.setEditable(false);
         LokasiProyek.setHighlighter(null);
         LokasiProyek.setName("LokasiProyek"); // NOI18N
-        LokasiProyek.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                LokasiProyekKeyPressed(evt);
-            }
-        });
         FormInput.add(LokasiProyek);
         LokasiProyek.setBounds(554, 40, 300, 23);
 
@@ -778,11 +772,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         Pelaksana.setEditable(false);
         Pelaksana.setHighlighter(null);
         Pelaksana.setName("Pelaksana"); // NOI18N
-        Pelaksana.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                PelaksanaKeyPressed(evt);
-            }
-        });
         FormInput.add(Pelaksana);
         Pelaksana.setBounds(702, 10, 152, 23);
 
@@ -800,11 +789,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         ProyekMulai.setEditable(false);
         ProyekMulai.setHighlighter(null);
         ProyekMulai.setName("ProyekMulai"); // NOI18N
-        ProyekMulai.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                ProyekMulaiKeyPressed(evt);
-            }
-        });
         FormInput.add(ProyekMulai);
         ProyekMulai.setBounds(129, 70, 85, 23);
 
@@ -817,11 +801,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         ProyekSelesai.setEditable(false);
         ProyekSelesai.setHighlighter(null);
         ProyekSelesai.setName("ProyekSelesai"); // NOI18N
-        ProyekSelesai.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                ProyekSelesaiKeyPressed(evt);
-            }
-        });
         FormInput.add(ProyekSelesai);
         ProyekSelesai.setBounds(243, 70, 85, 23);
 
@@ -833,11 +812,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         UraianPekerjaan.setEditable(false);
         UraianPekerjaan.setHighlighter(null);
         UraianPekerjaan.setName("UraianPekerjaan"); // NOI18N
-        UraianPekerjaan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                UraianPekerjaanKeyPressed(evt);
-            }
-        });
         FormInput.add(UraianPekerjaan);
         UraianPekerjaan.setBounds(444, 70, 410, 23);
 
@@ -1092,7 +1066,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         icLabel31.setBounds(15, 410, 520, 23);
 
         icLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel32.setText("Jenis Aktvitas/Klasifikasi");
+        icLabel32.setText("Jenis Aktivitas/Klasifikasi");
         icLabel32.setName("icLabel32"); // NOI18N
         FormInput.add(icLabel32);
         icLabel32.setBounds(40, 430, 150, 23);
@@ -1100,7 +1074,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         icLabel33.setText(":");
         icLabel33.setName("icLabel33"); // NOI18N
         FormInput.add(icLabel33);
-        icLabel33.setBounds(0, 430, 167, 23);
+        icLabel33.setBounds(0, 430, 170, 23);
 
         KodeAktivitas.setEditable(false);
         KodeAktivitas.setHighlighter(null);
@@ -1111,18 +1085,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeAktivitas);
-        KodeAktivitas.setBounds(171, 430, 70, 23);
+        KodeAktivitas.setBounds(174, 430, 70, 23);
 
         NamaAktivitas.setEditable(false);
         NamaAktivitas.setHighlighter(null);
         NamaAktivitas.setName("NamaAktivitas"); // NOI18N
-        NamaAktivitas.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaAktivitasKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaAktivitas);
-        NamaAktivitas.setBounds(243, 430, 270, 23);
+        NamaAktivitas.setBounds(246, 430, 267, 23);
 
         BtnAktivitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnAktivitas.setMnemonic('2');
@@ -1149,22 +1118,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         KodeRisiko.setEditable(false);
         KodeRisiko.setHighlighter(null);
         KodeRisiko.setName("KodeRisiko"); // NOI18N
-        KodeRisiko.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                KodeRisikoKeyPressed(evt);
-            }
-        });
         FormInput.add(KodeRisiko);
         KodeRisiko.setBounds(631, 430, 50, 23);
 
         NamaRisiko.setEditable(false);
         NamaRisiko.setHighlighter(null);
         NamaRisiko.setName("NamaRisiko"); // NOI18N
-        NamaRisiko.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaRisikoKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaRisiko);
         NamaRisiko.setBounds(683, 430, 171, 23);
 
@@ -1182,22 +1141,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         KodeKewaspadaan.setEditable(false);
         KodeKewaspadaan.setHighlighter(null);
         KodeKewaspadaan.setName("KodeKewaspadaan"); // NOI18N
-        KodeKewaspadaan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                KodeKewaspadaanKeyPressed(evt);
-            }
-        });
         FormInput.add(KodeKewaspadaan);
         KodeKewaspadaan.setBounds(147, 460, 50, 23);
 
         NamaKewaspadaan.setEditable(false);
         NamaKewaspadaan.setHighlighter(null);
         NamaKewaspadaan.setName("NamaKewaspadaan"); // NOI18N
-        NamaKewaspadaan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaKewaspadaanKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaKewaspadaan);
         NamaKewaspadaan.setBounds(199, 460, 150, 23);
 
@@ -1209,18 +1158,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         PerluIzin.setEditable(false);
         PerluIzin.setHighlighter(null);
         PerluIzin.setName("PerluIzin"); // NOI18N
-        PerluIzin.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                PerluIzinKeyPressed(evt);
-            }
-        });
         FormInput.add(PerluIzin);
-        PerluIzin.setBounds(426, 460, 60, 23);
+        PerluIzin.setBounds(426, 460, 50, 23);
 
         icLabel39.setText("Alasan Penetapan :");
         icLabel39.setName("icLabel39"); // NOI18N
         FormInput.add(icLabel39);
-        icLabel39.setBounds(490, 460, 110, 23);
+        icLabel39.setBounds(480, 460, 110, 23);
 
         AlasanKelas.setHighlighter(null);
         AlasanKelas.setName("AlasanKelas"); // NOI18N
@@ -1230,7 +1174,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(AlasanKelas);
-        AlasanKelas.setBounds(604, 460, 250, 23);
+        AlasanKelas.setBounds(594, 460, 260, 23);
 
         icSep4.setBackground(new java.awt.Color(239, 244, 234));
         icSep4.setForeground(new java.awt.Color(239, 244, 234));
@@ -1245,12 +1189,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         FormInput.add(icLabel41);
         icLabel41.setBounds(15, 490, 520, 23);
 
-        icLabel42.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel42.setText("Tindakan pengendalian apa saja yang wajib diterapkan sebelum pekerjaan dimulai ?");
-        icLabel42.setName("icLabel42"); // NOI18N
-        FormInput.add(icLabel42);
-        icLabel42.setBounds(40, 585, 700, 23);
-
         ScrollPengendalian.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 253)));
         ScrollPengendalian.setName("ScrollPengendalian"); // NOI18N
         ScrollPengendalian.setOpaque(true);
@@ -1259,13 +1197,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         ScrollPengendalian.setViewportView(tbPengendalian);
 
         FormInput.add(ScrollPengendalian);
-        ScrollPengendalian.setBounds(40, 605, 814, 170);
-
-        icLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel43.setText("Key Word :");
-        icLabel43.setName("icLabel43"); // NOI18N
-        FormInput.add(icLabel43);
-        icLabel43.setBounds(48, 782, 62, 23);
+        ScrollPengendalian.setBounds(40, 510, 814, 170);
 
         TCariPengendalian.setHighlighter(null);
         TCariPengendalian.setName("TCariPengendalian"); // NOI18N
@@ -1275,7 +1207,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariPengendalian);
-        TCariPengendalian.setBounds(112, 782, 639, 23);
+        TCariPengendalian.setBounds(98, 690, 660, 23);
 
         BtnCariPengendalian.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariPengendalian.setMnemonic('1');
@@ -1292,7 +1224,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariPengendalian);
-        BtnCariPengendalian.setBounds(755, 782, 28, 23);
+        BtnCariPengendalian.setBounds(762, 690, 28, 23);
 
         BtnAllPengendalian.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllPengendalian.setMnemonic('2');
@@ -1309,7 +1241,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllPengendalian);
-        BtnAllPengendalian.setBounds(787, 782, 28, 23);
+        BtnAllPengendalian.setBounds(794, 690, 28, 23);
 
         BtnTambahPengendalian.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahPengendalian.setMnemonic('3');
@@ -1321,33 +1253,33 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahPengendalian);
-        BtnTambahPengendalian.setBounds(819, 782, 28, 23);
+        BtnTambahPengendalian.setBounds(826, 690, 28, 23);
 
         icSep5.setBackground(new java.awt.Color(239, 244, 234));
         icSep5.setForeground(new java.awt.Color(239, 244, 234));
         icSep5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         icSep5.setName("icSep5"); // NOI18N
         FormInput.add(icSep5);
-        icSep5.setBounds(0, 817, 880, 1);
+        icSep5.setBounds(0, 720, 880, 1);
 
         icLabel44.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         icLabel44.setText("V. KEPUTUSAN DAN PERSETUJUAN PRA-PEKERJAAN");
         icLabel44.setName("icLabel44"); // NOI18N
         FormInput.add(icLabel44);
-        icLabel44.setBounds(15, 817, 520, 23);
+        icLabel44.setBounds(15, 720, 520, 23);
 
         icLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel45.setText("Bagaimana keputusan pra-pekerjaan");
+        icLabel45.setText("Keputusan Pra-pekerjaan");
         icLabel45.setName("icLabel45"); // NOI18N
         FormInput.add(icLabel45);
-        icLabel45.setBounds(40, 847, 284, 23);
+        icLabel45.setBounds(40, 740, 150, 23);
 
-        icLabel46.setText("?");
+        icLabel46.setText(":");
         icLabel46.setName("icLabel46"); // NOI18N
         FormInput.add(icLabel46);
-        icLabel46.setBounds(0, 847, 326, 23);
+        icLabel46.setBounds(0, 740, 169, 23);
 
-        Keputusan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Disetujui", "Disetujui dengan persyaratan", "Ditunda" }));
+        Keputusan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Disetujui", "Disetujui Dengan Persyaratan", "Ditunda" }));
         Keputusan.setName("Keputusan"); // NOI18N
         Keputusan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1355,18 +1287,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(Keputusan);
-        Keputusan.setBounds(330, 847, 230, 23);
+        Keputusan.setBounds(173, 740, 184, 23);
 
-        icLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel47.setText("Persyaratan apa yang harus dipenuhi");
+        icLabel47.setText("Persyaratan Harus Dipenuhi :");
         icLabel47.setName("icLabel47"); // NOI18N
         FormInput.add(icLabel47);
-        icLabel47.setBounds(40, 877, 284, 23);
-
-        icLabel48.setText("?");
-        icLabel48.setName("icLabel48"); // NOI18N
-        FormInput.add(icLabel48);
-        icLabel48.setBounds(0, 877, 326, 23);
+        icLabel47.setBounds(370, 740, 150, 23);
 
         Persyaratan.setHighlighter(null);
         Persyaratan.setName("Persyaratan"); // NOI18N
@@ -1376,12 +1302,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(Persyaratan);
-        Persyaratan.setBounds(330, 877, 524, 23);
+        Persyaratan.setBounds(524, 740, 330, 23);
 
         icLabel49.setText("Pemohon/Unit :");
         icLabel49.setName("icLabel49"); // NOI18N
         FormInput.add(icLabel49);
-        icLabel49.setBounds(0, 917, 110, 23);
+        icLabel49.setBounds(0, 770, 120, 23);
 
         KodePemohon.setEditable(false);
         KodePemohon.setHighlighter(null);
@@ -1392,18 +1318,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodePemohon);
-        KodePemohon.setBounds(114, 917, 105, 23);
+        KodePemohon.setBounds(124, 770, 105, 23);
 
         NamaPemohon.setEditable(false);
         NamaPemohon.setHighlighter(null);
         NamaPemohon.setName("NamaPemohon"); // NOI18N
-        NamaPemohon.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaPemohonKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaPemohon);
-        NamaPemohon.setBounds(221, 917, 195, 23);
+        NamaPemohon.setBounds(231, 770, 190, 23);
 
         BtnPemohon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPemohon.setMnemonic('2');
@@ -1420,12 +1341,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPemohon);
-        BtnPemohon.setBounds(418, 917, 28, 23);
+        BtnPemohon.setBounds(423, 770, 28, 23);
 
         icLabel50.setText("IPSRS :");
         icLabel50.setName("icLabel50"); // NOI18N
         FormInput.add(icLabel50);
-        icLabel50.setBounds(448, 917, 70, 23);
+        icLabel50.setBounds(453, 770, 70, 23);
 
         KodeIPSRS.setEditable(false);
         KodeIPSRS.setHighlighter(null);
@@ -1436,18 +1357,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeIPSRS);
-        KodeIPSRS.setBounds(522, 917, 105, 23);
+        KodeIPSRS.setBounds(527, 770, 105, 23);
 
         NamaIPSRS.setEditable(false);
         NamaIPSRS.setHighlighter(null);
         NamaIPSRS.setName("NamaIPSRS"); // NOI18N
-        NamaIPSRS.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaIPSRSKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaIPSRS);
-        NamaIPSRS.setBounds(629, 917, 195, 23);
+        NamaIPSRS.setBounds(634, 770, 190, 23);
 
         BtnIPSRS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnIPSRS.setMnemonic('2');
@@ -1464,12 +1380,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnIPSRS);
-        BtnIPSRS.setBounds(826, 917, 28, 23);
+        BtnIPSRS.setBounds(826, 770, 28, 23);
 
         icLabel51.setText("K3RS :");
         icLabel51.setName("icLabel51"); // NOI18N
         FormInput.add(icLabel51);
-        icLabel51.setBounds(0, 947, 110, 23);
+        icLabel51.setBounds(0, 800, 120, 23);
 
         KodeK3RS.setEditable(false);
         KodeK3RS.setHighlighter(null);
@@ -1480,18 +1396,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeK3RS);
-        KodeK3RS.setBounds(114, 947, 105, 23);
+        KodeK3RS.setBounds(124, 800, 105, 23);
 
         NamaK3RS.setEditable(false);
         NamaK3RS.setHighlighter(null);
         NamaK3RS.setName("NamaK3RS"); // NOI18N
-        NamaK3RS.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaK3RSKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaK3RS);
-        NamaK3RS.setBounds(221, 947, 195, 23);
+        NamaK3RS.setBounds(231, 800, 190, 23);
 
         BtnK3RS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnK3RS.setMnemonic('2');
@@ -1508,12 +1419,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnK3RS);
-        BtnK3RS.setBounds(418, 947, 28, 23);
+        BtnK3RS.setBounds(423, 800, 28, 23);
 
         icLabel52.setText("Tim PPI :");
         icLabel52.setName("icLabel52"); // NOI18N
         FormInput.add(icLabel52);
-        icLabel52.setBounds(448, 947, 70, 23);
+        icLabel52.setBounds(453, 800, 70, 23);
 
         KodePPI.setEditable(false);
         KodePPI.setHighlighter(null);
@@ -1524,18 +1435,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodePPI);
-        KodePPI.setBounds(522, 947, 105, 23);
+        KodePPI.setBounds(527, 800, 105, 23);
 
         NamaPPI.setEditable(false);
         NamaPPI.setHighlighter(null);
         NamaPPI.setName("NamaPPI"); // NOI18N
-        NamaPPI.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaPPIKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaPPI);
-        NamaPPI.setBounds(629, 947, 195, 23);
+        NamaPPI.setBounds(634, 800, 190, 23);
 
         BtnPPI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPPI.setMnemonic('2');
@@ -1552,12 +1458,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPPI);
-        BtnPPI.setBounds(826, 947, 28, 23);
+        BtnPPI.setBounds(826, 800, 28, 23);
 
         icLabel53.setText("Manajemen :");
         icLabel53.setName("icLabel53"); // NOI18N
         FormInput.add(icLabel53);
-        icLabel53.setBounds(0, 977, 110, 23);
+        icLabel53.setBounds(0, 830, 120, 23);
 
         KodeManajemen.setEditable(false);
         KodeManajemen.setHighlighter(null);
@@ -1568,18 +1474,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodeManajemen);
-        KodeManajemen.setBounds(114, 977, 105, 23);
+        KodeManajemen.setBounds(124, 830, 105, 23);
 
         NamaManajemen.setEditable(false);
         NamaManajemen.setHighlighter(null);
         NamaManajemen.setName("NamaManajemen"); // NOI18N
-        NamaManajemen.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NamaManajemenKeyPressed(evt);
-            }
-        });
         FormInput.add(NamaManajemen);
-        NamaManajemen.setBounds(221, 977, 195, 23);
+        NamaManajemen.setBounds(231, 830, 190, 23);
 
         BtnManajemen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnManajemen.setMnemonic('2');
@@ -1596,7 +1497,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnManajemen);
-        BtnManajemen.setBounds(418, 977, 28, 23);
+        BtnManajemen.setBounds(423, 830, 28, 23);
 
         icLabel21.setText(":");
         icLabel21.setName("icLabel21"); // NOI18N
@@ -1607,6 +1508,17 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         icLabel23.setName("icLabel23"); // NOI18N
         FormInput.add(icLabel23);
         icLabel23.setBounds(0, 380, 94, 23);
+
+        icLabel35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel35.setText("Key Word");
+        icLabel35.setName("icLabel35"); // NOI18N
+        FormInput.add(icLabel35);
+        icLabel35.setBounds(40, 690, 62, 23);
+
+        icLabel26.setText(":");
+        icLabel26.setName("icLabel26"); // NOI18N
+        FormInput.add(icLabel26);
+        icLabel26.setBounds(0, 690, 94, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1818,17 +1730,20 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             Valid.textKosong(BtnAktivitas,"Kelas ICRA (atur Matriks Kelas Kewaspadaan)");
         }else if(KodePemohon.getText().trim().equals("")||NamaPemohon.getText().trim().equals("")){
             Valid.textKosong(BtnPemohon,"Pemohon/Unit");
+        }else if(KodeIPSRS.getText().trim().equals("")||NamaIPSRS.getText().trim().equals("")){
+            Valid.textKosong(BtnIPSRS,"IPSRS");
+        }else if(KodeK3RS.getText().trim().equals("")||NamaK3RS.getText().trim().equals("")){
+            Valid.textKosong(BtnK3RS,"K3RS");
         }else if(KodePPI.getText().trim().equals("")||NamaPPI.getText().trim().equals("")){
             Valid.textKosong(BtnPPI,"Komite/Tim PPI");
+        }else if(KodeManajemen.getText().trim().equals("")||NamaManajemen.getText().trim().equals("")){
+            Valid.textKosong(BtnManajemen,"Manajemen");
         }else{
             if(Sequel.menyimpantf("pcra_icra_pengkajian_risiko_infeksi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",21,new String[]{
-                NoICRA.getText(),NoPCRA.getText(),Valid.SetTgl(TanggalPengkajian.getSelectedItem()+"")+" "+TanggalPengkajian.getSelectedItem().toString().substring(11,19),
-                LokasiSekitar.getText(),RutePekerja.getText(),JamMulaiJam.getSelectedItem()+":"+JamMulaiMenit.getSelectedItem()+":00",
-                JamSelesaiJam.getSelectedItem()+":"+JamSelesaiMenit.getSelectedItem()+":00",WaktuKerja.getSelectedItem().toString(),AreaBeroperasi.getSelectedItem().toString(),
-                KeteranganOperasi.getText(),KodeRisiko.getText(),KodeAktivitas.getText(),
-                KodeKewaspadaan.getText(),AlasanKelas.getText(),Keputusan.getSelectedItem().toString(),
-                Persyaratan.getText(),KodePemohon.getText(),KodeIPSRS.getText().trim().equals("")?null:KodeIPSRS.getText(),
-                KodeK3RS.getText().trim().equals("")?null:KodeK3RS.getText(),KodePPI.getText(),KodeManajemen.getText().trim().equals("")?null:KodeManajemen.getText()
+                NoICRA.getText(),NoPCRA.getText(),Valid.SetTgl(TanggalPengkajian.getSelectedItem()+"")+" "+TanggalPengkajian.getSelectedItem().toString().substring(11,19),LokasiSekitar.getText(),
+                RutePekerja.getText(),JamMulaiJam.getSelectedItem()+":"+JamMulaiMenit.getSelectedItem()+":00",JamSelesaiJam.getSelectedItem()+":"+JamSelesaiMenit.getSelectedItem()+":00",
+                WaktuKerja.getSelectedItem().toString(),AreaBeroperasi.getSelectedItem().toString(),KeteranganOperasi.getText(),KodeRisiko.getText(),KodeAktivitas.getText(),KodeKewaspadaan.getText(),
+                AlasanKelas.getText(),Keputusan.getSelectedItem().toString(),Persyaratan.getText(),KodePemohon.getText(),KodeIPSRS.getText(),KodeK3RS.getText(),KodePPI.getText(),KodeManajemen.getText()
             })==true){
                 for (i = 0; i < tbArea.getRowCount(); i++) {
                     if(tbArea.getValueAt(i,0).toString().equals("true")){
@@ -1917,8 +1832,14 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             Valid.textKosong(BtnAktivitas,"Kelas ICRA (atur Matriks Kelas Kewaspadaan)");
         }else if(KodePemohon.getText().trim().equals("")||NamaPemohon.getText().trim().equals("")){
             Valid.textKosong(BtnPemohon,"Pemohon/Unit");
+        }else if(KodeIPSRS.getText().trim().equals("")||NamaIPSRS.getText().trim().equals("")){
+            Valid.textKosong(BtnIPSRS,"IPSRS");
+        }else if(KodeK3RS.getText().trim().equals("")||NamaK3RS.getText().trim().equals("")){
+            Valid.textKosong(BtnK3RS,"K3RS");
         }else if(KodePPI.getText().trim().equals("")||NamaPPI.getText().trim().equals("")){
             Valid.textKosong(BtnPPI,"Komite/Tim PPI");
+        }else if(KodeManajemen.getText().trim().equals("")||NamaManajemen.getText().trim().equals("")){
+            Valid.textKosong(BtnManajemen,"Manajemen");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -2005,45 +1926,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                     "</tr>"
                 );
                 for (i = 0; i < tabMode.getRowCount(); i++) {
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,32).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,33).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,34).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,35).toString()+"</td>"+
-                        "</tr>");
+                    htmlContent.append("<tr class='isi'><td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td></tr>");
                 }
                 LoadHTML.setText(
                     "<html>"+
@@ -2184,45 +2067,41 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             param.put("emailrs",akses.getemailrs());          
             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
             Valid.MyReportqry("rptFormulirPCRAICRAPengkajianRisikoInfeksi.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
-                "select "+
-                "pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas "+
-                "as "+
-                "risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama "+
-                "as nama_pemohon,ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as "+
-                "nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner "+
-                "join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner "+
-                "join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join "+
-                "pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join "+
-                "pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as "+
-                "pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on "+
-                "ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi left join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs left join "+
-                "pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs left join pegawai as manajemen on "+
-                "manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
-                "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko "+
-                "as uraian,'' as keterangan,'' as pic from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join "+
-                "pcra_icra_pengkajian_risiko_prakonstruksi_infeksi on "+
-                "pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
                 "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
                 "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
                 "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
                 "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
-                "pcra_icra_identifkasi_risiko_kebakaran on "+
-                "pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
                 "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
                 "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
                 "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
-                "pcra_icra_identifkasi_risiko_keselamatan on "+
-                "pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
                 "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
                 "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
                 "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
-                "pcra_icra_identifkasi_risiko_utilitas on "+
-                "pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
                 "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
-                "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
                 "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
                 "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
-                "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic as pic from "+
+                "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
                 "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
                 "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
                 "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
@@ -2232,15 +2111,11 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }//GEN-LAST:event_MnFormulirActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        if(Valid.daysOld("./cache/pcrapengkajianarea.iyem")<30){
-            tampilArea2();
-        }else{
+        if(Valid.daysOld("./cache/pcrapengkajianarea.iyem")>30){
             tampilArea();
         }
         
-        if(Valid.daysOld("./cache/pcrapengkajianpengendalian.iyem")<30){
-            tampilPengendalian2();
-        }else{
+        if(Valid.daysOld("./cache/pcrapengkajianpengendalian.iyem")>30){
             tampilPengendalian();
         }
         
@@ -2335,7 +2210,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(caripcra.getTable().getSelectedRow()!= -1){
-                        String aktivitasLama=KodeAktivitas.getText();
                         NoPCRA.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),0).toString());
                         NamaProyek.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),2).toString());
                         LokasiProyek.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),3).toString());
@@ -2345,12 +2219,24 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                         Pelaksana.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),7).toString());
                         KodeAktivitas.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),8).toString());
                         NamaAktivitas.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),9).toString());
-                        if(!aktivitasLama.equals(KodeAktivitas.getText())){
-                            KodeRisiko.setText("");
-                            NamaRisiko.setText("");
-                            KodeKewaspadaan.setText("");
-                            NamaKewaspadaan.setText("");
-                            PerluIzin.setText("");
+                        for(int i=0;i<tbArea.getRowCount();i++){
+                            tbArea.setValueAt(false,i,0);
+                            tbArea.setValueAt("",i,3);
+                            for(int j=0;j<caripcra.getTableArea().getRowCount();j++){
+                                if(tbArea.getValueAt(i,1).toString().equals(caripcra.getTableArea().getValueAt(j,0).toString())){
+                                    tbArea.setValueAt(true,i,0);
+                                }
+                            }
+                        }
+                        for(int i=0;i<tbPengendalian.getRowCount();i++){
+                            tbPengendalian.setValueAt(false,i,0);
+                            tbPengendalian.setValueAt("",i,3);
+                            tbPengendalian.setValueAt("",i,4);
+                            for(int j=0;j<caripcra.getTablePengendalian().getRowCount();j++){
+                                if(tbPengendalian.getValueAt(i,1).toString().equals(caripcra.getTablePengendalian().getValueAt(j,0).toString())){
+                                    tbPengendalian.setValueAt(true,i,0);
+                                }
+                            }
                         }
                     }
                     NoICRA.requestFocus();
@@ -2374,30 +2260,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             BtnPCRAActionPerformed(null);
         }
     }//GEN-LAST:event_BtnPCRAKeyPressed
-
-    private void NamaProyekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaProyekKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaProyekKeyPressed
-
-    private void LokasiProyekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LokasiProyekKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_LokasiProyekKeyPressed
-
-    private void PelaksanaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PelaksanaKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_PelaksanaKeyPressed
-
-    private void ProyekMulaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ProyekMulaiKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_ProyekMulaiKeyPressed
-
-    private void ProyekSelesaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ProyekSelesaiKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_ProyekSelesaiKeyPressed
-
-    private void UraianPekerjaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_UraianPekerjaanKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_UraianPekerjaanKeyPressed
 
     private void LokasiSekitarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LokasiSekitarKeyPressed
         Valid.pindah(evt,NoPCRA,RutePekerja);
@@ -2496,10 +2358,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_KodeAktivitasKeyPressed
 
-    private void NamaAktivitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaAktivitasKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaAktivitasKeyPressed
-
     private void BtnAktivitasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAktivitasActionPerformed
         if (matriks == null || !matriks.isDisplayable()) {
             matriks=new PCRAICRACariMatriksKelasKewaspadaan(null,false);
@@ -2536,11 +2394,14 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         if (matriks == null) return;
         if (!matriks.isVisible()) {
             matriks.isCek();
+            matriks.setKode(KodeAktivitas.getText());
         }
+        
         if (matriks.isVisible()) {
             matriks.toFront();
             return;
         }
+        
         matriks.setVisible(true);
     }//GEN-LAST:event_BtnAktivitasActionPerformed
 
@@ -2549,30 +2410,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             BtnAktivitasActionPerformed(null);
         }
     }//GEN-LAST:event_BtnAktivitasKeyPressed
-
-    private void KodeRisikoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KodeRisikoKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_UP){
-            BtnAktivitasActionPerformed(null);
-        }else{            
-            Valid.pindah(evt,KodeAktivitas,AlasanKelas);
-        }
-    }//GEN-LAST:event_KodeRisikoKeyPressed
-
-    private void NamaRisikoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaRisikoKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaRisikoKeyPressed
-
-    private void KodeKewaspadaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KodeKewaspadaanKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_KodeKewaspadaanKeyPressed
-
-    private void NamaKewaspadaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaKewaspadaanKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaKewaspadaanKeyPressed
-
-    private void PerluIzinKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PerluIzinKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_PerluIzinKeyPressed
 
     private void AlasanKelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanKelasKeyPressed
         Valid.pindah(evt,KodeRisiko,TCariPengendalian);
@@ -2647,10 +2484,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_KodePemohonKeyPressed
 
-    private void NamaPemohonKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaPemohonKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaPemohonKeyPressed
-
     private void BtnPemohonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPemohonActionPerformed
         if (pegawai == null || !pegawai.isDisplayable()) {
             pegawai=new DlgCariPegawai(null,false);
@@ -2694,10 +2527,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             Valid.pindah(evt,KodePemohon,KodeK3RS);
         }
     }//GEN-LAST:event_KodeIPSRSKeyPressed
-
-    private void NamaIPSRSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaIPSRSKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaIPSRSKeyPressed
 
     private void BtnIPSRSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnIPSRSActionPerformed
         if (pegawai == null || !pegawai.isDisplayable()) {
@@ -2743,10 +2572,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_KodeK3RSKeyPressed
 
-    private void NamaK3RSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaK3RSKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaK3RSKeyPressed
-
     private void BtnK3RSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnK3RSActionPerformed
         if (pegawai == null || !pegawai.isDisplayable()) {
             pegawai=new DlgCariPegawai(null,false);
@@ -2791,10 +2616,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_KodePPIKeyPressed
 
-    private void NamaPPIKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaPPIKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaPPIKeyPressed
-
     private void BtnPPIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPPIActionPerformed
         if (pegawai == null || !pegawai.isDisplayable()) {
             pegawai=new DlgCariPegawai(null,false);
@@ -2838,10 +2659,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             Valid.pindah(evt,KodePPI,BtnSimpan);
         }
     }//GEN-LAST:event_KodeManajemenKeyPressed
-
-    private void NamaManajemenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaManajemenKeyPressed
-        // kolom hanya baca
-    }//GEN-LAST:event_NamaManajemenKeyPressed
 
     private void BtnManajemenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnManajemenActionPerformed
         if (pegawai == null || !pegawai.isDisplayable()) {
@@ -2997,6 +2814,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.Label icLabel23;
     private widget.Label icLabel24;
     private widget.Label icLabel25;
+    private widget.Label icLabel26;
     private widget.Label icLabel27;
     private widget.Label icLabel28;
     private widget.Label icLabel3;
@@ -3005,19 +2823,17 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.Label icLabel32;
     private widget.Label icLabel33;
     private widget.Label icLabel34;
+    private widget.Label icLabel35;
     private widget.Label icLabel36;
     private widget.Label icLabel37;
     private widget.Label icLabel38;
     private widget.Label icLabel39;
     private widget.Label icLabel4;
     private widget.Label icLabel41;
-    private widget.Label icLabel42;
-    private widget.Label icLabel43;
     private widget.Label icLabel44;
     private widget.Label icLabel45;
     private widget.Label icLabel46;
     private widget.Label icLabel47;
-    private widget.Label icLabel48;
     private widget.Label icLabel49;
     private widget.Label icLabel5;
     private widget.Label icLabel50;
@@ -3059,54 +2875,46 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select "+
-                    "pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,ifnull(pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,'') "+
-                    "as lokasi_sekitar,ifnull(pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,'') as "+
-                    "rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,ifnull(pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,'') "+
-                    "as waktu_kerja,ifnull(pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,'') as "+
-                    "area_tetap_beroperasi,ifnull(pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,'') as "+
-                    "keterangan_operasi,pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko,pcra_icra_kelas_risiko_pencegahan.nama_kelas,pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,ifnull(pcra_icra_kelas_kewaspadaan.perlu_izin,'') "+
-                    "as perlu_izin,ifnull(pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,'') as "+
-                    "alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,ifnull(pcra_icra_pengkajian_risiko_infeksi.persyaratan,'') as "+
-                    "persyaratan,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_pemohon,'') as nik_pemohon,ifnull(pemohon.nama,'') as "+
-                    "nama_pemohon,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs,'') as nik_ipsrs,ifnull(ipsrs.nama,'') as "+
-                    "nama_ipsrs,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_k3rs,'') as nik_k3rs,ifnull(k3rs.nama,'') as "+
-                    "nama_k3rs,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_ppi,'') as nik_ppi,ifnull(ppi.nama,'') as "+
-                    "nama_ppi,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_manajemen,'') as nik_manajemen,ifnull(manajemen.nama,'') as nama_manajemen from "+
-                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
-                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_risiko_pencegahan on "+
-                    "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_jenis_aktivitas_proyek on "+
-                    "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_kewaspadaan on "+
-                    "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan left join pegawai as pemohon on "+
-                    "pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon left join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs left "+
-                    "join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs left join pegawai as ppi on "+
-                    "ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi left join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko,pcra_icra_kelas_risiko_pencegahan.nama_kelas,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_pengkajian_risiko_infeksi.nik_pemohon,pemohon.nama as nama_pemohon,pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs,"+
+                    "ipsrs.nama as nama_ipsrs,pcra_icra_pengkajian_risiko_infeksi.nik_k3rs,k3rs.nama as nama_k3rs,pcra_icra_pengkajian_risiko_infeksi.nik_ppi,ppi.nama as nama_ppi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.nik_manajemen,manajemen.nama as nama_manajemen from pcra_icra_pengkajian_risiko_infeksi "+
+                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
                     "where pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian between ? and ?"
                 );
             }else{
                 ps=koneksi.prepareStatement(
-                    "select "+
-                    "pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,ifnull(pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,'') "+
-                    "as lokasi_sekitar,ifnull(pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,'') as "+
-                    "rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,ifnull(pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,'') "+
-                    "as waktu_kerja,ifnull(pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,'') as "+
-                    "area_tetap_beroperasi,ifnull(pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,'') as "+
-                    "keterangan_operasi,pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko,pcra_icra_kelas_risiko_pencegahan.nama_kelas,pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,ifnull(pcra_icra_kelas_kewaspadaan.perlu_izin,'') "+
-                    "as perlu_izin,ifnull(pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,'') as "+
-                    "alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,ifnull(pcra_icra_pengkajian_risiko_infeksi.persyaratan,'') as "+
-                    "persyaratan,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_pemohon,'') as nik_pemohon,ifnull(pemohon.nama,'') as "+
-                    "nama_pemohon,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs,'') as nik_ipsrs,ifnull(ipsrs.nama,'') as "+
-                    "nama_ipsrs,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_k3rs,'') as nik_k3rs,ifnull(k3rs.nama,'') as "+
-                    "nama_k3rs,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_ppi,'') as nik_ppi,ifnull(ppi.nama,'') as "+
-                    "nama_ppi,ifnull(pcra_icra_pengkajian_risiko_infeksi.nik_manajemen,'') as nik_manajemen,ifnull(manajemen.nama,'') as nama_manajemen from "+
-                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
-                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_risiko_pencegahan on "+
-                    "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_jenis_aktivitas_proyek on "+
-                    "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_kewaspadaan on "+
-                    "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan left join pegawai as pemohon on "+
-                    "pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon left join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs left "+
-                    "join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs left join pegawai as ppi on "+
-                    "ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi left join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko,pcra_icra_kelas_risiko_pencegahan.nama_kelas,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_pengkajian_risiko_infeksi.nik_pemohon,pemohon.nama as nama_pemohon,pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs,"+
+                    "ipsrs.nama as nama_ipsrs,pcra_icra_pengkajian_risiko_infeksi.nik_k3rs,k3rs.nama as nama_k3rs,pcra_icra_pengkajian_risiko_infeksi.nik_ppi,ppi.nama as nama_ppi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.nik_manajemen,manajemen.nama as nama_manajemen from pcra_icra_pengkajian_risiko_infeksi "+
+                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
                     "where pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian between ? and ? and (pcra_icra_pengkajian_risiko_infeksi.no_icra like ? or "+
                     "pcra_icra_pengkajian_risiko_infeksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
                     "pcra_icra_jenis_aktivitas_proyek.nama_aktivitas like ? or pcra_icra_kelas_kewaspadaan.nama_kewaspadaan like ?)"
@@ -3129,14 +2937,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        rs.getString("no_icra"),rs.getString("no_pcra"),rs.getString("nama_proyek"),rs.getString("lokasi_proyek"),
-                        rs.getString("pelaksana_proyek"),rs.getString("mulai_proyek"),rs.getString("perkiraan_selesai"),rs.getString("deskripsi_pekerjaan"),
-                        rs.getString("tanggal_pengkajian"),rs.getString("lokasi_sekitar"),rs.getString("rute_pekerja"),rs.getString("jam_mulai"),
-                        rs.getString("jam_selesai"),rs.getString("waktu_kerja"),rs.getString("area_tetap_beroperasi"),rs.getString("keterangan_operasi"),
-                        rs.getString("kode_kelas_risiko"),rs.getString("nama_kelas"),rs.getString("kode_aktivitas"),rs.getString("nama_aktivitas"),
-                        rs.getString("kode_kewaspadaan"),rs.getString("nama_kewaspadaan"),rs.getString("perlu_izin"),rs.getString("alasan_kelas"),
-                        rs.getString("keputusan"),rs.getString("persyaratan"),rs.getString("nik_pemohon"),rs.getString("nama_pemohon"),
-                        rs.getString("nik_ipsrs"),rs.getString("nama_ipsrs"),rs.getString("nik_k3rs"),rs.getString("nama_k3rs"),
+                        rs.getString("no_icra"),rs.getString("no_pcra"),rs.getString("nama_proyek"),rs.getString("lokasi_proyek"),rs.getString("pelaksana_proyek"),
+                        rs.getString("mulai_proyek"),rs.getString("perkiraan_selesai"),rs.getString("deskripsi_pekerjaan"),rs.getString("tanggal_pengkajian"),
+                        rs.getString("lokasi_sekitar"),rs.getString("rute_pekerja"),rs.getString("jam_mulai"),rs.getString("jam_selesai"),rs.getString("waktu_kerja"),
+                        rs.getString("area_tetap_beroperasi"),rs.getString("keterangan_operasi"),rs.getString("kode_kelas_risiko"),rs.getString("nama_kelas"),
+                        rs.getString("kode_aktivitas"),rs.getString("nama_aktivitas"),rs.getString("kode_kewaspadaan"),rs.getString("nama_kewaspadaan"),
+                        rs.getString("perlu_izin"),rs.getString("alasan_kelas"),rs.getString("keputusan"),rs.getString("persyaratan"),rs.getString("nik_pemohon"),
+                        rs.getString("nama_pemohon"),rs.getString("nik_ipsrs"),rs.getString("nama_ipsrs"),rs.getString("nik_k3rs"),rs.getString("nama_k3rs"),
                         rs.getString("nik_ppi"),rs.getString("nama_ppi"),rs.getString("nik_manajemen"),rs.getString("nama_manajemen")
                     });
                 }
@@ -3196,14 +3003,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         NamaIPSRS.setText("");
         KodeK3RS.setText("");
         NamaK3RS.setText("");
-        KodePPI.setText("");
-        NamaPPI.setText("");
         KodeManajemen.setText("");
         NamaManajemen.setText("");
-        if(akses.getjml2()>=1){
-            KodePPI.setText(akses.getkode());
-            NamaPPI.setText(Sequel.CariPegawai(KodePPI.getText()));
-        }
         NoICRA.requestFocus();
         TabRawat.setSelectedIndex(0);
         Valid.autoNomer3(
@@ -3240,8 +3041,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             NamaIPSRS.setText(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
             KodeK3RS.setText(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
             NamaK3RS.setText(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
-            KodePPI.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
-            NamaPPI.setText(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());
             KodeManajemen.setText(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
             NamaManajemen.setText(tbObat.getValueAt(tbObat.getSelectedRow(),35).toString());
             Valid.SetTgl2(TanggalPengkajian,tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
@@ -3291,14 +3090,15 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 Valid.tabelKosong(tabModeAreaData);
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_lokasi_kelompok_risiko_area.kode_area,pcra_icra_lokasi_kelompok_risiko_area.nama_area,pcra_icra_pengkajian_risiko_infeksi_area.keterangan from pcra_icra_lokasi_kelompok_risiko_area "+
-                    "inner join pcra_icra_pengkajian_risiko_infeksi_area on pcra_icra_pengkajian_risiko_infeksi_area.kode_area=pcra_icra_lokasi_kelompok_risiko_area.kode_area "+
-                    "where pcra_icra_pengkajian_risiko_infeksi_area.no_icra=?"
+                    "inner join pcra_icra_pengkajian_risiko_infeksi_area on pcra_icra_pengkajian_risiko_infeksi_area.kode_area=pcra_icra_lokasi_kelompok_risiko_area.kode_area where pcra_icra_pengkajian_risiko_infeksi_area.no_icra=?"
                 );
                 try {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        tabModeAreaData.addRow(new Object[]{rs.getString("kode_area"),rs.getString("nama_area"),rs.getString("keterangan")});
+                        tabModeAreaData.addRow(new Object[]{
+                            rs.getString("kode_area"),rs.getString("nama_area"),rs.getString("keterangan")
+                        });
                     }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
@@ -3318,8 +3118,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 Valid.tabelKosong(tabModePengendalianData);
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_tindakan_pengendalian.kode_pengendalian,pcra_icra_tindakan_pengendalian.nama_pengendalian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_tindakan_pengendalian "+
-                    "inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian "+
-                    "where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
+                    "inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
                 );
                 try {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
@@ -3346,14 +3145,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
 
     private void ganti() {
         if(Sequel.mengedittf2("pcra_icra_pengkajian_risiko_infeksi","no_icra=?","no_pcra=?,tanggal_pengkajian=?,lokasi_sekitar=?,rute_pekerja=?,jam_mulai=?,jam_selesai=?,waktu_kerja=?,area_tetap_beroperasi=?,keterangan_operasi=?,kode_kelas_risiko=?,kode_aktivitas=?,kode_kewaspadaan=?,alasan_kelas=?,keputusan=?,persyaratan=?,nik_pemohon=?,nik_ipsrs=?,nik_k3rs=?,nik_ppi=?,nik_manajemen=?,no_icra=?",22,new String[]{
-            NoPCRA.getText(),Valid.SetTgl(TanggalPengkajian.getSelectedItem()+"")+" "+TanggalPengkajian.getSelectedItem().toString().substring(11,19),LokasiSekitar.getText(),
-            RutePekerja.getText(),JamMulaiJam.getSelectedItem()+":"+JamMulaiMenit.getSelectedItem()+":00",JamSelesaiJam.getSelectedItem()+":"+JamSelesaiMenit.getSelectedItem()+":00",
-            WaktuKerja.getSelectedItem().toString(),AreaBeroperasi.getSelectedItem().toString(),KeteranganOperasi.getText(),
-            KodeRisiko.getText(),KodeAktivitas.getText(),KodeKewaspadaan.getText(),
-            AlasanKelas.getText(),Keputusan.getSelectedItem().toString(),Persyaratan.getText(),
-            KodePemohon.getText(),KodeIPSRS.getText().trim().equals("")?null:KodeIPSRS.getText(),KodeK3RS.getText().trim().equals("")?null:KodeK3RS.getText(),
-            KodePPI.getText(),KodeManajemen.getText().trim().equals("")?null:KodeManajemen.getText(),NoICRA.getText(),
-            tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+            NoPCRA.getText(),Valid.SetTgl(TanggalPengkajian.getSelectedItem()+"")+" "+TanggalPengkajian.getSelectedItem().toString().substring(11,19),LokasiSekitar.getText(),RutePekerja.getText(),JamMulaiJam.getSelectedItem()+":"+JamMulaiMenit.getSelectedItem()+":00",JamSelesaiJam.getSelectedItem()+":"+JamSelesaiMenit.getSelectedItem()+":00",WaktuKerja.getSelectedItem().toString(),AreaBeroperasi.getSelectedItem().toString(),
+            KeteranganOperasi.getText(),KodeRisiko.getText(),KodeAktivitas.getText(),KodeKewaspadaan.getText(),AlasanKelas.getText(),Keputusan.getSelectedItem().toString(),Persyaratan.getText(),KodePemohon.getText(),KodeIPSRS.getText(),KodeK3RS.getText(),KodePPI.getText(),KodeManajemen.getText(),NoICRA.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             Valid.tabelKosong(tabModeAreaData);
             Valid.tabelKosong(tabModePengendalianData);
@@ -3427,8 +3220,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             TNamaProyekData.setText("");
             Valid.tabelKosong(tabModeAreaData);
             Valid.tabelKosong(tabModePengendalianData);
-            emptTeks();
-            TabRawat.setSelectedIndex(1);
         }else{
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
         }
