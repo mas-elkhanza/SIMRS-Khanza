@@ -107,6 +107,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     public RMRiwayatPerawatan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        initGrafikTTVRiwayat();
         this.setLocation(8,1);
         setSize(885,674);
         WindowPhrase.setSize(320,100);
@@ -2985,6 +2986,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkPemeriksaanObstetriRalan.setSelected(true);
             chkPemeriksaanGenekologiRalan.setSelected(true);
             chkPemeriksaanRanap.setSelected(true);
+            chkGrafikTTV.setSelected(true);
             chkPemeriksaanObstetriRanap.setSelected(true);
             chkPemeriksaanGenekologiRanap.setSelected(true);
             chkSkriningGiziLanjut.setSelected(true);
@@ -3198,6 +3200,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkPemeriksaanObstetriRalan.setSelected(false);
             chkPemeriksaanGenekologiRalan.setSelected(false);
             chkPemeriksaanRanap.setSelected(false);
+            chkGrafikTTV.setSelected(false);
             chkPemeriksaanObstetriRanap.setSelected(false);
             chkPemeriksaanGenekologiRanap.setSelected(false);
             chkSkriningGiziLanjut.setSelected(false);
@@ -4689,6 +4692,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanMonitoringSelamaTOLAC(rs.getString("no_rawat"));
                     menampilkanCatatanObservasi(rs.getString("no_rawat"));
                     menampilkanPemeriksaanRanap(rs.getString("no_rawat"));
+                    menampilkanGrafikTTV(rs.getString("no_rawat"));
                     menampilkanKonsultasiMedik(rs.getString("no_rawat"));
                     menampilkanKonsultasiPerawat(rs.getString("no_rawat"));
                     menampilkanFollowUpDBD(rs.getString("no_rawat"));
@@ -15346,6 +15350,46 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
         } catch (Exception e) {
             System.out.println("Notif Asuhan Medis Rawat Jalan : "+e);
+        }
+    }
+
+    // ======================= GRAFIK TTV pada riwayat pasien =======================
+    private widget.CekBox chkGrafikTTV;
+
+    /** centang baru "Grafik TTV" tepat di bawah "Pemeriksaan Ranap" */
+    private void initGrafikTTVRiwayat(){
+        chkGrafikTTV=new widget.CekBox();
+        chkGrafikTTV.setSelected(true);
+        chkGrafikTTV.setText("Grafik TTV");
+        chkGrafikTTV.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkGrafikTTV.setName("chkGrafikTTV");
+        chkGrafikTTV.setPreferredSize(new java.awt.Dimension(245, 22));
+        int idx=java.util.Arrays.asList(FormMenu.getComponents()).indexOf(chkPemeriksaanRanap);
+        if(idx<0){
+            FormMenu.add(chkGrafikTTV);
+        }else{
+            FormMenu.add(chkGrafikTTV,idx+1);
+        }
+        FormMenu.setPreferredSize(new java.awt.Dimension(FormMenu.getPreferredSize().width,FormMenu.getPreferredSize().height+23));
+    }
+
+    /** gambar Grafik TTV (formulir 7 hari) tiap lembar, dari pemeriksaan_ranap */
+    private void menampilkanGrafikTTV(String norawat) {
+        try {
+            if(chkGrafikTTV.isSelected()==true){
+                String isi=GrafikTTV.htmlRiwayat(koneksi,norawat);
+                if(!isi.equals("")){
+                    htmlContent.append(
+                      "<tr class='isi'>").append(
+                        "<td valign='top' width='2%'></td>").append(
+                        "<td valign='top' width='18%'>Grafik TTV</td>").append(
+                        "<td valign='top' width='1%' align='center'>:</td>").append(
+                        "<td valign='top' width='79%'>").append(isi).append("</td>").append(
+                      "</tr>");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
         }
     }
 

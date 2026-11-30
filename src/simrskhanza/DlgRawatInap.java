@@ -220,6 +220,8 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         initComponents();
         initRawatInap();
         initMenuBedahAnestesi();
+        initCariMenu();
+        initGrafikTTV();
 
         this.setLocation(8,1);
         setSize(885,674);
@@ -4914,6 +4916,13 @@ public final class DlgRawatInap extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        if(grafikTTVSedangTampil()){
+            if(grafikTTVKotor){
+                muatGrafikTTV();
+            }
+            panelGrafikTTV.cetak();
+            return;
+        }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(! TCari.getText().trim().equals("")){
             BtnCariActionPerformed(evt);
@@ -9945,6 +9954,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     }
     
     public void isCek(){
+        bersihkanCariMenu();
         tinggi=0;
         BtnSimpan.setEnabled(akses.gettindakan_ranap());
         BtnHapus.setEnabled(akses.gettindakan_ranap());
@@ -10631,6 +10641,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabModePemeriksaan.getRowCount());
+        muatGrafikTTV();
     }
 
     private void getDataPemeriksaan() {
@@ -10658,6 +10669,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             cmbMnt.setSelectedItem(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5).toString().substring(3,5));
             cmbDtk.setSelectedItem(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5).toString().substring(6,8));
             Valid.SetTgl(DTPTgl,tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4).toString());
+            muatGrafikTTV();
         }
     }
     
@@ -10881,16 +10893,404 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         if(ChkAccor.isSelected()==true){
             ChkAccor.setVisible(false);
             PanelAccor.setPreferredSize(new Dimension(205,HEIGHT));
-            FormMenu.setVisible(true); 
+            FormMenu.setVisible(true); aturCariMenuTampil(true); 
             ChkAccor.setVisible(true);
         }else if(ChkAccor.isSelected()==false){  
             ChkAccor.setVisible(false);
             PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
-            FormMenu.setVisible(false);    
+            FormMenu.setVisible(false); aturCariMenuTampil(false);    
             ChkAccor.setVisible(true);
         }
     }
     
+    // ======================= KOTAK CARI FORM (kiri atas, di atas daftar tombol form/menu) =======================
+    // Ketik sebagian nama menu (mis. "resep", "lab", "resume") : tombol yang tidak cocok disembunyikan.
+    // Beberapa kata = semua kata harus ada (mis. "input obat"). Hapus teks / tekan Esc = semua tombol kembali.
+    // Enter = buka menu bila hasil tinggal satu; bila masih banyak, fokus pindah ke hasil pertama (tekan Enter/Spasi untuk membuka).
+    // Tombol yang memang tidak boleh diakses user (hak akses) tidak pernah ikut ditampilkan oleh pencarian.
+    private javax.swing.JPanel PanelCariMenu;
+    private widget.TextBox TCariMenu;
+    private java.util.Map<java.awt.Component,Boolean> izinMenu=null;
+    private int tinggiMenuAsli=0;
+    private boolean sedangBersihkanCariMenu=false;
+
+    private void initCariMenu(){
+        TCariMenu=new widget.TextBox(){
+            @Override
+            protected void paintComponent(java.awt.Graphics g){
+                super.paintComponent(g);
+                if(getText().length()==0&&!isFocusOwner()){
+                    java.awt.Graphics2D g2=(java.awt.Graphics2D)g.create();
+                    g2.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING,java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                    g2.setColor(new java.awt.Color(140,140,140));
+                    g2.setFont(getFont().deriveFont(java.awt.Font.ITALIC));
+                    java.awt.FontMetrics fm=g2.getFontMetrics();
+                    g2.drawString("Cari form...",getInsets().left+3,(getHeight()+fm.getAscent()-fm.getDescent())/2);
+                    g2.dispose();
+                }
+            }
+        };
+        TCariMenu.setName("TCariMenu");
+        TCariMenu.setToolTipText("Cari form : ketik nama form. Esc = hapus, Enter = buka form (bila hasil tinggal satu)");
+        TCariMenu.addFocusListener(new java.awt.event.FocusAdapter(){
+            @Override public void focusGained(java.awt.event.FocusEvent e){ TCariMenu.repaint(); }
+            @Override public void focusLost(java.awt.event.FocusEvent e){ TCariMenu.repaint(); }
+        });
+        TCariMenu.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e){ saringMenu(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e){ saringMenu(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e){ saringMenu(); }
+        });
+        TCariMenu.addKeyListener(new java.awt.event.KeyAdapter(){
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e){
+                if(e.getKeyCode()==java.awt.event.KeyEvent.VK_ESCAPE){
+                    TCariMenu.setText("");
+                }else if(e.getKeyCode()==java.awt.event.KeyEvent.VK_ENTER){
+                    bukaHasilCariMenu(true);
+                }else if(e.getKeyCode()==java.awt.event.KeyEvent.VK_DOWN){
+                    bukaHasilCariMenu(false);
+                }
+            }
+        });
+        PanelCariMenu=new javax.swing.JPanel(new java.awt.BorderLayout());
+        PanelCariMenu.setName("PanelCariMenu");
+        PanelCariMenu.setBackground(new java.awt.Color(255,255,255));
+        PanelCariMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(3,3,3,3));
+        PanelCariMenu.setPreferredSize(new java.awt.Dimension(205,30));
+        PanelCariMenu.add(TCariMenu,java.awt.BorderLayout.CENTER);
+        PanelAccor.add(PanelCariMenu,java.awt.BorderLayout.PAGE_START);
+        PanelAccor.revalidate();
+    }
+
+    private void aturCariMenuTampil(boolean tampil){
+        if(PanelCariMenu!=null){
+            PanelCariMenu.setVisible(tampil);
+        }
+    }
+
+    private void saringMenu(){
+        if(sedangBersihkanCariMenu||TCariMenu==null){
+            return;
+        }
+        String q=TCariMenu.getText().trim().toLowerCase();
+        if(q.equals("")){
+            pulihkanMenu();
+            return;
+        }
+        java.awt.Component[] semua=FormMenu.getComponents();
+        if(izinMenu==null){
+            // simpan dulu siapa saja yang boleh tampil menurut hak akses (isCek)
+            izinMenu=new java.util.IdentityHashMap<java.awt.Component,Boolean>();
+            for(java.awt.Component c:semua){
+                izinMenu.put(c,c.isVisible());
+            }
+            tinggiMenuAsli=FormMenu.getPreferredSize().height;
+        }
+        String[] kata=q.split("\\s+");
+        int tinggiBaru=10;
+        int jumlah=0;
+        for(java.awt.Component c:semua){
+            boolean cocok=izinMenu.get(c)!=null&&izinMenu.get(c).booleanValue();
+            if(cocok){
+                String teks=(c instanceof javax.swing.AbstractButton)?((javax.swing.AbstractButton)c).getText().toLowerCase():"";
+                for(String k:kata){
+                    if(!teks.contains(k)){
+                        cocok=false;
+                        break;
+                    }
+                }
+            }
+            c.setVisible(cocok);
+            if(cocok){
+                jumlah++;
+                tinggiBaru=tinggiBaru+c.getPreferredSize().height+1;
+            }
+        }
+        FormMenu.setPreferredSize(new Dimension(195,tinggiBaru));
+        FormMenu.revalidate();
+        FormMenu.repaint();
+        ScrollMenu.getVerticalScrollBar().setValue(0);
+        TCariMenu.setForeground(jumlah==0?new java.awt.Color(200,0,0):java.awt.Color.BLACK);
+        TCariMenu.setToolTipText(jumlah==0?"Tidak ada form yang cocok":jumlah+" form ditemukan. Esc = hapus, Enter = buka form (bila hasil tinggal satu)");
+    }
+
+    /** kembalikan semua tombol menu seperti sebelum pencarian */
+    private void pulihkanMenu(){
+        if(izinMenu==null){
+            return;
+        }
+        for(java.util.Map.Entry<java.awt.Component,Boolean> e:izinMenu.entrySet()){
+            e.getKey().setVisible(e.getValue().booleanValue());
+        }
+        izinMenu=null;
+        FormMenu.setPreferredSize(new Dimension(195,tinggiMenuAsli));
+        FormMenu.revalidate();
+        FormMenu.repaint();
+        TCariMenu.setForeground(java.awt.Color.BLACK);
+        TCariMenu.setToolTipText("Cari form : ketik nama form. Esc = hapus, Enter = buka form (bila hasil tinggal satu)");
+    }
+
+    /** dipanggil di awal isCek() : hapus pencarian supaya hak akses diterapkan pada tombol yang utuh */
+    private void bersihkanCariMenu(){
+        if(TCariMenu==null){
+            return;
+        }
+        sedangBersihkanCariMenu=true;
+        try{
+            pulihkanMenu();
+            TCariMenu.setText("");
+        }finally{
+            sedangBersihkanCariMenu=false;
+        }
+    }
+
+    private void bukaHasilCariMenu(boolean langsungBuka){
+        javax.swing.AbstractButton pertama=null;
+        int jumlah=0;
+        for(java.awt.Component c:FormMenu.getComponents()){
+            if(c.isVisible()&&c instanceof javax.swing.AbstractButton){
+                jumlah++;
+                if(pertama==null){
+                    pertama=(javax.swing.AbstractButton)c;
+                }
+            }
+        }
+        if(pertama==null){
+            return;
+        }
+        if(langsungBuka&&jumlah==1){
+            pertama.doClick();
+        }else{
+            pertama.requestFocusInWindow();
+        }
+    }
+
+    // ======================= TAB "Data | Grafik TTV" pada tab Pemeriksaan =======================
+    // Grafik mengikuti formulir kertas GRAFIK TANDA VITAL (7 hari x P/S/S/M, Nadi 40-160, Suhu 35-41) dan bisa dicetak.
+    // Data diambil dari pemeriksaan_ranap milik No.Rawat yang sedang dipilih (kotak No.Rawat di atas).
+    private TabTengahTTV TabGrafikTTV;
+    private rekammedis.GrafikTTV.PanelGrafik panelGrafikTTV;
+    private javax.swing.Timer timerGrafikTTV;
+    private boolean grafikTTVKotor=true;
+
+    private void initGrafikTTV(){
+        TabGrafikTTV=new TabTengahTTV();
+        TabGrafikTTV.setName("TabGrafikTTV");
+        panelGrafikTTV=new rekammedis.GrafikTTV.PanelGrafik(koneksi,new java.util.function.Supplier<javax.swing.AbstractButton>(){
+            @Override
+            public javax.swing.AbstractButton get(){
+                widget.Button b=new widget.Button();
+                b.setFont(new java.awt.Font("Tahoma",0,11));
+                b.setFocusPainted(false);
+                b.setGlassColor(new java.awt.Color(255,255,255));
+                b.setMargin(new java.awt.Insets(1,1,1,1));
+                b.setRoundRect(false);
+                return b;
+            }
+        });
+        internalFrame5.remove(Scroll3);
+        TabGrafikTTV.addTab("Data",Scroll3);
+        TabGrafikTTV.addTab("Grafik TTV",panelGrafikTTV);
+        internalFrame5.add(TabGrafikTTV,java.awt.BorderLayout.CENTER);
+        internalFrame5.revalidate();
+        timerGrafikTTV=new javax.swing.Timer(150,new java.awt.event.ActionListener(){
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e){
+                muatGrafikTTV();
+            }
+        });
+        timerGrafikTTV.setRepeats(false);
+        TNoRw.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e){ jadwalMuatGrafikTTV(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e){ jadwalMuatGrafikTTV(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e){ jadwalMuatGrafikTTV(); }
+        });
+        javax.swing.event.ChangeListener saatTabBerganti=new javax.swing.event.ChangeListener(){
+            @Override
+            public void stateChanged(javax.swing.event.ChangeEvent e){
+                if(grafikTTVKotor){
+                    muatGrafikTTV();
+                }
+            }
+        };
+        TabGrafikTTV.addChangeListener(saatTabBerganti);
+        TabRawat.addChangeListener(saatTabBerganti);
+    }
+
+    /**
+     * Pengganti JTabbedPane untuk tab "Data | Grafik TTV" : judul tab diletakkan DI TENGAH (JTabbedPane hanya bisa rata kiri).
+     * Fungsi dasarnya sama : addTab, getSelectedIndex, setSelectedIndex, addChangeListener.
+     */
+    private static class TabTengahTTV extends javax.swing.JPanel {
+        static final java.awt.Color GARIS_TAB=new java.awt.Color(140,160,195);
+        private final java.util.List<javax.swing.JToggleButton> tombolTab=new java.util.ArrayList<javax.swing.JToggleButton>();
+        private final java.util.List<java.awt.Component> isiTab=new java.util.ArrayList<java.awt.Component>();
+        private final java.util.List<javax.swing.event.ChangeListener> pendengar=new java.util.ArrayList<javax.swing.event.ChangeListener>();
+        private final javax.swing.ButtonGroup grupTab=new javax.swing.ButtonGroup();
+        private final javax.swing.JPanel headerTab;
+        private final javax.swing.JPanel isi=new javax.swing.JPanel(new java.awt.CardLayout());
+        private int terpilih=-1;
+
+        TabTengahTTV(){
+            super(new java.awt.BorderLayout());
+            setOpaque(false);
+            headerTab=new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER,3,0)){
+                @Override
+                protected void paintComponent(java.awt.Graphics g){
+                    super.paintComponent(g);
+                    g.setColor(GARIS_TAB);
+                    g.drawLine(0,getHeight()-1,getWidth(),getHeight()-1);
+                }
+            };
+            headerTab.setOpaque(false);
+            headerTab.setBorder(javax.swing.BorderFactory.createEmptyBorder(3,0,0,0));
+            isi.setOpaque(false);
+            add(headerTab,java.awt.BorderLayout.PAGE_START);
+            add(isi,java.awt.BorderLayout.CENTER);
+        }
+
+        void addTab(String judul,java.awt.Component c){
+            final int idx=isiTab.size();
+            TombolTabTTV t=new TombolTabTTV(judul);
+            t.addActionListener(new java.awt.event.ActionListener(){
+                @Override
+                public void actionPerformed(java.awt.event.ActionEvent e){
+                    setSelectedIndex(idx);
+                }
+            });
+            grupTab.add(t);
+            tombolTab.add(t);
+            isiTab.add(c);
+            headerTab.add(t);
+            isi.add(c,String.valueOf(idx));
+            if(terpilih<0){
+                terpilih=0;
+                tombolTab.get(0).setSelected(true);
+            }
+            revalidate();
+            repaint();
+        }
+
+        int getTabCount(){
+            return isiTab.size();
+        }
+
+        String getTitleAt(int i){
+            return tombolTab.get(i).getText();
+        }
+
+        java.awt.Component getComponentAt(int i){
+            return isiTab.get(i);
+        }
+
+        int getSelectedIndex(){
+            return terpilih;
+        }
+
+        void setSelectedIndex(int i){
+            if(i<0||i>=isiTab.size()){
+                return;
+            }
+            tombolTab.get(i).setSelected(true);
+            if(i==terpilih){
+                return;
+            }
+            terpilih=i;
+            ((java.awt.CardLayout)isi.getLayout()).show(isi,String.valueOf(i));
+            javax.swing.event.ChangeEvent ev=new javax.swing.event.ChangeEvent(this);
+            for(javax.swing.event.ChangeListener l:new java.util.ArrayList<javax.swing.event.ChangeListener>(pendengar)){
+                l.stateChanged(ev);
+            }
+        }
+
+        void addChangeListener(javax.swing.event.ChangeListener l){
+            pendengar.add(l);
+        }
+    }
+
+    /** satu judul tab (bentuk tab dengan sudut atas membulat; tab terpilih menyatu dengan isi di bawahnya) */
+    private static class TombolTabTTV extends javax.swing.JToggleButton {
+        private static final java.awt.Font F_PILIH=new java.awt.Font("Tahoma",java.awt.Font.BOLD,11);
+        private static final java.awt.Font F_BIASA=new java.awt.Font("Tahoma",java.awt.Font.PLAIN,11);
+
+        TombolTabTTV(String judul){
+            super(judul);
+            setFocusPainted(false);
+            setContentAreaFilled(false);
+            setBorderPainted(false);
+            setOpaque(false);
+            setMargin(new java.awt.Insets(0,0,0,0));
+            setFont(F_BIASA);
+            setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        }
+
+        @Override
+        public java.awt.Dimension getPreferredSize(){
+            return new java.awt.Dimension(getFontMetrics(F_PILIH).stringWidth(getText())+34,25);
+        }
+
+        @Override
+        public java.awt.Dimension getMinimumSize(){
+            return getPreferredSize();
+        }
+
+        @Override
+        protected void paintComponent(java.awt.Graphics g){
+            java.awt.Graphics2D g2=(java.awt.Graphics2D)g.create();
+            try{
+                g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING,java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                int w=getWidth();
+                int h=getHeight();
+                boolean pilih=isSelected();
+                java.awt.geom.RoundRectangle2D.Double bentuk=new java.awt.geom.RoundRectangle2D.Double(0.5,0.5,w-1.5,h+12,9,9);
+                g2.setClip(0,0,w,h);
+                if(pilih){
+                    g2.setPaint(new java.awt.GradientPaint(0,0,new java.awt.Color(233,241,252),0,h,new java.awt.Color(255,255,253)));
+                }else{
+                    g2.setPaint(new java.awt.GradientPaint(0,0,new java.awt.Color(247,247,245),0,h,new java.awt.Color(224,224,221)));
+                }
+                g2.fill(bentuk);
+                g2.setColor(TabTengahTTV.GARIS_TAB);
+                g2.draw(bentuk);
+                if(!pilih){
+                    g2.drawLine(0,h-1,w,h-1);
+                }
+                g2.setFont(pilih?F_PILIH:F_BIASA);
+                java.awt.FontMetrics fm=g2.getFontMetrics();
+                g2.setColor(new java.awt.Color(50,50,50));
+                g2.drawString(getText(),(w-fm.stringWidth(getText()))/2,(h-fm.getHeight())/2+fm.getAscent());
+            }finally{
+                g2.dispose();
+            }
+        }
+    }
+
+    private void jadwalMuatGrafikTTV(){
+        grafikTTVKotor=true;
+        if(timerGrafikTTV!=null){
+            timerGrafikTTV.restart();
+        }
+    }
+
+    /** muat grafik bila tab Grafik TTV sedang tampil; bila tidak, ditunda sampai tab itu dibuka */
+    private void muatGrafikTTV(){
+        if(panelGrafikTTV==null){
+            return;
+        }
+        if(!panelGrafikTTV.isShowing()){
+            grafikTTVKotor=true;
+            return;
+        }
+        grafikTTVKotor=false;
+        panelGrafikTTV.muat(TNoRw.getText().trim());
+    }
+
+    private boolean grafikTTVSedangTampil(){
+        return TabRawat.getSelectedIndex()==3&&TabGrafikTTV!=null&&TabGrafikTTV.getSelectedIndex()==1;
+    }
+
     private void initRawatInap(){
         BtnSkorBromagePascaAnestesi = new widget.Button();
         BtnSkorBromagePascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
