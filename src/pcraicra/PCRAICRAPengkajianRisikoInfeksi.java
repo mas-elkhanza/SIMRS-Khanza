@@ -182,7 +182,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==1){
-                column.setPreferredWidth(227);
+                column.setPreferredWidth(190);
             }else if(i==2){
                 column.setPreferredWidth(480);
             }
@@ -2186,7 +2186,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                     }
                 }
             });
-            
         }
     }//GEN-LAST:event_formWindowOpened
 
@@ -2223,24 +2222,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                         Pelaksana.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),7).toString());
                         KodeAktivitas.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),8).toString());
                         NamaAktivitas.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),9).toString());
-                        for(int i=0;i<tbArea.getRowCount();i++){
-                            tbArea.setValueAt(false,i,0);
-                            tbArea.setValueAt("",i,3);
-                            for(int j=0;j<caripcra.getTableArea().getRowCount();j++){
-                                if(tbArea.getValueAt(i,1).toString().equals(caripcra.getTableArea().getValueAt(j,0).toString())){
-                                    tbArea.setValueAt(true,i,0);
-                                }
-                            }
+                        Valid.tabelKosong(tabModeArea);
+                        for(int i=0;i<caripcra.getTableArea().getRowCount();i++){
+                            tabModeArea.addRow(new Object[]{true,caripcra.getTableArea().getValueAt(i,0).toString(),caripcra.getTableArea().getValueAt(i,1).toString(),""});
                         }
-                        for(int i=0;i<tbPengendalian.getRowCount();i++){
-                            tbPengendalian.setValueAt(false,i,0);
-                            tbPengendalian.setValueAt("",i,3);
-                            tbPengendalian.setValueAt("",i,4);
-                            for(int j=0;j<caripcra.getTablePengendalian().getRowCount();j++){
-                                if(tbPengendalian.getValueAt(i,1).toString().equals(caripcra.getTablePengendalian().getValueAt(j,0).toString())){
-                                    tbPengendalian.setValueAt(true,i,0);
-                                }
-                            }
+                        Valid.tabelKosong(tabModePengendalian);
+                        for(int i=0;i<caripcra.getTablePengendalian().getRowCount();i++){
+                            tabModePengendalian.addRow(new Object[]{true,caripcra.getTablePengendalian().getValueAt(i,0).toString(),caripcra.getTablePengendalian().getValueAt(i,1).toString(),"",""});
                         }
                     }
                     NoICRA.requestFocus();
@@ -2970,7 +2958,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         LCount.setText(""+tabMode.getRowCount());
     }
 
-    public void emptTeks() {
+    private void emptTeks() {
         NoPCRA.setText("");
         NamaProyek.setText("");
         LokasiProyek.setText("");

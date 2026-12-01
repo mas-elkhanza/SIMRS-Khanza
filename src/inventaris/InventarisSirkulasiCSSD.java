@@ -1420,8 +1420,8 @@ private void NoSirkulasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:eve
                 ps=koneksi.prepareStatement(
                        "select inventaris_ambil_cssd.no_sirkulasi,inventaris_ambil_cssd.no_inventaris,inventaris.kode_barang,inventaris_barang.nama_barang,inventaris_produsen.nama_produsen,"+
                        "inventaris_merk.nama_merk,inventaris_barang.thn_produksi,inventaris_barang.isbn,cssd_barang.jenis_barang,inventaris_ambil_cssd.keterangan_ambil,inventaris_ambil_cssd.tgl_ambil,"+
-                       "inventaris_ambil_cssd.nip as nippengambil,petugasambil.nama as namapengambil,inventaris_sterilisasi_cssd.keterangan_strerilisasi,ifnull(inventaris_sterilisasi_cssd.tgl_sterilisasi,'') as tgl_sterilisasi,"+
-                       "inventaris_sterilisasi_cssd.nip as nippenyeteril,petugaspenyeteril.nama as namapenyeteril from inventaris_ambil_cssd inner join cssd_barang on inventaris_ambil_cssd.no_inventaris=cssd_barang.no_inventaris "+
+                       "inventaris_ambil_cssd.nip as nippengambil,petugasambil.nama as namapengambil,ifnull(inventaris_sterilisasi_cssd.keterangan_strerilisasi,'') as keterangan_strerilisasi,ifnull(inventaris_sterilisasi_cssd.tgl_sterilisasi,'') as tgl_sterilisasi,"+
+                       "ifnull(inventaris_sterilisasi_cssd.nip,'') as nippenyeteril,ifnull(petugaspenyeteril.nama,'') as namapenyeteril from inventaris_ambil_cssd inner join cssd_barang on inventaris_ambil_cssd.no_inventaris=cssd_barang.no_inventaris "+
                        "inner join inventaris on cssd_barang.no_inventaris=inventaris.no_inventaris inner join inventaris_barang on inventaris_barang.kode_barang=inventaris.kode_barang "+
                        "inner join inventaris_produsen on inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
                        "inner join inventaris_kategori on inventaris_barang.id_kategori=inventaris_kategori.id_kategori inner join petugas as petugasambil on petugasambil.nip=inventaris_ambil_cssd.nip "+
@@ -1459,9 +1459,9 @@ private void NoSirkulasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:eve
                 ps=koneksi.prepareStatement(
                        "select inventaris_ambil_cssd.no_sirkulasi,inventaris_ambil_cssd.no_inventaris,inventaris.kode_barang,inventaris_barang.nama_barang,inventaris_produsen.nama_produsen,"+
                        "inventaris_merk.nama_merk,inventaris_barang.thn_produksi,inventaris_barang.isbn,cssd_barang.jenis_barang,inventaris_ambil_cssd.keterangan_ambil,inventaris_ambil_cssd.tgl_ambil,"+
-                       "inventaris_ambil_cssd.nip as nippengambil,petugasambil.nama as namapengambil,inventaris_sterilisasi_cssd.keterangan_strerilisasi,ifnull(inventaris_sterilisasi_cssd.tgl_sterilisasi,'') as tgl_sterilisasi,"+
-                       "inventaris_sterilisasi_cssd.nip as nippenyeteril,petugaspenyeteril.nama as namapenyeteril,inventaris_kembali_cssd.keterangan_kembali,ifnull(inventaris_kembali_cssd.tgl_kembali,'') as tgl_kembali,"+
-                       "inventaris_kembali_cssd.nip as nippengembali,petugaspengembali.nama as namapengembali from inventaris_ambil_cssd inner join cssd_barang on inventaris_ambil_cssd.no_inventaris=cssd_barang.no_inventaris "+
+                       "inventaris_ambil_cssd.nip as nippengambil,petugasambil.nama as namapengambil,ifnull(inventaris_sterilisasi_cssd.keterangan_strerilisasi,'') as keterangan_strerilisasi,ifnull(inventaris_sterilisasi_cssd.tgl_sterilisasi,'') as tgl_sterilisasi,"+
+                       "ifnull(inventaris_sterilisasi_cssd.nip,'') as nippenyeteril,ifnull(petugaspenyeteril.nama,'') as namapenyeteril,ifnull(inventaris_kembali_cssd.keterangan_kembali,'') as keterangan_kembali,ifnull(inventaris_kembali_cssd.tgl_kembali,'') as tgl_kembali,"+
+                       "ifnull(inventaris_kembali_cssd.nip,'') as nippengembali,ifnull(petugaspengembali.nama,'') as namapengembali from inventaris_ambil_cssd inner join cssd_barang on inventaris_ambil_cssd.no_inventaris=cssd_barang.no_inventaris "+
                        "inner join inventaris on cssd_barang.no_inventaris=inventaris.no_inventaris inner join inventaris_barang on inventaris_barang.kode_barang=inventaris.kode_barang "+
                        "inner join inventaris_produsen on inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
                        "inner join inventaris_kategori on inventaris_barang.id_kategori=inventaris_kategori.id_kategori inner join petugas as petugasambil on petugasambil.nip=inventaris_ambil_cssd.nip "+
