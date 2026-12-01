@@ -313,21 +313,6 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
             }
         } catch (Exception e) {
         }
-        
-        if(!kodeaktivitas.equals("")){
-            try {
-                for(int i=0;i<tbKamar.getRowCount();i++){ 
-                    if(!tbKamar.getValueAt(i,0).toString().equals(kodeaktivitas)){
-                        tabMode.removeRow(i);
-                        i--;
-                    }
-                } 
-            } catch (Exception ex) {
-                System.out.println("Notifikasi : "+ex);
-            }
-            LCount.setText(""+tabMode.getRowCount());
-        }
-        
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -484,7 +469,17 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
     }
     
     public void setKode(String KodeAktivitas) {
-        kodeaktivitas=KodeAktivitas;
+        try {
+            for(int i=0;i<tbKamar.getRowCount();i++){ 
+                if(!tbKamar.getValueAt(i,0).toString().equals(KodeAktivitas)){
+                    tabMode.removeRow(i);
+                    i--;
+                }
+            } 
+        } catch (Exception ex) {
+            System.out.println("Notifikasi : "+ex);
+        }
+        LCount.setText(""+tabMode.getRowCount());
     }
 
     public void emptTeks() {

@@ -80,7 +80,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         
         tabMode=new DefaultTableModel(null,new Object[]{
                 "No.ICRA","No.PCRA","Nama Proyek","Lokasi Proyek","Pelaksana","Mulai","Selesai","Uraian Pekerjaan","Tgl.Pengkajian","Lokasi/Ruang Sekitar",
-                "Rute Pekerja/Material","Jam Mulai","Jam Selesai","Waktu Kerja","Area Beroperasi","Ket. Operasi","Kode Risiko","Risiko Pasien",
+                "Rute Pekerja/Material","Jam Mulai","Jam Selesai","Waktu Kerja","Area Beroperasi","Keterangan Operasi","Kode Risiko","Risiko Pasien",
                 "Kode Aktivitas","Tipe Pekerjaan","Kode Kewaspadaan","Kelas ICRA","Perlu Izin","Alasan Penetapan Kelas","Keputusan","Persyaratan/Catatan",
                 "NIP Pemohon","Pemohon","NIP IPSRS","IPSRS","NIP K3RS","K3RS","NIP PPI","Tim PPI","NIP Manajemen","Manajemen"
             }){
@@ -182,9 +182,9 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==1){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(227);
             }else if(i==2){
-                column.setPreferredWidth(200);
+                column.setPreferredWidth(480);
             }
         }
         tbAreaData.setDefaultRenderer(Object.class, new WarnaTable());
@@ -204,11 +204,11 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==1){
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(190);
             }else if(i==2){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(357);
             }else if(i==3){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(180);
             }
         }
         tbPengendalianData.setDefaultRenderer(Object.class, new WarnaTable());
@@ -402,9 +402,9 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         BtnTambahArea = new widget.Button();
         icSep3 = new javax.swing.JSeparator();
         icLabel31 = new widget.Label();
-        icLabel32 = new widget.Label();
         icLabel33 = new widget.Label();
         KodeAktivitas = new widget.TextBox();
+        icLabel32 = new widget.Label();
         NamaAktivitas = new widget.TextBox();
         BtnAktivitas = new widget.Button();
         icLabel34 = new widget.Label();
@@ -494,7 +494,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         MnFormulir.setText("Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA");
         MnFormulir.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnFormulir.setName("MnFormulir"); // NOI18N
-        MnFormulir.setPreferredSize(new java.awt.Dimension(300, 26));
+        MnFormulir.setPreferredSize(new java.awt.Dimension(320, 26));
         MnFormulir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnFormulirActionPerformed(evt);
@@ -692,7 +692,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         icLabel3.setBounds(190, 10, 65, 23);
 
         TanggalPengkajian.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPengkajian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-11-2026 15:23:17" }));
+        TanggalPengkajian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-12-2026 05:37:06" }));
         TanggalPengkajian.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPengkajian.setName("TanggalPengkajian"); // NOI18N
         TanggalPengkajian.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1065,12 +1065,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         FormInput.add(icLabel31);
         icLabel31.setBounds(15, 410, 520, 23);
 
-        icLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel32.setText("Jenis Aktivitas/Klasifikasi");
-        icLabel32.setName("icLabel32"); // NOI18N
-        FormInput.add(icLabel32);
-        icLabel32.setBounds(40, 430, 150, 23);
-
         icLabel33.setText(":");
         icLabel33.setName("icLabel33"); // NOI18N
         FormInput.add(icLabel33);
@@ -1086,6 +1080,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         });
         FormInput.add(KodeAktivitas);
         KodeAktivitas.setBounds(174, 430, 70, 23);
+
+        icLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel32.setText("Jenis Aktivitas/Klasifikasi");
+        icLabel32.setName("icLabel32"); // NOI18N
+        FormInput.add(icLabel32);
+        icLabel32.setBounds(40, 430, 150, 23);
 
         NamaAktivitas.setEditable(false);
         NamaAktivitas.setHighlighter(null);
@@ -1645,7 +1645,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-11-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1658,7 +1658,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-11-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1726,8 +1726,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             Valid.textKosong(BtnAktivitas,"Tipe Pekerjaan");
         }else if(KodeRisiko.getText().trim().equals("")||NamaRisiko.getText().trim().equals("")){
             Valid.textKosong(BtnAktivitas,"Risiko Pasien");
-        }else if(KodeKewaspadaan.getText().trim().equals("")){
-            Valid.textKosong(BtnAktivitas,"Kelas ICRA (atur Matriks Kelas Kewaspadaan)");
+        }else if(KodeKewaspadaan.getText().trim().equals("")||NamaKewaspadaan.getText().trim().equals("")||PerluIzin.getText().trim().equals("")){
+            Valid.textKosong(BtnAktivitas,"Kelas Kewaspadaan");
+        }else if(AlasanKelas.getText().trim().equals("")){
+            Valid.textKosong(AlasanKelas,"Alasan Penetapan");
         }else if(KodePemohon.getText().trim().equals("")||NamaPemohon.getText().trim().equals("")){
             Valid.textKosong(BtnPemohon,"Pemohon/Unit");
         }else if(KodeIPSRS.getText().trim().equals("")||NamaIPSRS.getText().trim().equals("")){
@@ -1828,8 +1830,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             Valid.textKosong(BtnAktivitas,"Tipe Pekerjaan");
         }else if(KodeRisiko.getText().trim().equals("")||NamaRisiko.getText().trim().equals("")){
             Valid.textKosong(BtnAktivitas,"Risiko Pasien");
-        }else if(KodeKewaspadaan.getText().trim().equals("")){
-            Valid.textKosong(BtnAktivitas,"Kelas ICRA (atur Matriks Kelas Kewaspadaan)");
+        }else if(KodeKewaspadaan.getText().trim().equals("")||NamaKewaspadaan.getText().trim().equals("")||PerluIzin.getText().trim().equals("")){
+            Valid.textKosong(BtnAktivitas,"Kelas Kewaspadaan");
+        }else if(AlasanKelas.getText().trim().equals("")){
+            Valid.textKosong(AlasanKelas,"Alasan Penetapan");
         }else if(KodePemohon.getText().trim().equals("")||NamaPemohon.getText().trim().equals("")){
             Valid.textKosong(BtnPemohon,"Pemohon/Unit");
         }else if(KodeIPSRS.getText().trim().equals("")||NamaIPSRS.getText().trim().equals("")){
@@ -1963,7 +1967,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA (INFECTION CONTROL RISK ASSESSMENT)<br><br></font>"+
+                                        "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>"+
                                     "</td>"+
                                "</tr>"+
                             "</table>")
@@ -2377,6 +2381,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                     AlasanKelas.requestFocus();
                     matriks=null;
                 }
+                @Override
+                public void windowOpened(WindowEvent e) {
+                    matriks.setKode(KodeAktivitas.getText());
+                }
             });
 
             matriks.getTable().addKeyListener(new KeyAdapter() {
@@ -2394,7 +2402,6 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         if (matriks == null) return;
         if (!matriks.isVisible()) {
             matriks.isCek();
-            matriks.setKode(KodeAktivitas.getText());
         }
         
         if (matriks.isVisible()) {
@@ -3069,7 +3076,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private void isMenu(){
         if(ChkAccor.isSelected()==true){
             ChkAccor.setVisible(false);
-            PanelAccor.setPreferredSize(new Dimension(470,HEIGHT));
+            PanelAccor.setPreferredSize(new Dimension(500,HEIGHT));
             FormMenu.setVisible(true);
             scrollRelasiData.setVisible(true);
             ChkAccor.setVisible(true);

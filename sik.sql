@@ -19315,6 +19315,7 @@ CREATE TABLE `pcra_icra_pengkajian_risiko_infeksi` (
 
 LOCK TABLES `pcra_icra_pengkajian_risiko_infeksi` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi` DISABLE KEYS */;
+INSERT INTO `pcra_icra_pengkajian_risiko_infeksi` VALUES ('ICRA20261201001','PCRA20261126001','2026-12-01 07:29:38','1','2','00:00:00','00:00:00','24 Jam','Sebagian','tes','R01','AP001','K01','ok','Disetujui','tes','D0000003','08998998','D0000004','08998998','08998998');
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19342,6 +19343,7 @@ CREATE TABLE `pcra_icra_pengkajian_risiko_infeksi_area` (
 
 LOCK TABLES `pcra_icra_pengkajian_risiko_infeksi_area` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi_area` DISABLE KEYS */;
+INSERT INTO `pcra_icra_pengkajian_risiko_infeksi_area` VALUES ('ICRA20261201001','A001','1'),('ICRA20261201001','A002','2'),('ICRA20261201001','A003','3'),('ICRA20261201001','A004','4'),('ICRA20261201001','A005','6'),('ICRA20261201001','A006','5'),('ICRA20261201001','A007','7'),('ICRA20261201001','A008','8'),('ICRA20261201001','A009','9'),('ICRA20261201001','A010','10');
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi_area` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19370,6 +19372,7 @@ CREATE TABLE `pcra_icra_pengkajian_risiko_infeksi_pengendalian` (
 
 LOCK TABLES `pcra_icra_pengkajian_risiko_infeksi_pengendalian` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi_pengendalian` DISABLE KEYS */;
+INSERT INTO `pcra_icra_pengkajian_risiko_infeksi_pengendalian` VALUES ('ICRA20261201001','TP001','2','4'),('ICRA20261201001','TP002','2','4'),('ICRA20261201001','TP003','4','4'),('ICRA20261201001','TP004','2','4'),('ICRA20261201001','TP005','3','4'),('ICRA20261201001','TP006','2','3'),('ICRA20261201001','TP007','3','4'),('ICRA20261201001','TP008','2','3'),('ICRA20261201001','TP009','3','4'),('ICRA20261201001','TP010','2','4');
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi_pengendalian` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -45745,4 +45748,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-01  5:32:28
+-- Dump completed on 2026-12-01  7:53:31
