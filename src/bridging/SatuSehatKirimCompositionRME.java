@@ -861,6 +861,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
               }
         };
         tbAwalKeperawatanGigi.setModel(tabModeAwalKeperawatanGigi);
+        tbAwalKeperawatanGigi.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAwalKeperawatanGigi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanGigi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -913,6 +914,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
               }
         };
         tbAwalKeperawatanBayi.setModel(tabModeAwalKeperawatanBayi);
+        tbAwalKeperawatanBayi.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAwalKeperawatanBayi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanBayi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -975,6 +977,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
               }
         };
         tbAwalKeperawatanKandungan.setModel(tabModeAwalKeperawatanKandungan);
+        tbAwalKeperawatanKandungan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAwalKeperawatanKandungan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanKandungan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -27088,41 +27091,41 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"component\" : ["+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8480-6\"," +
-                                        "\"display\" : \"Systolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+sistole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+","+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8462-4\"," +
-                                        "\"display\" : \"Diastolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+diastole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+
-                        "]" +
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27187,11 +27190,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27256,11 +27259,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27325,11 +27328,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"degree Celsius\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"Cel\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"degree Celsius\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"Cel\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27458,11 +27461,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"kg\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"kg\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"kg\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"kg\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27527,11 +27530,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"cm\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"cm\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"cm\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"cm\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27596,11 +27599,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,25).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"cm\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"cm\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,25).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"cm\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"cm\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27665,11 +27668,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,27).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"kg/m2\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"kg/m2\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,27).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"kg/m2\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"kg/m2\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -29542,31 +29545,31 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,12).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,12).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,12).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,14).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,14).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,14).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,16).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,16).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,16).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,18).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,18).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,18).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,20).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,20).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,20).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,22).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,22).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,22).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,24).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,24).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,24).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,26).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,26).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,26).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,28).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,28).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,28).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
@@ -29574,39 +29577,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
                             if((!tbAwalKeperawatanKandungan.getValueAt(i,161).toString().equals("")&&!tbAwalKeperawatanKandungan.getValueAt(i,161).toString().equals("-"))&&!tbAwalKeperawatanKandungan.getValueAt(i,162).toString().equals("")&&!tbAwalKeperawatanKandungan.getValueAt(i,162).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/"+tbAwalKeperawatanKandungan.getValueAt(i,162).toString()+"\"},");
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanKandungan.getValueAt(i,162).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append(
-                                    "{" +
-                                        "\"title\": \"Rencana Keperawatan\"," +
-                                        "\"entry\": [" +
-                                            rencanabuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder2.append("{\"title\": \"Rencana Keperawatan\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
                                 masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append(
-                                    "{" +
-                                        "\"title\": \"Masalah Keperawatan\"," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11450-4\"," +
-                                                    "\"display\": \"Problem list - Reported\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"entry\": [" +
-                                            masalahbuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder3.append("{\"title\": \"Masalah Keperawatan\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
                             }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -29868,41 +29848,41 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"component\" : ["+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8480-6\"," +
-                                        "\"display\" : \"Systolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+sistole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+","+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8462-4\"," +
-                                        "\"display\" : \"Diastolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+diastole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+
-                        "]" +
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,12).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -29959,11 +29939,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,14).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30020,11 +30000,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,16).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30081,11 +30061,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"degree Celsius\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"Cel\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"degree Celsius\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"Cel\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,18).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30198,11 +30178,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"kg\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"kg\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"kg\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"kg\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,22).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30259,11 +30239,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"cm\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"cm\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"cm\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"cm\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,24).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30320,11 +30300,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,25).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"cm\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"cm\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,25).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"cm\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"cm\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,26).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30381,11 +30361,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,27).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"kg/m2\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"kg/m2\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanKandungan.getValueAt(i,27).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"kg/m2\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"kg/m2\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,28).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -32017,31 +31997,31 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,12).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,12).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,12).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,14).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,14).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,14).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,16).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,16).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,16).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,18).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,18).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,18).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,20).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,20).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,20).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,22).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,22).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,22).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,24).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,24).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,24).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,26).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,26).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,26).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanKandungan.getValueAt(i,28).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,28).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanKandungan.getValueAt(i,28).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
@@ -32049,39 +32029,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
                             if((!tbAwalKeperawatanKandungan.getValueAt(i,161).toString().equals("")&&!tbAwalKeperawatanKandungan.getValueAt(i,161).toString().equals("-"))&&!tbAwalKeperawatanKandungan.getValueAt(i,162).toString().equals("")&&!tbAwalKeperawatanKandungan.getValueAt(i,162).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/"+tbAwalKeperawatanKandungan.getValueAt(i,162).toString()+"\"},");
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanKandungan.getValueAt(i,162).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append(
-                                    "{" +
-                                        "\"title\": \"Rencana Keperawatan\"," +
-                                        "\"entry\": [" +
-                                            rencanabuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder2.append("{\"title\": \"Rencana Keperawatan\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
                                 masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append(
-                                    "{" +
-                                        "\"title\": \"Masalah Keperawatan\"," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11450-4\"," +
-                                                    "\"display\": \"Problem list - Reported\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"entry\": [" +
-                                            masalahbuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder3.append("{\"title\": \"Masalah Keperawatan\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
                             }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);

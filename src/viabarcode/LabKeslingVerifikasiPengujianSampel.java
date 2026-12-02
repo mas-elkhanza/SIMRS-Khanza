@@ -89,6 +89,7 @@ public final class LabKeslingVerifikasiPengujianSampel extends javax.swing.JDial
              }
         };
         tbVerifikasi.setModel(tabMode);        
+        tbVerifikasi.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbVerifikasi.setPreferredScrollableViewportSize(new Dimension(500,500));

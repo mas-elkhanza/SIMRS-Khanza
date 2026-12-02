@@ -111,6 +111,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
              }
         };
         tbPemeriksaan.setModel(tabMode);        
+        tbPemeriksaan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbPemeriksaan.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -169,6 +170,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         };
 
         tbObat.setModel(tabMode2);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

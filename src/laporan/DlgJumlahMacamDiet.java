@@ -465,6 +465,7 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
              }
         };
         tbJadwal.setModel(tabMode);
+        tbJadwal.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         for (int i = 0; i < 34; i++) {
             TableColumn column = tbJadwal.getColumnModel().getColumn(i);

@@ -95,6 +95,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
              }
         };
         tbObat.setModel(tabMode);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tbPenyakit.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPenyakit.getBackground()));
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

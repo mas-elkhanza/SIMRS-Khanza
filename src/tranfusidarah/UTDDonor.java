@@ -89,6 +89,7 @@ public final class UTDDonor extends javax.swing.JDialog {
              }
         };
         tbMedis.setModel(tabModeMedis);
+        tbMedis.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbMedis.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbMedis.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -125,6 +126,7 @@ public final class UTDDonor extends javax.swing.JDialog {
              }
         };
         tbNonMedis.setModel(tabModeNonMedis);
+        tbNonMedis.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbNonMedis.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbNonMedis.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 

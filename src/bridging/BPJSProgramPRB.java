@@ -156,6 +156,7 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
              }
         };
         tbObat.setModel(tabMode2);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

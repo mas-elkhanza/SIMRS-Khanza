@@ -18,6 +18,7 @@ import java.sql.ResultSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
@@ -30,12 +31,15 @@ import javax.swing.table.TableColumn;
  */
 public final class PCRAICRACariICRA extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
+    private DefaultTableModel tabModeAreaData;
+    private DefaultTableModel tabModePengendalianData;
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -45,40 +49,139 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         this.setLocation(10,2);
         setSize(900,250);
 
-        Object[] row={"No.ICRA","No.PCRA","Nama Proyek","Lokasi Proyek","Pelaksana","Kelas ICRA","Perlu Izin","Keputusan","Persyaratan/Catatan","Tgl.Pengkajian"};
-        tabMode=new DefaultTableModel(null,row){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        tabMode=new DefaultTableModel(null,new Object[]{
+            "No.ICRA","No.PCRA","Nama Proyek","Lokasi Proyek","Pelaksana","Mulai","Selesai","Uraian Pekerjaan","Tgl.Pengkajian","Lokasi/Ruang Sekitar",
+            "Rute Pekerja/Material","Jam Mulai","Jam Selesai","Waktu Kerja","Area Beroperasi","Keterangan Operasi","Kode Risiko","Risiko Pasien",
+            "Kode Aktivitas","Tipe Pekerjaan","Kode Kewaspadaan","Kelas ICRA","Perlu Izin","Alasan Penetapan Kelas","Keputusan","Persyaratan/Catatan",
+            "NIP Pemohon","Pemohon","NIP IPSRS","IPSRS","NIP K3RS","K3RS","NIP PPI","Tim PPI","NIP Manajemen","Manajemen"
+            }){
+            @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         
         tbKamar.setModel(tabMode);
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 36; i++) {
             TableColumn column = tbKamar.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(95);
             }else if(i==1){
                 column.setPreferredWidth(105);
             }else if(i==2){
-                column.setPreferredWidth(220);
+                column.setPreferredWidth(200);
             }else if(i==3){
                 column.setPreferredWidth(150);
             }else if(i==4){
                 column.setPreferredWidth(150);
             }else if(i==5){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(70);
             }else if(i==6){
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(70);
             }else if(i==7){
-                column.setPreferredWidth(170);
-            }else if(i==8){
                 column.setPreferredWidth(220);
-            }else if(i==9){
+            }else if(i==8){
                 column.setPreferredWidth(125);
+            }else if(i==9){
+                column.setPreferredWidth(150);
+            }else if(i==10){
+                column.setPreferredWidth(150);
+            }else if(i==11){
+                column.setPreferredWidth(60);
+            }else if(i==12){
+                column.setPreferredWidth(60);
+            }else if(i==13){
+                column.setPreferredWidth(70);
+            }else if(i==14){
+                column.setPreferredWidth(85);
+            }else if(i==15){
+                column.setPreferredWidth(130);
+            }else if(i==16){
+                column.setPreferredWidth(70);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(78);
+            }else if(i==19){
+                column.setPreferredWidth(220);
+            }else if(i==20){
+                column.setPreferredWidth(100);
+            }else if(i==21){
+                column.setPreferredWidth(80);
+            }else if(i==22){
+                column.setPreferredWidth(60);
+            }else if(i==23){
+                column.setPreferredWidth(200);
+            }else if(i==24){
+                column.setPreferredWidth(170);
+            }else if(i==25){
+                column.setPreferredWidth(200);
+            }else if(i==26){
+                column.setPreferredWidth(90);
+            }else if(i==27){
+                column.setPreferredWidth(140);
+            }else if(i==28){
+                column.setPreferredWidth(90);
+            }else if(i==29){
+                column.setPreferredWidth(140);
+            }else if(i==30){
+                column.setPreferredWidth(90);
+            }else if(i==31){
+                column.setPreferredWidth(140);
+            }else if(i==32){
+                column.setPreferredWidth(90);
+            }else if(i==33){
+                column.setPreferredWidth(140);
+            }else if(i==34){
+                column.setPreferredWidth(90);
+            }else if(i==35){
+                column.setPreferredWidth(140);
             }
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
+
+        tabModeAreaData=new DefaultTableModel(null,new Object[]{"Kode","Lokasi/Kelompok Risiko Area","Keterangan"}){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbAreaData.setModel(tabModeAreaData);
+        tbAreaData.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbAreaData.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        for (int i = 0; i < 3; i++) {
+            TableColumn column = tbAreaData.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            }else if(i==1){
+                column.setPreferredWidth(215);
+            }else if(i==2){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbAreaData.setDefaultRenderer(Object.class, new WarnaTable());
+
+        tabModePengendalianData=new DefaultTableModel(null,new Object[]{"Kode","Tindakan Pengendalian","Rencana","PIC"}){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbPengendalianData.setModel(tabModePengendalianData);
+        tbPengendalianData.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPengendalianData.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        for (int i = 0; i < 4; i++) {
+            TableColumn column = tbPengendalianData.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            }else if(i==1){
+                column.setPreferredWidth(160);
+            }else if(i==2){
+                column.setPreferredWidth(170);
+            }else if(i==3){
+                column.setPreferredWidth(100);
+            }
+        }
+        tbPengendalianData.setDefaultRenderer(Object.class, new WarnaTable());
+
+        ChkAccor.setSelected(false);
+        isMenu();
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }    
 
@@ -94,6 +197,20 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbKamar = new widget.Table();
+        PanelAccor = new widget.PanelBiasa();
+        ChkAccor = new widget.CekBox();
+        FormMenu = new widget.PanelBiasa();
+        jLabelICRAData = new widget.Label();
+        jLabelTglData = new widget.Label();
+        TTglData = new widget.TextBox();
+        TNoICRAData = new widget.TextBox();
+        TNamaProyekData = new widget.TextBox();
+        scrollRelasiData = new widget.ScrollPane();
+        FormRelasiData = new widget.PanelBiasa();
+        scrollAreaData = new widget.ScrollPane();
+        tbAreaData = new widget.Table();
+        scrollPengendalianData = new widget.ScrollPane();
+        tbPengendalianData = new widget.Table();
         panelisi3 = new widget.panelisi();
         label9 = new widget.Label();
         TCari = new widget.TextBox();
@@ -115,15 +232,20 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pilih Pengkajian Risiko Pengendalian Infeksi/ICRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Data Pengkajian Risiko Pengendalian Infeksi/ICRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setName("tbKamar"); // NOI18N
+        tbKamar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbKamarMouseClicked(evt);
+            }
+        });
         tbKamar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 tbKamarKeyPressed(evt);
@@ -132,6 +254,101 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         Scroll.setViewportView(tbKamar);
 
         internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
+
+        PanelAccor.setBackground(new java.awt.Color(255, 255, 255));
+        PanelAccor.setName("PanelAccor"); // NOI18N
+        PanelAccor.setPreferredSize(new java.awt.Dimension(470, 43));
+        PanelAccor.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ChkAccor.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccor.setSelected(true);
+        ChkAccor.setFocusable(false);
+        ChkAccor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkAccor.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        ChkAccor.setName("ChkAccor"); // NOI18N
+        ChkAccor.setPreferredSize(new java.awt.Dimension(15, 20));
+        ChkAccor.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccor.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccor.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkAccorActionPerformed(evt);
+            }
+        });
+        PanelAccor.add(ChkAccor, java.awt.BorderLayout.WEST);
+
+        FormMenu.setBackground(new java.awt.Color(255, 255, 255));
+        FormMenu.setBorder(null);
+        FormMenu.setName("FormMenu"); // NOI18N
+        FormMenu.setPreferredSize(new java.awt.Dimension(115, 70));
+        FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
+
+        jLabelICRAData.setText("No.ICRA :");
+        jLabelICRAData.setName("jLabelICRAData"); // NOI18N
+        jLabelICRAData.setPreferredSize(new java.awt.Dimension(60, 23));
+        FormMenu.add(jLabelICRAData);
+
+        TNoICRAData.setEditable(false);
+        TNoICRAData.setHighlighter(null);
+        TNoICRAData.setName("TNoICRAData"); // NOI18N
+        TNoICRAData.setPreferredSize(new java.awt.Dimension(120, 23));
+        FormMenu.add(TNoICRAData);
+
+        TNamaProyekData.setEditable(false);
+        TNamaProyekData.setBackground(new java.awt.Color(245, 250, 240));
+        TNamaProyekData.setHighlighter(null);
+        TNamaProyekData.setName("TNamaProyekData"); // NOI18N
+        TNamaProyekData.setPreferredSize(new java.awt.Dimension(265, 23));
+        FormMenu.add(TNamaProyekData);
+
+        jLabelTglData.setText("Tgl.Pengkajian :");
+        jLabelTglData.setName("jLabelTglData"); // NOI18N
+        jLabelTglData.setPreferredSize(new java.awt.Dimension(90, 23));
+        FormMenu.add(jLabelTglData);
+
+        TTglData.setEditable(false);
+        TTglData.setBackground(new java.awt.Color(245, 250, 240));
+        TTglData.setHighlighter(null);
+        TTglData.setName("TTglData"); // NOI18N
+        TTglData.setPreferredSize(new java.awt.Dimension(150, 23));
+        FormMenu.add(TTglData);
+
+        PanelAccor.add(FormMenu, java.awt.BorderLayout.NORTH);
+
+        scrollRelasiData.setBorder(null);
+        scrollRelasiData.setName("scrollRelasiData"); // NOI18N
+        scrollRelasiData.setOpaque(true);
+
+        FormRelasiData.setBackground(new java.awt.Color(255, 255, 255));
+        FormRelasiData.setBorder(null);
+        FormRelasiData.setName("FormRelasiData"); // NOI18N
+        FormRelasiData.setPreferredSize(new java.awt.Dimension(440, 420));
+        FormRelasiData.setLayout(new java.awt.GridLayout(2, 1, 1, 1));
+
+        scrollAreaData.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), " Area Berisiko : ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        scrollAreaData.setName("scrollAreaData"); // NOI18N
+        scrollAreaData.setOpaque(true);
+
+        tbAreaData.setName("tbAreaData"); // NOI18N
+        scrollAreaData.setViewportView(tbAreaData);
+
+        FormRelasiData.add(scrollAreaData);
+
+        scrollPengendalianData.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), " Rencana Pengendalian : ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        scrollPengendalianData.setName("scrollPengendalianData"); // NOI18N
+        scrollPengendalianData.setOpaque(true);
+
+        tbPengendalianData.setName("tbPengendalianData"); // NOI18N
+        scrollPengendalianData.setViewportView(tbPengendalianData);
+
+        FormRelasiData.add(scrollPengendalianData);
+
+        scrollRelasiData.setViewportView(FormRelasiData);
+
+        PanelAccor.add(scrollRelasiData, java.awt.BorderLayout.CENTER);
+
+        internalFrame1.add(PanelAccor, java.awt.BorderLayout.EAST);
 
         panelisi3.setName("panelisi3"); // NOI18N
         panelisi3.setPreferredSize(new java.awt.Dimension(100, 43));
@@ -291,12 +508,39 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         if(tabMode.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_SPACE){
                 dispose();
+            }else if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                try {
+                    ChkAccor.setSelected(true);
+                    isMenu();
+                    tampilData();
+                } catch (java.lang.NullPointerException e) {
+                }
             }else if(evt.getKeyCode()==KeyEvent.VK_SHIFT){
                 TCari.setText("");
                 TCari.requestFocus();
             }
         }
     }//GEN-LAST:event_tbKamarKeyPressed
+
+    private void tbKamarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKamarMouseClicked
+        if(tabMode.getRowCount()!=0){
+            try {
+                ChkAccor.setSelected(true);
+                isMenu();
+                tampilData();
+            } catch (java.lang.NullPointerException e) {
+            }
+        }
+    }//GEN-LAST:event_tbKamarMouseClicked
+
+    private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
+        if(tbKamar.getSelectedRow()!= -1){
+            isMenu();
+        }else{
+            ChkAccor.setSelected(false);
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
+        }
+    }//GEN-LAST:event_ChkAccorActionPerformed
 
     /**
     * @param args the command line arguments
@@ -318,14 +562,28 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
     private widget.Button BtnAll;
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
+    private widget.CekBox ChkAccor;
+    private widget.PanelBiasa FormMenu;
+    private widget.PanelBiasa FormRelasiData;
     private widget.Label LCount;
+    private widget.PanelBiasa PanelAccor;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
+    private widget.TextBox TNamaProyekData;
+    private widget.TextBox TNoICRAData;
+    private widget.TextBox TTglData;
     private widget.InternalFrame internalFrame1;
+    private widget.Label jLabelICRAData;
+    private widget.Label jLabelTglData;
     private widget.Label label10;
     private widget.Label label9;
     private widget.panelisi panelisi3;
+    private widget.ScrollPane scrollAreaData;
+    private widget.ScrollPane scrollPengendalianData;
+    private widget.ScrollPane scrollRelasiData;
+    private widget.Table tbAreaData;
     private widget.Table tbKamar;
+    private widget.Table tbPengendalianData;
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
@@ -333,12 +591,48 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' "+
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko,pcra_icra_kelas_risiko_pencegahan.nama_kelas,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_pengkajian_risiko_infeksi.nik_pemohon,pemohon.nama as nama_pemohon,pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs,"+
+                    "ipsrs.nama as nama_ipsrs,pcra_icra_pengkajian_risiko_infeksi.nik_k3rs,k3rs.nama as nama_k3rs,pcra_icra_pengkajian_risiko_infeksi.nik_ppi,ppi.nama as nama_ppi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.nik_manajemen,manajemen.nama as nama_manajemen from pcra_icra_pengkajian_risiko_infeksi "+
+                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' "+
                     "order by pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian desc"
                 );
             }else{
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' "+
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko,pcra_icra_kelas_risiko_pencegahan.nama_kelas,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_pengkajian_risiko_infeksi.nik_pemohon,pemohon.nama as nama_pemohon,pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs,"+
+                    "ipsrs.nama as nama_ipsrs,pcra_icra_pengkajian_risiko_infeksi.nik_k3rs,k3rs.nama as nama_k3rs,pcra_icra_pengkajian_risiko_infeksi.nik_ppi,ppi.nama as nama_ppi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.nik_manajemen,manajemen.nama as nama_manajemen from pcra_icra_pengkajian_risiko_infeksi "+
+                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' "+
                     "and (pcra_icra_pengkajian_risiko_infeksi.no_icra like ? or pcra_icra_pengkajian_risiko_infeksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) "+
                     "order by pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian desc"
                 );
@@ -354,8 +648,14 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        rs.getString("no_icra"),rs.getString("no_pcra"),rs.getString("nama_proyek"),rs.getString("lokasi_proyek"),rs.getString("pelaksana_proyek"),rs.getString("nama_kewaspadaan"),
-                        rs.getString("perlu_izin"),rs.getString("keputusan"),rs.getString("persyaratan"),rs.getString("tanggal_pengkajian")
+                        rs.getString("no_icra"),rs.getString("no_pcra"),rs.getString("nama_proyek"),rs.getString("lokasi_proyek"),rs.getString("pelaksana_proyek"),
+                        rs.getString("mulai_proyek"),rs.getString("perkiraan_selesai"),rs.getString("deskripsi_pekerjaan"),rs.getString("tanggal_pengkajian"),
+                        rs.getString("lokasi_sekitar"),rs.getString("rute_pekerja"),rs.getString("jam_mulai"),rs.getString("jam_selesai"),rs.getString("waktu_kerja"),
+                        rs.getString("area_tetap_beroperasi"),rs.getString("keterangan_operasi"),rs.getString("kode_kelas_risiko"),rs.getString("nama_kelas"),
+                        rs.getString("kode_aktivitas"),rs.getString("nama_aktivitas"),rs.getString("kode_kewaspadaan"),rs.getString("nama_kewaspadaan"),
+                        rs.getString("perlu_izin"),rs.getString("alasan_kelas"),rs.getString("keputusan"),rs.getString("persyaratan"),rs.getString("nik_pemohon"),
+                        rs.getString("nama_pemohon"),rs.getString("nik_ipsrs"),rs.getString("nama_ipsrs"),rs.getString("nik_k3rs"),rs.getString("nama_k3rs"),
+                        rs.getString("nik_ppi"),rs.getString("nama_ppi"),rs.getString("nik_manajemen"),rs.getString("nama_manajemen")
                     });
                 }
             } catch (Exception e) {
@@ -378,6 +678,83 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         TCari.requestFocus();
     }
 
+
+    private void isMenu(){
+        if(ChkAccor.isSelected()==true){
+            ChkAccor.setVisible(false);
+            PanelAccor.setPreferredSize(new Dimension(470,HEIGHT));
+            FormMenu.setVisible(true);
+            scrollRelasiData.setVisible(true);
+            ChkAccor.setVisible(true);
+        }else if(ChkAccor.isSelected()==false){
+            ChkAccor.setVisible(false);
+            PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
+            FormMenu.setVisible(false);
+            scrollRelasiData.setVisible(false);
+            ChkAccor.setVisible(true);
+        }
+    }
+
+    private void tampilData() {
+        if(tbKamar.getSelectedRow()!= -1){
+            TNoICRAData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
+            TNamaProyekData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),2).toString());
+            TTglData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),8).toString());
+            try {
+                Valid.tabelKosong(tabModeAreaData);
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_lokasi_kelompok_risiko_area.kode_area,pcra_icra_lokasi_kelompok_risiko_area.nama_area,pcra_icra_pengkajian_risiko_infeksi_area.keterangan "+
+                    "from pcra_icra_lokasi_kelompok_risiko_area inner join pcra_icra_pengkajian_risiko_infeksi_area on pcra_icra_pengkajian_risiko_infeksi_area.kode_area=pcra_icra_lokasi_kelompok_risiko_area.kode_area "+
+                    "where pcra_icra_pengkajian_risiko_infeksi_area.no_icra=?"
+                );
+                try {
+                    ps.setString(1,tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        tabModeAreaData.addRow(new Object[]{rs.getString("kode_area"),rs.getString("nama_area"),rs.getString("keterangan")});
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            }
+
+            try {
+                Valid.tabelKosong(tabModePengendalianData);
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_tindakan_pengendalian.kode_pengendalian,pcra_icra_tindakan_pengendalian.nama_pengendalian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic "+
+                    "from pcra_icra_tindakan_pengendalian inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian "+
+                    "where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
+                );
+                try {
+                    ps.setString(1,tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        tabModePengendalianData.addRow(new Object[]{rs.getString("kode_pengendalian"),rs.getString("nama_pengendalian"),rs.getString("rencana"),rs.getString("pic")});
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            }
+        }
+    }
 
     public JTable getTable(){
         return tbKamar;

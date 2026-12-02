@@ -108,6 +108,7 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
              }
         };
         tbValidasi.setModel(tabMode);        
+        tbValidasi.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         tbValidasi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbValidasi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

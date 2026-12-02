@@ -827,6 +827,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                   }
              };
              tbDokter.setModel(tabMode);
+             tbDokter.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
              for (i = 0; i < 33; i++) {
                  TableColumn column = tbDokter.getColumnModel().getColumn(i);

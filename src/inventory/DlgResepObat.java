@@ -115,6 +115,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
              }
          };
         tbTambahan.setModel(tabmodeUbahRacikan);
+        tbTambahan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbTambahan.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -153,6 +154,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
              }
          };
         tbTambahan1.setModel(tabmodeUbahRacikan2);
+        tbTambahan1.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbTambahan1.setPreferredScrollableViewportSize(new Dimension(500,500));

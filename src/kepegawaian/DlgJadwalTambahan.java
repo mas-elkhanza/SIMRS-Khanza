@@ -770,6 +770,7 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
              }
         };
         tbJadwal.setModel(tabMode);
+        tbJadwal.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         for (int i = 0; i < 36; i++) {
             TableColumn column = tbJadwal.getColumnModel().getColumn(i);

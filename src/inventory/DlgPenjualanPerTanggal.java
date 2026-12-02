@@ -820,6 +820,7 @@ public class DlgPenjualanPerTanggal extends javax.swing.JDialog {
              }
         };
         tbJadwal.setModel(tabMode);
+        tbJadwal.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         for (int i = 0; i < 37; i++) {
             TableColumn column = tbJadwal.getColumnModel().getColumn(i);

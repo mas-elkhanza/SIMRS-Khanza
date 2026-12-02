@@ -89,6 +89,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
             }
         };
         tbObat.setModel(tabMode);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbObat.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

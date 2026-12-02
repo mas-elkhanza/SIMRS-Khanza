@@ -633,6 +633,7 @@ public class DlgUser extends javax.swing.JDialog {
         };
 
         tbUser.setModel(tabMode);
+        tbUser.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tbJabatan.setDefaultRenderer(Object.class, new WarnaTable(Scroll.getBackground(),Color.GREEN));
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

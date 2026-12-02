@@ -68,7 +68,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
             if(i==0){
                 column.setPreferredWidth(70);
             }else if(i==1){
-                column.setPreferredWidth(500);
+                column.setPreferredWidth(480);
             }
         }
         tbJabatan.setDefaultRenderer(Object.class, new WarnaTable());

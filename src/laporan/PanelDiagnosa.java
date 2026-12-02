@@ -175,6 +175,7 @@ public class PanelDiagnosa extends widget.panelisi {
              }
         };
         tbProsedur.setModel(tabModeProsedur);
+        tbProsedur.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tbPenyakit.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPenyakit.getBackground()));
         tbProsedur.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbProsedur.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);

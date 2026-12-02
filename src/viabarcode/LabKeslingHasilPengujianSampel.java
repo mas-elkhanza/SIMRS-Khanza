@@ -84,6 +84,7 @@ public final class LabKeslingHasilPengujianSampel extends javax.swing.JDialog {
              }
         };
         tbPengujian.setModel(tabMode);        
+        tbPengujian.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbPengujian.setPreferredScrollableViewportSize(new Dimension(500,500));

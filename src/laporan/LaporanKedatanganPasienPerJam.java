@@ -732,6 +732,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
              }
         };
         tbJadwal.setModel(tabMode);
+        tbJadwal.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         
         for (i = 0; i < 33; i++) {
             TableColumn column = tbJadwal.getColumnModel().getColumn(i);

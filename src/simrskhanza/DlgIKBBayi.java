@@ -217,6 +217,7 @@ public class DlgIKBBayi extends javax.swing.JDialog {
              }  
         };
         tbAPGAR.setModel(tabModeAPGAR);
+        tbAPGAR.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAPGAR.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         
         for (int i = 0; i < 7; i++) {
