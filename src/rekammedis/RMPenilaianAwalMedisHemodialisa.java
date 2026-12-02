@@ -17,7 +17,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -2585,214 +2584,7 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
-                htmlContent = new StringBuilder();
-                htmlContent.append(                             
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Dokter</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hubungan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asal Poli/Ruangan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Alergi Obat</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skala Nyeri</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Status Nutrisi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hipertensi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Hipertensi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diabetes</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Diabetes</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Batu Saluran Kemih</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Batu Saluran Kemih</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Operasi Saluran Kemih</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Operasi Saluran Kemih</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Infeksi Saluran Kemih</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Infeksi Saluran Kemih</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bengkak Seluruh Tubuh</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Bengkak Seluruh Tubuh</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Berdarah</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Urin Berdarah</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Ginjal Laom</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Ginjal Laom</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Lain</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Lain</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Konsumsi Obat Nefro</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Konsumsi Obat Nefro</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dialisis Pertama</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah CPAD</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CPAD</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah Transplantasi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Transplantasi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi(x/menit)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BB(Kg)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD(mmHg)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu(°C)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Napas(x/menit)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TB(Cm)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hepatomegali</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Splenomegali</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ascites</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edema</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Whezzing</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ronchi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ikterik</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tekanan Vena</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anemia</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kardiomegali</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bising</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Thorax</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Thorax</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>EKG</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.EKG</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BNO</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.BNO</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>USG</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.USG</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Renogram</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Renogram</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Biopsi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Biopsi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT Scan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CT Scan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Arteriografi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Arteriografi</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kultur Urin</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Kultur Urin</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Laborat</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Laborat</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hematokrit</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hemoglobin</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Leukosit</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Trombosit</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hitung Jenis</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ureum</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Lengkap</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kreatinin</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CCT</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGOT</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGPT</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT/BT</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asam Urat</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>HbsAg</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anti HCV</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edukasi</b></td>"+
-                    "</tr>"
-                );
-                for (i = 0; i < tabMode.getRowCount(); i++) {
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+ 
-                            "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,32).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,33).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,34).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,35).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,35).toString().equals("Ya")?tbObat.getValueAt(i,36).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,37).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,37).toString().equals("Ya")?tbObat.getValueAt(i,38).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,39).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,41).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,42).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,43).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,44).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,45).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,46).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,47).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,48).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,49).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,50).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,51).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,52).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,53).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,54).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,55).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,56).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,57).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,58).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,58).toString().equals("Ya")?tbObat.getValueAt(i,59).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,60).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,60).toString().equals("Ya")?tbObat.getValueAt(i,61).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,62).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,62).toString().equals("Ya")?tbObat.getValueAt(i,63).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,64).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,64).toString().equals("Ya")?tbObat.getValueAt(i,65).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,66).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,66).toString().equals("Ya")?tbObat.getValueAt(i,67).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,68).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,68).toString().equals("Ya")?tbObat.getValueAt(i,69).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,70).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,70).toString().equals("Ya")?tbObat.getValueAt(i,71).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,72).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,72).toString().equals("Ya")?tbObat.getValueAt(i,73).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,74).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,74).toString().equals("Ya")?tbObat.getValueAt(i,75).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,76).toString()+"</td>"+
-                            "<td valign='top'>"+(tbObat.getValueAt(i,76).toString().equals("Ya")?tbObat.getValueAt(i,77).toString():"")+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,78).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,79).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,80).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,81).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,82).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,83).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,84).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,85).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,86).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,87).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,88).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,89).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,90).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,91).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,92).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,93).toString()+"</td>"+
-                        "</tr>");
-                }
-                LoadHTML.setText(
-                    "<html>"+
-                      "<table width='7500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                       htmlContent.toString()+
-                      "</table>"+
-                    "</html>"
-                );
-                htmlContent=null;
-
-                File g = new File("file2.css");            
+                File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
@@ -2807,23 +2599,707 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
                 );
                 bg.close();
 
-                File f = new File("PenilaianAwalMdisHemodialisa.html");            
-                BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-                bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='7500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL HEMODIALISA<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();                         
-                Desktop.getDesktop().browse(f.toURI());
+                File f;
+                BufferedWriter bw;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hubungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asal Poli/Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Alergi Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skala Nyeri</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Status Nutrisi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hipertensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Hipertensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diabetes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Diabetes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Batu Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Batu Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Operasi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Operasi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Infeksi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Infeksi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bengkak Seluruh Tubuh</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Bengkak Seluruh Tubuh</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Berdarah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Urin Berdarah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Ginjal Laom</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Ginjal Laom</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Lain</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Lain</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Konsumsi Obat Nefro</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Konsumsi Obat Nefro</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dialisis Pertama</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah CPAD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CPAD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah Transplantasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Transplantasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi(x/menit)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BB(Kg)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD(mmHg)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu(°C)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Napas(x/menit)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TB(Cm)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hepatomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Splenomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ascites</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edema</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Whezzing</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ronchi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ikterik</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tekanan Vena</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anemia</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kardiomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bising</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Thorax</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Thorax</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>EKG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.EKG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BNO</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.BNO</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>USG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.USG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Renogram</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Renogram</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Biopsi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Biopsi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT Scan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CT Scan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Arteriografi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Arteriografi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kultur Urin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Kultur Urin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Laborat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Laborat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hematokrit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hemoglobin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Leukosit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Trombosit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hitung Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ureum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Lengkap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kreatinin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CCT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGOT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGPT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT/BT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asam Urat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>HbsAg</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anti HCV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edukasi</b></td>"+
+                            "</tr>"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,32).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,33).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,34).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,35).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,35).toString().equals("Ya")?tbObat.getValueAt(i,36).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,37).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,37).toString().equals("Ya")?tbObat.getValueAt(i,38).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,39).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,41).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,42).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,43).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,44).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,45).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,46).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,47).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,48).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,49).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,50).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,51).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,52).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,53).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,54).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,55).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,56).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,57).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,58).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,58).toString().equals("Ya")?tbObat.getValueAt(i,59).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,60).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,60).toString().equals("Ya")?tbObat.getValueAt(i,61).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,62).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,62).toString().equals("Ya")?tbObat.getValueAt(i,63).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,64).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,64).toString().equals("Ya")?tbObat.getValueAt(i,65).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,66).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,66).toString().equals("Ya")?tbObat.getValueAt(i,67).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,68).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,68).toString().equals("Ya")?tbObat.getValueAt(i,69).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,70).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,70).toString().equals("Ya")?tbObat.getValueAt(i,71).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,72).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,72).toString().equals("Ya")?tbObat.getValueAt(i,73).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,74).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,74).toString().equals("Ya")?tbObat.getValueAt(i,75).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,76).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,76).toString().equals("Ya")?tbObat.getValueAt(i,77).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,78).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,79).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,80).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,81).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,82).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,83).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,84).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,85).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,86).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,87).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,88).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,89).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,90).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,91).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,92).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,93).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='7500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("PenilaianAwalMdisHemodialisa.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='7500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL HEMODIALISA<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hubungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asal Poli/Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Alergi Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skala Nyeri</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Status Nutrisi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hipertensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Hipertensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diabetes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Diabetes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Batu Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Batu Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Operasi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Operasi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Infeksi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Infeksi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bengkak Seluruh Tubuh</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Bengkak Seluruh Tubuh</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Berdarah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Urin Berdarah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Ginjal Laom</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Ginjal Laom</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Lain</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Lain</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Konsumsi Obat Nefro</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Konsumsi Obat Nefro</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dialisis Pertama</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah CPAD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CPAD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah Transplantasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Transplantasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi(x/menit)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BB(Kg)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD(mmHg)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu(°C)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Napas(x/menit)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TB(Cm)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hepatomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Splenomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ascites</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edema</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Whezzing</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ronchi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ikterik</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tekanan Vena</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anemia</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kardiomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bising</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Thorax</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Thorax</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>EKG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.EKG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BNO</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.BNO</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>USG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.USG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Renogram</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Renogram</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Biopsi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Biopsi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT Scan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CT Scan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Arteriografi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Arteriografi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kultur Urin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Kultur Urin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Laborat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Laborat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hematokrit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hemoglobin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Leukosit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Trombosit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hitung Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ureum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Lengkap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kreatinin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CCT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGOT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGPT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT/BT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asam Urat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>HbsAg</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anti HCV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edukasi</b></td>"+
+                            "</tr>"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,32).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,33).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,34).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,35).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,35).toString().equals("Ya")?tbObat.getValueAt(i,36).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,37).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,37).toString().equals("Ya")?tbObat.getValueAt(i,38).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,39).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,41).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,42).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,43).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,44).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,45).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,46).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,47).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,48).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,49).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,50).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,51).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,52).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,53).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,54).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,55).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,56).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,57).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,58).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,58).toString().equals("Ya")?tbObat.getValueAt(i,59).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,60).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,60).toString().equals("Ya")?tbObat.getValueAt(i,61).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,62).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,62).toString().equals("Ya")?tbObat.getValueAt(i,63).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,64).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,64).toString().equals("Ya")?tbObat.getValueAt(i,65).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,66).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,66).toString().equals("Ya")?tbObat.getValueAt(i,67).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,68).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,68).toString().equals("Ya")?tbObat.getValueAt(i,69).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,70).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,70).toString().equals("Ya")?tbObat.getValueAt(i,71).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,72).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,72).toString().equals("Ya")?tbObat.getValueAt(i,73).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,74).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,74).toString().equals("Ya")?tbObat.getValueAt(i,75).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,76).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,76).toString().equals("Ya")?tbObat.getValueAt(i,77).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,78).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,79).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,80).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,81).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,82).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,83).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,84).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,85).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,86).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,87).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,88).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,89).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,90).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,91).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,92).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,93).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='7500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("PenilaianAwalMdisHemodialisa.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='7500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL HEMODIALISA<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anamnesis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hubungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asal Poli/Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat Alergi Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skala Nyeri</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Status Nutrisi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hipertensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Hipertensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Diabetes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Diabetes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Batu Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Batu Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Operasi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Operasi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Infeksi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Infeksi Saluran Kemih</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bengkak Seluruh Tubuh</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Bengkak Seluruh Tubuh</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Berdarah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Urin Berdarah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Ginjal Laom</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Ginjal Laom</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Penyakit Lain</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Penyakit Lain</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Konsumsi Obat Nefro</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keterangan Konsumsi Obat Nefro</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Dialisis Pertama</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah CPAD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CPAD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pernah Transplantasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Transplantasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Keadaan Umum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kesadaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nadi(x/menit)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BB(Kg)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TD(mmHg)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Suhu(°C)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Napas(x/menit)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>TB(Cm)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hepatomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Splenomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ascites</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edema</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Whezzing</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ronchi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ikterik</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tekanan Vena</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anemia</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kardiomegali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Bising</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Thorax</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Thorax</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>EKG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.EKG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>BNO</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.BNO</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>USG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.USG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Renogram</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Renogram</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Biopsi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Biopsi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT Scan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.CT Scan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Arteriografi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Arteriografi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kultur Urin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Kultur Urin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Laborat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Laborat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hematokrit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hemoglobin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Leukosit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Trombosit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Hitung Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ureum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Urin Lengkap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Kreatinin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CCT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGOT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>SGPT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>CT/BT</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Asam Urat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>HbsAg</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Anti HCV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Edukasi</b></td>"+
+                            "</tr>"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,32).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,33).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,34).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,35).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,35).toString().equals("Ya")?tbObat.getValueAt(i,36).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,37).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,37).toString().equals("Ya")?tbObat.getValueAt(i,38).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,39).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,41).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,42).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,43).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,44).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,45).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,46).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,47).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,48).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,49).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,50).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,51).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,52).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,53).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,54).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,55).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,56).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,57).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,58).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,58).toString().equals("Ya")?tbObat.getValueAt(i,59).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,60).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,60).toString().equals("Ya")?tbObat.getValueAt(i,61).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,62).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,62).toString().equals("Ya")?tbObat.getValueAt(i,63).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,64).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,64).toString().equals("Ya")?tbObat.getValueAt(i,65).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,66).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,66).toString().equals("Ya")?tbObat.getValueAt(i,67).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,68).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,68).toString().equals("Ya")?tbObat.getValueAt(i,69).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,70).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,70).toString().equals("Ya")?tbObat.getValueAt(i,71).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,72).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,72).toString().equals("Ya")?tbObat.getValueAt(i,73).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,74).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,74).toString().equals("Ya")?tbObat.getValueAt(i,75).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,76).toString()+"</td>"+
+                                    "<td valign='top'>"+(tbObat.getValueAt(i,76).toString().equals("Ya")?tbObat.getValueAt(i,77).toString():"")+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,78).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,79).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,80).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,81).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,82).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,83).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,84).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,85).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,86).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,87).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,88).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,89).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,90).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,91).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,92).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,93).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='7500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("PenilaianAwalMdisHemodialisa.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='7500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL HEMODIALISA<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Asal Poli/Ruangan\";\"Riwayat Alergi Obat\";\"Skala Nyeri\";\"Status Nutrisi\";\"Hipertensi\";\"Keterangan Hipertensi\";\"Diabetes\";\"Keterangan Diabetes\";\"Batu Saluran Kemih\";\"Keterangan Batu Saluran Kemih\";\"Operasi Saluran Kemih\";\"Keterangan Operasi Saluran Kemih\";\"Infeksi Saluran Kemih\";\"Keterangan Infeksi Saluran Kemih\";\"Bengkak Seluruh Tubuh\";\"Keterangan Bengkak Seluruh Tubuh\";\"Urin Berdarah\";\"Keterangan Urin Berdarah\";\"Penyakit Ginjal Laom\";\"Keterangan Penyakit Ginjal Laom\";\"Penyakit Lain\";\"Keterangan Penyakit Lain\";\"Konsumsi Obat Nefro\";\"Keterangan Konsumsi Obat Nefro\";\"Dialisis Pertama\";\"Pernah CPAD\";\"Tgl.CPAD\";\"Pernah Transplantasi\";\"Tgl.Transplantasi\";\"Keadaan Umum\";\"Kesadaran\";\"Nadi(x/menit)\";\"BB(Kg)\";\"TD(mmHg)\";\"Suhu(°C)\";\"Napas(x/menit)\";\"TB(Cm)\";\"Hepatomegali\";\"Splenomegali\";\"Ascites\";\"Edema\";\"Whezzing\";\"Ronchi\";\"Ikterik\";\"Tekanan Vena\";\"Anemia\";\"Kardiomegali\";\"Bising\";\"Thorax\";\"Tgl.Thorax\";\"EKG\";\"Tgl.EKG\";\"BNO\";\"Tgl.BNO\";\"USG\";\"Tgl.USG\";\"Renogram\";\"Tgl.Renogram\";\"Biopsi\";\"Tgl.Biopsi\";\"CT Scan\";\"Tgl.CT Scan\";\"Arteriografi\";\"Tgl.Arteriografi\";\"Kultur Urin\";\"Tgl.Kultur Urin\";\"Laborat\";\"Tgl.Laborat\";\"Hematokrit\";\"Hemoglobin\";\"Leukosit\";\"Trombosit\";\"Hitung Jenis\";\"Ureum\";\"Urin Lengkap\";\"Kreatinin\";\"CCT\";\"SGOT\";\"SGPT\";\"CT/BT\";\"Asam Urat\";\"HbsAg\";\"Anti HCV\";\"Edukasi\"\n"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\";\""+tbObat.getValueAt(i,29).toString()+"\";\""+tbObat.getValueAt(i,30).toString()+"\";\""+tbObat.getValueAt(i,31).toString()+"\";\""+tbObat.getValueAt(i,32).toString()+"\";\""+tbObat.getValueAt(i,33).toString()+"\";\""+tbObat.getValueAt(i,34).toString()+"\";\""+tbObat.getValueAt(i,35).toString()+"\";\""+(tbObat.getValueAt(i,35).toString().equals("Ya")?tbObat.getValueAt(i,36).toString():"")+"\";\""+tbObat.getValueAt(i,37).toString()+"\";\""+(tbObat.getValueAt(i,37).toString().equals("Ya")?tbObat.getValueAt(i,38).toString():"")+"\";\""+tbObat.getValueAt(i,39).toString()+"\";\""+tbObat.getValueAt(i,40).toString()+"\";\""+tbObat.getValueAt(i,41).toString()+"\";\""+tbObat.getValueAt(i,42).toString()+"\";\""+tbObat.getValueAt(i,43).toString()+"\";\""+tbObat.getValueAt(i,44).toString()+"\";\""+tbObat.getValueAt(i,45).toString()+"\";\""+tbObat.getValueAt(i,46).toString()+"\";\""+tbObat.getValueAt(i,47).toString()+"\";\""+tbObat.getValueAt(i,48).toString()+"\";\""+tbObat.getValueAt(i,49).toString()+"\";\""+tbObat.getValueAt(i,50).toString()+"\";\""+tbObat.getValueAt(i,51).toString()+"\";\""+tbObat.getValueAt(i,52).toString()+"\";\""+tbObat.getValueAt(i,53).toString()+"\";\""+tbObat.getValueAt(i,54).toString()+"\";\""+tbObat.getValueAt(i,55).toString()+"\";\""+tbObat.getValueAt(i,56).toString()+"\";\""+tbObat.getValueAt(i,57).toString()+"\";\""+tbObat.getValueAt(i,58).toString()+"\";\""+(tbObat.getValueAt(i,58).toString().equals("Ya")?tbObat.getValueAt(i,59).toString():"")+"\";\""+tbObat.getValueAt(i,60).toString()+"\";\""+(tbObat.getValueAt(i,60).toString().equals("Ya")?tbObat.getValueAt(i,61).toString():"")+"\";\""+tbObat.getValueAt(i,62).toString()+"\";\""+(tbObat.getValueAt(i,62).toString().equals("Ya")?tbObat.getValueAt(i,63).toString():"")+"\";\""+tbObat.getValueAt(i,64).toString()+"\";\""+(tbObat.getValueAt(i,64).toString().equals("Ya")?tbObat.getValueAt(i,65).toString():"")+"\";\""+tbObat.getValueAt(i,66).toString()+"\";\""+(tbObat.getValueAt(i,66).toString().equals("Ya")?tbObat.getValueAt(i,67).toString():"")+"\";\""+tbObat.getValueAt(i,68).toString()+"\";\""+(tbObat.getValueAt(i,68).toString().equals("Ya")?tbObat.getValueAt(i,69).toString():"")+"\";\""+tbObat.getValueAt(i,70).toString()+"\";\""+(tbObat.getValueAt(i,70).toString().equals("Ya")?tbObat.getValueAt(i,71).toString():"")+"\";\""+tbObat.getValueAt(i,72).toString()+"\";\""+(tbObat.getValueAt(i,72).toString().equals("Ya")?tbObat.getValueAt(i,73).toString():"")+"\";\""+tbObat.getValueAt(i,74).toString()+"\";\""+(tbObat.getValueAt(i,74).toString().equals("Ya")?tbObat.getValueAt(i,75).toString():"")+"\";\""+tbObat.getValueAt(i,76).toString()+"\";\""+(tbObat.getValueAt(i,76).toString().equals("Ya")?tbObat.getValueAt(i,77).toString():"")+"\";\""+tbObat.getValueAt(i,78).toString()+"\";\""+tbObat.getValueAt(i,79).toString()+"\";\""+tbObat.getValueAt(i,80).toString()+"\";\""+tbObat.getValueAt(i,81).toString()+"\";\""+tbObat.getValueAt(i,82).toString()+"\";\""+tbObat.getValueAt(i,83).toString()+"\";\""+tbObat.getValueAt(i,84).toString()+"\";\""+tbObat.getValueAt(i,85).toString()+"\";\""+tbObat.getValueAt(i,86).toString()+"\";\""+tbObat.getValueAt(i,87).toString()+"\";\""+tbObat.getValueAt(i,88).toString()+"\";\""+tbObat.getValueAt(i,89).toString()+"\";\""+tbObat.getValueAt(i,90).toString()+"\";\""+tbObat.getValueAt(i,91).toString()+"\";\""+tbObat.getValueAt(i,92).toString()+"\";\""+tbObat.getValueAt(i,93).toString()+"\"\n");
+                        }
+
+                        f = new File("PenilaianAwalMdisHemodialisa.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
             }

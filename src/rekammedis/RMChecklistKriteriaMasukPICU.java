@@ -1357,89 +1357,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
-                StringBuilder htmlContent = new StringBuilder();
-                htmlContent.append(                             
-                    "<tr class='isi'>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Monitoring & Terapi Intensif Secara Berkelanjutan</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Dukungan ≥ 1 Organ Vital</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien Dengan Kondisi Mengancam Jiwa Yang Masih Berpotensi Reversibel</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Napas Akut (Misal: ARDS, Status Asmatik)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoksemia Berat (PaO₂ < 60 mmHg Dengan FiO₂ > 0,6)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Butuh Ventilasi Mekanik Invasif/Non-invasif</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hiperkarbia Berat (PaCO₂ > 60 mmHg Dengan pH < 7,25)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter (Septik, Kardiogenik, Hipovolemik, Anafilaksis)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Jantung Berat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Irama Jantung Yang Mengancam Nyawa</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Resusitasi Jantung Paru</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trauma Kepala Berat Dengan Gangguan Hemodinamik/Napas</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang Berulang / Status Epileptikus</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penurunan Kesadaran (GCS ≤ 8 Atau Koma)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edema Serebri, Perdarahan Intrakranial</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Mayor Dengan Risiko Komplikasi Tinggi</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Transplantasi Organ</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Jantung / Thoraks Kompleks</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Metabolik / Elektrolit Yang Mengancam Jiwa</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intoksikasi Berat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sepsis Berat Dengan Disfungsi Organ Multipel</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</b></td>").append(
-                    "</tr>"
-                );
-                
-                for (i = 0; i < tabMode.getRowCount(); i++) {
-                    htmlContent.append(
-                        "<tr class='isi'>").append(
-                           "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append( 
-                            "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").append(
-                        "</tr>");
-                }
-                
-                LoadHTML.setText(
-                    "<html>"+
-                      "<table width='3600px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                       htmlContent.toString()+
-                      "</table>"+
-                    "</html>"
-                );
-
-                File g = new File("file2.css");            
+                File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
@@ -1454,24 +1372,337 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
                 );
                 bg.close();
 
-                File f = new File("DataChecklistKriteriaMasukPICU.html");            
-                BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-                bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='3600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK PICU<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();                         
-                Desktop.getDesktop().browse(f.toURI());
-                htmlContent=null;
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Monitoring & Terapi Intensif Secara Berkelanjutan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Dukungan ≥ 1 Organ Vital</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien Dengan Kondisi Mengancam Jiwa Yang Masih Berpotensi Reversibel</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Napas Akut (Misal: ARDS, Status Asmatik)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoksemia Berat (PaO₂ < 60 mmHg Dengan FiO₂ > 0,6)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Butuh Ventilasi Mekanik Invasif/Non-invasif</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hiperkarbia Berat (PaCO₂ > 60 mmHg Dengan pH < 7,25)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter (Septik, Kardiogenik, Hipovolemik, Anafilaksis)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Jantung Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Irama Jantung Yang Mengancam Nyawa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Resusitasi Jantung Paru</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trauma Kepala Berat Dengan Gangguan Hemodinamik/Napas</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang Berulang / Status Epileptikus</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penurunan Kesadaran (GCS ≤ 8 Atau Koma)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edema Serebri, Perdarahan Intrakranial</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Mayor Dengan Risiko Komplikasi Tinggi</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Transplantasi Organ</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Jantung / Thoraks Kompleks</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Metabolik / Elektrolit Yang Mengancam Jiwa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intoksikasi Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sepsis Berat Dengan Disfungsi Organ Multipel</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</b></td>").append(
+                            "</tr>"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                   "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").append(
+                                "</tr>");
+                        }
+
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3600px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataChecklistKriteriaMasukPICU.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK PICU<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Monitoring & Terapi Intensif Secara Berkelanjutan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Dukungan ≥ 1 Organ Vital</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien Dengan Kondisi Mengancam Jiwa Yang Masih Berpotensi Reversibel</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Napas Akut (Misal: ARDS, Status Asmatik)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoksemia Berat (PaO₂ < 60 mmHg Dengan FiO₂ > 0,6)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Butuh Ventilasi Mekanik Invasif/Non-invasif</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hiperkarbia Berat (PaCO₂ > 60 mmHg Dengan pH < 7,25)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter (Septik, Kardiogenik, Hipovolemik, Anafilaksis)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Jantung Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Irama Jantung Yang Mengancam Nyawa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Resusitasi Jantung Paru</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trauma Kepala Berat Dengan Gangguan Hemodinamik/Napas</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang Berulang / Status Epileptikus</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penurunan Kesadaran (GCS ≤ 8 Atau Koma)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edema Serebri, Perdarahan Intrakranial</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Mayor Dengan Risiko Komplikasi Tinggi</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Transplantasi Organ</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Jantung / Thoraks Kompleks</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Metabolik / Elektrolit Yang Mengancam Jiwa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intoksikasi Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sepsis Berat Dengan Disfungsi Organ Multipel</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</b></td>").append(
+                            "</tr>"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                   "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").append(
+                                "</tr>");
+                        }
+
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3600px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataChecklistKriteriaMasukPICU.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK PICU<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Monitoring & Terapi Intensif Secara Berkelanjutan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Membutuhkan Dukungan ≥ 1 Organ Vital</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien Dengan Kondisi Mengancam Jiwa Yang Masih Berpotensi Reversibel</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Napas Akut (Misal: ARDS, Status Asmatik)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoksemia Berat (PaO₂ < 60 mmHg Dengan FiO₂ > 0,6)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Butuh Ventilasi Mekanik Invasif/Non-invasif</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hiperkarbia Berat (PaCO₂ > 60 mmHg Dengan pH < 7,25)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter (Septik, Kardiogenik, Hipovolemik, Anafilaksis)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gagal Jantung Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Irama Jantung Yang Mengancam Nyawa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Resusitasi Jantung Paru</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trauma Kepala Berat Dengan Gangguan Hemodinamik/Napas</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang Berulang / Status Epileptikus</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penurunan Kesadaran (GCS ≤ 8 Atau Koma)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edema Serebri, Perdarahan Intrakranial</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Mayor Dengan Risiko Komplikasi Tinggi</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Transplantasi Organ</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Jantung / Thoraks Kompleks</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Metabolik / Elektrolit Yang Mengancam Jiwa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intoksikasi Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sepsis Berat Dengan Disfungsi Organ Multipel</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</b></td>").append(
+                            "</tr>"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                   "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").append(
+                                "</tr>");
+                        }
+
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3600px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataChecklistKriteriaMasukPICU.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK PICU<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Membutuhkan Monitoring & Terapi Intensif Secara Berkelanjutan\";\"Membutuhkan Dukungan ≥ 1 Organ Vital\";\"Pasien Dengan Kondisi Mengancam Jiwa Yang Masih Berpotensi Reversibel\";\"Gagal Napas Akut (Misal: ARDS, Status Asmatik)\";\"Hipoksemia Berat (PaO₂ < 60 mmHg Dengan FiO₂ > 0,6)\";\"Butuh Ventilasi Mekanik Invasif/Non-invasif\";\"Hiperkarbia Berat (PaCO₂ > 60 mmHg Dengan pH < 7,25)\";\"Syok Refrakter (Septik, Kardiogenik, Hipovolemik, Anafilaksis)\";\"Gagal Jantung Berat\";\"Gangguan Irama Jantung Yang Mengancam Nyawa\";\"Pasca Resusitasi Jantung Paru\";\"Trauma Kepala Berat Dengan Gangguan Hemodinamik/Napas\";\"Kejang Berulang / Status Epileptikus\";\"Penurunan Kesadaran (GCS ≤ 8 Atau Koma)\";\"Edema Serebri, Perdarahan Intrakranial\";\"Pasca Operasi Mayor Dengan Risiko Komplikasi Tinggi\";\"Pasca Transplantasi Organ\";\"Pasca Operasi Jantung / Thoraks Kompleks\";\"Gangguan Metabolik / Elektrolit Yang Mengancam Jiwa\";\"Intoksikasi Berat\";\"Sepsis Berat Dengan Disfungsi Organ Multipel\";\"Keputusan\";\"Keterangan/Catatan\";\"NIP/Kode Dokter\";\"DPJP/Dokter Jaga/IGD\"\n"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\";\""+tbObat.getValueAt(i,29).toString()+"\";\""+tbObat.getValueAt(i,30).toString()+"\"\n");
+                        }
+
+                        f = new File("DataChecklistKriteriaMasukPICU.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
             }

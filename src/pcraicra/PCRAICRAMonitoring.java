@@ -304,21 +304,20 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         icLabel21 = new widget.Label();
         icSep3 = new javax.swing.JSeparator();
         icLabel22 = new widget.Label();
-        icLabel23 = new widget.Label();
         Temuan = new widget.TextBox();
-        icLabel24 = new widget.Label();
+        icLabel23 = new widget.Label();
         TindakLanjut = new widget.TextBox();
-        icLabel25 = new widget.Label();
+        icLabel24 = new widget.Label();
         Kesimpulan = new widget.ComboBox();
+        icLabel25 = new widget.Label();
         icSep4 = new javax.swing.JSeparator();
         icLabel26 = new widget.Label();
-        icLabel27 = new widget.Label();
         KodePPI = new widget.TextBox();
+        icLabel27 = new widget.Label();
         NamaPPI = new widget.TextBox();
         BtnPPI = new widget.Button();
         icLabel28 = new widget.Label();
         PengawasPelaksana = new widget.TextBox();
-        icLabel29 = new widget.Label();
         icLabel30 = new widget.Label();
         icLabel31 = new widget.Label();
         NoPCRA = new widget.TextBox();
@@ -327,6 +326,10 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         icLabel34 = new widget.Label();
         icLabel35 = new widget.Label();
         icLabel36 = new widget.Label();
+        icLabel37 = new widget.Label();
+        icLabel38 = new widget.Label();
+        icLabel39 = new widget.Label();
+        icLabel40 = new widget.Label();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -530,7 +533,7 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 835));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 673));
         FormInput.setLayout(null);
 
         icLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -917,18 +920,13 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         icSep3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         icSep3.setName("icSep3"); // NOI18N
         FormInput.add(icSep3);
-        icSep3.setBounds(0, 600, 880, 1);
+        icSep3.setBounds(0, 510, 880, 1);
 
         icLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         icLabel22.setText("III. TEMUAN DAN TINDAK LANJUT");
         icLabel22.setName("icLabel22"); // NOI18N
         FormInput.add(icLabel22);
-        icLabel22.setBounds(15, 603, 500, 23);
-
-        icLabel23.setText("Temuan :");
-        icLabel23.setName("icLabel23"); // NOI18N
-        FormInput.add(icLabel23);
-        icLabel23.setBounds(0, 630, 105, 23);
+        icLabel22.setBounds(15, 510, 500, 23);
 
         Temuan.setHighlighter(null);
         Temuan.setName("Temuan"); // NOI18N
@@ -938,12 +936,13 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(Temuan);
-        Temuan.setBounds(109, 630, 745, 23);
+        Temuan.setBounds(90, 530, 764, 23);
 
-        icLabel24.setText("Tindak Lanjut :");
-        icLabel24.setName("icLabel24"); // NOI18N
-        FormInput.add(icLabel24);
-        icLabel24.setBounds(0, 660, 105, 23);
+        icLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel23.setText("Temuan");
+        icLabel23.setName("icLabel23"); // NOI18N
+        FormInput.add(icLabel23);
+        icLabel23.setBounds(40, 530, 105, 23);
 
         TindakLanjut.setHighlighter(null);
         TindakLanjut.setName("TindakLanjut"); // NOI18N
@@ -953,12 +952,13 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(TindakLanjut);
-        TindakLanjut.setBounds(109, 660, 745, 23);
+        TindakLanjut.setBounds(116, 560, 738, 23);
 
-        icLabel25.setText("Kesimpulan :");
-        icLabel25.setName("icLabel25"); // NOI18N
-        FormInput.add(icLabel25);
-        icLabel25.setBounds(0, 690, 105, 23);
+        icLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel24.setText("Tindak Lanjut");
+        icLabel24.setName("icLabel24"); // NOI18N
+        FormInput.add(icLabel24);
+        icLabel24.setBounds(40, 560, 105, 23);
 
         Kesimpulan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Patuh", "Perlu Perbaikan", "Pekerjaan Dihentikan" }));
         Kesimpulan.setName("Kesimpulan"); // NOI18N
@@ -968,25 +968,26 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kesimpulan);
-        Kesimpulan.setBounds(109, 690, 180, 23);
+        Kesimpulan.setBounds(107, 590, 150, 23);
+
+        icLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel25.setText("Kesimpulan");
+        icLabel25.setName("icLabel25"); // NOI18N
+        FormInput.add(icLabel25);
+        icLabel25.setBounds(40, 590, 105, 23);
 
         icSep4.setBackground(new java.awt.Color(239, 244, 234));
         icSep4.setForeground(new java.awt.Color(239, 244, 234));
         icSep4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         icSep4.setName("icSep4"); // NOI18N
         FormInput.add(icSep4);
-        icSep4.setBounds(0, 725, 880, 1);
+        icSep4.setBounds(0, 620, 880, 1);
 
         icLabel26.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         icLabel26.setText("IV. PETUGAS PEMANTAU");
         icLabel26.setName("icLabel26"); // NOI18N
         FormInput.add(icLabel26);
-        icLabel26.setBounds(15, 728, 500, 23);
-
-        icLabel27.setText("Tim PPI :");
-        icLabel27.setName("icLabel27"); // NOI18N
-        FormInput.add(icLabel27);
-        icLabel27.setBounds(0, 755, 105, 23);
+        icLabel26.setBounds(15, 620, 500, 23);
 
         KodePPI.setEditable(false);
         KodePPI.setHighlighter(null);
@@ -997,7 +998,13 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodePPI);
-        KodePPI.setBounds(109, 755, 100, 23);
+        KodePPI.setBounds(88, 640, 100, 23);
+
+        icLabel27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel27.setText("Tim PPI ");
+        icLabel27.setName("icLabel27"); // NOI18N
+        FormInput.add(icLabel27);
+        icLabel27.setBounds(40, 640, 105, 23);
 
         NamaPPI.setEditable(false);
         NamaPPI.setHighlighter(null);
@@ -1008,7 +1015,7 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(NamaPPI);
-        NamaPPI.setBounds(213, 755, 300, 23);
+        NamaPPI.setBounds(191, 640, 220, 23);
 
         BtnPPI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPPI.setMnemonic('2');
@@ -1025,12 +1032,12 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPPI);
-        BtnPPI.setBounds(516, 755, 28, 23);
+        BtnPPI.setBounds(413, 640, 28, 23);
 
-        icLabel28.setText("Pengawas :");
+        icLabel28.setText("Pengawas (Pelaksana/Kotraktor) :");
         icLabel28.setName("icLabel28"); // NOI18N
         FormInput.add(icLabel28);
-        icLabel28.setBounds(0, 785, 105, 23);
+        icLabel28.setBounds(450, 640, 180, 23);
 
         PengawasPelaksana.setHighlighter(null);
         PengawasPelaksana.setName("PengawasPelaksana"); // NOI18N
@@ -1040,13 +1047,7 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }
         });
         FormInput.add(PengawasPelaksana);
-        PengawasPelaksana.setBounds(109, 785, 300, 23);
-
-        icLabel29.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel29.setText("(pengawas pelaksana/kontraktor)");
-        icLabel29.setName("icLabel29"); // NOI18N
-        FormInput.add(icLabel29);
-        icLabel29.setBounds(415, 785, 250, 23);
+        PengawasPelaksana.setBounds(634, 640, 220, 23);
 
         icLabel30.setText(":");
         icLabel30.setName("icLabel30"); // NOI18N
@@ -1088,6 +1089,26 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         icLabel36.setName("icLabel36"); // NOI18N
         FormInput.add(icLabel36);
         icLabel36.setBounds(0, 480, 103, 23);
+
+        icLabel37.setText(":");
+        icLabel37.setName("icLabel37"); // NOI18N
+        FormInput.add(icLabel37);
+        icLabel37.setBounds(0, 530, 86, 23);
+
+        icLabel38.setText(":");
+        icLabel38.setName("icLabel38"); // NOI18N
+        FormInput.add(icLabel38);
+        icLabel38.setBounds(0, 560, 112, 23);
+
+        icLabel39.setText(":");
+        icLabel39.setName("icLabel39"); // NOI18N
+        FormInput.add(icLabel39);
+        icLabel39.setBounds(0, 590, 103, 23);
+
+        icLabel40.setText(":");
+        icLabel40.setName("icLabel40"); // NOI18N
+        FormInput.add(icLabel40);
+        icLabel40.setBounds(0, 640, 84, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -2007,7 +2028,6 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
     private widget.Label icLabel26;
     private widget.Label icLabel27;
     private widget.Label icLabel28;
-    private widget.Label icLabel29;
     private widget.Label icLabel3;
     private widget.Label icLabel30;
     private widget.Label icLabel31;
@@ -2016,7 +2036,11 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
     private widget.Label icLabel34;
     private widget.Label icLabel35;
     private widget.Label icLabel36;
+    private widget.Label icLabel37;
+    private widget.Label icLabel38;
+    private widget.Label icLabel39;
     private widget.Label icLabel4;
+    private widget.Label icLabel40;
     private widget.Label icLabel5;
     private widget.Label icLabel6;
     private widget.Label icLabel7;

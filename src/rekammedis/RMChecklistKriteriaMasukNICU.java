@@ -1383,87 +1383,7 @@ public final class RMChecklistKriteriaMasukNICU extends javax.swing.JDialog {
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
-                StringBuilder htmlContent = new StringBuilder();
-                htmlContent.append(                             
-                    "<tr class='isi'>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Distres Napas Berat (Grunting, Retraksi, Takipnea > 70x/menit)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apnea Berulang/Apnea Dengan Bradikardia</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kebutuhan CPAP Atau Ventilasi Mekanik</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saturasi O₂ < 90% Dengan Oksigen Suplementasi</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter Resusitasi Awal</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bradikardia Berat (< 80x/menit)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sianosis Sentral Menetap</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS/Kesadaran Bayi Sangat Rendah</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ensefalopati Hipoksik Iskemik Sedang–Berat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dugaan Atau Terkonfirmasi Sepsis Neonatal</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asidosis Metabolik Berat (pH < 7,2)</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Besar Neonatus</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</td>").append(
-                    "</tr>"
-                );
-                
-                for (i = 0; i < tabMode.getRowCount(); i++) {
-                    htmlContent.append(
-                        "<tr class='isi'>").append(
-                           "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append( 
-                            "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
-                            "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
-                        "</tr>");
-                }
-                
-                LoadHTML.setText(
-                    "<html>"+
-                      "<table width='3500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                       htmlContent.toString()+
-                      "</table>"+
-                    "</html>"
-                );
-
-                File g = new File("file2.css");            
+                File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
@@ -1478,24 +1398,331 @@ public final class RMChecklistKriteriaMasukNICU extends javax.swing.JDialog {
                 );
                 bg.close();
 
-                File f = new File("DataChecklistKriteriaMasukNICU.html");            
-                BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-                bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='3500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK NICU<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();                         
-                Desktop.getDesktop().browse(f.toURI());
-                htmlContent=null;
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Distres Napas Berat (Grunting, Retraksi, Takipnea > 70x/menit)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apnea Berulang/Apnea Dengan Bradikardia</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kebutuhan CPAP Atau Ventilasi Mekanik</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saturasi O₂ < 90% Dengan Oksigen Suplementasi</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter Resusitasi Awal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bradikardia Berat (< 80x/menit)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sianosis Sentral Menetap</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS/Kesadaran Bayi Sangat Rendah</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ensefalopati Hipoksik Iskemik Sedang–Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dugaan Atau Terkonfirmasi Sepsis Neonatal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asidosis Metabolik Berat (pH < 7,2)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Besar Neonatus</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</td>").append(
+                            "</tr>"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                   "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                "</tr>");
+                        }
+
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataChecklistKriteriaMasukNICU.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK NICU<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Distres Napas Berat (Grunting, Retraksi, Takipnea > 70x/menit)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apnea Berulang/Apnea Dengan Bradikardia</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kebutuhan CPAP Atau Ventilasi Mekanik</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saturasi O₂ < 90% Dengan Oksigen Suplementasi</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter Resusitasi Awal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bradikardia Berat (< 80x/menit)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sianosis Sentral Menetap</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS/Kesadaran Bayi Sangat Rendah</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ensefalopati Hipoksik Iskemik Sedang–Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dugaan Atau Terkonfirmasi Sepsis Neonatal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asidosis Metabolik Berat (pH < 7,2)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Besar Neonatus</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</td>").append(
+                            "</tr>"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                   "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                "</tr>");
+                        }
+
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataChecklistKriteriaMasukNICU.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK NICU<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Distres Napas Berat (Grunting, Retraksi, Takipnea > 70x/menit)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apnea Berulang/Apnea Dengan Bradikardia</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kebutuhan CPAP Atau Ventilasi Mekanik</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saturasi O₂ < 90% Dengan Oksigen Suplementasi</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Syok Refrakter Resusitasi Awal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bradikardia Berat (< 80x/menit)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sianosis Sentral Menetap</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS/Kesadaran Bayi Sangat Rendah</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ensefalopati Hipoksik Iskemik Sedang–Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dugaan Atau Terkonfirmasi Sepsis Neonatal</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asidosis Metabolik Berat (pH < 7,2)</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasca Operasi Besar Neonatus</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/IGD</td>").append(
+                            "</tr>"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                   "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                    "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                "</tr>");
+                        }
+
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataChecklistKriteriaMasukNICU.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA CHECK LIST KRITERIA MASUK NICU<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Distres Napas Berat (Grunting, Retraksi, Takipnea > 70x/menit)\";\"Apnea Berulang/Apnea Dengan Bradikardia\";\"Kebutuhan CPAP Atau Ventilasi Mekanik\";\"Saturasi O₂ < 90% Dengan Oksigen Suplementasi\";\"Berat Lahir < 2000 g (Khususnya < 1500 g : VLBW)\";\"Usia Kehamilan < 35 minggu (Khususnya < 32 minggu)\";\"Hipotermia (< 36°C) Yang Tidak Membaik Dengan Penghangatan Biasa\";\"Syok Refrakter Resusitasi Awal\";\"Bradikardia Berat (< 80x/menit)\";\"Sianosis Sentral Menetap\";\"Kejang\";\"GCS/Kesadaran Bayi Sangat Rendah\";\"Ensefalopati Hipoksik Iskemik Sedang–Berat\";\"Hipoglikemia (< 40 mg/dL) Atau Hiperglikemia Berat\";\"Dugaan Atau Terkonfirmasi Sepsis Neonatal\";\"Asidosis Metabolik Berat (pH < 7,2)\";\"Kelainan Kongenital Berat Memerlukan Stabilisasi Intensif\";\"Dari Ibu Dengan Riwayat Komplikasi Perinatal Berat\";\"Pasca Operasi Besar Neonatus\";\"Ikterus Berat Memerlukan Fototerapi Intensif Atau Transfusi Tukar\";\"Keputusan\";\"Keterangan/Catatan\";\"NIP/Kode Dokter\";\"DPJP/Dokter Jaga/IGD\"\n"
+                        );
+
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\";\""+tbObat.getValueAt(i,29).toString()+"\"\n");
+                        }
+
+                        f = new File("DataChecklistKriteriaMasukNICU.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
             }

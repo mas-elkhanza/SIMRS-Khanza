@@ -26,7 +26,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
@@ -6222,25 +6221,25 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
-                File g = new File("file2.css");            
+                File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
                         ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                        ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                         ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                         ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
                 );
                 bg.close();
 
-                File f;            
-                BufferedWriter bw; 
+                File f;
+                BufferedWriter bw;
                 StringBuilder htmlContent;
-                
-                String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+
+                String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(                             
+                            htmlContent.append(
                                 "<tr class='isi'>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
@@ -6510,7 +6509,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
@@ -6530,7 +6529,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").append(
@@ -6630,7 +6629,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").append(
@@ -6710,7 +6709,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").append(
@@ -6730,29 +6729,30 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").append(
                                     "</tr>");
                             }
-                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.html");            
-                            bw = new BufferedWriter(new FileWriter(f));            
+                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.html");
+                            bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
                                         "<body>"+
                                             "<table width='22000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                                 htmlContent.toString()+
                                             "</table>"+
-                                        "</body>"+                   
+                                        "</body>"+
                                      "</html>"
                             );
 
-                            bw.close();                         
+                            bw.close();
+                            htmlContent=null;
                             Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(                             
+                            htmlContent.append(
                                 "<tr class='isi'>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
@@ -7022,7 +7022,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
@@ -7042,7 +7042,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").append(
@@ -7142,7 +7142,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").append(
@@ -7222,7 +7222,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").append(
@@ -7242,41 +7242,555 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                                         "<td valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").append( 
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").append(
                                     "</tr>");
                             }
-                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.wps");            
-                            bw = new BufferedWriter(new FileWriter(f));            
+                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.wps");
+                            bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
                                         "<body>"+
                                             "<table width='18500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                                 htmlContent.toString()+
                                             "</table>"+
-                                        "</body>"+                   
+                                        "</body>"+
                                      "</html>"
                             );
 
-                            bw.close();                         
+                            bw.close();
+                            htmlContent=null;
                             Desktop.getDesktop().browse(f.toURI());
                         break;
-                    case "Laporan 3 (CSV)":
+                    case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(                             
+                            htmlContent.append(
+                                "<tr class='isi'>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP Pengkaji 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pengkaji 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP Pengkaji 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pengkaji 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama DPJP</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Asuhan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asal Pasien</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Masuk</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diperoleh Dari</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan Dengan Pasien</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluhan Utama</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Prenatal G</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Prenatal P</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Prenatal A</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Prenatal UK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Ibu</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Riwayat Penyakit Ibu</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Pengobatan Ibu Selama Hamil</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pernah Dirawat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Pernah Dirawat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Gizi Ibu</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intranatal G</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intranatal P</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Intranatal A</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Lahir</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Persalinan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Cara Persalinan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>APGAR Score</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Letak</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tali Pusat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ketuban</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(gr)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PB(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LK(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LD(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko Infeksi Mayor</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Risiko Infeksi Mayor</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko Infeksi Minor</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Risiko Infeksi Minor</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nutrisi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Nutrisi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Frekuensi(cc)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Frekuenasi(x)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Eliminasi BAK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Eliminasi BAK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Eliminasi BAB</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Eliminasi BAB</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alergi Obat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Alergi Obat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Reaksi Alergi Obat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alergi Makanan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Alergi Makanan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Reaksi Alergi Makanan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alergi Lainnya</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Alergi Lainnya</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Reaksi Alergi Lainnya</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Keluarga</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Riwayat Penyakit Keluarga</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Imunisasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Riwayat Imunisasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Tranfusi Darah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Riwayat Tranfusi Darah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Reaksi Tranfusi Darah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Reaksi Tranfusi Darah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obat-obatan Diminum</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Obat-obatan Diminum</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obat Tidur/Narkoba</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Obat Tidur/Narkoba</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Merokok</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Batang/Hari</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alkohol</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gelas/Hari</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keadaan Umum</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS(E+V+M)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TD(mmHg)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suhu(°C)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HR(x/menit)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR(x/menit)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>SPO2(%)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Down Score</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LK(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LD(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(cm)</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GD Bayi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GD Ibu</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GD Ayah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gerak Bayi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kepala</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Kepala</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ubun-ubun</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Ubun-ubun</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wajah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Wajah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kejang</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Kejang</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Refleks</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Refleks</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tangis Bayi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Tangis Bayi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Denyut Nadi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sirkulasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Sirkulasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pulsasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Pulsasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pola Napas</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pernapasan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Jenis Pernapasan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Retraksi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Air Entry</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Merintih</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suara Napas</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mulut</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Mulut</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lidah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Lidah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tenggorakan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Tenggorokan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abdomen</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Abdomen</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BAB</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan BAB</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Warna BAB</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Warna BAB</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BAK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan BAK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Warna BAK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Warna BAK</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Posisi Mata</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelopak Mata</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Kelopak Mata</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Pupil</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Konjugtiva</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Konjugtiva</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sklera</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Sklera</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendengaran</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Pendengaran</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penciuman</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Penciuman</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Warna Kulit</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Warna Kulit</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vernic Kaseosa</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Vernic Kaseosa</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Turgor</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lanugo</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kulit</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kriteria Risiko Dekubitas</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Reproduksi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Reproduksi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rekoil Telinga</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Rekoil Telinga</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lengan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Lengan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tungkai</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Tungkai</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Telapak Kaki</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Psikologis</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gangguan Jiwa Di Masa Lalu</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Menerima Kondisi Bayi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Menikah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Masalah Pernikahan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Masalah Pernikahan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai Kepercayaan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Nilai Kepercayaan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tinggal Bersama</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Tinggal Bersama</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan Keluarga</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Respon Emosi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa Sehari-hari</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Baca & Tulis</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Butuh Penerjemah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Butuh Penerjemah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terdapat Hambatan Belajar</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hambatan Belajar</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hambatan Belajar</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hambatan Cara Bicara</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hambatan Bahasa Isyarat</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Belajar Disukai</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesediaan Menerima Informasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Kesediaan Menerima Informasi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemahaman Nutrisi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemahaman Penyakit</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemahaman Pengobatan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemahaman Perawatan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Masalah Gizi 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>N.Gizi 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Masalah Gizi 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>N.Gizi 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Masalah Gizi 3</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>N.Gizi 3</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total N.Gizi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Skrining Gizi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 3</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.3</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 4</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.4</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 5</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.5</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 6</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.6</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Humpty Dumpty Skala 7</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai H.D.7</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Nilai H.D.</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Hasil Pengkajian H.D.</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skala NIPS 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai NIPS 1</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skala NIPS 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai NIPS 2</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skala NIPS 3</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai NIPS 3</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skala NIPS 4</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai NIPS 4</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skala NIPS 5</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai NIPS 5</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total NIPS</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Pengkajian NIPS</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Informasi Perencanaan Pulang</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rawat Rata-rata</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perencanaan Pulang</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Klinis Pulang</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perawatan Lanjutan Dirumah</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Transportasi Pulang</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Transportasi Digunakan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Keperawatan Lainnya</b></td>").append(
+                                "</tr>"
+                            );
+                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                                htmlContent.append(
+                                    "<tr class='isi'>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,36).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,37).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,38).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,39).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,40).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,41).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,42).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,43).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,44).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,45).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,46).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,47).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,48).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,49).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,50).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,51).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,52).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,53).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,54).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,55).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,56).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,57).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,58).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,59).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,60).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,61).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,62).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,63).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,64).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,65).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,66).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,67).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,68).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,69).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,70).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,71).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,72).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,73).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,74).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,75).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,76).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,77).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,78).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,79).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,80).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,81).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,82).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,83).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,84).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,85).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,86).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,87).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,88).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,89).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,90).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,91).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,92).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,93).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,94).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,106).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,107).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,108).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,109).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,110).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,111).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,112).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,113).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,114).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,115).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,116).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,117).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,118).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,119).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,120).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,121).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,122).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,123).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,124).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,125).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,126).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,127).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,128).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,129).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,130).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,131).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,132).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,133).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,134).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,135).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,136).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,137).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,138).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,139).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,140).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,141).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,142).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,143).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,144).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,145).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,146).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,147).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,148).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,149).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,150).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,151).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,152).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,153).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,154).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,155).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,156).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,157).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,158).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,159).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,160).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,161).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,162).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,163).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,164).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,165).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,166).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,167).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,168).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,169).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,170).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,171).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,172).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,173).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,174).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,175).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,176).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,177).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,178).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,179).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,180).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,181).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,182).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,183).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,184).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,185).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,186).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,187).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,188).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,189).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,190).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,191).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,192).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,193).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,194).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,195).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,196).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,197).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,198).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,199).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,200).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,201).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,202).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,203).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,204).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,205).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,206).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,207).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,208).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,209).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,210).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,211).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,212).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,213).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,214).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,215).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,216).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,217).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,218).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,219).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,220).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,221).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,222).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,223).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,224).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,225).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,226).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,227).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,228).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,229).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,230).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,231).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,232).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,233).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,234).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,235).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,236).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,237).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,238).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,239).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,240).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,241).toString()).append("</td>").append(
+                                        "<td valign='top'>").append(tbObat.getValueAt(i,242).toString()).append("</td>").append(
+                                    "</tr>");
+                            }
+                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.xls");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write("<html>"+
+                                        "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                        "<body>"+
+                                            "<table width='18500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                htmlContent.toString()+
+                                            "</table>"+
+                                        "</body>"+
+                                     "</html>"
+                            );
+
+                            bw.close();
+                            htmlContent=null;
+                            Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
                                 "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP Pengkaji 1\";\"Nama Pengkaji 1\";\"NIP Pengkaji 2\";\"Nama Pengkaji 2\";\"Kode DPJP\";\"Nama DPJP\";\"Tgl.Asuhan\";\"Asal Pasien\";\"Cara Masuk\";\"Diperoleh Dari\";\"Hubungan Dengan Pasien\";\"Keluhan Utama\";\"Prenatal G\";\"Prenatal P\";\"Prenatal A\";\"Prenatal UK\";\"Riwayat Penyakit Ibu\";\"Keterangan Riwayat Penyakit Ibu\";\"Riwayat Pengobatan Ibu Selama Hamil\";\"Pernah Dirawat\";\"Keterangan Pernah Dirawat\";\"Status Gizi Ibu\";\"Intranatal G\";\"Intranatal P\";\"Intranatal A\";\"Kondisi Lahir\";\"Cara Persalinan\";\"Keterangan Cara Persalinan\";\"APGAR Score\";\"Letak\";\"Tali Pusat\";\"Ketuban\";\"BB(gr)\";\"PB(cm)\";\"LK(cm)\";\"LD(cm)\";\"LP(cm)\";\"Risiko Infeksi Mayor\";\"Keterangan Risiko Infeksi Mayor\";\"Risiko Infeksi Minor\";\"Keterangan Risiko Infeksi Minor\";\"Nutrisi\";\"Keterangan Nutrisi\";\"Frekuensi(cc)\";\"Frekuenasi(x)\";\"Eliminasi BAK\";\"Keterangan Eliminasi BAK\";\"Eliminasi BAB\";\"Keterangan Eliminasi BAB\";\"Alergi Obat\";\"Keterangan Alergi Obat\";\"Reaksi Alergi Obat\";\"Alergi Makanan\";\"Keterangan Alergi Makanan\";\"Reaksi Alergi Makanan\";\"Alergi Lainnya\";\"Keterangan Alergi Lainnya\";\"Reaksi Alergi Lainnya\";\"Riwayat Penyakit Keluarga\";\"Keterangan Riwayat Penyakit Keluarga\";\"Riwayat Imunisasi\";\"Keterangan Riwayat Imunisasi\";\"Riwayat Tranfusi Darah\";\"Keterangan Riwayat Tranfusi Darah\";\"Reaksi Tranfusi Darah\";\"Keterangan Reaksi Tranfusi Darah\";\"Obat-obatan Diminum\";\"Keterangan Obat-obatan Diminum\";\"Obat Tidur/Narkoba\";\"Keterangan Obat Tidur/Narkoba\";\"Merokok\";\"Batang/Hari\";\"Alkohol\";\"Gelas/Hari\";\"Kesadaran\";\"Keadaan Umum\";\"GCS(E+V+M)\";\"TD(mmHg)\";\"Suhu(°C)\";\"HR(x/menit)\";\"RR(x/menit)\";\"SPO2(%)\";\"Down Score\";\"BB(Kg)\";\"TB(cm)\";\"LK(cm)\";\"LD(cm)\";\"LP(cm)\";\"GD Bayi\";\"GD Ibu\";\"GD Ayah\";\"Gerak Bayi\";\"Kepala\";\"Keterangan Kepala\";\"Ubun-ubun\";\"Keterangan Ubun-ubun\";\"Wajah\";\"Keterangan Wajah\";\"Kejang\";\"Keterangan Kejang\";\"Refleks\";\"Keterangan Refleks\";\"Tangis Bayi\";\"Keterangan Tangis Bayi\";\"Denyut Nadi\";\"Sirkulasi\";\"Keterangan Sirkulasi\";\"Pulsasi\";\"Keterangan Pulsasi\";\"Pola Napas\";\"Jenis Pernapasan\";\"Keterangan Jenis Pernapasan\";\"Retraksi\";\"Air Entry\";\"Merintih\";\"Suara Napas\";\"Mulut\";\"Keterangan Mulut\";\"Lidah\";\"Keterangan Lidah\";\"Tenggorakan\";\"Keterangan Tenggorokan\";\"Abdomen\";\"Keterangan Abdomen\";\"BAB\";\"Keterangan BAB\";\"Warna BAB\";\"Keterangan Warna BAB\";\"BAK\";\"Keterangan BAK\";\"Warna BAK\";\"Keterangan Warna BAK\";\"Posisi Mata\";\"Kelopak Mata\";\"Keterangan Kelopak Mata\";\"Besar Pupil\";\"Konjugtiva\";\"Keterangan Konjugtiva\";\"Sklera\";\"Keterangan Sklera\";\"Pendengaran\";\"Keterangan Pendengaran\";\"Penciuman\";\"Keterangan Penciuman\";\"Warna Kulit\";\"Keterangan Warna Kulit\";\"Vernic Kaseosa\";\"Keterangan Vernic Kaseosa\";\"Turgor\";\"Lanugo\";\"Kulit\";\"Kriteria Risiko Dekubitas\";\"Reproduksi\";\"Keterangan Reproduksi\";\"Rekoil Telinga\";\"Keterangan Rekoil Telinga\";\"Lengan\";\"Keterangan Lengan\";\"Tungkai\";\"Keterangan Tungkai\";\"Telapak Kaki\";\"Kondisi Psikologis\";\"Gangguan Jiwa Di Masa Lalu\";\"Menerima Kondisi Bayi\";\"Status Menikah\";\"Masalah Pernikahan\";\"Keterangan Masalah Pernikahan\";\"Pekerjaan\";\"Agama\";\"Nilai Kepercayaan\";\"Keterangan Nilai Kepercayaan\";\"Suku\";\"Pendidikan\";\"Pembayaran\";\"Tinggal Bersama\";\"Keterangan Tinggal Bersama\";\"Hubungan Keluarga\";\"Respon Emosi\";\"Bahasa Sehari-hari\";\"Baca & Tulis\";\"Butuh Penerjemah\";\"Keterangan Butuh Penerjemah\";\"Terdapat Hambatan Belajar\";\"Hambatan Belajar\";\"Keterangan Hambatan Belajar\";\"Hambatan Cara Bicara\";\"Hambatan Bahasa Isyarat\";\"Cara Belajar Disukai\";\"Kesediaan Menerima Informasi\";\"Keterangan Kesediaan Menerima Informasi\";\"Pemahaman Nutrisi\";\"Pemahaman Penyakit\";\"Pemahaman Pengobatan\";\"Pemahaman Perawatan\";\"Masalah Gizi 1\";\"N.Gizi 1\";\"Masalah Gizi 2\";\"N.Gizi 2\";\"Masalah Gizi 3\";\"N.Gizi 3\";\"Total N.Gizi\";\"Keterangan Skrining Gizi\";\"Humpty Dumpty Skala 1\";\"Nilai H.D.1\";\"Humpty Dumpty Skala 2\";\"Nilai H.D.2\";\"Humpty Dumpty Skala 3\";\"Nilai H.D.3\";\"Humpty Dumpty Skala 4\";\"Nilai H.D.4\";\"Humpty Dumpty Skala 5\";\"Nilai H.D.5\";\"Humpty Dumpty Skala 6\";\"Nilai H.D.6\";\"Humpty Dumpty Skala 7\";\"Nilai H.D.7\";\"Total Nilai H.D.\";\"Keterangan Hasil Pengkajian H.D.\";\"Skala NIPS 1\";\"Nilai NIPS 1\";\"Skala NIPS 2\";\"Nilai NIPS 2\";\"Skala NIPS 3\";\"Nilai NIPS 3\";\"Skala NIPS 4\";\"Nilai NIPS 4\";\"Skala NIPS 5\";\"Nilai NIPS 5\";\"Total NIPS\";\"Keterangan Pengkajian NIPS\";\"Informasi Perencanaan Pulang\";\"Rawat Rata-rata\";\"Perencanaan Pulang\";\"Kondisi Klinis Pulang\";\"Perawatan Lanjutan Dirumah\";\"Cara Transportasi Pulang\";\"Transportasi Digunakan\";\"Rencana Keperawatan Lainnya\"\n"
-                            ); 
+                            );
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\";\"").append(tbObat.getValueAt(i,36).toString()).append("\";\"").append(tbObat.getValueAt(i,37).toString()).append("\";\"").append(tbObat.getValueAt(i,38).toString()).append("\";\"").append(tbObat.getValueAt(i,39).toString()).append("\";\"").append(tbObat.getValueAt(i,40).toString()).append("\";\"").append(tbObat.getValueAt(i,41).toString()).append("\";\"").append(tbObat.getValueAt(i,42).toString()).append("\";\"").append(tbObat.getValueAt(i,43).toString()).append("\";\"").append(tbObat.getValueAt(i,44).toString()).append("\";\"").append(tbObat.getValueAt(i,45).toString()).append("\";\"").append(tbObat.getValueAt(i,46).toString()).append("\";\"").append(tbObat.getValueAt(i,47).toString()).append("\";\"").append(tbObat.getValueAt(i,48).toString()).append("\";\"").append(tbObat.getValueAt(i,49).toString()).append("\";\"").append(tbObat.getValueAt(i,50).toString()).append("\";\"").append(tbObat.getValueAt(i,51).toString()).append("\";\"").append(tbObat.getValueAt(i,52).toString()).append("\";\"").append(tbObat.getValueAt(i,53).toString()).append("\";\"").append(tbObat.getValueAt(i,54).toString()).append("\";\"").append(tbObat.getValueAt(i,55).toString()).append("\";\"").append(tbObat.getValueAt(i,56).toString()).append("\";\"").append(tbObat.getValueAt(i,57).toString()).append("\";\"").append(tbObat.getValueAt(i,58).toString()).append("\";\"").append(tbObat.getValueAt(i,59).toString()).append("\";\"").append(tbObat.getValueAt(i,60).toString()).append("\";\"").append(tbObat.getValueAt(i,61).toString()).append("\";\"").append(tbObat.getValueAt(i,62).toString()).append("\";\"").append(tbObat.getValueAt(i,63).toString()).append("\";\"").append(tbObat.getValueAt(i,64).toString()).append("\";\"").append(tbObat.getValueAt(i,65).toString()).append("\";\"").append(tbObat.getValueAt(i,66).toString()).append("\";\"").append(tbObat.getValueAt(i,67).toString()).append("\";\"").append(tbObat.getValueAt(i,68).toString()).append("\";\"").append(tbObat.getValueAt(i,69).toString()).append("\";\"").append(tbObat.getValueAt(i,70).toString()).append("\";\"").append(tbObat.getValueAt(i,71).toString()).append("\";\"").append(tbObat.getValueAt(i,72).toString()).append("\";\"").append(tbObat.getValueAt(i,73).toString()).append("\";\"").append(tbObat.getValueAt(i,74).toString()).append("\";\"").append(tbObat.getValueAt(i,75).toString()).append("\";\"").append(tbObat.getValueAt(i,76).toString()).append("\";\"").append(tbObat.getValueAt(i,77).toString()).append("\";\"").append(tbObat.getValueAt(i,78).toString()).append("\";\"").append(tbObat.getValueAt(i,79).toString()).append("\";\"").append(tbObat.getValueAt(i,80).toString()).append("\";\"").append(tbObat.getValueAt(i,81).toString()).append("\";\"").append(tbObat.getValueAt(i,82).toString()).append("\";\"").append(tbObat.getValueAt(i,83).toString()).append("\";\"").append(tbObat.getValueAt(i,84).toString()).append("\";\"").append(tbObat.getValueAt(i,85).toString()).append("\";\"").append(tbObat.getValueAt(i,86).toString()).append("\";\"").append(tbObat.getValueAt(i,87).toString()).append("\";\"").append(tbObat.getValueAt(i,88).toString()).append("\";\"").append(tbObat.getValueAt(i,89).toString()).append("\";\"").append(tbObat.getValueAt(i,90).toString()).append("\";\"").append(tbObat.getValueAt(i,91).toString()).append("\";\"").append(tbObat.getValueAt(i,92).toString()).append("\";\"").append(tbObat.getValueAt(i,93).toString()).append("\";\"").append(tbObat.getValueAt(i,94).toString()).append("\";\"").append(tbObat.getValueAt(i,95).toString()).append("\";\"").append(tbObat.getValueAt(i,96).toString()).append("\";\"").append(tbObat.getValueAt(i,97).toString()).append("\";\"").append(tbObat.getValueAt(i,98).toString()).append("\";\"").append(tbObat.getValueAt(i,99).toString()).append("\";\"").append(tbObat.getValueAt(i,100).toString()).append("\";\"").append(tbObat.getValueAt(i,101).toString()).append("\";\"").append(tbObat.getValueAt(i,102).toString()).append("\";\"").append(tbObat.getValueAt(i,103).toString()).append("\";\"").append(tbObat.getValueAt(i,104).toString()).append("\";\"").append(tbObat.getValueAt(i,105).toString()).append("\";\"").append(tbObat.getValueAt(i,106).toString()).append("\";\"").append(tbObat.getValueAt(i,107).toString()).append("\";\"").append(tbObat.getValueAt(i,108).toString()).append("\";\"").append(tbObat.getValueAt(i,109).toString()).append("\";\"").append(tbObat.getValueAt(i,110).toString()).append("\";\"").append(tbObat.getValueAt(i,111).toString()).append("\";\"").append(tbObat.getValueAt(i,112).toString()).append("\";\"").append(tbObat.getValueAt(i,113).toString()).append("\";\"").append(tbObat.getValueAt(i,114).toString()).append("\";\"").append(tbObat.getValueAt(i,115).toString()).append("\";\"").append(tbObat.getValueAt(i,116).toString()).append("\";\"").append(tbObat.getValueAt(i,117).toString()).append("\";\"").append(tbObat.getValueAt(i,118).toString()).append("\";\"").append(tbObat.getValueAt(i,119).toString()).append("\";\"").append(tbObat.getValueAt(i,120).toString()).append("\";\"").append(tbObat.getValueAt(i,121).toString()).append("\";\"").append(tbObat.getValueAt(i,122).toString()).append("\";\"").append(tbObat.getValueAt(i,123).toString()).append("\";\"").append(tbObat.getValueAt(i,124).toString()).append("\";\"").append(tbObat.getValueAt(i,125).toString()).append("\";\"").append(tbObat.getValueAt(i,126).toString()).append("\";\"").append(tbObat.getValueAt(i,127).toString()).append("\";\"").append(tbObat.getValueAt(i,128).toString()).append("\";\"").append(tbObat.getValueAt(i,129).toString()).append("\";\"").append(tbObat.getValueAt(i,130).toString()).append("\";\"").append(tbObat.getValueAt(i,131).toString()).append("\";\"").append(tbObat.getValueAt(i,132).toString()).append("\";\"").append(tbObat.getValueAt(i,133).toString()).append("\";\"").append(tbObat.getValueAt(i,134).toString()).append("\";\"").append(tbObat.getValueAt(i,135).toString()).append("\";\"").append(tbObat.getValueAt(i,136).toString()).append("\";\"").append(tbObat.getValueAt(i,137).toString()).append("\";\"").append(tbObat.getValueAt(i,138).toString()).append("\";\"").append(tbObat.getValueAt(i,139).toString()).append("\";\"").append(tbObat.getValueAt(i,140).toString()).append("\";\"").append(tbObat.getValueAt(i,141).toString()).append("\";\"").append(tbObat.getValueAt(i,142).toString()).append("\";\"").append(tbObat.getValueAt(i,143).toString()).append("\";\"").append(tbObat.getValueAt(i,144).toString()).append("\";\"").append(tbObat.getValueAt(i,145).toString()).append("\";\"").append(tbObat.getValueAt(i,146).toString()).append("\";\"").append(tbObat.getValueAt(i,147).toString()).append("\";\"").append(tbObat.getValueAt(i,148).toString()).append("\";\"").append(tbObat.getValueAt(i,149).toString()).append("\";\"").append(tbObat.getValueAt(i,150).toString()).append("\";\"").append(tbObat.getValueAt(i,151).toString()).append("\";\"").append(tbObat.getValueAt(i,152).toString()).append("\";\"").append(tbObat.getValueAt(i,153).toString()).append("\";\"").append(tbObat.getValueAt(i,154).toString()).append("\";\"").append(tbObat.getValueAt(i,155).toString()).append("\";\"").append(tbObat.getValueAt(i,156).toString()).append("\";\"").append(tbObat.getValueAt(i,157).toString()).append("\";\"").append(tbObat.getValueAt(i,158).toString()).append("\";\"").append(tbObat.getValueAt(i,159).toString()).append("\";\"").append(tbObat.getValueAt(i,160).toString()).append("\";\"").append(tbObat.getValueAt(i,161).toString()).append("\";\"").append(tbObat.getValueAt(i,162).toString()).append("\";\"").append(tbObat.getValueAt(i,163).toString()).append("\";\"").append(tbObat.getValueAt(i,164).toString()).append("\";\"").append(tbObat.getValueAt(i,165).toString()).append("\";\"").append(tbObat.getValueAt(i,166).toString()).append("\";\"").append(tbObat.getValueAt(i,167).toString()).append("\";\"").append(tbObat.getValueAt(i,168).toString()).append("\";\"").append(tbObat.getValueAt(i,169).toString()).append("\";\"").append(tbObat.getValueAt(i,170).toString()).append("\";\"").append(tbObat.getValueAt(i,171).toString()).append("\";\"").append(tbObat.getValueAt(i,172).toString()).append("\";\"").append(tbObat.getValueAt(i,173).toString()).append("\";\"").append(tbObat.getValueAt(i,174).toString()).append("\";\"").append(tbObat.getValueAt(i,175).toString()).append("\";\"").append(tbObat.getValueAt(i,176).toString()).append("\";\"").append(tbObat.getValueAt(i,177).toString()).append("\";\"").append(tbObat.getValueAt(i,178).toString()).append("\";\"").append(tbObat.getValueAt(i,179).toString()).append("\";\"").append(tbObat.getValueAt(i,180).toString()).append("\";\"").append(tbObat.getValueAt(i,181).toString()).append("\";\"").append(tbObat.getValueAt(i,182).toString()).append("\";\"").append(tbObat.getValueAt(i,183).toString()).append("\";\"").append(tbObat.getValueAt(i,184).toString()).append("\";\"").append(tbObat.getValueAt(i,185).toString()).append("\";\"").append(tbObat.getValueAt(i,186).toString()).append("\";\"").append(tbObat.getValueAt(i,187).toString()).append("\";\"").append(tbObat.getValueAt(i,188).toString()).append("\";\"").append(tbObat.getValueAt(i,189).toString()).append("\";\"").append(tbObat.getValueAt(i,190).toString()).append("\";\"").append(tbObat.getValueAt(i,191).toString()).append("\";\"").append(tbObat.getValueAt(i,192).toString()).append("\";\"").append(tbObat.getValueAt(i,193).toString()).append("\";\"").append(tbObat.getValueAt(i,194).toString()).append("\";\"").append(tbObat.getValueAt(i,195).toString()).append("\";\"").append(tbObat.getValueAt(i,196).toString()).append("\";\"").append(tbObat.getValueAt(i,197).toString()).append("\";\"").append(tbObat.getValueAt(i,198).toString()).append("\";\"").append(tbObat.getValueAt(i,199).toString()).append("\";\"").append(tbObat.getValueAt(i,200).toString()).append("\";\"").append(tbObat.getValueAt(i,201).toString()).append("\";\"").append(tbObat.getValueAt(i,202).toString()).append("\";\"").append(tbObat.getValueAt(i,203).toString()).append("\";\"").append(tbObat.getValueAt(i,204).toString()).append("\";\"").append(tbObat.getValueAt(i,205).toString()).append("\";\"").append(tbObat.getValueAt(i,206).toString()).append("\";\"").append(tbObat.getValueAt(i,207).toString()).append("\";\"").append(tbObat.getValueAt(i,208).toString()).append("\";\"").append(tbObat.getValueAt(i,209).toString()).append("\";\"").append(tbObat.getValueAt(i,210).toString()).append("\";\"").append(tbObat.getValueAt(i,211).toString()).append("\";\"").append(tbObat.getValueAt(i,212).toString()).append("\";\"").append(tbObat.getValueAt(i,213).toString()).append("\";\"").append(tbObat.getValueAt(i,214).toString()).append("\";\"").append(tbObat.getValueAt(i,215).toString()).append("\";\"").append(tbObat.getValueAt(i,216).toString()).append("\";\"").append(tbObat.getValueAt(i,217).toString()).append("\";\"").append(tbObat.getValueAt(i,218).toString()).append("\";\"").append(tbObat.getValueAt(i,219).toString()).append("\";\"").append(tbObat.getValueAt(i,220).toString()).append("\";\"").append(tbObat.getValueAt(i,221).toString()).append("\";\"").append(tbObat.getValueAt(i,222).toString()).append("\";\"").append(tbObat.getValueAt(i,223).toString()).append("\";\"").append(tbObat.getValueAt(i,224).toString()).append("\";\"").append(tbObat.getValueAt(i,225).toString()).append("\";\"").append(tbObat.getValueAt(i,226).toString()).append("\";\"").append(tbObat.getValueAt(i,227).toString()).append("\";\"").append(tbObat.getValueAt(i,228).toString()).append("\";\"").append(tbObat.getValueAt(i,229).toString()).append("\";\"").append(tbObat.getValueAt(i,230).toString()).append("\";\"").append(tbObat.getValueAt(i,231).toString()).append("\";\"").append(tbObat.getValueAt(i,232).toString()).append("\";\"").append(tbObat.getValueAt(i,233).toString()).append("\";\"").append(tbObat.getValueAt(i,234).toString()).append("\";\"").append(tbObat.getValueAt(i,235).toString()).append("\";\"").append(tbObat.getValueAt(i,236).toString()).append("\";\"").append(tbObat.getValueAt(i,237).toString()).append("\";\"").append(tbObat.getValueAt(i,238).toString()).append("\";\"").append(tbObat.getValueAt(i,239).toString()).append("\";\"").append(tbObat.getValueAt(i,240).toString()).append("\";\"").append(tbObat.getValueAt(i,241).toString()).append("\";\"").append(tbObat.getValueAt(i,242).toString()).append("\"\n");
                             }
-                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.csv");            
-                            bw = new BufferedWriter(new FileWriter(f));            
+                            f = new File("RMPenilaianAwalKeperawatanRanapNeonatus.csv");
+                            bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
 
-                            bw.close();                         
+                            bw.close();
                             Desktop.getDesktop().browse(f.toURI());
-                        break; 
+                        break;
                 }
                 htmlContent=null;
             }catch(Exception e){

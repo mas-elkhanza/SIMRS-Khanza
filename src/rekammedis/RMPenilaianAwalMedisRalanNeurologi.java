@@ -12,7 +12,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -1742,108 +1741,9 @@ public final class RMPenilaianAwalMedisRalanNeurologi extends javax.swing.JDialo
                         ps.setString(5,"%"+TCari.getText()+"%");
                         ps.setString(6,"%"+TCari.getText()+"%");
                         ps.setString(7,"%"+TCari.getText()+"%");
-                    }  
-                    rs=ps.executeQuery();
-                    htmlContent = new StringBuilder();
-                    htmlContent.append(                             
-                        "<tr class='isi'>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluhan Utama</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Sekarang</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penggunakan Obat</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Alergi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TD(mmHg)</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi(x/menit)</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suhu</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR(x/menit)</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kepala</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thoraks</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abdomen</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ekstremitas</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Columna</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Muskulos</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lainnya</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rad</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis2</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Permasalahan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terapi</b></td>"+
-			    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi</b></td>"+
-                        "</tr>"
-                    );
-                    while(rs.next()){
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                               "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                               "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                               "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                               "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                               "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
-                               "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                               "<td valign='top'>"+rs.getString("anamnesis")+"</td>"+
-                               "<td valign='top'>"+rs.getString("hubungan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("keluhan_utama")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rps")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rpd")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rpo")+"</td>"+
-                               "<td valign='top'>"+rs.getString("alergi")+"</td>"+
-                               "<td valign='top'>"+rs.getString("kesadaran")+"</td>"+
-                               "<td valign='top'>"+rs.getString("status")+"</td>"+
-                               "<td valign='top'>"+rs.getString("td")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nadi")+"</td>"+
-                               "<td valign='top'>"+rs.getString("suhu")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rr")+"</td>"+
-                               "<td valign='top'>"+rs.getString("bb")+"</td>"+
-                               "<td valign='top'>"+rs.getString("nyeri")+"</td>"+
-                               "<td valign='top'>"+rs.getString("gcs")+"</td>"+
-                               "<td valign='top'>"+rs.getString("kepala")+", "+rs.getString("keterangan_kepala")+"</td>"+
-                               "<td valign='top'>"+rs.getString("thoraks")+", "+rs.getString("keterangan_thoraks")+"</td>"+
-                               "<td valign='top'>"+rs.getString("abdomen")+", "+rs.getString("keterangan_abdomen")+"</td>"+
-                               "<td valign='top'>"+rs.getString("ekstremitas")+", "+rs.getString("keterangan_ekstremitas")+"</td>"+
-                               "<td valign='top'>"+rs.getString("columna")+", "+rs.getString("keterangan_columna")+"</td>"+
-                               "<td valign='top'>"+rs.getString("muskulos")+", "+rs.getString("keterangan_muskulos")+"</td>"+
-                               "<td valign='top'>"+rs.getString("lainnya")+"</td>"+
-                               "<td valign='top'>"+rs.getString("lab")+"</td>"+
-                               "<td valign='top'>"+rs.getString("rad")+"</td>"+
-                               "<td valign='top'>"+rs.getString("penunjanglain")+"</td>"+
-                               "<td valign='top'>"+rs.getString("diagnosis")+"</td>"+
-                               "<td valign='top'>"+rs.getString("diagnosis2")+"</td>"+
-                               "<td valign='top'>"+rs.getString("permasalahan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("terapi")+"</td>"+
-                               "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
-                               "<td valign='top'>"+rs.getString("edukasi")+"</td>"+
-                            "</tr>");
                     }
-                    LoadHTML.setText(
-                        "<html>"+
-                          "<table width='4400px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                           htmlContent.toString()+
-                          "</table>"+
-                        "</html>"
-                    );
-                    htmlContent=null;
-
-                    File g = new File("file2.css");            
+                    rs=ps.executeQuery();
+                    File g = new File("file2.css");
                     BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                     bg.write(
                         ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
@@ -1858,23 +1758,383 @@ public final class RMPenilaianAwalMedisRalanNeurologi extends javax.swing.JDialo
                     );
                     bg.close();
 
-                    File f = new File("DataPenilaianAwalMedisRalan.html");            
-                    BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                "<table width='4400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi2'>"+
-                                        "<td valign='top' align='center'>"+
-                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+        
-                                        "</td>"+
-                                   "</tr>"+
-                                "</table>")
-                    );
-                    bw.close();                         
-                    Desktop.getDesktop().browse(f.toURI());
+                    File f;
+                    BufferedWriter bw;
+
+                    String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                    switch (pilihan) {
+                        case "Laporan 1 (HTML)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluhan Utama</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Sekarang</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penggunakan Obat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Alergi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TD(mmHg)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi(x/menit)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suhu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR(x/menit)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kepala</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thoraks</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abdomen</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ekstremitas</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Columna</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Muskulos</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lainnya</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rad</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis2</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Permasalahan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terapi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi</b></td>"+
+                                "</tr>"
+                            );
+                            while(rs.next()){
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                       "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("jk")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("anamnesis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("hubungan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("keluhan_utama")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rps")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rpd")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rpo")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("alergi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kesadaran")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("status")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("td")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nadi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("suhu")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rr")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("bb")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nyeri")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("gcs")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kepala")+", "+rs.getString("keterangan_kepala")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("thoraks")+", "+rs.getString("keterangan_thoraks")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("abdomen")+", "+rs.getString("keterangan_abdomen")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("ekstremitas")+", "+rs.getString("keterangan_ekstremitas")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("columna")+", "+rs.getString("keterangan_columna")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("muskulos")+", "+rs.getString("keterangan_muskulos")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("lainnya")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("lab")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rad")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("penunjanglain")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("diagnosis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("diagnosis2")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("permasalahan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("terapi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("edukasi")+"</td>"+
+                                    "</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='4400px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataPenilaianAwalMedisRalan.html");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='4400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();
+                            Desktop.getDesktop().browse(f.toURI());
+                            break;
+                        case "Laporan 2 (WPS)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluhan Utama</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Sekarang</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penggunakan Obat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Alergi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TD(mmHg)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi(x/menit)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suhu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR(x/menit)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kepala</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thoraks</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abdomen</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ekstremitas</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Columna</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Muskulos</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lainnya</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rad</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis2</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Permasalahan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terapi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi</b></td>"+
+                                "</tr>"
+                            );
+                            while(rs.next()){
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                       "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("jk")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("anamnesis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("hubungan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("keluhan_utama")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rps")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rpd")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rpo")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("alergi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kesadaran")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("status")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("td")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nadi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("suhu")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rr")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("bb")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nyeri")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("gcs")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kepala")+", "+rs.getString("keterangan_kepala")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("thoraks")+", "+rs.getString("keterangan_thoraks")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("abdomen")+", "+rs.getString("keterangan_abdomen")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("ekstremitas")+", "+rs.getString("keterangan_ekstremitas")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("columna")+", "+rs.getString("keterangan_columna")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("muskulos")+", "+rs.getString("keterangan_muskulos")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("lainnya")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("lab")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rad")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("penunjanglain")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("diagnosis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("diagnosis2")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("permasalahan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("terapi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("edukasi")+"</td>"+
+                                    "</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='4400px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataPenilaianAwalMedisRalan.wps");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='4400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();
+                            Desktop.getDesktop().browse(f.toURI());
+                            break;
+                        case "Laporan 3 (Excel)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anamnesis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluhan Utama</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Sekarang</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penyakit Dahulu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Penggunakan Obat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Alergi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesadaran</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TD(mmHg)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nadi(x/menit)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suhu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR(x/menit)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nyeri</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>GCS</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kepala</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thoraks</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abdomen</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ekstremitas</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Columna</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Muskulos</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lainnya</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lab</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rad</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis2</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Permasalahan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terapi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Edukasi</b></td>"+
+                                "</tr>"
+                            );
+                            while(rs.next()){
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                       "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("jk")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("anamnesis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("hubungan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("keluhan_utama")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rps")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rpd")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rpo")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("alergi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kesadaran")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("status")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("td")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nadi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("suhu")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rr")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("bb")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("nyeri")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("gcs")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("kepala")+", "+rs.getString("keterangan_kepala")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("thoraks")+", "+rs.getString("keterangan_thoraks")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("abdomen")+", "+rs.getString("keterangan_abdomen")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("ekstremitas")+", "+rs.getString("keterangan_ekstremitas")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("columna")+", "+rs.getString("keterangan_columna")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("muskulos")+", "+rs.getString("keterangan_muskulos")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("lainnya")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("lab")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("rad")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("penunjanglain")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("diagnosis")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("diagnosis2")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("permasalahan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("terapi")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
+                                       "<td valign='top'>"+rs.getString("edukasi")+"</td>"+
+                                    "</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='4400px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataPenilaianAwalMedisRalan.xls");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='4400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();
+                            Desktop.getDesktop().browse(f.toURI());
+                            break;
+                        case "Laporan 4 (CSV)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
+                                "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Dokter\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunakan Obat\";\"Riwayat Alergi\";\"Kesadaran\";\"Status\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"Suhu\";\"RR(x/menit)\";\"BB(Kg)\";\"Nyeri\";\"GCS\";\"Kepala\";\"Thoraks\";\"Abdomen\";\"Ekstremitas\";\"Columna\";\"Muskulos\";\"Lainnya\";\"Lab\";\"Rad\";\"Pemeriksaan\";\"Diagnosis\";\"Diagnosis2\";\"Permasalahan\";\"Terapi\";\"Tindakan\";\"Edukasi\"\n"
+                            );
+                            while(rs.next()){
+                                htmlContent.append(
+                                    "\""+rs.getString("no_rawat")+"\";\""+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("tanggal")+"\";\""+rs.getString("anamnesis")+"\";\""+rs.getString("hubungan")+"\";\""+rs.getString("keluhan_utama")+"\";\""+rs.getString("rps")+"\";\""+rs.getString("rpd")+"\";\""+rs.getString("rpo")+"\";\""+rs.getString("alergi")+"\";\""+rs.getString("kesadaran")+"\";\""+rs.getString("status")+"\";\""+rs.getString("td")+"\";\""+rs.getString("nadi")+"\";\""+rs.getString("suhu")+"\";\""+rs.getString("rr")+"\";\""+rs.getString("bb")+"\";\""+rs.getString("nyeri")+"\";\""+rs.getString("gcs")+"\";\""+rs.getString("kepala")+", "+rs.getString("keterangan_kepala")+"\";\""+rs.getString("thoraks")+", "+rs.getString("keterangan_thoraks")+"\";\""+rs.getString("abdomen")+", "+rs.getString("keterangan_abdomen")+"\";\""+rs.getString("ekstremitas")+", "+rs.getString("keterangan_ekstremitas")+"\";\""+rs.getString("columna")+", "+rs.getString("keterangan_columna")+"\";\""+rs.getString("muskulos")+", "+rs.getString("keterangan_muskulos")+"\";\""+rs.getString("lainnya")+"\";\""+rs.getString("lab")+"\";\""+rs.getString("rad")+"\";\""+rs.getString("penunjanglain")+"\";\""+rs.getString("diagnosis")+"\";\""+rs.getString("diagnosis2")+"\";\""+rs.getString("permasalahan")+"\";\""+rs.getString("terapi")+"\";\""+rs.getString("tindakan")+"\";\""+rs.getString("edukasi")+"\"\n");
+                            }
+
+                            f = new File("DataPenilaianAwalMedisRalan.csv");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(htmlContent.toString());
+                            bw.close();
+                            htmlContent=null;
+                            Desktop.getDesktop().browse(f.toURI());
+                            break;
+                    }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
                 } finally{
