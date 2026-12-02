@@ -108,6 +108,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         initGrafikTTVRiwayat();
+        initPencegahanJatuhRiwayat();
         this.setLocation(8,1);
         setSize(885,674);
         WindowPhrase.setSize(320,100);
@@ -3059,6 +3060,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkChecklistKriteriaMasukHCU.setSelected(true);
             chkChecklistKriteriaKeluarHCU.setSelected(true);
             chkAsuhanRisikoDekubitus.setSelected(true);
+            setPilihPencegahanJatuh(true);
             chkDokumentasiTindakanESWL.setSelected(true);
             chkChecklistKriteriaMasukICU.setSelected(true);
             chkChecklistKriteriaKeluarICU.setSelected(true);
@@ -3273,6 +3275,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkChecklistKriteriaMasukHCU.setSelected(false);
             chkChecklistKriteriaKeluarHCU.setSelected(false);
             chkAsuhanRisikoDekubitus.setSelected(false);
+            setPilihPencegahanJatuh(false);
             chkDokumentasiTindakanESWL.setSelected(false);
             chkChecklistKriteriaMasukICU.setSelected(false);
             chkChecklistKriteriaKeluarICU.setSelected(false);
@@ -4706,6 +4709,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanLanjutanResikoJatuhNeonatus(rs.getString("no_rawat"));
                     menampilkanLanjutanSkriningFungsional(rs.getString("no_rawat"));
                     menampilkanAsuhanResikoDekubitus(rs.getString("no_rawat"));
+                    menampilkanPencegahanJatuh(rs.getString("no_rawat"));
                     menampilkanTambahanGeriatri(rs.getString("no_rawat"));
                     menampilkanTambahanBunuhDiri(rs.getString("no_rawat"));
                     menampilkanTambahanPerilakuKekerasan(rs.getString("no_rawat"));
@@ -20209,6 +20213,252 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         }
     }
     
+    // ======================= PELAKSANAAN PENCEGAHAN JATUH pada riwayat pasien =======================
+    private static final String[] PJ_KELOMPOK={"Dewasa","Anak","Lansia","Neonatus","Geriatri","Psikiatri"};
+
+    private static final String[][] PJ_STANDAR={
+        {   // Dewasa
+            "1. Meningkatkan observasi bantuan yang sesuai saat ambulasi",
+            "2. Keselamatan lingkungan: menghindari ruangan yang kacau balau, dekatkan bel dan telepon, biarkan pintu terbuka, gunakan lampu malam hari serta pagar tempat tidur.",
+            "3. Monitor kebutuhan pasien. Keluarga menemani pasien yang berisiko jatuh. Bila tidak ada keluarga, pasien diminta untuk menekan bel bila membutuhkan bantuan",
+            "4. Edukasi perilaku untuk mencegah jatuh kepada pasien dan keluarga, dengan menempatkan standing akrilik dan edukasi jatuh di meja samping tempat tidur pasien.",
+            "5. Gunakan alat bantu jalan (walker, handrail)",
+            "6. Anjurkan pasien menggunakan alas kaki yang tidak licin.",
+            "7. Lakukan penilaian ulang risiko jatuh bila ada perubahan kondisi atau pengobatan."
+        },
+        {   // Anak
+            "1. Orientasikan pasien dan orang tua/keluarga terhadap ruang rawat, termasuk cara menggunakan bel pemanggil perawat",
+            "2. Pastikan tempat tidur/boks dalam posisi rendah, rem terkunci, dan pagar pengaman terpasang",
+            "3. Pastikan lantai kering dan tidak licin, pencahayaan cukup, serta area sekitar tempat tidur bebas dari hambatan",
+            "4. Dekatkan bel pemanggil dan barang pribadi anak agar mudah dijangkau",
+            "5. Orang tua/keluarga menemani anak, jangan meninggalkan anak sendirian di tempat tidur",
+            "6. Anjurkan anak memakai alas kaki yang tidak licin saat turun dari tempat tidur",
+            "7. Edukasi orang tua/keluarga tentang pencegahan jatuh dengan menempatkan standing/leaflet risiko jatuh",
+            "8. Lakukan penilaian ulang risiko jatuh bila ada perubahan kondisi atau pengobatan"
+        },
+        {   // Lansia
+            "1. Orientasikan pasien dan keluarga terhadap lingkungan ruang rawat, termasuk cara menggunakan bel pemanggil perawat",
+            "2. Pastikan tempat tidur dalam posisi rendah, rem terkunci, dan pagar pengaman terpasang sesuai kebutuhan",
+            "3. Pastikan lantai kering dan tidak licin, pencahayaan cukup (lampu malam), serta jalur di sekitar tempat tidur bebas hambatan",
+            "4. Dekatkan bel pemanggil dan barang pribadi pasien; monitor kebutuhan pasien dan anjurkan memanggil perawat bila membutuhkan bantuan",
+            "5. Anjurkan pasien menggunakan alas kaki yang tidak licin",
+            "6. Sediakan dan anjurkan penggunaan alat bantu jalan (tongkat, walker, handrail) sesuai kebutuhan",
+            "7. Tingkatkan observasi dan bantuan yang sesuai saat ambulasi; ajarkan bangun perlahan (duduk dahulu sebelum berdiri)",
+            "8. Edukasi pasien dan keluarga tentang pencegahan jatuh dengan menempatkan standing/leaflet risiko jatuh",
+            "9. Lakukan penilaian ulang risiko jatuh bila ada perubahan kondisi atau pengobatan"
+        },
+        {   // Neonatus
+            "1. Dekatkan box bayi dengan ibu",
+            "2. Pastikan lantai dan alas kaki tidak licin",
+            "3. Pastikan selalu ada pendamping (orang tua/keluarga) bersama bayi",
+            "4. Lakukan orientasi ruangan kepada orang tua/keluarga",
+            "5. Edukasi orang tua/keluarga: tempatkan bayi pada tempat yang aman dan cara membedong bayi",
+            "6. Pastikan box bayi aman: rem terkunci dan sisi box terpasang",
+            "7. Lakukan kontrol rutin oleh perawat/bidan"
+        },
+        {   // Geriatri
+            "1. Orientasikan pasien dan keluarga terhadap lingkungan ruang rawat dan cara menggunakan bel pemanggil perawat",
+            "2. Pastikan tempat tidur dalam posisi rendah, rem terkunci, dan pagar pengaman terpasang sesuai kebutuhan",
+            "3. Pastikan lantai kering dan tidak licin, pencahayaan cukup, dan jalur di sekitar tempat tidur bebas hambatan",
+            "4. Pastikan kacamata dan/atau alat bantu dengar dipakai bila pasien memilikinya",
+            "5. Anjurkan alas kaki yang tidak licin dan alat bantu jalan (tongkat, walker) sesuai kebutuhan",
+            "6. Bantu pasien saat bangun, berdiri, berjalan, dan ke kamar mandi; ajarkan bangun perlahan",
+            "7. Edukasi pasien dan keluarga tentang pencegahan jatuh",
+            "8. Lakukan penilaian ulang risiko jatuh bila ada perubahan kondisi atau pengobatan"
+        },
+        {   // Psikiatri
+            "1. Orientasikan pasien terhadap lingkungan ruang rawat dan tata tertib ruangan",
+            "2. Pastikan tempat tidur dalam posisi rendah dan rem terkunci",
+            "3. Pastikan lantai kering dan tidak licin, pencahayaan cukup, dan jalur di sekitar tempat tidur bebas hambatan",
+            "4. Anjurkan pasien menggunakan alas kaki yang tidak licin",
+            "5. Observasi perilaku, tingkat kesadaran, dan keseimbangan pasien secara berkala",
+            "6. Bantu pasien saat bangun dari tempat tidur dan berjalan, terutama setelah pemberian obat psikotropika",
+            "7. Edukasi pasien dan keluarga tentang pencegahan jatuh",
+            "8. Lakukan penilaian ulang risiko jatuh bila ada perubahan kondisi, perilaku, atau pengobatan"
+        }
+    };
+
+    private static final String[][] PJ_TINGGI={
+        {   // Dewasa
+            "1. Pakaikan gelang risiko jatuh berwarna kuning. Pasang tanda risiko jatuh warna kuning pada bed pasien",
+            "2. Melakukan intervensi jatuh standar",
+            "3. Melakukan pencegahan jatuh dengan penilaian jatuh yang lebih detail seperti analisa cara berjalan dengan intervensi spesifik.",
+            "4. Menempatkan pasien di dekat nurse station.",
+            "5. Memasang handrail yang kokoh dan mudah dijangkau pasien.",
+            "6. Menyiapkan komod dan alat bantu jalan.",
+            "7. Menjaga lantai kamar mandi dengan karpet anti slip/tidak licin, serta anjurkan menggunakan tempat duduk di kamar mandi saat pasien mandi.",
+            "8. Dampingi pasien bila ke kamar mandi, jangan tinggalkan sendiri di toilet, informasikan cara menggunakan bel di toilet untuk memanggil perawat, pintu kamar mandi jangan dikunci.",
+            "9. Lakukan penilaian ulang risiko jatuh tiap shift."
+        },
+        {   // Anak
+            "1. Lakukan seluruh intervensi jatuh standar",
+            "2. Pakaikan gelang risiko jatuh berwarna kuning dan pasang tanda risiko jatuh warna kuning pada tempat tidur",
+            "3. Tempatkan pasien di kamar yang dekat dengan nurse station agar mudah diawasi",
+            "4. Pastikan pagar tempat tidur selalu terpasang (dinaikkan) dan rem tempat tidur terkunci",
+            "5. Orang tua/keluarga/pendamping selalu menemani anak selama dirawat",
+            "6. Dampingi anak saat ke kamar mandi atau saat dipindahkan, jangan tinggalkan sendirian",
+            "7. Gunakan kursi roda/brankar/stroller dengan rem terkunci dan sabuk pengaman saat memindahkan anak",
+            "8. Tingkatkan observasi/pengawasan anak oleh perawat secara berkala",
+            "9. Pantau efek obat (sedasi, pusing) yang dapat meningkatkan risiko jatuh",
+            "10. Lakukan penilaian ulang risiko jatuh setiap shift"
+        },
+        {   // Lansia
+            "1. Lakukan seluruh intervensi jatuh standar",
+            "2. Pakaikan gelang risiko jatuh berwarna kuning dan pasang tanda risiko jatuh warna kuning pada tempat tidur",
+            "3. Tempatkan pasien di kamar yang dekat dengan nurse station",
+            "4. Keluarga/pendamping menemani pasien; bila tidak ada, tingkatkan observasi oleh perawat secara berkala",
+            "5. Dampingi pasien ke kamar mandi, jangan tinggalkan sendiri di toilet, pintu kamar mandi jangan dikunci, informasikan cara memakai bel di toilet",
+            "6. Pasang handrail yang kokoh dan karpet anti slip di kamar mandi; sediakan tempat duduk saat mandi",
+            "7. Jadwalkan toileting secara teratur; sediakan komod/urinal dekat tempat tidur bila diperlukan",
+            "8. Lakukan penilaian jatuh yang lebih detail (analisa cara berjalan, keseimbangan, tekanan darah posisi berdiri)",
+            "9. Kolaborasi dengan dokter/apoteker untuk meninjau obat yang meningkatkan risiko jatuh (sedatif, antihipertensi, diuretik)",
+            "10. Lakukan penilaian ulang risiko jatuh setiap shift"
+        },
+        {   // Neonatus
+            "1. Pakaikan gelang risiko jatuh pada bayi",
+            "2. Pasang tanda risiko jatuh pada box/inkubator",
+            "3. Bila dirawat dalam inkubator, pastikan semua jendela/pintu inkubator terkunci",
+            "4. Anjurkan ibu segera istirahat bila merasa lelah dan tempatkan bayi pada boxnya",
+            "5. Libatkan keluarga untuk mendampingi dan segera panggil perawat/bidan bila diperlukan",
+            "6. Tingkatkan frekuensi kontrol/observasi oleh perawat/bidan",
+            "7. Lakukan penilaian ulang risiko jatuh setiap shift"
+        },
+        {   // Geriatri
+            "1. Lakukan seluruh intervensi jatuh standar",
+            "2. Pakaikan gelang risiko jatuh berwarna kuning dan pasang tanda risiko jatuh warna kuning pada tempat tidur",
+            "3. Tempatkan pasien di kamar yang dekat dengan nurse station",
+            "4. Keluarga/pendamping menemani pasien selama dirawat; tingkatkan frekuensi observasi oleh perawat",
+            "5. Dampingi pasien saat mobilisasi dan ke kamar mandi, jangan tinggalkan sendiri di toilet",
+            "6. Pasang handrail dan karpet anti slip di kamar mandi, sediakan tempat duduk saat mandi",
+            "7. Jadwalkan toileting teratur dan sediakan komod/urinal bila ada gangguan eliminasi (inkontinensia/nokturia)",
+            "8. Pantau status kognitif/orientasi (risiko delirium) dan tekanan darah posisi berdiri (hipotensi ortostatik)",
+            "9. Kolaborasi dengan dokter/apoteker untuk mengevaluasi polifarmasi dan obat yang berisiko menyebabkan jatuh",
+            "10. Konsultasikan ke fisioterapi untuk penilaian cara berjalan, keseimbangan, dan latihan penguatan otot",
+            "11. Lakukan penilaian ulang risiko jatuh setiap shift"
+        },
+        {   // Psikiatri
+            "1. Lakukan seluruh intervensi jatuh standar",
+            "2. Pakaikan gelang risiko jatuh berwarna kuning dan pasang tanda risiko jatuh warna kuning pada tempat tidur",
+            "3. Tempatkan pasien di kamar yang mudah diawasi dan dekat dengan nurse station",
+            "4. Tingkatkan frekuensi observasi/pengawasan pasien oleh perawat sesuai kondisi dan instruksi dokter",
+            "5. Dampingi pasien saat mobilisasi dan ke kamar mandi, jangan tinggalkan sendiri di toilet",
+            "6. Pantau efek samping obat (sedasi, pusing, hipotensi ortostatik) dan laporkan ke dokter",
+            "7. Singkirkan benda/perabot yang berpotensi membahayakan dan pastikan lingkungan bebas hambatan",
+            "8. Libatkan keluarga untuk menemani dan melaporkan perubahan perilaku/kondisi pasien",
+            "9. Lakukan penilaian ulang risiko jatuh setiap shift"
+        }
+    };
+
+    private widget.CekBox[] chkPencegahanJatuh=new widget.CekBox[PJ_KELOMPOK.length];
+
+    /** centang baru "Pelaksanaan Pencegahan Jatuh ..." berurutan tepat di bawah "Risiko Dekubitus" */
+    private void initPencegahanJatuhRiwayat(){
+        int idx=java.util.Arrays.asList(FormMenu.getComponents()).indexOf(chkAsuhanRisikoDekubitus);
+        for(int g=0;g<PJ_KELOMPOK.length;g++){
+            chkPencegahanJatuh[g]=new widget.CekBox();
+            chkPencegahanJatuh[g].setSelected(true);
+            chkPencegahanJatuh[g].setText("Pelaksanaan Pencegahan Jatuh "+PJ_KELOMPOK[g]);
+            chkPencegahanJatuh[g].setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+            chkPencegahanJatuh[g].setName("chkPencegahanJatuh"+PJ_KELOMPOK[g]);
+            chkPencegahanJatuh[g].setPreferredSize(new java.awt.Dimension(245, 22));
+            if(idx<0){
+                FormMenu.add(chkPencegahanJatuh[g]);
+            }else{
+                FormMenu.add(chkPencegahanJatuh[g],++idx);
+            }
+        }
+        FormMenu.setPreferredSize(new java.awt.Dimension(FormMenu.getPreferredSize().width,FormMenu.getPreferredSize().height+23*PJ_KELOMPOK.length));
+    }
+
+    /** dipakai tombol Pilih Semua / Kosongkan Semua */
+    private void setPilihPencegahanJatuh(boolean pilih){
+        for(int g=0;g<chkPencegahanJatuh.length;g++){
+            chkPencegahanJatuh[g].setSelected(pilih);
+        }
+    }
+
+    private void menampilkanPencegahanJatuh(String norawat) {
+        for(int g=0;g<PJ_KELOMPOK.length;g++){
+            menampilkanPencegahanJatuhKelompok(norawat,g);
+        }
+    }
+
+    /** tindakan pencegahan jatuh yang dilaksanakan (butir yang diberi centang), dari pelaksanaan_pencegahan_jatuh_<kelompok> */
+    private void menampilkanPencegahanJatuhKelompok(String norawat,int g) {
+        try {
+            if(chkPencegahanJatuh[g].isSelected()==true){
+                String tbl="pelaksanaan_pencegahan_jatuh_"+PJ_KELOMPOK[g].toLowerCase();
+                StringBuilder kolom=new StringBuilder();
+                for(int k=0;k<PJ_STANDAR[g].length;k++){
+                    kolom.append(tbl).append(".standar").append(k+1).append(",");
+                }
+                for(int k=0;k<PJ_TINGGI[g].length;k++){
+                    kolom.append(tbl).append(".tinggi").append(k+1).append(",");
+                }
+                try {
+                    rs2=koneksi.prepareStatement(
+                            "select "+tbl+".tanggal,"+tbl+".ruang_rawat,"+kolom+tbl+".nip,petugas.nama "+
+                            "from "+tbl+" inner join petugas on "+tbl+".nip=petugas.nip "+
+                            "where "+tbl+".no_rawat='"+norawat+"' order by "+tbl+".tanggal").executeQuery();
+                    if(rs2.next()){
+                        htmlContent.append(
+                          "<tr class='isi'>").append(
+                            "<td valign='top' width='2%'></td>").append(
+                            "<td valign='top' width='18%'>Pelaksanaan Pencegahan Jatuh Pasien "+PJ_KELOMPOK[g]+"</td>").append(
+                            "<td valign='top' width='1%' align='center'>:</td>").append(
+                            "<td valign='top' width='79%'>").append(
+                              "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").append(
+                                 "<tr align='center'>").append(
+                                    "<td valign='top' width='4%' bgcolor='#FFFAF8'>No.</td>").append(
+                                    "<td valign='top' width='15%' bgcolor='#FFFAF8'>Tanggal & Petugas</td>").append(
+                                    "<td valign='top' width='10%' bgcolor='#FFFAF8'>Ruang Rawat</td>").append(
+                                    "<td valign='top' width='35%' bgcolor='#FFFAF8'>Intervensi Jatuh Standar</td>").append(
+                                    "<td valign='top' width='36%' bgcolor='#FFFAF8'>Intervensi Jatuh Risiko Tinggi</td>").append(
+                                 "</tr>"
+                        );
+                        w=1;
+                        do{
+                            StringBuilder standar=new StringBuilder();
+                            for(int k=0;k<PJ_STANDAR[g].length;k++){
+                                if("Ya".equals(rs2.getString("standar"+(k+1)))){
+                                    standar.append(PJ_STANDAR[g][k]).append("<br>");
+                                }
+                            }
+                            StringBuilder tinggi=new StringBuilder();
+                            for(int k=0;k<PJ_TINGGI[g].length;k++){
+                                if("Ya".equals(rs2.getString("tinggi"+(k+1)))){
+                                    tinggi.append(PJ_TINGGI[g][k]).append("<br>");
+                                }
+                            }
+                            htmlContent.append(
+                                 "<tr>").append(
+                                    "<td valign='top' align='center'>").append(w).append("</td>").append(
+                                    "<td valign='top' align='center'>").append(rs2.getString("tanggal")).append("<br>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").append(
+                                    "<td valign='top' align='center'>").append(rs2.getString("ruang_rawat")).append("</td>").append(
+                                    "<td valign='top' align='left'>").append(standar.length()==0?"-":standar.toString()).append("</td>").append(
+                                    "<td valign='top' align='left'>").append(tinggi.length()==0?"-":tinggi.toString()).append("</td>").append(
+                                 "</tr>"
+                            );
+                            w++;
+                        }while(rs2.next());
+                        htmlContent.append(
+                              "</table>").append(
+                            "</td>").append(
+                          "</tr>");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                } finally{
+                    if(rs2!=null){
+                        rs2.close();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Pelaksanaan Pencegahan Jatuh "+PJ_KELOMPOK[g]+" : "+e);
+        }
+    }
+
     private void menampilkanAsuhanResikoDekubitus(String norawat) {
         try {
             if(chkAsuhanRisikoDekubitus.isSelected()==true){

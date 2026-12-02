@@ -120,6 +120,12 @@ import rekammedis.RMMonitoringBromagePascaAnestesi;
 import rekammedis.RMMonitoringPADSSPascaAnestesi;
 import rekammedis.RMMonitoringStewardPascaAnestesi;
 import rekammedis.RMPelaksanaanInformasiEdukasi;
+import rekammedis.RMPelaksanaanPencegahanJatuhDewasa;
+import rekammedis.RMPelaksanaanPencegahanJatuhAnak;
+import rekammedis.RMPelaksanaanPencegahanJatuhLansia;
+import rekammedis.RMPelaksanaanPencegahanJatuhNeonatus;
+import rekammedis.RMPelaksanaanPencegahanJatuhGeriatri;
+import rekammedis.RMPelaksanaanPencegahanJatuhPsikiatri;
 import rekammedis.RMPemantauanMEOWS;
 import rekammedis.RMPemantauanPEWS;
 import rekammedis.RMPemantauanEWSD;
@@ -220,6 +226,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         initComponents();
         initRawatInap();
         initMenuBedahAnestesi();
+        initMenuPencegahanJatuh();
         initCariMenu();
         initGrafikTTV();
 
@@ -8243,6 +8250,160 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         return tambah;
     }
 
+    private widget.Button BtnPelaksanaanPencegahanJatuhDewasa,BtnPelaksanaanPencegahanJatuhAnak,BtnPelaksanaanPencegahanJatuhLansia,BtnPelaksanaanPencegahanJatuhNeonatus,BtnPelaksanaanPencegahanJatuhGeriatri,BtnPelaksanaanPencegahanJatuhPsikiatri;
+
+    /** tombol Pencegahan Jatuh (disisipkan berurutan setelah Risiko Dekubitus di FormMenu) */
+    private void initMenuPencegahanJatuh() {
+        BtnPelaksanaanPencegahanJatuhDewasa=buatItemBedahAnestesi("BtnPelaksanaanPencegahanJatuhDewasa","Pencegahan Jatuh Dewasa",this::BtnPelaksanaanPencegahanJatuhDewasaActionPerformed);
+        BtnPelaksanaanPencegahanJatuhAnak=buatItemBedahAnestesi("BtnPelaksanaanPencegahanJatuhAnak","Pencegahan Jatuh Anak",this::BtnPelaksanaanPencegahanJatuhAnakActionPerformed);
+        BtnPelaksanaanPencegahanJatuhLansia=buatItemBedahAnestesi("BtnPelaksanaanPencegahanJatuhLansia","Pencegahan Jatuh Lansia",this::BtnPelaksanaanPencegahanJatuhLansiaActionPerformed);
+        BtnPelaksanaanPencegahanJatuhNeonatus=buatItemBedahAnestesi("BtnPelaksanaanPencegahanJatuhNeonatus","Pencegahan Jatuh Neonatus",this::BtnPelaksanaanPencegahanJatuhNeonatusActionPerformed);
+        BtnPelaksanaanPencegahanJatuhGeriatri=buatItemBedahAnestesi("BtnPelaksanaanPencegahanJatuhGeriatri","Pencegahan Jatuh Geriatri",this::BtnPelaksanaanPencegahanJatuhGeriatriActionPerformed);
+        BtnPelaksanaanPencegahanJatuhPsikiatri=buatItemBedahAnestesi("BtnPelaksanaanPencegahanJatuhPsikiatri","Pencegahan Jatuh Psikiatri",this::BtnPelaksanaanPencegahanJatuhPsikiatriActionPerformed);
+        int idx=java.util.Arrays.asList(FormMenu.getComponents()).indexOf(BtnPenilaianResikoDekubitus);
+        if(idx<0){
+            idx=FormMenu.getComponentCount()-1;
+        }
+        FormMenu.add(BtnPelaksanaanPencegahanJatuhDewasa,++idx);
+        FormMenu.add(BtnPelaksanaanPencegahanJatuhAnak,++idx);
+        FormMenu.add(BtnPelaksanaanPencegahanJatuhLansia,++idx);
+        FormMenu.add(BtnPelaksanaanPencegahanJatuhNeonatus,++idx);
+        FormMenu.add(BtnPelaksanaanPencegahanJatuhGeriatri,++idx);
+        FormMenu.add(BtnPelaksanaanPencegahanJatuhPsikiatri,++idx);
+    }
+
+    /** atur tampil tombol sesuai hak akses; mengembalikan tinggi tambahan untuk FormMenu */
+    private int aturTombolPencegahanJatuh() {
+        int tambahan=0;
+        BtnPelaksanaanPencegahanJatuhDewasa.setVisible(akses.getpelaksanaan_pencegahan_jatuh_dewasa());
+        if(akses.getpelaksanaan_pencegahan_jatuh_dewasa()==true){
+            tambahan=tambahan+24;
+        }
+        BtnPelaksanaanPencegahanJatuhAnak.setVisible(akses.getpelaksanaan_pencegahan_jatuh_anak());
+        if(akses.getpelaksanaan_pencegahan_jatuh_anak()==true){
+            tambahan=tambahan+24;
+        }
+        BtnPelaksanaanPencegahanJatuhLansia.setVisible(akses.getpelaksanaan_pencegahan_jatuh_lansia());
+        if(akses.getpelaksanaan_pencegahan_jatuh_lansia()==true){
+            tambahan=tambahan+24;
+        }
+        BtnPelaksanaanPencegahanJatuhNeonatus.setVisible(akses.getpelaksanaan_pencegahan_jatuh_neonatus());
+        if(akses.getpelaksanaan_pencegahan_jatuh_neonatus()==true){
+            tambahan=tambahan+24;
+        }
+        BtnPelaksanaanPencegahanJatuhGeriatri.setVisible(akses.getpelaksanaan_pencegahan_jatuh_geriatri());
+        if(akses.getpelaksanaan_pencegahan_jatuh_geriatri()==true){
+            tambahan=tambahan+24;
+        }
+        BtnPelaksanaanPencegahanJatuhPsikiatri.setVisible(akses.getpelaksanaan_pencegahan_jatuh_psikiatri());
+        if(akses.getpelaksanaan_pencegahan_jatuh_psikiatri()==true){
+            tambahan=tambahan+24;
+        }
+        return tambahan;
+    }
+
+    private void BtnPelaksanaanPencegahanJatuhDewasaActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPelaksanaanPencegahanJatuhDewasa form=new RMPelaksanaanPencegahanJatuhDewasa(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void BtnPelaksanaanPencegahanJatuhAnakActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPelaksanaanPencegahanJatuhAnak form=new RMPelaksanaanPencegahanJatuhAnak(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void BtnPelaksanaanPencegahanJatuhLansiaActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPelaksanaanPencegahanJatuhLansia form=new RMPelaksanaanPencegahanJatuhLansia(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void BtnPelaksanaanPencegahanJatuhNeonatusActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPelaksanaanPencegahanJatuhNeonatus form=new RMPelaksanaanPencegahanJatuhNeonatus(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void BtnPelaksanaanPencegahanJatuhGeriatriActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPelaksanaanPencegahanJatuhGeriatri form=new RMPelaksanaanPencegahanJatuhGeriatri(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void BtnPelaksanaanPencegahanJatuhPsikiatriActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            TCari.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMPelaksanaanPencegahanJatuhPsikiatri form=new RMPelaksanaanPencegahanJatuhPsikiatri(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
     private void BtnSkorStewardPascaAnestesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSkorStewardPascaAnestesiActionPerformed
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
@@ -10496,6 +10657,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             tinggi=tinggi+24;
         }
         tinggi=tinggi+aturTombolBedahAnestesi();
+        tinggi=tinggi+aturTombolPencegahanJatuh();
         FormMenu.setPreferredSize(new Dimension(195,(tinggi+10)));
         
         if(akses.getjml2()>=1){

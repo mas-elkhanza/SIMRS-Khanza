@@ -465,16 +465,38 @@
 					<pen lineWidth="0.5" lineStyle="Solid"/>
 				</graphicElement>
 			</line>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="35" width="66" height="14" uuid="b58fda6e-2014-496e-8a2d-7696162742ce">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="35" width="48" height="14" uuid="b58fda6e-2014-496e-8a2d-7696162742ce">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi1}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="37" width="10" height="10" uuid="36491923-346d-554a-aa54-49d0859af9ca"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="42" width="2" height="3" uuid="a9a2de7a-3961-5886-8881-3ceeaa83beeb">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="39" width="4" height="6" uuid="02f78b09-0447-518d-a1da-e40cff2db0bf">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="2" y="65" width="20" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="437ecd68-7673-49f7-89d4-0fae02588b44">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -577,26 +599,70 @@
 				</textElement>
 				<text><![CDATA[Edukasi Orang Tua/Keluarga]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="50" width="66" height="14" uuid="76cf9576-6b7e-4aca-af8f-f0d30a9ffc3d">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="50" width="48" height="14" uuid="76cf9576-6b7e-4aca-af8f-f0d30a9ffc3d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi2}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="65" width="66" height="14" uuid="8dcac9c4-9116-401a-8d5a-73e92ae859a3">
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="52" width="10" height="10" uuid="efae5b58-3057-59a7-a042-6d24ab21687e"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="57" width="2" height="3" uuid="6aad4292-815f-59d4-a780-105988e01ac2">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="54" width="4" height="6" uuid="ea47c31f-568f-5b5e-9503-5ddf7a993a45">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="65" width="48" height="14" uuid="8dcac9c4-9116-401a-8d5a-73e92ae859a3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi3}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="67" width="10" height="10" uuid="a8a16416-12ad-5d73-b5cc-566c7d19b74e"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="72" width="2" height="3" uuid="5291a24d-7c91-53c4-9b2f-3d72a14cdeb8">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="69" width="4" height="6" uuid="0e1085c7-704e-5c18-accc-32d086b67436">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="65" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="7f0e10a1-94c2-43f2-b2e2-1b65d97b4315"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -613,16 +679,38 @@
 				</textElement>
 				<text><![CDATA[Orentasi Ruangan Pada Orang Tua/Keluarga]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="80" width="66" height="14" uuid="4dc8d396-db01-485c-9d4d-2246c8704084">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="80" width="48" height="14" uuid="4dc8d396-db01-485c-9d4d-2246c8704084">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi4}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="82" width="10" height="10" uuid="2593733c-4e0b-5b76-8140-97e0437a1c72"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="87" width="2" height="3" uuid="36e6dce5-167c-5857-b134-cca4abcf9215">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi4})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="84" width="4" height="6" uuid="38f73905-66a7-5c43-aa55-9ef56c0c070b">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi4})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="95" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="7bc89d84-6644-4c1a-9be6-54e4c109b3c0"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -631,16 +719,38 @@
 				</textElement>
 				<text><![CDATA[Pastikan Lantai & Alas Kaki Tidak Licin]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="95" width="66" height="14" uuid="d7a16320-4492-45fe-a6b5-951f4c240c18">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="95" width="48" height="14" uuid="d7a16320-4492-45fe-a6b5-951f4c240c18">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi5}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="97" width="10" height="10" uuid="ddc87b9f-2643-542b-ac4d-899a855c2812"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="102" width="2" height="3" uuid="c96afaea-59a4-562b-9ea4-f1d111c11588">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi5})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="99" width="4" height="6" uuid="d7d78248-a920-583c-85ea-e0ec51834057">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi5})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="110" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="77a2b4d3-5a66-45bd-babd-d126c8e93469"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -649,16 +759,38 @@
 				</textElement>
 				<text><![CDATA[Pastikan Selalu Ada Pendamping]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="110" width="66" height="14" uuid="1219b28e-9127-48a0-bab9-f8981e51e674">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="110" width="48" height="14" uuid="1219b28e-9127-48a0-bab9-f8981e51e674">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi6}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="112" width="10" height="10" uuid="0f2fc6d9-ae4c-512e-9ab9-fe373fbc410c"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="117" width="2" height="3" uuid="07bfda77-afc8-594e-94d4-55ec826c3bdc">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi6})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="114" width="4" height="6" uuid="00aafd06-f876-557d-b0f6-744ea82a83d1">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi6})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<line>
 				<reportElement positionType="FixRelativeToBottom" x="0" y="139" width="552" height="1" uuid="3e25cabc-89bb-459a-9cf4-8fe556bfe537"/>
 				<graphicElement>
@@ -683,26 +815,70 @@
 					<pen lineWidth="0.5" lineStyle="Solid"/>
 				</graphicElement>
 			</line>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="140" width="66" height="14" uuid="d1e0f3a7-4af5-4400-985f-5f2c43b47245">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="140" width="48" height="14" uuid="d1e0f3a7-4af5-4400-985f-5f2c43b47245">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi8}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="125" width="66" height="14" uuid="e31e612f-df58-400e-a336-ba21ed7e3b9a">
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="142" width="10" height="10" uuid="af34e98d-900d-5cbd-bb96-6d827c1c971f"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="147" width="2" height="3" uuid="9ca8fec8-d7a9-5270-a30d-4e6a4c925ed3">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi8})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="144" width="4" height="6" uuid="9767b9de-268c-5098-b8a4-b4e162010ae4">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi8})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="125" width="48" height="14" uuid="e31e612f-df58-400e-a336-ba21ed7e3b9a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi7}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="127" width="10" height="10" uuid="fcae4c45-306b-5f0f-925f-eec86284495c"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="132" width="2" height="3" uuid="12656582-07cd-5b4c-ad2e-1acac0dd6631">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi7})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="129" width="4" height="6" uuid="a956610e-a1fc-5034-9edd-b08867ee13ec">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi7})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="125" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="cb5d91e6-e051-48e1-ba7b-a68695c2c3f9"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -777,46 +953,134 @@
 				</textElement>
 				<text><![CDATA[Wali Lainnya]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="320" width="66" height="14" uuid="4a3b6dd6-2dac-44eb-9485-d58094c9e63d">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="320" width="48" height="14" uuid="4a3b6dd6-2dac-44eb-9485-d58094c9e63d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{sasaran4}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="305" width="66" height="14" uuid="21530311-2f2f-49f4-bd25-12254a789d26">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="322" width="10" height="10" uuid="1d170a40-b2b7-5dcd-8d7f-d425eb2cf755"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="327" width="2" height="3" uuid="5a7db342-dcf2-5f58-9458-930e359fa61a">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran4})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="324" width="4" height="6" uuid="e618e314-c297-579a-8d5c-224190d46e05">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran4})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="305" width="48" height="14" uuid="21530311-2f2f-49f4-bd25-12254a789d26">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{sasaran3}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="290" width="66" height="14" uuid="aeea568d-1537-4fa1-8034-46b7f70cda23">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="307" width="10" height="10" uuid="8644c9c8-ee40-51f6-97cb-36b94c436cec"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="312" width="2" height="3" uuid="7921e537-482f-5b5b-83c1-055ec05416fa">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="309" width="4" height="6" uuid="f8ee4f2b-d30d-5b04-b2af-e9af1e31d176">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="290" width="48" height="14" uuid="aeea568d-1537-4fa1-8034-46b7f70cda23">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{sasaran2}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="275" width="66" height="14" uuid="15b7855f-5b64-477b-bffb-60c4bd3e5bcc">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="292" width="10" height="10" uuid="70b47343-0dd2-5803-8f7e-ca49ec6b610e"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="297" width="2" height="3" uuid="e5c2cff5-45f4-502a-ba27-7892d9b4d9de">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="294" width="4" height="6" uuid="c6f83602-bf53-5f57-bc97-55a923c244d4">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="275" width="48" height="14" uuid="15b7855f-5b64-477b-bffb-60c4bd3e5bcc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{sasaran1}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="277" width="10" height="10" uuid="f80b2117-73ec-5917-992d-c9c0a1daafdc"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="282" width="2" height="3" uuid="17bb234d-5af5-5b42-b994-8df5547a965c">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="279" width="4" height="6" uuid="286e38b3-93c3-5990-a7a5-f3f34be80bf6">
+					<printWhenExpression><![CDATA["Ya".equals($F{sasaran1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="275" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="e05922e1-65e5-4279-8f74-68f608790bf6"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -995,36 +1259,102 @@
 				</textElement>
 				<text><![CDATA[Mampu Mendemonstrasikan]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="350" width="66" height="14" uuid="5c9322ba-7da7-4250-8019-efdb9cf3c6cf">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="350" width="48" height="14" uuid="5c9322ba-7da7-4250-8019-efdb9cf3c6cf">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{evaluasi1}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="365" width="66" height="14" uuid="b2da36e9-2bf9-48d8-9cc6-e17ccbc1bd50">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="352" width="10" height="10" uuid="f2e4fef9-bf41-52a7-a6bb-35f763ec6d28"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="357" width="2" height="3" uuid="76371bd7-4ee9-5091-b214-8623ed154c5d">
+					<printWhenExpression><![CDATA["Ya".equals($F{evaluasi1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="354" width="4" height="6" uuid="628ee0ef-44c0-589b-bbb2-d87f0b7bdba2">
+					<printWhenExpression><![CDATA["Ya".equals($F{evaluasi1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="365" width="48" height="14" uuid="b2da36e9-2bf9-48d8-9cc6-e17ccbc1bd50">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{edukasi2}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{evaluasi2}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="380" width="66" height="14" uuid="2b162a8c-3066-4b9a-ab2a-8a1a79bbf559">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="367" width="10" height="10" uuid="96d82349-bce6-546d-9b3c-b28b2f0438da"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="372" width="2" height="3" uuid="d972a19b-de70-51ef-9c29-b591ea345d0e">
+					<printWhenExpression><![CDATA["Ya".equals($F{evaluasi2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="369" width="4" height="6" uuid="ddde0ff7-0ab2-5082-91dc-9badad60118e">
+					<printWhenExpression><![CDATA["Ya".equals($F{evaluasi2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="380" width="48" height="14" uuid="2b162a8c-3066-4b9a-ab2a-8a1a79bbf559">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{evaluasi3}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="382" width="10" height="10" uuid="722b4e82-9996-5fd0-879d-b906d47828c4"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="387" width="2" height="3" uuid="1f84e07f-041b-545c-8352-e02ed07a1391">
+					<printWhenExpression><![CDATA["Ya".equals($F{evaluasi3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="384" width="4" height="6" uuid="69baad6c-afae-5d77-b011-0a98dcd31f9a">
+					<printWhenExpression><![CDATA["Ya".equals($F{evaluasi3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="2" y="155" width="20" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="46b12c3f-5a64-4b7c-b178-c9fd4cd183ae">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1043,16 +1373,38 @@
 				</textElement>
 				<text><![CDATA[Pasang Tanda Risiko Jatuh Pada Box/Inkubator]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="484" y="155" width="66" height="14" uuid="7bb5eaed-8543-4c73-8515-0bb31a3af38c">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="502" y="155" width="48" height="14" uuid="7bb5eaed-8543-4c73-8515-0bb31a3af38c">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{intervensi9}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="489" y="157" width="10" height="10" uuid="5b05e3c7-6a1d-58c4-88ea-6a0b20e57acc"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="491" y="162" width="2" height="3" uuid="61594772-62fd-5569-810d-3d47995a71b8">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi9})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="493" y="159" width="4" height="6" uuid="bde35604-f0f5-598d-8fc8-11113b0314c3">
+					<printWhenExpression><![CDATA["Ya".equals($F{intervensi9})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<line>
 				<reportElement positionType="FixRelativeToBottom" x="0" y="184" width="552" height="1" uuid="8cd2cfef-344e-4589-9cb3-fe9d5bc7c817"/>
 				<graphicElement>
@@ -1085,46 +1437,134 @@
 				</textElement>
 				<text><![CDATA[Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan Jika Diperlukan]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="230" width="66" height="14" uuid="1c74a3af-9956-4ea0-b6c7-7d24014944ea">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="230" width="48" height="14" uuid="1c74a3af-9956-4ea0-b6c7-7d24014944ea">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{edukasi4}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="215" width="66" height="14" uuid="8a879eb2-5504-4599-849b-3870995e06c9">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="232" width="10" height="10" uuid="bd64f5c3-8cd1-581c-9f8c-08cf76c4ae97"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="237" width="2" height="3" uuid="437b08ec-b8d1-58d7-a5e9-4c45bee00455">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi4})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="234" width="4" height="6" uuid="b709c4fc-ca97-5bde-89ef-57419cf4c154">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi4})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="215" width="48" height="14" uuid="8a879eb2-5504-4599-849b-3870995e06c9">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{edukasi3}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="200" width="66" height="14" uuid="a9eab8d2-163f-475f-8340-3cd7a52d93f5">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="217" width="10" height="10" uuid="74a1fc8f-eb6a-5fb3-8ce7-cfb0971a87e8"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="222" width="2" height="3" uuid="0762c8ec-0ea2-5080-b3de-fb4439fd5d30">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="219" width="4" height="6" uuid="f7c5571c-2347-5165-b455-5aea6e2d634c">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi3})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="200" width="48" height="14" uuid="a9eab8d2-163f-475f-8340-3cd7a52d93f5">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{edukasi2}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="185" width="66" height="14" uuid="bc1384e9-e8b2-408d-9869-18bb58a7e495">
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="202" width="10" height="10" uuid="6caff20d-752d-54c2-b232-326897515b40"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="207" width="2" height="3" uuid="a1976c25-371e-5a01-b46b-3f12e523704a">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="204" width="4" height="6" uuid="f26f64ab-ddda-5671-b471-cc3bcb4582c8">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi2})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="185" width="48" height="14" uuid="bc1384e9-e8b2-408d-9869-18bb58a7e495">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{edukasi1}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="187" width="10" height="10" uuid="0ba5b2d2-23c1-5c7d-9b60-a7ec05ce6af8"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="192" width="2" height="3" uuid="99f31b59-ae6d-5f7b-8fe2-3c00143882f9">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="189" width="4" height="6" uuid="35beebef-91f7-52c6-9f91-ecf02c14cce6">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi1})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 			<staticText>
 				<reportElement mode="Transparent" x="28" y="185" width="446" height="14" forecolor="#000000" backcolor="#F0F0DC" uuid="4a2b6ee7-1ed2-41c3-be84-14260b4fc4a2"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -1231,16 +1671,38 @@
 				</textElement>
 				<text><![CDATA[5]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="485" y="245" width="66" height="14" uuid="3d0fe176-2088-410c-919c-548bca839c75">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="503" y="245" width="48" height="14" uuid="3d0fe176-2088-410c-919c-548bca839c75">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{edukasi5}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="490" y="247" width="10" height="10" uuid="3738024c-1c91-5ff3-9c86-907983f728bc"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="492" y="252" width="2" height="3" uuid="45cd6204-cee4-51dd-a671-10665103ec02">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi5})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="494" y="249" width="4" height="6" uuid="fa653ab4-7951-5348-9997-0804b6b9dfc6">
+					<printWhenExpression><![CDATA["Ya".equals($F{edukasi5})]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="1.2" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
 		</band>
 	</detail>
 	<columnFooter>
