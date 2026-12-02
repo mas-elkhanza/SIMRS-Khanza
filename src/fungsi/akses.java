@@ -216,7 +216,7 @@ public final class akses {
             penilaian_medis_ralan_gawat_darurat_psikiatri=false,bpjs_referensi_setting_apotek=false,bpjs_referensi_obat_apotek=false,bpjs_mapping_obat_apotek=false,
             pembayaran_bank_mandiri=false,penilaian_ulang_nyeri=false,penilaian_terapi_wicara=false,bpjs_obat_23hari_apotek=false,pengkajian_restrain=false,
             bpjs_kunjungan_sep_apotek=false,bpjs_monitoring_klaim_apotek=false,bpjs_daftar_pelayanan_obat_apotek=false,penilaian_awal_medis_ralan_paru=false,
-            catatan_keperawatan_ralan=false,catatan_persalinan=false,skor_aldrette_pasca_anestesi=false,skor_steward_pasca_anestesi=false,skor_bromage_pasca_anestesi=false,skor_padss_pasca_anestesi=false,penandaan_lokasi_luka=false,catatan_durante_anestesi=false,catatan_observasi_ruang_pulih=false,pelaksanaan_pencegahan_jatuh_dewasa=false,pelaksanaan_pencegahan_jatuh_anak=false,pelaksanaan_pencegahan_jatuh_lansia=false,pelaksanaan_pencegahan_jatuh_neonatus=false,pelaksanaan_pencegahan_jatuh_geriatri=false,pelaksanaan_pencegahan_jatuh_psikiatri=false,
+            catatan_keperawatan_ralan=false,catatan_persalinan=false,skor_aldrette_pasca_anestesi=false,skor_steward_pasca_anestesi=false,skor_bromage_pasca_anestesi=false,skor_padss_pasca_anestesi=false,penandaan_lokasi_luka=false,catatan_durante_anestesi=false,catatan_observasi_ruang_pulih=false,pelaksanaan_pencegahan_jatuh_dewasa=false,pelaksanaan_pencegahan_jatuh_anak=false,pelaksanaan_pencegahan_jatuh_lansia=false,pelaksanaan_pencegahan_jatuh_neonatus=false,pelaksanaan_pencegahan_jatuh_geriatri=false,pelaksanaan_pencegahan_jatuh_psikiatri=false,handover=false,validasi_handover=false,
             penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,
             satu_sehat_mapping_obat=false,dapur_ringkasan_pembelian=false,satu_sehat_kirim_medication=false,satu_sehat_kirim_medicationrequest=false,
             penatalaksanaan_terapi_okupasi=false,satu_sehat_kirim_medicationdispense=false,hasil_usg_neonatus=false,hasil_endoskopi_faring_laring=false,
@@ -1295,6 +1295,8 @@ public final class akses {
                         akses.pelaksanaan_pencegahan_jatuh_neonatus=true;
                         akses.pelaksanaan_pencegahan_jatuh_geriatri=true;
                         akses.pelaksanaan_pencegahan_jatuh_psikiatri=true;
+                        akses.handover=true;
+                        akses.validasi_handover=true;
                         akses.penilaian_pre_induksi=true;
                         akses.hasil_usg_urologi=true;
                         akses.hasil_usg_gynecologi=true;
@@ -2536,6 +2538,8 @@ public final class akses {
                         akses.pelaksanaan_pencegahan_jatuh_neonatus=rs2.getBoolean("pelaksanaan_pencegahan_jatuh_neonatus");
                         akses.pelaksanaan_pencegahan_jatuh_geriatri=rs2.getBoolean("pelaksanaan_pencegahan_jatuh_geriatri");
                         akses.pelaksanaan_pencegahan_jatuh_psikiatri=rs2.getBoolean("pelaksanaan_pencegahan_jatuh_psikiatri");
+                        akses.handover=rs2.getBoolean("handover");
+                        akses.validasi_handover=rs2.getBoolean("validasi_handover");
                         akses.penilaian_pre_induksi=rs2.getBoolean("penilaian_pre_induksi");
                         akses.hasil_usg_urologi=rs2.getBoolean("hasil_usg_urologi");
                         akses.hasil_usg_gynecologi=rs2.getBoolean("hasil_usg_gynecologi");
@@ -3799,6 +3803,8 @@ public final class akses {
         akses.pelaksanaan_pencegahan_jatuh_neonatus=false;
         akses.pelaksanaan_pencegahan_jatuh_geriatri=false;
         akses.pelaksanaan_pencegahan_jatuh_psikiatri=false;
+        akses.handover=false;
+        akses.validasi_handover=false;
         akses.penilaian_pre_induksi=false;
         akses.hasil_usg_urologi=false;
         akses.hasil_usg_gynecologi=false;
@@ -5077,6 +5083,8 @@ public final class akses {
     public static boolean getpelaksanaan_pencegahan_jatuh_neonatus(){return akses.pelaksanaan_pencegahan_jatuh_neonatus;}
     public static boolean getpelaksanaan_pencegahan_jatuh_geriatri(){return akses.pelaksanaan_pencegahan_jatuh_geriatri;}
     public static boolean getpelaksanaan_pencegahan_jatuh_psikiatri(){return akses.pelaksanaan_pencegahan_jatuh_psikiatri;}
+    public static boolean gethandover(){return akses.handover;}
+    public static boolean getvalidasi_handover(){return akses.validasi_handover;}
     public static boolean getskor_steward_pasca_anestesi(){return akses.skor_steward_pasca_anestesi;}
     public static boolean getskor_bromage_pasca_anestesi(){return akses.skor_bromage_pasca_anestesi;}
     public static boolean getpenilaian_pre_induksi(){return akses.penilaian_pre_induksi;}

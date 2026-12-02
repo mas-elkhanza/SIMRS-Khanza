@@ -107,6 +107,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     public RMRiwayatPerawatan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        initHandoverRiwayat();
         initGrafikTTVRiwayat();
         initPencegahanJatuhRiwayat();
         this.setLocation(8,1);
@@ -3017,6 +3018,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkCatatanObservasiRanapKebidanan.setSelected(true);
             chkCatatanObservasiRanapPostPartum.setSelected(true);
             chkCatatanKeperawatanRanap.setSelected(true);
+            chkHandover.setSelected(true);
             chkPemantauanPEWSAnak.setSelected(true);
             chkAsuhanFisioterapi.setSelected(true);
             chkAsuhanPsikolog.setSelected(true);
@@ -3232,6 +3234,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkCatatanObservasiRanapKebidanan.setSelected(false);
             chkCatatanObservasiRanapPostPartum.setSelected(false);
             chkCatatanKeperawatanRanap.setSelected(false);
+            chkHandover.setSelected(false);
             chkPemantauanPEWSAnak.setSelected(false);
             chkAsuhanFisioterapi.setSelected(false);
             chkAsuhanPsikolog.setSelected(false);
@@ -4695,6 +4698,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanMonitoringSelamaTOLAC(rs.getString("no_rawat"));
                     menampilkanCatatanObservasi(rs.getString("no_rawat"));
                     menampilkanPemeriksaanRanap(rs.getString("no_rawat"));
+                    menampilkanHandover(rs.getString("no_rawat"));
                     menampilkanGrafikTTV(rs.getString("no_rawat"));
                     menampilkanKonsultasiMedik(rs.getString("no_rawat"));
                     menampilkanKonsultasiPerawat(rs.getString("no_rawat"));
@@ -16333,6 +16337,112 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         }
     }
 
+    // ======================= HANDOVER PASIEN (SBAR) pada riwayat pasien =======================
+    private widget.CekBox chkHandover;
+
+    /** centang baru "Handover Pasien (SBAR)" tepat di bawah "Catatan Keperawatan Ranap" */
+    private void initHandoverRiwayat(){
+        chkHandover=new widget.CekBox();
+        chkHandover.setSelected(true);
+        chkHandover.setText("Handover Pasien (SBAR)");
+        chkHandover.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkHandover.setName("chkHandover");
+        chkHandover.setPreferredSize(new java.awt.Dimension(245, 22));
+        int idx=java.util.Arrays.asList(FormMenu.getComponents()).indexOf(chkCatatanKeperawatanRanap);
+        if(idx<0){
+            FormMenu.add(chkHandover);
+        }else{
+            FormMenu.add(chkHandover,idx+1);
+        }
+        FormMenu.setPreferredSize(new java.awt.Dimension(FormMenu.getPreferredSize().width,FormMenu.getPreferredSize().height+23));
+    }
+
+    /** teks biasa -> HTML aman (karakter < > & di-escape, baris baru menjadi <br>) */
+    private String htmlHandover(String teks){
+        if(teks==null){
+            return "";
+        }
+        return teks.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replaceAll("(\r\n|\r|\n|\n\r)","<br>");
+    }
+
+    /** catatan serah terima (SBAR) pasien beserta status validasinya, dari tabel handover + validasi_handover */
+    private void menampilkanHandover(String norawat) {
+        if(chkHandover.isSelected()==true){
+            try {
+                PreparedStatement pshandover=koneksi.prepareStatement(
+                        "select date_format(handover.tgl_perawatan,'%d-%m-%Y') as tgl,time_format(handover.jam_rawat,'%H:%i') as jam,"+
+                        "ifnull(handover.situation,'') as situation,ifnull(handover.background,'') as background,"+
+                        "ifnull(handover.assesment,'') as assesment,ifnull(handover.recommendation,'') as recommendation,ifnull(handover.tindakan,'') as tindakan,"+
+                        "handover.shift,handover.nip,p1.nama as nama_keluar,handover.shift2,handover.nip2,p2.nama as nama_masuk,"+
+                        "if(validasi_handover.no_rawat is not null,'Tervalidasi','Belum Divalidasi') as status_validasi,"+
+                        "ifnull(pv.nama,'') as nama_validator,ifnull(date_format(validasi_handover.tgl_validasi,'%d-%m-%Y'),'') as tgl_validasi,"+
+                        "ifnull(time_format(validasi_handover.jam_validasi,'%H:%i'),'') as jam_validasi "+
+                        "from handover inner join petugas p1 on handover.nip=p1.nip inner join petugas p2 on handover.nip2=p2.nip "+
+                        "left join validasi_handover on validasi_handover.no_rawat=handover.no_rawat "+
+                        "and validasi_handover.tgl_perawatan=handover.tgl_perawatan and validasi_handover.jam_rawat=handover.jam_rawat "+
+                        "left join petugas pv on validasi_handover.nik_validator=pv.nip "+
+                        "where handover.no_rawat=? order by handover.tgl_perawatan,handover.jam_rawat");
+                try {
+                    pshandover.setString(1,norawat);
+                    ResultSet rshandover=pshandover.executeQuery();
+                    try {
+                        if(rshandover.next()){
+                            htmlContent.append(
+                              "<tr class='isi'>").append(
+                                "<td valign='top' width='2%'></td>").append(
+                                "<td valign='top' width='18%'>Handover Pasien (SBAR)</td>").append(
+                                "<td valign='top' width='1%' align='center'>:</td>").append(
+                                "<td valign='top' width='79%'>").append(
+                                  "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").append(
+                                     "<tr align='center'>").append(
+                                        "<td valign='top' width='3%' bgcolor='#FFFAF8'>No.</td>").append(
+                                        "<td valign='top' width='8%' bgcolor='#FFFAF8'>Tanggal</td>").append(
+                                        "<td valign='top' width='11%' bgcolor='#FFFAF8'>Shift Keluar</td>").append(
+                                        "<td valign='top' width='11%' bgcolor='#FFFAF8'>Shift Masuk</td>").append(
+                                        "<td valign='top' width='12%' bgcolor='#FFFAF8'>S (Situation)</td>").append(
+                                        "<td valign='top' width='12%' bgcolor='#FFFAF8'>B (Background)</td>").append(
+                                        "<td valign='top' width='12%' bgcolor='#FFFAF8'>A (Assessment)</td>").append(
+                                        "<td valign='top' width='12%' bgcolor='#FFFAF8'>R (Recommendation)</td>").append(
+                                        "<td valign='top' width='11%' bgcolor='#FFFAF8'>Tindakan/Medikasi</td>").append(
+                                        "<td valign='top' width='8%' bgcolor='#FFFAF8'>Status Validasi</td>").append(
+                                     "</tr>"
+                            );
+                            w=1;
+                            do{
+                                htmlContent.append(
+                                     "<tr>").append(
+                                        "<td valign='top' align='center'>").append(w).append("</td>").append(
+                                        "<td valign='top' align='center'>").append(htmlHandover(rshandover.getString("tgl"))).append("<br>").append(htmlHandover(rshandover.getString("jam"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("shift"))).append("<br>").append(htmlHandover(rshandover.getString("nip"))).append(" ").append(htmlHandover(rshandover.getString("nama_keluar"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("shift2"))).append("<br>").append(htmlHandover(rshandover.getString("nip2"))).append(" ").append(htmlHandover(rshandover.getString("nama_masuk"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("situation"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("background"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("assesment"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("recommendation"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("tindakan"))).append("</td>").append(
+                                        "<td valign='top'>").append(htmlHandover(rshandover.getString("status_validasi"))).append(
+                                            rshandover.getString("status_validasi").equals("Tervalidasi")?"<br>"+htmlHandover(rshandover.getString("nama_validator"))+"<br>"+htmlHandover(rshandover.getString("tgl_validasi"))+" "+htmlHandover(rshandover.getString("jam_validasi")):"").append("</td>").append(
+                                     "</tr>"
+                                );
+                                w++;
+                            }while(rshandover.next());
+                            htmlContent.append(
+                                  "</table>").append(
+                                "</td>").append(
+                              "</tr>");
+                        }
+                    } finally {
+                        rshandover.close();
+                    }
+                } finally {
+                    pshandover.close();
+                }
+            } catch (Exception e) {
+                System.out.println("Notif Handover : "+e);
+            }
+        }
+    }
+
     private void menampilkanGizi(String norawat) {
         try {
             //menampilkan skrining nutrisi dewasa

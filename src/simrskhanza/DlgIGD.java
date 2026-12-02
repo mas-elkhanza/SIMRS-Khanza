@@ -247,6 +247,10 @@ import rekammedis.RMPenilaianBishop;
 import rekammedis.RMPenilaianGRACE;
 import rekammedis.RMReaksiTransfusi;
 import rekammedis.RMSkriningTOLAC;
+import rekammedis.RMHandOver;
+import rekammedis.ValidasiHandOver;
+import rekammedis.StatusValidasiHandOver;
+import rekammedis.RiwayatHandOver;
 import surat.SuratKeteranganBerobat;
 import surat.SuratPengajuanCutiPerawatan;
 import surat.SuratPenolakanResusitasi;
@@ -335,6 +339,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         initIGD();
+        initMenuHandover();
         initMenuBedahAnestesi();
 
         this.setLocation(8,1);
@@ -10835,6 +10840,122 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnCheckList9ActionPerformed
 
+    private widget.MenuItem MnHandoverPasien,MnValidasiHandover,MnStatusValidasiHandover,MnRiwayatHandover;
+
+    private widget.MenuItem buatMenuHandover(String nama,String teks,java.awt.event.ActionListener aksi) {
+        widget.MenuItem m=new widget.MenuItem();
+        m.setBackground(new java.awt.Color(255, 255, 254));
+        m.setFont(new java.awt.Font("Tahoma", 0, 11));
+        m.setForeground(new java.awt.Color(50, 50, 50));
+        m.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        m.setText(teks);
+        m.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        m.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        m.setName(nama);
+        m.setPreferredSize(new java.awt.Dimension(230, 26));
+        m.addActionListener(aksi);
+        return m;
+    }
+
+    /** menu form Handover (ditambahkan ke submenu Catatan & Monitoring, tepat di bawah Catatan Keperawatan) */
+    private void initMenuHandover() {
+        MnHandoverPasien=buatMenuHandover("MnHandoverPasien","Handover Pasien (SBAR)",this::MnHandoverPasienActionPerformed);
+        MnValidasiHandover=buatMenuHandover("MnValidasiHandover","Validasi Handover",this::MnValidasiHandoverActionPerformed);
+        MnStatusValidasiHandover=buatMenuHandover("MnStatusValidasiHandover","Status Validasi Handover",this::MnStatusValidasiHandoverActionPerformed);
+        MnRiwayatHandover=buatMenuHandover("MnRiwayatHandover","Riwayat Handover",this::MnRiwayatHandoverActionPerformed);
+        int idx=java.util.Arrays.asList(MnRMCatatanMonitoring.getMenuComponents()).indexOf(MnCatatanKeperawatan);
+        if(idx<0){
+            MnRMCatatanMonitoring.add(MnHandoverPasien);
+            MnRMCatatanMonitoring.add(MnValidasiHandover);
+            MnRMCatatanMonitoring.add(MnStatusValidasiHandover);
+            MnRMCatatanMonitoring.add(MnRiwayatHandover);
+        }else{
+            MnRMCatatanMonitoring.insert(MnHandoverPasien,++idx);
+            MnRMCatatanMonitoring.insert(MnValidasiHandover,++idx);
+            MnRMCatatanMonitoring.insert(MnStatusValidasiHandover,++idx);
+            MnRMCatatanMonitoring.insert(MnRiwayatHandover,++idx);
+        }
+        isCekHandover();
+    }
+
+    private void isCekHandover() {
+        if(MnHandoverPasien==null){
+            return;
+        }
+        MnHandoverPasien.setEnabled(akses.gethandover());
+        MnValidasiHandover.setEnabled(akses.getvalidasi_handover());
+        MnStatusValidasiHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
+        MnRiwayatHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
+    }
+
+    /** true bila ada pasien terpilih di tabel (pesan peringatan ditampilkan bila belum) */
+    private boolean pasienHandoverTerpilih() {
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
+            TNoRM.requestFocus();
+            return false;
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+            return false;
+        }
+        return tbPetugas.getSelectedRow()!= -1;
+    }
+
+    private void MnHandoverPasienActionPerformed(java.awt.event.ActionEvent evt) {
+        if(pasienHandoverTerpilih()){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMHandOver form=new RMHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void MnValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
+        if(pasienHandoverTerpilih()){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            ValidasiHandOver form=new ValidasiHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void MnStatusValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
+        if(pasienHandoverTerpilih()){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            StatusValidasiHandOver form=new StatusValidasiHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.setNoRawat(TNoRw.getText(),"");
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void MnRiwayatHandoverActionPerformed(java.awt.event.ActionEvent evt) {
+        if(pasienHandoverTerpilih()){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RiwayatHandOver form=new RiwayatHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.setNoRawat(TNoRw.getText(),"");
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
     private void MnCatatanKeperawatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCatatanKeperawatanActionPerformed
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
@@ -13467,6 +13588,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }
     
     public void isCek(){
+        isCekHandover();
         isCekBedahAnestesi();
         DTPReg.setDate(new Date());
         DTPCari1.setDate(new Date());

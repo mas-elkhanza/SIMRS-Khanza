@@ -230,6 +230,10 @@ import rekammedis.RMHasilPemeriksaanUSGAbdomen;
 import rekammedis.RMHasilPersalinanTOLAC;
 import rekammedis.RMPenilaianBishop;
 import rekammedis.RMReaksiTransfusi;
+import rekammedis.RMHandOver;
+import rekammedis.ValidasiHandOver;
+import rekammedis.StatusValidasiHandOver;
+import rekammedis.RiwayatHandOver;
 import surat.SuratPengajuanCutiPerawatan;
 import surat.SuratPenolakanResusitasi;
 import surat.SuratPermintaanBinrohtal;
@@ -269,6 +273,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         initKamarInap();
+        initMenuHandover();
         initKelompokRanap();
         initMenuBedahAnestesi();
         initMenuPencegahanJatuh();
@@ -16711,6 +16716,159 @@ public class DlgKamarInap extends javax.swing.JDialog {
         } 
     }
 
+    private widget.MenuItem MnHandoverPasien,MnValidasiHandover,MnStatusValidasiHandover,MnRiwayatHandover;
+
+    private widget.MenuItem buatMenuHandover(String nama,String teks,java.awt.event.ActionListener aksi) {
+        widget.MenuItem m=new widget.MenuItem();
+        m.setBackground(new java.awt.Color(255, 255, 254));
+        m.setFont(new java.awt.Font("Tahoma", 0, 11));
+        m.setForeground(new java.awt.Color(50, 50, 50));
+        m.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        m.setText(teks);
+        m.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        m.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        m.setName(nama);
+        m.setPreferredSize(new java.awt.Dimension(230, 26));
+        m.addActionListener(aksi);
+        return m;
+    }
+
+    /** menu form Handover (ditambahkan ke submenu Catatan & Dokumentasi, tepat di bawah Catatan Keperawatan) */
+    private void initMenuHandover() {
+        MnHandoverPasien=buatMenuHandover("MnHandoverPasien","Handover Pasien (SBAR)",this::MnHandoverPasienActionPerformed);
+        MnValidasiHandover=buatMenuHandover("MnValidasiHandover","Validasi Handover",this::MnValidasiHandoverActionPerformed);
+        MnStatusValidasiHandover=buatMenuHandover("MnStatusValidasiHandover","Status Validasi Handover",this::MnStatusValidasiHandoverActionPerformed);
+        MnRiwayatHandover=buatMenuHandover("MnRiwayatHandover","Riwayat Handover",this::MnRiwayatHandoverActionPerformed);
+        int idx=java.util.Arrays.asList(MnObservasi.getMenuComponents()).indexOf(MnCatatanKeperawatan);
+        if(idx<0){
+            MnObservasi.add(MnHandoverPasien);
+            MnObservasi.add(MnValidasiHandover);
+            MnObservasi.add(MnStatusValidasiHandover);
+            MnObservasi.add(MnRiwayatHandover);
+        }else{
+            MnObservasi.insert(MnHandoverPasien,++idx);
+            MnObservasi.insert(MnValidasiHandover,++idx);
+            MnObservasi.insert(MnStatusValidasiHandover,++idx);
+            MnObservasi.insert(MnRiwayatHandover,++idx);
+        }
+        isCekHandover();
+    }
+
+    private void isCekHandover() {
+        if(MnHandoverPasien==null){
+            return;
+        }
+        MnHandoverPasien.setEnabled(akses.gethandover());
+        MnValidasiHandover.setEnabled(akses.getvalidasi_handover());
+        MnStatusValidasiHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
+        MnRiwayatHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
+    }
+
+    /** No.Rawat pasien yang dipilih di tabel (baris Ranap Gabung memakai No.Rawat bayi); "" bila belum ada yang dipilih */
+    private String noRawatHandover() {
+        String hasil="";
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TCari.requestFocus();
+        }else if(tbKamIn.getSelectedRow()<=-1){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            tbKamIn.requestFocus();
+        }else if(tbKamIn.getValueAt(tbKamIn.getSelectedRow(),0).toString().equals("")){
+            try {
+                PreparedStatement pshandover=koneksi.prepareStatement("select ranap_gabung.no_rawat2 from ranap_gabung where ranap_gabung.no_rawat=?");
+                try {
+                    pshandover.setString(1,tbKamIn.getValueAt(tbKamIn.getSelectedRow()-1,0).toString());
+                    ResultSet rshandover=pshandover.executeQuery();
+                    try {
+                        if(rshandover.next()){
+                            hasil=rshandover.getString("no_rawat2");
+                        }else{
+                            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+                            tbKamIn.requestFocus();
+                        }
+                    } finally {
+                        rshandover.close();
+                    }
+                } finally {
+                    pshandover.close();
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            }
+        }else{
+            hasil=norawat.getText();
+        }
+        return hasil;
+    }
+
+    /** tanggal yang dipakai form Handover mengikuti pilihan periode di layar (Hari Ini / Tgl.Masuk / Tgl.Keluar) */
+    private Date tglHandover() {
+        if(R2.isSelected()==true){
+            return DTPCari2.getDate();
+        }else if(R3.isSelected()==true){
+            return DTPCari4.getDate();
+        }
+        return new Date();
+    }
+
+    private void MnHandoverPasienActionPerformed(java.awt.event.ActionEvent evt) {
+        String rawat=noRawatHandover();
+        if(!rawat.equals("")){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RMHandOver form=new RMHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(rawat,tglHandover());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void MnValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
+        String rawat=noRawatHandover();
+        if(!rawat.equals("")){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            ValidasiHandOver form=new ValidasiHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.emptTeks();
+            form.setNoRm(rawat,tglHandover());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void MnStatusValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
+        String rawat=noRawatHandover();
+        if(!rawat.equals("")){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            StatusValidasiHandOver form=new StatusValidasiHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.setNoRawat(rawat,"");
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
+    private void MnRiwayatHandoverActionPerformed(java.awt.event.ActionEvent evt) {
+        String rawat=noRawatHandover();
+        if(!rawat.equals("")){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            RiwayatHandOver form=new RiwayatHandOver(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.setNoRawat(rawat,"");
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
     private void MnSkorStewardPascaAnestesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkorStewardPascaAnestesiActionPerformed
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
@@ -21223,6 +21381,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }
     
     public void isCek(){
+        isCekHandover();
         isCekBedahAnestesi();
         isCekPencegahanJatuh();
         try {
