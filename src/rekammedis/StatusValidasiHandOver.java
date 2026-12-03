@@ -376,12 +376,10 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             StringBuilder htmlContent = new StringBuilder();
             htmlContent.append(                             
                 "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>Tgl.Reg</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='8%'>No.Rawat</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='4%'>No.R.M</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='3%'>Status</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='66%'>Handover</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='6%'>Tgl.Reg</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>No.Rawat<br>No.RM - Nama Pasien</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='4%'>Status</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='76%'>Handover</td>"+
                 "</tr>"
             );     
             String cari=TCari.getText().trim();
@@ -408,11 +406,9 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     htmlContent.append(
                         "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rawat")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+h(rs.getString("nm_pasien"))+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("status_lanjut")+"</td>"+
+                            "<td valign='top' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
+                            "<td valign='top' align='left'>"+rs.getString("no_rawat")+"<br>"+rs.getString("no_rkm_medis")+" - "+h(rs.getString("nm_pasien"))+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
+                            "<td valign='top' align='center'>"+rs.getString("status_lanjut")+"</td>"+
                             "<td valign='top' align='center'>"+
                                 "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0'>");
                     try {
@@ -431,27 +427,25 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         rs2=ps2.executeQuery();
                         htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='9%'>Tanggal</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Petugas Shift Keluar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Petugas Shift Masuk</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Situation</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Background</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Asesmen</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Recommendation</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Tindakan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='8%'>Validasi</td>"+                                        
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='8%'>Tanggal</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='15%'>Petugas Keluar / Masuk (Shift)</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='15%'>Situation</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='15%'>Background</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='12%'>Asesmen</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='13%'>Recommendation</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='10%'>Tindakan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='12%'>Validasi</td>"+                                        
                                 "</tr>");
                         boolean ada=false;
                         while(rs2.next()){
                             ada=true;
                             boolean valid=rs2.getString("nik_validator")!=null;
                             String gbrverif="<img src='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/images/"+(valid?"verif.png":"notverif.png")+
-                                            "' align='center' width='100' height='50' alt='"+(valid?"Tervalidasi":"Belum Divalidasi")+"'/>";
+                                            "' align='center' width='80' height='40' alt='"+(valid?"Tervalidasi":"Belum Divalidasi")+"'/>";
                             htmlContent.append(                             
                                 "<tr class='isi'>"+
                                     "<td align='center' valign='top'>"+rs2.getString("tgl_perawatan")+"<br>"+rs2.getString("jam_rawat")+"</td>"+
-                                    "<td valign='top'>"+h(rs2.getString("nama"))+"<br>("+rs2.getString("shift")+")</td>"+
-                                    "<td valign='top'>"+h(rs2.getString("nama2"))+"<br>("+rs2.getString("shift2")+")</td>"+
+                                    "<td valign='top'>Keluar : "+h(rs2.getString("nama"))+" ("+rs2.getString("shift")+")<br>Masuk : "+h(rs2.getString("nama2"))+" ("+rs2.getString("shift2")+")</td>"+
                                     "<td align='left' valign='top'>"+h(rs2.getString("situation"))+"</td>"+
                                     "<td align='left' valign='top'>"+h(rs2.getString("background"))+"</td>"+
                                     "<td align='left' valign='top'>"+h(rs2.getString("assesment"))+"</td>"+
@@ -463,7 +457,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             ); 
                         }
                         if(!ada){
-                            htmlContent.append("<tr class='isi'><td align='center' colspan='9'>Belum ada handover pada periode ini</td></tr>");
+                            htmlContent.append("<tr class='isi'><td align='center' colspan='8'>Belum ada handover pada periode ini</td></tr>");
                         }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
@@ -498,6 +492,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            LoadHTML.setCaretPosition(0);
         } catch (Exception e) {
             System.out.println("StatusValidasiHandOver.prosesCari : "+e);
         } 

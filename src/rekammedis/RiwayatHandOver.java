@@ -8,6 +8,8 @@ import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import javax.swing.JOptionPane;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
@@ -78,6 +80,7 @@ public class RiwayatHandOver extends javax.swing.JDialog {
         label9 = new widget.Label();
         BtnHandOver = new widget.Button();
         BtnPrint = new widget.Button();
+        BtnCetakA4 = new widget.Button();
         BtnKeluar = new widget.Button();
         Scroll = new widget.ScrollPane();
         LoadHTML = new widget.editorpane();
@@ -212,6 +215,24 @@ public class RiwayatHandOver extends javax.swing.JDialog {
         });
         panelisi1.add(BtnPrint);
 
+        BtnCetakA4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
+        BtnCetakA4.setMnemonic('A');
+        BtnCetakA4.setText("Cetak A4");
+        BtnCetakA4.setToolTipText("Alt+A : cetak A4 landscape");
+        BtnCetakA4.setName("BtnCetakA4"); // NOI18N
+        BtnCetakA4.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnCetakA4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCetakA4ActionPerformed(evt);
+            }
+        });
+        BtnCetakA4.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCetakA4KeyPressed(evt);
+            }
+        });
+        panelisi1.add(BtnCetakA4);
+
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -292,7 +313,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnHandOver,BtnKeluar);
+            Valid.pindah(evt,BtnHandOver,BtnCetakA4);
         }
     }//GEN-LAST:event_BtnPrintKeyPressed
 
@@ -331,6 +352,68 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }
     }//GEN-LAST:event_BtnHandOverKeyPressed
 
+    private void BtnCetakA4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCetakA4ActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        String cari=esc(TCari.getText().trim());
+        String kondisi="where handover.tgl_perawatan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
+                (noRawat.equals("")?"":"and handover.no_rawat='"+esc(noRawat)+"' ")+
+                (cari.equals("")?"":"and (reg_periksa.no_rawat like '%"+cari+"%' or reg_periksa.no_rkm_medis like '%"+cari+"%' or "+
+                    "pasien.nm_pasien like '%"+cari+"%' or reg_periksa.status_lanjut like '%"+cari+"%') ");
+        if(Sequel.cariIsi("select count(*) from handover inner join reg_periksa on reg_periksa.no_rawat=handover.no_rawat "+
+                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+kondisi).equals("0")){
+            JOptionPane.showMessageDialog(null,"Maaf, tidak ada data handover pada periode ini yang bisa anda print...!!!!");
+        }else{
+            Map<String,Object> param=new HashMap<>();
+            isiParamRS(param);
+            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+            Valid.MyReportqry("rptRiwayatHandOver.jasper","report","::[ Riwayat Handover Pasien (SBAR) ]::",
+                    sqlRiwayat()+kondisi+"order by reg_periksa.tgl_registrasi,handover.no_rawat,handover.tgl_perawatan,handover.jam_rawat",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_BtnCetakA4ActionPerformed
+
+    private void BtnCetakA4KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCetakA4KeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnCetakA4ActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnPrint,BtnKeluar);
+        }
+    }//GEN-LAST:event_BtnCetakA4KeyPressed
+
+    /** aman untuk dipakai di dalam kutip tunggal query yang disusun manual (cetak) */
+    private String esc(String s) {
+        return s.replace("\\", "\\\\").replace("'", "\\'");
+    }
+
+    private void isiParamRS(Map<String, Object> param) {
+        param.put("namars", akses.getnamars());
+        param.put("alamatrs", akses.getalamatrs());
+        param.put("kotars", akses.getkabupatenrs());
+        param.put("propinsirs", akses.getpropinsirs());
+        param.put("kontakrs", akses.getkontakrs());
+        param.put("emailrs", akses.getemailrs());
+        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+    }
+
+    /** kepala query report rptRiwayatHandOver (satu baris per handover, dengan data kunjungan); isi where/order ditambahkan pemanggil */
+    private String sqlRiwayat() {
+        return "select date_format(reg_periksa.tgl_registrasi,'%Y-%m-%d') as tgl_registrasi,handover.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,"
+                + "concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur) as umur,reg_periksa.status_lanjut,"
+                + "date_format(handover.tgl_perawatan,'%Y-%m-%d') as tgl,time_format(handover.jam_rawat,'%H:%i:%s') as jam,handover.shift,p1.nama as nama_keluar,"
+                + "handover.shift2,p2.nama as nama_masuk,ifnull(handover.situation,'') as situation,ifnull(handover.background,'') as background,"
+                + "ifnull(handover.assesment,'') as assesment,ifnull(handover.recommendation,'') as recommendation,ifnull(handover.tindakan,'') as tindakan,"
+                + "if(validasi_handover.no_rawat is not null,'Tervalidasi','Belum Divalidasi') as status_validasi,"
+                + "ifnull(pv.nama,'') as nama_validator,ifnull(date_format(validasi_handover.tgl_validasi,'%Y-%m-%d'),'') as tgl_validasi,"
+                + "ifnull(time_format(validasi_handover.jam_validasi,'%H:%i:%s'),'') as jam_validasi "
+                + "from handover inner join reg_periksa on reg_periksa.no_rawat=handover.no_rawat "
+                + "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
+                + "inner join petugas p1 on handover.nip=p1.nip "
+                + "inner join petugas p2 on handover.nip2=p2.nip "
+                + "left join validasi_handover on validasi_handover.no_rawat=handover.no_rawat "
+                + "and validasi_handover.tgl_perawatan=handover.tgl_perawatan and validasi_handover.jam_rawat=handover.jam_rawat "
+                + "left join petugas pv on validasi_handover.nik_validator=pv.nip ";
+    }
+
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         dispose();
     }//GEN-LAST:event_BtnKeluarActionPerformed
@@ -338,7 +421,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnKeluarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKeluarKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             dispose();
-        }else{Valid.pindah(evt,BtnPrint,Tgl1);}
+        }else{Valid.pindah(evt,BtnCetakA4,Tgl1);}
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
 private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
@@ -405,6 +488,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
+    private widget.Button BtnCetakA4;
     private widget.Button BtnHandOver;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
@@ -437,12 +521,10 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             StringBuilder htmlContent = new StringBuilder();
             htmlContent.append(                             
                 "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>Tgl.Reg</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='8%'>No.Rawat</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='4%'>No.R.M</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='3%'>Status</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='66%'>Handover</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='6%'>Tgl.Reg</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>No.Rawat<br>No.RM - Nama Pasien</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='4%'>Status</td>"+
+                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='76%'>Handover</td>"+
                 "</tr>"
             );     
             String cari=TCari.getText().trim();
@@ -469,11 +551,9 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     htmlContent.append(
                         "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rawat")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+h(rs.getString("nm_pasien"))+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("status_lanjut")+"</td>"+
+                            "<td valign='top' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
+                            "<td valign='top' align='left'>"+rs.getString("no_rawat")+"<br>"+rs.getString("no_rkm_medis")+" - "+h(rs.getString("nm_pasien"))+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
+                            "<td valign='top' align='center'>"+rs.getString("status_lanjut")+"</td>"+
                             "<td valign='top' align='center'>"+
                                 "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0'>");
                     try {
@@ -492,15 +572,14 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         rs2=ps2.executeQuery();
                         htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='9%'>Tanggal</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Petugas Shift Keluar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Petugas Shift Masuk</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Situation</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Background</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Asesmen</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Recommendation</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='11%'>Tindakan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='8%'>Validasi</td>"+                                        
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='8%'>Tanggal</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='15%'>Petugas Keluar / Masuk (Shift)</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='15%'>Situation</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='15%'>Background</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='12%'>Asesmen</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='13%'>Recommendation</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='10%'>Tindakan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='12%'>Validasi</td>"+                                        
                                 "</tr>");
                         boolean ada=false;
                         while(rs2.next()){
@@ -509,8 +588,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             htmlContent.append(                             
                                 "<tr class='isi'>"+
                                     "<td align='center' valign='top'>"+rs2.getString("tgl_perawatan")+"<br>"+rs2.getString("jam_rawat")+"</td>"+
-                                    "<td valign='top'>"+h(rs2.getString("nama"))+"<br>("+rs2.getString("shift")+")</td>"+
-                                    "<td valign='top'>"+h(rs2.getString("nama2"))+"<br>("+rs2.getString("shift2")+")</td>"+
+                                    "<td valign='top'>Keluar : "+h(rs2.getString("nama"))+" ("+rs2.getString("shift")+")<br>Masuk : "+h(rs2.getString("nama2"))+" ("+rs2.getString("shift2")+")</td>"+
                                     "<td align='left' valign='top'>"+h(rs2.getString("situation"))+"</td>"+
                                     "<td align='left' valign='top'>"+h(rs2.getString("background"))+"</td>"+
                                     "<td align='left' valign='top'>"+h(rs2.getString("assesment"))+"</td>"+
@@ -522,7 +600,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             ); 
                         }
                         if(!ada){
-                            htmlContent.append("<tr class='isi'><td align='center' colspan='9'>Belum ada handover pada periode ini</td></tr>");
+                            htmlContent.append("<tr class='isi'><td align='center' colspan='8'>Belum ada handover pada periode ini</td></tr>");
                         }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
@@ -557,6 +635,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            LoadHTML.setCaretPosition(0);
         } catch (Exception e) {
             System.out.println("RiwayatHandOver.prosesCari : "+e);
         } 
@@ -567,6 +646,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     public void isCek(){
         BtnPrint.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
         BtnHandOver.setEnabled(akses.gethandover());
+        BtnCetakA4.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
     }
     
     /** x = no.rawat pasien (kosong = semua pasien yang punya handover pada periode), y = isi kotak Key Word */
