@@ -18,6 +18,13 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.pengaturankamarinap;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -62,6 +69,23 @@ public final class DlgKamar extends javax.swing.JDialog {
     public DlgKamar(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
 
         this.setLocation(10,2);
         setSize(628,674);
@@ -133,6 +157,9 @@ public final class DlgKamar extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         jPopupMenu1 = new widget.PopupMenu();
         MnRestore = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
@@ -753,51 +780,252 @@ public final class DlgKamar extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            
-                Map<String, Object> param = new HashMap<>();    
-                param.put("namars",akses.getnamars());
-                param.put("alamatrs",akses.getalamatrs());
-                param.put("kotars",akses.getkabupatenrs());
-                param.put("propinsirs",akses.getpropinsirs());
-                param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
-                Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::",
-                        "select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
-                               "kamar.kelas,trf_kamar,kamar.status "+
-                               "from bangsal,kamar "+
-                               "where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal "+
-                               "order by kd_kamar",param);
-            }else if((! TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
-                String sql="kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal ";
-                Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
-                               "kamar.kelas,trf_kamar,kamar.status "+
-                               "from bangsal,kamar where  "+
-                               sql+"and kd_kamar like '%"+TCari.getText().trim()+"%' or "+
-                               sql+"and kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                               sql+"and bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                               sql+"and kamar.kelas like '%"+TCari.getText().trim()+"%' or "+
-                               sql+"and trf_kamar like '%"+TCari.getText().trim()+"%' or "+
-                               sql+"and kamar.status like '%"+TCari.getText().trim()+"%' "+
-                               "order by kd_kamar ",param);
-            }else if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==true)&&(CmbCrIsi.getItemCount()>0)){
-                String key="and kamar.statusdata='1'";
-                if(BangsalCari.getText().equals("")&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
-                     key="and kamar.statusdata='1'";
-                }else if((! BangsalCari.getText().equals(""))&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
-                     key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' ";
-                }else if((! BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
-                     key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' "+
-                         "and status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
-                }else if((BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
-                     key="and kamar.statusdata='1' and kamar.status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
-                }     
-                Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
-                               "kamar.kelas,trf_kamar,kamar.status "+
-                               "from bangsal,kamar "+
-                               "where kamar.kd_bangsal=bangsal.kd_bangsal "+key+
-                               " order by kd_kamar",param);
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer Bed</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kamar</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataNomorKamar.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA NOMOR KAMAR<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer Bed</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kamar</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataNomorKamar.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA NOMOR KAMAR<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer Bed</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Kamar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kamar</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataNomorKamar.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA NOMOR KAMAR<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"P\";\"Nomer Bed\";\"Kode Kamar\";\"Nama Kamar\";\"Kelas\";\"Tarif Kamar\";\"Status Kamar\"\n"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataNomorKamar.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 5 (Jasper)":
+
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
+                            Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::",
+                                    "select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
+                                           "kamar.kelas,trf_kamar,kamar.status "+
+                                           "from bangsal,kamar "+
+                                           "where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal "+
+                                           "order by kd_kamar",param);
+                        }else if((! TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
+                            String sql="kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal ";
+                            Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
+                                           "kamar.kelas,trf_kamar,kamar.status "+
+                                           "from bangsal,kamar where  "+
+                                           sql+"and kd_kamar like '%"+TCari.getText().trim()+"%' or "+
+                                           sql+"and kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
+                                           sql+"and bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
+                                           sql+"and kamar.kelas like '%"+TCari.getText().trim()+"%' or "+
+                                           sql+"and trf_kamar like '%"+TCari.getText().trim()+"%' or "+
+                                           sql+"and kamar.status like '%"+TCari.getText().trim()+"%' "+
+                                           "order by kd_kamar ",param);
+                        }else if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==true)&&(CmbCrIsi.getItemCount()>0)){
+                            String key="and kamar.statusdata='1'";
+                            if(BangsalCari.getText().equals("")&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
+                                 key="and kamar.statusdata='1'";
+                            }else if((! BangsalCari.getText().equals(""))&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
+                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' ";
+                            }else if((! BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
+                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' "+
+                                     "and status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
+                            }else if((BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
+                                 key="and kamar.statusdata='1' and kamar.status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
+                            }
+                            Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
+                                           "kamar.kelas,trf_kamar,kamar.status "+
+                                           "from bangsal,kamar "+
+                                           "where kamar.kd_bangsal=bangsal.kd_bangsal "+key+
+                                           " order by kd_kamar",param);
+                        }
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
             }
         }
 
@@ -1056,6 +1284,7 @@ private void CmbCrIsiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.TextBox BangsalCari;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;

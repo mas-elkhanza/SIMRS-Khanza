@@ -16,6 +16,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -27,6 +34,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
@@ -53,6 +61,23 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
     public DlgOmsetPenerimaan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(885,674);
 
@@ -449,6 +474,9 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         internalFrame1 = new widget.InternalFrame();
         jPanel3 = new javax.swing.JPanel();
         panelGlass8 = new widget.panelisi();
@@ -973,191 +1001,1300 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetRalan.jasper","report","::[ Penerimaan Pembayaran Pasien Rawat Jalan ]::",
-                "select DATE_FORMAT(nota_jalan.tanggal,'%Y-%m-%d') as tanggal,nota_jalan.no_nota,nota_jalan.no_rawat,reg_periksa.no_rkm_medis,"+
-                "pasien.nm_pasien,detail_nota_jalan.nama_bayar,detail_nota_jalan.besar_bayar "+
-                "from nota_jalan inner join reg_periksa on nota_jalan.no_rawat=reg_periksa.no_rawat "+
-                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
-                "inner join detail_nota_jalan on detail_nota_jalan.no_rawat=reg_periksa.no_rawat "+
-                "where nota_jalan.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by nota_jalan.tanggal,nota_jalan.jam ",param);
-        }
+        try{
+            File g = new File("file2.css");
+            BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+            bg.write(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+            );
+            bg.close();
+
+            File f;
+            BufferedWriter bw;
+            StringBuilder htmlContent;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    htmlContent = new StringBuilder();
+                    if(tabMode.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Pasien Rawat Jalan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode2.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Pasien Rawat Inap</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode3.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Penjualan Bebas</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Harga</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode4.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pemasukan Lain-lain</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terima Dari</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keperluan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode4.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode5.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Deposit Pasien</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Deposit</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deposit</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode5.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode6.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Piutang</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Piutang</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode6.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode7.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Peminjaman Uang</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peminjam</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode7.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode8.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Jasa Perusahaan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode8.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode9.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Laborat Kesehatan Lingkungan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bayar/Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Pelanggan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelanggan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode9.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode10.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Penjualan Toko</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Jual</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode10.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode11.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Toko</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode11.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    LoadHTML.setText(
+                        "<html>"+
+                           htmlContent.toString()+
+                        "</html>"
+                    );
+                    htmlContent=null;
+
+                    f = new File("OmsetPenerimaan.html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>OMSET PENERIMAAN<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    htmlContent = new StringBuilder();
+                    if(tabMode.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Pasien Rawat Jalan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode2.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Pasien Rawat Inap</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode3.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Penjualan Bebas</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Harga</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode4.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pemasukan Lain-lain</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terima Dari</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keperluan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode4.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode5.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Deposit Pasien</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Deposit</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deposit</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode5.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode6.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Piutang</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Piutang</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode6.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode7.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Peminjaman Uang</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peminjam</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode7.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode8.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Jasa Perusahaan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode8.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode9.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Laborat Kesehatan Lingkungan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bayar/Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Pelanggan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelanggan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode9.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode10.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Penjualan Toko</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Jual</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode10.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode11.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Toko</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode11.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    LoadHTML.setText(
+                        "<html>"+
+                           htmlContent.toString()+
+                        "</html>"
+                    );
+                    htmlContent=null;
+
+                    f = new File("OmsetPenerimaan.wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>OMSET PENERIMAAN<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 3 (Excel)":
+                    htmlContent = new StringBuilder();
+                    if(tabMode.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Pasien Rawat Jalan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode2.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Pasien Rawat Inap</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode3.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Penjualan Bebas</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Harga</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode4.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pemasukan Lain-lain</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terima Dari</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keperluan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode4.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode5.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Deposit Pasien</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Deposit</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deposit</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode5.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbDeposit.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode6.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Piutang</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Piutang</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode6.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode7.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Peminjaman Uang</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peminjam</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode7.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode8.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Jasa Perusahaan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode8.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode9.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Pembayaran Laborat Kesehatan Lingkungan</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bayar/Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Pelanggan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelanggan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode9.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode10.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='7'><b>Penerimaan Penjualan Toko</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Jual</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode10.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    if(tabMode11.getRowCount()!=0){
+                        htmlContent.append(
+                            "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                            "<tr class='isi2'><td colspan='6'><b>Penerimaan Pembayaran Piutang Toko</b></td></tr>"+
+                            "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Tagihan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Member</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode11.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,0).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,1).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"</td>"+
+                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        htmlContent.append("</table><br>");
+                    }
+                    LoadHTML.setText(
+                        "<html>"+
+                           htmlContent.toString()+
+                        "</html>"
+                    );
+                    htmlContent=null;
+
+                    f = new File("OmsetPenerimaan.xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>OMSET PENERIMAAN<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
+                    bw.close();
+
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 4 (CSV)":
+                    htmlContent = new StringBuilder();
+                    if(tabMode.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Pasien Rawat Jalan\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Nota\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append("\""+tbRawatJalan.getValueAt(i,0).toString()+"\";\""+tbRawatJalan.getValueAt(i,1).toString()+"\";\""+tbRawatJalan.getValueAt(i,2).toString()+"\";\""+tbRawatJalan.getValueAt(i,3).toString()+"\";\""+tbRawatJalan.getValueAt(i,4).toString()+"\";\""+tbRawatJalan.getValueAt(i,5).toString()+"\";\""+tbRawatJalan.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode2.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Pasien Rawat Inap\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Nota\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                            htmlContent.append("\""+tbRawatInap.getValueAt(i,0).toString()+"\";\""+tbRawatInap.getValueAt(i,1).toString()+"\";\""+tbRawatInap.getValueAt(i,2).toString()+"\";\""+tbRawatInap.getValueAt(i,3).toString()+"\";\""+tbRawatInap.getValueAt(i,4).toString()+"\";\""+tbRawatInap.getValueAt(i,5).toString()+"\";\""+tbRawatInap.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode3.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Penjualan Bebas\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Nota\";\"Jenis Harga\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPenjualanBebas.getValueAt(i,0).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,1).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,2).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,3).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,4).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,5).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode4.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pemasukan Lain-lain\"\n");
+                        htmlContent.append("\"Tanggal\";\"Nomor\";\"Terima Dari\";\"Keperluan\";\"Kategori\";\"Pemasukan\"\n");
+                        for (int i = 0; i < tabMode4.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPemasukanLain.getValueAt(i,0).toString()+"\";\""+tbPemasukanLain.getValueAt(i,1).toString()+"\";\""+tbPemasukanLain.getValueAt(i,2).toString()+"\";\""+tbPemasukanLain.getValueAt(i,3).toString()+"\";\""+tbPemasukanLain.getValueAt(i,4).toString()+"\";\""+tbPemasukanLain.getValueAt(i,5).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode5.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Deposit Pasien\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Deposit\"\n");
+                        for (int i = 0; i < tabMode5.getRowCount(); i++) {
+                            htmlContent.append("\""+tbDeposit.getValueAt(i,0).toString()+"\";\""+tbDeposit.getValueAt(i,1).toString()+"\";\""+tbDeposit.getValueAt(i,2).toString()+"\";\""+tbDeposit.getValueAt(i,3).toString()+"\";\""+tbDeposit.getValueAt(i,4).toString()+"\";\""+tbDeposit.getValueAt(i,5).toString()+"\";\""+tbDeposit.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode6.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Piutang\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Akun Piutang\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode6.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPiutangPasienDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode7.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Piutang Peminjaman Uang\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"Kode\";\"Peminjam\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode7.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPiutangUangDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,5).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode8.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Piutang Jasa Perusahaan\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"Kode\";\"Instansi/Perusahaan\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode8.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPiutangJasaDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode9.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Laborat Kesehatan Lingkungan\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Bayar/Nota\";\"No.Permintaan\";\"No.Pelanggan\";\"Nama Pelanggan\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode9.getRowCount(); i++) {
+                            htmlContent.append("\""+tbLabKesehatanLingkungan.getValueAt(i,0).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,1).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,2).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode10.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Penjualan Toko\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Nota\";\"Jenis Jual\";\"No.Member\";\"Nama Member\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode10.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPenjualanToko.getValueAt(i,0).toString()+"\";\""+tbPenjualanToko.getValueAt(i,1).toString()+"\";\""+tbPenjualanToko.getValueAt(i,2).toString()+"\";\""+tbPenjualanToko.getValueAt(i,3).toString()+"\";\""+tbPenjualanToko.getValueAt(i,4).toString()+"\";\""+tbPenjualanToko.getValueAt(i,5).toString()+"\";\""+tbPenjualanToko.getValueAt(i,6).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    if(tabMode11.getRowCount()!=0){
+                        htmlContent.append("\"Penerimaan Pembayaran Piutang Toko\"\n");
+                        htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"No.Member\";\"Nama Member\";\"Akun Bayar\";\"Pembayaran\"\n");
+                        for (int i = 0; i < tabMode11.getRowCount(); i++) {
+                            htmlContent.append("\""+tbPiutangTokoDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"\"\n");
+                        }
+                        htmlContent.append("\n");
+                    }
+                    f = new File("OmsetPenerimaan.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(htmlContent.toString());
+                    bw.close();
+                    htmlContent=null;
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 5 (Jasper)":
+                    if(tabMode.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetRalan.jasper","report","::[ Penerimaan Pembayaran Pasien Rawat Jalan ]::",
+                            "select DATE_FORMAT(nota_jalan.tanggal,'%Y-%m-%d') as tanggal,nota_jalan.no_nota,nota_jalan.no_rawat,reg_periksa.no_rkm_medis,"+
+                            "pasien.nm_pasien,detail_nota_jalan.nama_bayar,detail_nota_jalan.besar_bayar "+
+                            "from nota_jalan inner join reg_periksa on nota_jalan.no_rawat=reg_periksa.no_rawat "+
+                            "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                            "inner join detail_nota_jalan on detail_nota_jalan.no_rawat=reg_periksa.no_rawat "+
+                            "where nota_jalan.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by nota_jalan.tanggal,nota_jalan.jam ",param);
+                    }
         
-        if(tabMode2.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetRanap.jasper","report","::[ Penerimaan Pembayaran Pasien Rawat Inap ]::",
-                "select DATE_FORMAT(nota_inap.tanggal,'%Y-%m-%d') as tanggal,nota_inap.no_nota,nota_inap.no_rawat,reg_periksa.no_rkm_medis,"+
-                "pasien.nm_pasien,detail_nota_inap.nama_bayar,detail_nota_inap.besar_bayar "+
-                "from nota_inap inner join reg_periksa on nota_inap.no_rawat=reg_periksa.no_rawat "+
-                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
-                "inner join detail_nota_inap on detail_nota_inap.no_rawat=reg_periksa.no_rawat "+
-                "where nota_inap.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by nota_inap.tanggal,nota_inap.jam ",param);
-        }
+                    if(tabMode2.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetRanap.jasper","report","::[ Penerimaan Pembayaran Pasien Rawat Inap ]::",
+                            "select DATE_FORMAT(nota_inap.tanggal,'%Y-%m-%d') as tanggal,nota_inap.no_nota,nota_inap.no_rawat,reg_periksa.no_rkm_medis,"+
+                            "pasien.nm_pasien,detail_nota_inap.nama_bayar,detail_nota_inap.besar_bayar "+
+                            "from nota_inap inner join reg_periksa on nota_inap.no_rawat=reg_periksa.no_rawat "+
+                            "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                            "inner join detail_nota_inap on detail_nota_inap.no_rawat=reg_periksa.no_rawat "+
+                            "where nota_inap.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by nota_inap.tanggal,nota_inap.jam ",param);
+                    }
         
-        if(tabMode3.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPenjualanObat.jasper","report","::[ Penerimaan Penjualan Bebas ]::",
-                "select DATE_FORMAT(penjualan.tgl_jual,'%Y-%m-%d') as tanggal,penjualan.nota_jual,penjualan.jns_jual,penjualan.no_rkm_medis,"+
-                "penjualan.nm_pasien,penjualan.nama_bayar,round(penjualan.ongkir+penjualan.ppn+sum(detailjual.total)) as total "+
-                "from penjualan inner join detailjual on detailjual.nota_jual=penjualan.nota_jual "+
-                "where penjualan.status='Sudah Dibayar' and penjualan.tgl_jual between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' "+
-                "group by penjualan.nota_jual order by penjualan.tgl_jual,penjualan.nota_jual ",param);
-        }
+                    if(tabMode3.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPenjualanObat.jasper","report","::[ Penerimaan Penjualan Bebas ]::",
+                            "select DATE_FORMAT(penjualan.tgl_jual,'%Y-%m-%d') as tanggal,penjualan.nota_jual,penjualan.jns_jual,penjualan.no_rkm_medis,"+
+                            "penjualan.nm_pasien,penjualan.nama_bayar,round(penjualan.ongkir+penjualan.ppn+sum(detailjual.total)) as total "+
+                            "from penjualan inner join detailjual on detailjual.nota_jual=penjualan.nota_jual "+
+                            "where penjualan.status='Sudah Dibayar' and penjualan.tgl_jual between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' "+
+                            "group by penjualan.nota_jual order by penjualan.tgl_jual,penjualan.nota_jual ",param);
+                    }
         
-        if(tabMode4.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPemasukanLain.jasper","report","::[ Penerimaan Pemasukan Lain-lain ]::",
-                "select DATE_FORMAT(pemasukan_lain.tanggal,'%Y-%m-%d') as tanggal,pemasukan_lain.no_masuk,pemasukan_lain.keterangan,"+
-                "pemasukan_lain.keperluan,kategori_pemasukan_lain.nama_kategori,pemasukan_lain.besar "+
-                "from pemasukan_lain inner join kategori_pemasukan_lain on pemasukan_lain.kode_kategori=kategori_pemasukan_lain.kode_kategori "+
-                "where pemasukan_lain.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by pemasukan_lain.tanggal ",param);
-        }
+                    if(tabMode4.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPemasukanLain.jasper","report","::[ Penerimaan Pemasukan Lain-lain ]::",
+                            "select DATE_FORMAT(pemasukan_lain.tanggal,'%Y-%m-%d') as tanggal,pemasukan_lain.no_masuk,pemasukan_lain.keterangan,"+
+                            "pemasukan_lain.keperluan,kategori_pemasukan_lain.nama_kategori,pemasukan_lain.besar "+
+                            "from pemasukan_lain inner join kategori_pemasukan_lain on pemasukan_lain.kode_kategori=kategori_pemasukan_lain.kode_kategori "+
+                            "where pemasukan_lain.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by pemasukan_lain.tanggal ",param);
+                    }
         
-        if(tabMode5.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetDeposit.jasper","report","::[ Penerimaan Deposit Pasien ]::",
-                "select DATE_FORMAT(deposit.tgl_deposit,'%Y-%m-%d') as tanggal,deposit.no_deposit,deposit.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,deposit.nama_bayar, "+
-                "deposit.besar_deposit from deposit inner join reg_periksa on deposit.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                "where deposit.tgl_deposit between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59"+"' order by deposit.tgl_deposit ",param);
-        }
+                    if(tabMode5.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetDeposit.jasper","report","::[ Penerimaan Deposit Pasien ]::",
+                            "select DATE_FORMAT(deposit.tgl_deposit,'%Y-%m-%d') as tanggal,deposit.no_deposit,deposit.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,deposit.nama_bayar, "+
+                            "deposit.besar_deposit from deposit inner join reg_periksa on deposit.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                            "where deposit.tgl_deposit between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59"+"' order by deposit.tgl_deposit ",param);
+                    }
         
-        if(tabMode6.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPiutangDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang ]::",
-                "select DATE_FORMAT(bayar_piutang.tgl_bayar,'%Y-%m-%d') as tanggal,bayar_piutang.no_rawat,bayar_piutang.no_rkm_medis,pasien.nm_pasien,"+
-                "rekening.nm_rek,rekening2.nm_rek,bayar_piutang.besar_cicilan "+
-                "from bayar_piutang inner join pasien on bayar_piutang.no_rkm_medis=pasien.no_rkm_medis "+
-                "inner join rekening on rekening.kd_rek=bayar_piutang.kd_rek "+
-                "inner join rekening as rekening2 on rekening2.kd_rek=bayar_piutang.kd_rek_kontra "+
-                "where bayar_piutang.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang.tgl_bayar ",param);
-        }
+                    if(tabMode6.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPiutangDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang ]::",
+                            "select DATE_FORMAT(bayar_piutang.tgl_bayar,'%Y-%m-%d') as tanggal,bayar_piutang.no_rawat,bayar_piutang.no_rkm_medis,pasien.nm_pasien,"+
+                            "rekening.nm_rek,rekening2.nm_rek,bayar_piutang.besar_cicilan "+
+                            "from bayar_piutang inner join pasien on bayar_piutang.no_rkm_medis=pasien.no_rkm_medis "+
+                            "inner join rekening on rekening.kd_rek=bayar_piutang.kd_rek "+
+                            "inner join rekening as rekening2 on rekening2.kd_rek=bayar_piutang.kd_rek_kontra "+
+                            "where bayar_piutang.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang.tgl_bayar ",param);
+                    }
         
-        if(tabMode7.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPiutangUangDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang Peminjaman Uang ]::",
-                "select DATE_FORMAT(bayar_piutang_lainlain.tgl_bayar,'%Y-%m-%d') as tanggal,bayar_piutang_lainlain.nota_piutang,bayar_piutang_lainlain.kode_peminjam,"+
-                "peminjampiutang.nama_peminjam,bayar_piutang_lainlain.nama_bayar,bayar_piutang_lainlain.besar_cicilan "+
-                "from bayar_piutang_lainlain inner join peminjampiutang on bayar_piutang_lainlain.kode_peminjam=peminjampiutang.kode_peminjam "+
-                "where bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang_lainlain.tgl_bayar ",param);
-        }
+                    if(tabMode7.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPiutangUangDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang Peminjaman Uang ]::",
+                            "select DATE_FORMAT(bayar_piutang_lainlain.tgl_bayar,'%Y-%m-%d') as tanggal,bayar_piutang_lainlain.nota_piutang,bayar_piutang_lainlain.kode_peminjam,"+
+                            "peminjampiutang.nama_peminjam,bayar_piutang_lainlain.nama_bayar,bayar_piutang_lainlain.besar_cicilan "+
+                            "from bayar_piutang_lainlain inner join peminjampiutang on bayar_piutang_lainlain.kode_peminjam=peminjampiutang.kode_peminjam "+
+                            "where bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang_lainlain.tgl_bayar ",param);
+                    }
         
-        if(tabMode8.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPiutangJasaDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang Jasa Perusahaan ]::",
-                "select DATE_FORMAT(bayar_piutang_jasa_perusahaan.tgl_bayar,'%Y-%m-%d') as tanggal,bayar_piutang_jasa_perusahaan.no_piutang,bayar_piutang_jasa_perusahaan.kode_perusahaan,"+
-                "perusahaan_pasien.nama_perusahaan,bayar_piutang_jasa_perusahaan.nama_bayar,bayar_piutang_jasa_perusahaan.besar_cicilan "+
-                "from bayar_piutang_jasa_perusahaan inner join perusahaan_pasien on bayar_piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan "+
-                "where bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang_jasa_perusahaan.tgl_bayar ",param);
-        }
+                    if(tabMode8.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPiutangJasaDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang Jasa Perusahaan ]::",
+                            "select DATE_FORMAT(bayar_piutang_jasa_perusahaan.tgl_bayar,'%Y-%m-%d') as tanggal,bayar_piutang_jasa_perusahaan.no_piutang,bayar_piutang_jasa_perusahaan.kode_perusahaan,"+
+                            "perusahaan_pasien.nama_perusahaan,bayar_piutang_jasa_perusahaan.nama_bayar,bayar_piutang_jasa_perusahaan.besar_cicilan "+
+                            "from bayar_piutang_jasa_perusahaan inner join perusahaan_pasien on bayar_piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan "+
+                            "where bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang_jasa_perusahaan.tgl_bayar ",param);
+                    }
         
-        if(tabMode9.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetLabKesehetanLingkungan.jasper","report","::[ Penerimaan Pembayaran Laborat Kesehatan Lingkungan ]::",
-                "select DATE_FORMAT(labkesling_pembayaran_pengujian_sampel.tanggal,'%Y-%m-%d'),labkesling_pembayaran_pengujian_sampel.no_pembayaran,labkesling_pembayaran_pengujian_sampel.no_permintaan,"+
-                "labkesling_permintaan_pengujian_sampel.kode_pelanggan,labkesling_pelanggan.nama_pelanggan,labkesling_detail_pembayaran_pengujian_sampel.nama_bayar,labkesling_detail_pembayaran_pengujian_sampel.besar_bayar "+
-                "from labkesling_pembayaran_pengujian_sampel inner join labkesling_permintaan_pengujian_sampel on labkesling_pembayaran_pengujian_sampel.no_permintaan=labkesling_permintaan_pengujian_sampel.no_permintaan "+
-                "inner join labkesling_pelanggan on labkesling_permintaan_pengujian_sampel.kode_pelanggan=labkesling_pelanggan.kode_pelanggan "+
-                "inner join labkesling_detail_pembayaran_pengujian_sampel on labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran=labkesling_pembayaran_pengujian_sampel.no_pembayaran "+
-                "where labkesling_pembayaran_pengujian_sampel.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by labkesling_pembayaran_pengujian_sampel.tanggal ",param);
-        }
+                    if(tabMode9.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetLabKesehetanLingkungan.jasper","report","::[ Penerimaan Pembayaran Laborat Kesehatan Lingkungan ]::",
+                            "select DATE_FORMAT(labkesling_pembayaran_pengujian_sampel.tanggal,'%Y-%m-%d'),labkesling_pembayaran_pengujian_sampel.no_pembayaran,labkesling_pembayaran_pengujian_sampel.no_permintaan,"+
+                            "labkesling_permintaan_pengujian_sampel.kode_pelanggan,labkesling_pelanggan.nama_pelanggan,labkesling_detail_pembayaran_pengujian_sampel.nama_bayar,labkesling_detail_pembayaran_pengujian_sampel.besar_bayar "+
+                            "from labkesling_pembayaran_pengujian_sampel inner join labkesling_permintaan_pengujian_sampel on labkesling_pembayaran_pengujian_sampel.no_permintaan=labkesling_permintaan_pengujian_sampel.no_permintaan "+
+                            "inner join labkesling_pelanggan on labkesling_permintaan_pengujian_sampel.kode_pelanggan=labkesling_pelanggan.kode_pelanggan "+
+                            "inner join labkesling_detail_pembayaran_pengujian_sampel on labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran=labkesling_pembayaran_pengujian_sampel.no_pembayaran "+
+                            "where labkesling_pembayaran_pengujian_sampel.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by labkesling_pembayaran_pengujian_sampel.tanggal ",param);
+                    }
         
-        if(tabMode10.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPenjualanToko.jasper","report","::[ Penerimaan Penjualan Toko ]::",
-                "select DATE_FORMAT(tokopenjualan.tgl_jual,'%Y-%m-%d') as tanggal,tokopenjualan.nota_jual,tokopenjualan.jns_jual,tokopenjualan.no_member,"+
-                "tokopenjualan.nm_member,tokopenjualan.nama_bayar,(tokopenjualan.ongkir+tokopenjualan.ppn+tokopenjualan.total) as total "+
-                "from tokopenjualan where tokopenjualan.tgl_jual between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' "+
-                "order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual ",param);
-        }
+                    if(tabMode10.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPenjualanToko.jasper","report","::[ Penerimaan Penjualan Toko ]::",
+                            "select DATE_FORMAT(tokopenjualan.tgl_jual,'%Y-%m-%d') as tanggal,tokopenjualan.nota_jual,tokopenjualan.jns_jual,tokopenjualan.no_member,"+
+                            "tokopenjualan.nm_member,tokopenjualan.nama_bayar,(tokopenjualan.ongkir+tokopenjualan.ppn+tokopenjualan.total) as total "+
+                            "from tokopenjualan where tokopenjualan.tgl_jual between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' "+
+                            "order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual ",param);
+                    }
         
-        if(tabMode11.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            Valid.MyReportqry("rptOmsetPiutangTokoDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang Toko ]::",
-                "select DATE_FORMAT(toko_bayar_piutang.tgl_bayar,'%Y-%m-%d') as tanggal,toko_bayar_piutang.nota_piutang,"+
-                "toko_bayar_piutang.no_member,tokomember.nama,rekening.nm_rek,toko_bayar_piutang.besar_cicilan "+
-                "from toko_bayar_piutang inner join tokomember on toko_bayar_piutang.no_member=tokomember.no_member "+
-                "inner join rekening on rekening.kd_rek=toko_bayar_piutang.kd_rek "+
-                "where toko_bayar_piutang.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by toko_bayar_piutang.tgl_bayar ",param);
+                    if(tabMode11.getRowCount()!=0){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptOmsetPiutangTokoDibayar.jasper","report","::[ Penerimaan Pembayaran Piutang Toko ]::",
+                            "select DATE_FORMAT(toko_bayar_piutang.tgl_bayar,'%Y-%m-%d') as tanggal,toko_bayar_piutang.nota_piutang,"+
+                            "toko_bayar_piutang.no_member,tokomember.nama,rekening.nm_rek,toko_bayar_piutang.besar_cicilan "+
+                            "from toko_bayar_piutang inner join tokomember on toko_bayar_piutang.no_member=tokomember.no_member "+
+                            "inner join rekening on rekening.kd_rek=toko_bayar_piutang.kd_rek "+
+                            "where toko_bayar_piutang.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by toko_bayar_piutang.tgl_bayar ",param);
+                    }
+                    break;
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
         }
-        
+
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -1178,6 +2315,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;

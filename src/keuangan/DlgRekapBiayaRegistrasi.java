@@ -425,8 +425,8 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        try {            
-            File g = new File("fileakunbayar.css");            
+        try {
+            File g = new File("fileakunbayar.css");
             BufferedWriter bg = new BufferedWriter(new FileWriter(g));
             bg.write(
                 ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
@@ -436,12 +436,12 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                 ".isi4 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"
             );
             bg.close();
-            
-            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)"},"Laporan 1 (HTML)");
+
+            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
-                        File f = new File("RekapBiayaPendaftaran.html");            
-                        BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
+                        File f = new File("RekapBiayaPendaftaran.html");
+                        BufferedWriter bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
@@ -449,17 +449,17 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP BIAYA PENDAFTARAN<br>TANGGAL "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                "<font size='2' face='Tahoma'>REKAP BIAYA PENDAFTARAN<br>TANGGAL "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
-                        bw.close();                         
+                        bw.close();
                         Desktop.getDesktop().browse(f.toURI());
                     break;
                 case "Laporan 2 (WPS)":
-                        File h = new File("RekapBiayaPendaftaran.wps");            
-                        BufferedWriter bh = new BufferedWriter(new FileWriter(h));            
+                        File h = new File("RekapBiayaPendaftaran.wps");
+                        BufferedWriter bh = new BufferedWriter(new FileWriter(h));
                         bh.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
@@ -467,17 +467,17 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP BIAYA PENDAFTARAN<br>TANGGAL "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                "<font size='2' face='Tahoma'>REKAP BIAYA PENDAFTARAN<br>TANGGAL "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
-                        bh.close();                         
+                        bh.close();
                         Desktop.getDesktop().browse(h.toURI());
                     break;
                 case "Laporan 3 (XLS)":
-                        File z = new File("RekapBiayaPendaftaran.xls");            
-                        BufferedWriter bz = new BufferedWriter(new FileWriter(z));            
+                        File z = new File("RekapBiayaPendaftaran.xls");
+                        BufferedWriter bz = new BufferedWriter(new FileWriter(z));
                         bz.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
@@ -485,19 +485,26 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP BIAYA PENDAFTARAN<br>TANGGAL "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                "<font size='2' face='Tahoma'>REKAP BIAYA PENDAFTARAN<br>TANGGAL "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
-                        bz.close();                         
+                        bz.close();
                         Desktop.getDesktop().browse(z.toURI());
-                    break; 
+                    break;
+                case "Laporan 4 (CSV)":
+                    File zcsv = new File("RekapBiayaPendaftaran.csv");
+                    BufferedWriter bzcsv = new BufferedWriter(new FileWriter(zcsv));
+                    bzcsv.write(LoadHTML.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
+                    bzcsv.close();
+                    Desktop.getDesktop().browse(zcsv.toURI());
+                    break;
             }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
-        }     
-        
+        }
+
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
 

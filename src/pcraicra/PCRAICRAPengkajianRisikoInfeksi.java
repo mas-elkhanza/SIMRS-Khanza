@@ -2347,7 +2347,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_UP){
             BtnAktivitasActionPerformed(null);
         }else{            
-            Valid.pindah(evt,TCariArea,KodeRisiko);
+            Valid.pindah(evt,TCariArea,AlasanKelas);
         }
     }//GEN-LAST:event_KodeAktivitasKeyPressed
 
@@ -2404,11 +2404,13 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private void BtnAktivitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAktivitasKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnAktivitasActionPerformed(null);
+        }else{
+            Valid.pindah(evt,TCariArea,AlasanKelas);
         }
     }//GEN-LAST:event_BtnAktivitasKeyPressed
 
     private void AlasanKelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanKelasKeyPressed
-        Valid.pindah(evt,KodeRisiko,TCariPengendalian);
+        Valid.pindah(evt,AlasanKelas,TCariPengendalian);
     }//GEN-LAST:event_AlasanKelasKeyPressed
 
     private void TCariPengendalianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariPengendalianKeyPressed
@@ -3002,12 +3004,12 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         NamaK3RS.setText("");
         KodeManajemen.setText("");
         NamaManajemen.setText("");
-        NoICRA.requestFocus();
         TabRawat.setSelectedIndex(0);
         Valid.autoNomer3(
             "select ifnull(MAX(CONVERT(RIGHT(pcra_icra_pengkajian_risiko_infeksi.no_icra,3),signed)),0) from pcra_icra_pengkajian_risiko_infeksi where date_format(pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,'%Y-%m-%d')='"+Valid.SetTgl(TanggalPengkajian.getSelectedItem()+"")+"' ",
             "ICRA"+TanggalPengkajian.getSelectedItem().toString().substring(6,10)+TanggalPengkajian.getSelectedItem().toString().substring(3,5)+TanggalPengkajian.getSelectedItem().toString().substring(0,2),3,NoICRA
         ); 
+        NoICRA.requestFocus();
     } 
 
     private void getData() {

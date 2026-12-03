@@ -201,8 +201,6 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         ChkAccor = new widget.CekBox();
         FormMenu = new widget.PanelBiasa();
         jLabelICRAData = new widget.Label();
-        jLabelTglData = new widget.Label();
-        TTglData = new widget.TextBox();
         TNoICRAData = new widget.TextBox();
         TNamaProyekData = new widget.TextBox();
         scrollRelasiData = new widget.ScrollPane();
@@ -212,6 +210,10 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         scrollPengendalianData = new widget.ScrollPane();
         tbPengendalianData = new widget.Table();
         panelisi3 = new widget.panelisi();
+        jLabel19 = new widget.Label();
+        DTPCari1 = new widget.Tanggal();
+        jLabel21 = new widget.Label();
+        DTPCari2 = new widget.Tanggal();
         label9 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
@@ -281,7 +283,7 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         FormMenu.setBackground(new java.awt.Color(255, 255, 255));
         FormMenu.setBorder(null);
         FormMenu.setName("FormMenu"); // NOI18N
-        FormMenu.setPreferredSize(new java.awt.Dimension(115, 70));
+        FormMenu.setPreferredSize(new java.awt.Dimension(115, 43));
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabelICRAData.setText("No.ICRA :");
@@ -301,18 +303,6 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         TNamaProyekData.setName("TNamaProyekData"); // NOI18N
         TNamaProyekData.setPreferredSize(new java.awt.Dimension(265, 23));
         FormMenu.add(TNamaProyekData);
-
-        jLabelTglData.setText("Tgl.Pengkajian :");
-        jLabelTglData.setName("jLabelTglData"); // NOI18N
-        jLabelTglData.setPreferredSize(new java.awt.Dimension(90, 23));
-        FormMenu.add(jLabelTglData);
-
-        TTglData.setEditable(false);
-        TTglData.setBackground(new java.awt.Color(245, 250, 240));
-        TTglData.setHighlighter(null);
-        TTglData.setName("TTglData"); // NOI18N
-        TTglData.setPreferredSize(new java.awt.Dimension(150, 23));
-        FormMenu.add(TTglData);
 
         PanelAccor.add(FormMenu, java.awt.BorderLayout.NORTH);
 
@@ -354,13 +344,38 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         panelisi3.setPreferredSize(new java.awt.Dimension(100, 43));
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
+        jLabel19.setText("Tgl.Pengkajian :");
+        jLabel19.setName("jLabel19"); // NOI18N
+        jLabel19.setPreferredSize(new java.awt.Dimension(85, 23));
+        panelisi3.add(jLabel19);
+
+        DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-12-2026" }));
+        DTPCari1.setDisplayFormat("dd-MM-yyyy");
+        DTPCari1.setName("DTPCari1"); // NOI18N
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelisi3.add(DTPCari1);
+
+        jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel21.setText("s.d.");
+        jLabel21.setName("jLabel21"); // NOI18N
+        jLabel21.setPreferredSize(new java.awt.Dimension(23, 23));
+        panelisi3.add(jLabel21);
+
+        DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-12-2026" }));
+        DTPCari2.setDisplayFormat("dd-MM-yyyy");
+        DTPCari2.setName("DTPCari2"); // NOI18N
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
+        panelisi3.add(DTPCari2);
+
         label9.setText("Key Word :");
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
 
         TCari.setName("TCari"); // NOI18N
-        TCari.setPreferredSize(new java.awt.Dimension(312, 23));
+        TCari.setPreferredSize(new java.awt.Dimension(180, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TCariKeyPressed(evt);
@@ -563,6 +578,8 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.CekBox ChkAccor;
+    private widget.Tanggal DTPCari1;
+    private widget.Tanggal DTPCari2;
     private widget.PanelBiasa FormMenu;
     private widget.PanelBiasa FormRelasiData;
     private widget.Label LCount;
@@ -571,10 +588,10 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
     private widget.TextBox TCari;
     private widget.TextBox TNamaProyekData;
     private widget.TextBox TNoICRAData;
-    private widget.TextBox TTglData;
     private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel19;
+    private widget.Label jLabel21;
     private widget.Label jLabelICRAData;
-    private widget.Label jLabelTglData;
     private widget.Label label10;
     private widget.Label label9;
     private widget.panelisi panelisi3;
@@ -609,7 +626,7 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
                     "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon "+
                     "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
                     "inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
-                    "where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' and pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian between ? and ? "+
                     "order by pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian desc"
                 );
             }else{
@@ -632,18 +649,20 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
                     "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon "+
                     "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
                     "inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen "+
-                    "where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.keputusan<>'Ditunda' and pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian between ? and ? "+
                     "and (pcra_icra_pengkajian_risiko_infeksi.no_icra like ? or pcra_icra_pengkajian_risiko_infeksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) "+
                     "order by pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian desc"
                 );
             }
             try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                 if(!TCari.getText().trim().equals("")){
-                    ps.setString(1,"%"+TCari.getText()+"%");
-                    ps.setString(2,"%"+TCari.getText()+"%");
                     ps.setString(3,"%"+TCari.getText()+"%");
                     ps.setString(4,"%"+TCari.getText()+"%");
                     ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
@@ -699,7 +718,6 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
         if(tbKamar.getSelectedRow()!= -1){
             TNoICRAData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
             TNamaProyekData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),2).toString());
-            TTglData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),8).toString());
             try {
                 Valid.tabelKosong(tabModeAreaData);
                 ps=koneksi.prepareStatement(
