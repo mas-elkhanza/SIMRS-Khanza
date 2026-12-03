@@ -61,7 +61,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbKamar.setModel(tabMode);
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -119,7 +119,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModeKelompokRisikoAreaData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -136,7 +136,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbKelompokRisikoAreaData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModeIdentifikasiRisikoKebakaranData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -153,7 +153,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbIdentifikasiRisikoKebakaranData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModeIdentifikasiRisikoInfeksiData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -170,7 +170,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbIdentifikasiRisikoInfeksiData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModeIdentifikasiRisikoKeselamatanData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -187,7 +187,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbIdentifikasiRisikoKeselamatanData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModeIdentifikasiRisikoUtilitasData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -204,7 +204,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbIdentifikasiRisikoUtilitasData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModeTindakanPengendalianData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -221,7 +221,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbTindakanPengendalianData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         tabModePersyaratanDipenuhiData=new DefaultTableModel(null,new Object[]{"Kode","Nama"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -238,12 +238,12 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             }
         }
         tbPersyaratanDipenuhiData.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         ChkAccor.setSelected(false);
         isMenu();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-    }    
+    }
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -562,7 +562,6 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             BtnCariActionPerformed(null);
@@ -631,7 +630,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
                     }
                 }
             });
-        } 
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void tbKamarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbKamarKeyPressed
@@ -782,7 +781,6 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
         TCari.requestFocus();
     }
 
-
     private void tbKamarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKamarMouseClicked
         if(tabMode.getRowCount()!=0){
             try {
@@ -849,7 +847,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
-            
+
             try {
                 Valid.tabelKosong(tabModeIdentifikasiRisikoKebakaranData);
                 ps=koneksi.prepareStatement(
@@ -876,7 +874,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
-            
+
             try {
                 Valid.tabelKosong(tabModeIdentifikasiRisikoInfeksiData);
                 ps=koneksi.prepareStatement(
@@ -903,7 +901,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
-            
+
             try {
                 Valid.tabelKosong(tabModeIdentifikasiRisikoKeselamatanData);
                 ps=koneksi.prepareStatement(
@@ -930,7 +928,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
-            
+
             try {
                 Valid.tabelKosong(tabModeIdentifikasiRisikoUtilitasData);
                 ps=koneksi.prepareStatement(
@@ -957,7 +955,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
-            
+
             try {
                 Valid.tabelKosong(tabModeTindakanPengendalianData);
                 ps=koneksi.prepareStatement(
@@ -984,7 +982,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
-            
+
             try {
                 Valid.tabelKosong(tabModePersyaratanDipenuhiData);
                 ps=koneksi.prepareStatement(
@@ -1025,7 +1023,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
     public JTable getTablePengendalian(){
         return tbTindakanPengendalianData;
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -1051,7 +1049,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

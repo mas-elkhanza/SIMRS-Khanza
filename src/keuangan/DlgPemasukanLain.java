@@ -876,8 +876,6 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terima Dari</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keperluan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -887,11 +885,9 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbResep.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,8).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -932,8 +928,6 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terima Dari</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keperluan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -943,11 +937,9 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbResep.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,8).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -988,8 +980,6 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Terima Dari</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keperluan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -999,11 +989,9 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbResep.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,8).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(

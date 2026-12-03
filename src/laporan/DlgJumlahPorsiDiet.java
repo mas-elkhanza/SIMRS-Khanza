@@ -349,7 +349,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
@@ -517,7 +517,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
@@ -685,7 +685,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
@@ -787,7 +787,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Nama Bangsal/Kamar\";\"1(\";\")\";\"2(\";\")\";\"3(\";\")\";\"4(\";\")\";\"5(\";\")\";\"6(\";\")\";\"7(\";\")\";\"8(\";\")\";\"9(\";\")\";\"10(\";\")\";\"11(\";\")\";\"12(\";\")\";\"13(\";\")\";\"14(\";\")\";\"15(\";\")\";\"16(\";\")\";\"17(\";\")\";\"18(\";\")\";\"19(\";\")\";\"20(\";\")\";\"21(\";\")\";\"22(\";\")\";\"23(\";\")\";\"24(\";\")\";\"25(\";\")\";\"26(\";\")\";\"27(\";\")\";\"28(\";\")\";\"29(\";\")\";\"30(\";\")\";\"31(\";\")\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\";\""+tbJadwal.getValueAt(i,5).toString()+"\";\""+tbJadwal.getValueAt(i,6).toString()+"\";\""+tbJadwal.getValueAt(i,7).toString()+"\";\""+tbJadwal.getValueAt(i,8).toString()+"\";\""+tbJadwal.getValueAt(i,9).toString()+"\";\""+tbJadwal.getValueAt(i,10).toString()+"\";\""+tbJadwal.getValueAt(i,11).toString()+"\";\""+tbJadwal.getValueAt(i,12).toString()+"\";\""+tbJadwal.getValueAt(i,13).toString()+"\";\""+tbJadwal.getValueAt(i,14).toString()+"\";\""+tbJadwal.getValueAt(i,15).toString()+"\";\""+tbJadwal.getValueAt(i,16).toString()+"\";\""+tbJadwal.getValueAt(i,17).toString()+"\";\""+tbJadwal.getValueAt(i,18).toString()+"\";\""+tbJadwal.getValueAt(i,19).toString()+"\";\""+tbJadwal.getValueAt(i,20).toString()+"\";\""+tbJadwal.getValueAt(i,21).toString()+"\";\""+tbJadwal.getValueAt(i,22).toString()+"\";\""+tbJadwal.getValueAt(i,23).toString()+"\";\""+tbJadwal.getValueAt(i,24).toString()+"\";\""+tbJadwal.getValueAt(i,25).toString()+"\";\""+tbJadwal.getValueAt(i,26).toString()+"\";\""+tbJadwal.getValueAt(i,27).toString()+"\";\""+tbJadwal.getValueAt(i,28).toString()+"\";\""+tbJadwal.getValueAt(i,29).toString()+"\";\""+tbJadwal.getValueAt(i,30).toString()+"\";\""+tbJadwal.getValueAt(i,31).toString()+"\";\""+tbJadwal.getValueAt(i,32).toString()+"\";\""+tbJadwal.getValueAt(i,33).toString()+"\";\""+tbJadwal.getValueAt(i,34).toString()+"\";\""+tbJadwal.getValueAt(i,35).toString()+"\";\""+tbJadwal.getValueAt(i,36).toString()+"\";\""+tbJadwal.getValueAt(i,37).toString()+"\";\""+tbJadwal.getValueAt(i,38).toString()+"\";\""+tbJadwal.getValueAt(i,39).toString()+"\";\""+tbJadwal.getValueAt(i,40).toString()+"\";\""+tbJadwal.getValueAt(i,41).toString()+"\";\""+tbJadwal.getValueAt(i,42).toString()+"\";\""+tbJadwal.getValueAt(i,43).toString()+"\";\""+tbJadwal.getValueAt(i,44).toString()+"\";\""+tbJadwal.getValueAt(i,45).toString()+"\";\""+tbJadwal.getValueAt(i,46).toString()+"\";\""+tbJadwal.getValueAt(i,47).toString()+"\";\""+tbJadwal.getValueAt(i,48).toString()+"\";\""+tbJadwal.getValueAt(i,49).toString()+"\";\""+tbJadwal.getValueAt(i,50).toString()+"\";\""+tbJadwal.getValueAt(i,51).toString()+"\";\""+tbJadwal.getValueAt(i,52).toString()+"\";\""+tbJadwal.getValueAt(i,53).toString()+"\";\""+tbJadwal.getValueAt(i,54).toString()+"\";\""+tbJadwal.getValueAt(i,55).toString()+"\";\""+tbJadwal.getValueAt(i,56).toString()+"\";\""+tbJadwal.getValueAt(i,57).toString()+"\";\""+tbJadwal.getValueAt(i,58).toString()+"\";\""+tbJadwal.getValueAt(i,59).toString()+"\";\""+tbJadwal.getValueAt(i,60).toString()+"\";\""+tbJadwal.getValueAt(i,61).toString()+"\";\""+tbJadwal.getValueAt(i,62).toString()+"\";\""+tbJadwal.getValueAt(i,63).toString()+"\";\""+tbJadwal.getValueAt(i,64).toString()+"\"\n"
                             );

@@ -333,7 +333,7 @@ public final class DlgRl32 extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Doa</b></td>"+
                                 "</tr>"
                             );
-                            for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
                                         "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -390,7 +390,7 @@ public final class DlgRl32 extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Doa</b></td>"+
                                 "</tr>"
                             );
-                            for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
                                         "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -447,7 +447,7 @@ public final class DlgRl32 extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Doa</b></td>"+
                                 "</tr>"
                             );
-                            for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
                                         "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -494,7 +494,7 @@ public final class DlgRl32 extends javax.swing.JDialog {
                             htmlContent.append(
                                 "\"No.\";\"Jenis Pelayanan\";\"Rujukan\";\"Non Rujukan\";\"Dirawat\";\"Dirujuk\";\"Pulang\";\"Mati di IGD\";\"Doa\"\n"
                             );
-                            for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append(
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\"\n"
                                 );

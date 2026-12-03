@@ -49,7 +49,6 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         this.setLocation(10,10);
-        
 
         Object[] row={"Kode Aktivitas","Tipe Aktivitas","Kode Risiko","Kelompok Risiko","Kode Waspada","Kelas Kewaspadaan"};
         tabMode=new DefaultTableModel(null,row){
@@ -422,10 +421,10 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
             aktivitasproyek.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(aktivitasproyek.getTable().getSelectedRow()!= -1){                   
+                    if(aktivitasproyek.getTable().getSelectedRow()!= -1){
                         KodeAktivitas.setText(aktivitasproyek.getTable().getValueAt(aktivitasproyek.getTable().getSelectedRow(),0).toString());
                         NamaAktivitas.setText(aktivitasproyek.getTable().getValueAt(aktivitasproyek.getTable().getSelectedRow(),1).toString());
-                    }  
+                    }
                     BtnKelas.requestFocus();
                     aktivitasproyek=null;
                 }
@@ -436,13 +435,13 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
         }
         if (aktivitasproyek == null) return;
         if (!aktivitasproyek.isVisible()) {
-            aktivitasproyek.isCek();   
+            aktivitasproyek.isCek();
         }
         if (aktivitasproyek.isVisible()) {
             aktivitasproyek.toFront();
             return;
         }
-        aktivitasproyek.setVisible(true); 
+        aktivitasproyek.setVisible(true);
     }//GEN-LAST:event_BtnAktivitasActionPerformed
 
     private void BtnKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelasActionPerformed
@@ -452,10 +451,10 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
             kelasrisiko.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(kelasrisiko.getTable().getSelectedRow()!= -1){                   
+                    if(kelasrisiko.getTable().getSelectedRow()!= -1){
                         KodeKelas.setText(kelasrisiko.getTable().getValueAt(kelasrisiko.getTable().getSelectedRow(),0).toString());
                         NamaKelas.setText(kelasrisiko.getTable().getValueAt(kelasrisiko.getTable().getSelectedRow(),1).toString());
-                    }  
+                    }
                     BtnKewaspadaan.requestFocus();
                     kelasrisiko=null;
                 }
@@ -466,13 +465,13 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
         }
         if (kelasrisiko == null) return;
         if (!kelasrisiko.isVisible()) {
-            kelasrisiko.isCek();   
+            kelasrisiko.isCek();
         }
         if (kelasrisiko.isVisible()) {
             kelasrisiko.toFront();
             return;
         }
-        kelasrisiko.setVisible(true); 
+        kelasrisiko.setVisible(true);
     }//GEN-LAST:event_BtnKelasActionPerformed
 
     private void BtnKewaspadaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKewaspadaanActionPerformed
@@ -482,10 +481,10 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
             kelaskewaspadaan.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(kelaskewaspadaan.getTable().getSelectedRow()!= -1){                   
+                    if(kelaskewaspadaan.getTable().getSelectedRow()!= -1){
                         KodeKewaspadaan.setText(kelaskewaspadaan.getTable().getValueAt(kelaskewaspadaan.getTable().getSelectedRow(),0).toString());
                         NamaKewaspadaan.setText(kelaskewaspadaan.getTable().getValueAt(kelaskewaspadaan.getTable().getSelectedRow(),1).toString());
-                    }  
+                    }
                     BtnSimpan.requestFocus();
                     kelaskewaspadaan=null;
                 }
@@ -496,13 +495,13 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
         }
         if (kelaskewaspadaan == null) return;
         if (!kelaskewaspadaan.isVisible()) {
-            kelaskewaspadaan.isCek();   
+            kelaskewaspadaan.isCek();
         }
         if (kelaskewaspadaan.isVisible()) {
             kelaskewaspadaan.toFront();
             return;
         }
-        kelaskewaspadaan.setVisible(true); 
+        kelaskewaspadaan.setVisible(true);
     }//GEN-LAST:event_BtnKewaspadaanActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
@@ -552,7 +551,7 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
             }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus...!!!!");
-        } 
+        }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -586,7 +585,7 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
                 }
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diganti...!!!!");
-            } 
+            }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -776,7 +775,7 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
                 if(ps!=null){
                     ps.close();
                 }
-            } 
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -812,7 +811,7 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
     public JButton getButton(){
         return BtnKeluar;
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -838,7 +837,7 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

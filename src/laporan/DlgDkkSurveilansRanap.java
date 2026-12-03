@@ -425,7 +425,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Meninggal</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -504,7 +504,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Meninggal</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -583,7 +583,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Meninggal</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -641,7 +641,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"No.\";\"Kode ICD 10\";\"Jenis Penyakit\";\"0-7 Hr\";\"8-28 Hr\";\"< 1\";\"1-4\";\"5-9\";\"10-14\";\"15-19\";\"20-44\";\"45-54\";\"55-59\";\"60-69\";\"70+\";\"Laki\";\"Perp\";\"Jumlah\";\"Ttl.Kunjungan\";\"Meninggal\"\n"
                                 );
-                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                for(i=0;i<tabMode.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\";\""+tbBangsal.getValueAt(i,15).toString()+"\";\""+tbBangsal.getValueAt(i,16).toString()+"\";\""+tbBangsal.getValueAt(i,17).toString()+"\";\""+tbBangsal.getValueAt(i,18).toString()+"\";\""+tbBangsal.getValueAt(i,19).toString()+"\"\n"
                                     );
@@ -749,7 +749,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Meninggal</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbBangsal2.getValueAt(i,0).toString()+"</td>"+
@@ -828,7 +828,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Meninggal</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbBangsal2.getValueAt(i,0).toString()+"</td>"+
@@ -907,7 +907,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Meninggal</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbBangsal2.getValueAt(i,0).toString()+"</td>"+
@@ -965,7 +965,7 @@ public final class DlgDkkSurveilansRanap extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"No.\";\"Kode ICD 10\";\"Jenis Penyakit\";\"0-7 Hr\";\"8-28 Hr\";\"< 1\";\"1-4\";\"5-9\";\"10-14\";\"15-19\";\"20-44\";\"45-54\";\"55-59\";\"60-69\";\"70+\";\"Laki\";\"Perp\";\"Jumlah\";\"Ttl.Kunjungan\";\"Meninggal\"\n"
                                 );
-                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                for(i=0;i<tabMode2.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbBangsal2.getValueAt(i,0).toString()+"\";\""+tbBangsal2.getValueAt(i,1).toString()+"\";\""+tbBangsal2.getValueAt(i,2).toString()+"\";\""+tbBangsal2.getValueAt(i,3).toString()+"\";\""+tbBangsal2.getValueAt(i,4).toString()+"\";\""+tbBangsal2.getValueAt(i,5).toString()+"\";\""+tbBangsal2.getValueAt(i,6).toString()+"\";\""+tbBangsal2.getValueAt(i,7).toString()+"\";\""+tbBangsal2.getValueAt(i,8).toString()+"\";\""+tbBangsal2.getValueAt(i,9).toString()+"\";\""+tbBangsal2.getValueAt(i,10).toString()+"\";\""+tbBangsal2.getValueAt(i,11).toString()+"\";\""+tbBangsal2.getValueAt(i,12).toString()+"\";\""+tbBangsal2.getValueAt(i,13).toString()+"\";\""+tbBangsal2.getValueAt(i,14).toString()+"\";\""+tbBangsal2.getValueAt(i,15).toString()+"\";\""+tbBangsal2.getValueAt(i,16).toString()+"\";\""+tbBangsal2.getValueAt(i,17).toString()+"\";\""+tbBangsal2.getValueAt(i,18).toString()+"\";\""+tbBangsal2.getValueAt(i,19).toString()+"\"\n"
                                     );

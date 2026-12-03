@@ -759,7 +759,6 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Partial</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kamar</b></td>"+
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -773,7 +772,6 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -815,7 +813,6 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Partial</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kamar</b></td>"+
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -829,7 +826,6 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -871,7 +867,6 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Partial</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kamar</b></td>"+
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -885,7 +880,6 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(

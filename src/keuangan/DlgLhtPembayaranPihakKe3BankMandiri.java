@@ -351,7 +351,7 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                 );
                 bg.close();
 
-                File f;
+                File file;
                 BufferedWriter bw;
                 StringBuilder htmlContent;
 
@@ -403,8 +403,8 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                         );
                         htmlContent=null;
 
-                        f = new File("DataPembayaranPihakKe3BankMandiri.html");
-                        bw = new BufferedWriter(new FileWriter(f));
+                        file = new File("DataPembayaranPihakKe3BankMandiri.html");
+                        bw = new BufferedWriter(new FileWriter(file));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='1430px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -419,7 +419,7 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Desktop.getDesktop().browse(file.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
@@ -467,8 +467,8 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                         );
                         htmlContent=null;
 
-                        f = new File("DataPembayaranPihakKe3BankMandiri.wps");
-                        bw = new BufferedWriter(new FileWriter(f));
+                        file = new File("DataPembayaranPihakKe3BankMandiri.wps");
+                        bw = new BufferedWriter(new FileWriter(file));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='1430px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -483,7 +483,7 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                                     "</table>")
                         );
                         bw.close();
-                        Valid.panggilUrl2(f.toString());
+                        Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
@@ -531,8 +531,8 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                         );
                         htmlContent=null;
 
-                        f = new File("DataPembayaranPihakKe3BankMandiri.xls");
-                        bw = new BufferedWriter(new FileWriter(f));
+                        file = new File("DataPembayaranPihakKe3BankMandiri.xls");
+                        bw = new BufferedWriter(new FileWriter(file));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='1430px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -547,7 +547,7 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                                     "</table>")
                         );
                         bw.close();
-                        Valid.panggilUrl2(f.toString());
+                        Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
@@ -559,12 +559,12 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
                                 "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\"\n"
                             );
                         }
-                        f = new File("DataPembayaranPihakKe3BankMandiri.csv");
-                        bw = new BufferedWriter(new FileWriter(f));
+                        file = new File("DataPembayaranPihakKe3BankMandiri.csv");
+                        bw = new BufferedWriter(new FileWriter(file));
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Valid.panggilUrl2(f.toString());
+                        Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 5 (Jasper)":
                         Map<String, Object> param = new HashMap<>();

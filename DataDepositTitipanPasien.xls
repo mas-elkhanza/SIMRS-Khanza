@@ -1,0 +1,252 @@
+<html>
+  <head><link href="file2.css" rel="stylesheet" type="text/css" /><table width='1540px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'><tr class='isi2'><td valign='top' align='center'><font size='4' face='Tahoma'>RS SIMRS Khanza</font><br>GUWOSARI, Pajangan, Bantul<br>Hp: 08562675039, 085296559963, E-mail : khanzasoftmedia@gmail.com<br><br><font size='2' face='Tahoma'>DATA DEPOSIT/TITIPAN PASIEN<br><br></font></td></tr></table>
+    
+  </head>
+  <body>
+    <table width="1540px" border="0" align="center" cellpadding="1px" cellspacing="0" class="tbl_form">
+      <tr class="isi">
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>No.Deposit</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>No.Rawat</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>No.RM</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Pasien</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Tanggal</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Akun Bayar</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Besar Deposit</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>PPN</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Biaya PPN/Admin</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Dibayar Pasien</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Kode Petugas</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Petugas</b>
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center">
+          <b>Keterangan</b>
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          DP202611250001
+        </td>
+        <td valign="top">
+          2026/04/07/000001
+        </td>
+        <td valign="top">
+          000013
+        </td>
+        <td valign="top">
+          PARAMITA RAMADANI
+        </td>
+        <td valign="top">
+          2026-11-25 13:34:46.0
+        </td>
+        <td valign="top">
+          Bayar Cash
+        </td>
+        <td valign="top">
+          2.000.000
+        </td>
+        <td valign="top">
+          0.0
+        </td>
+        <td valign="top">
+          0
+        </td>
+        <td valign="top">
+          2.000.000
+        </td>
+        <td valign="top">
+          12/09/1988/001
+        </td>
+        <td valign="top">
+          ANJASMARA
+        </td>
+        <td valign="top">
+          ibu laila
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          DP202609180001
+        </td>
+        <td valign="top">
+          2026/03/14/000001
+        </td>
+        <td valign="top">
+          000006
+        </td>
+        <td valign="top">
+          Sakha Hamizan Aqila
+        </td>
+        <td valign="top">
+          2026-09-18 15:51:06.0
+        </td>
+        <td valign="top">
+          Bank BCA
+        </td>
+        <td valign="top">
+          1.000.000
+        </td>
+        <td valign="top">
+          1.0
+        </td>
+        <td valign="top">
+          10.000
+        </td>
+        <td valign="top">
+          1.010.000
+        </td>
+        <td valign="top">
+          120000134
+        </td>
+        <td valign="top">
+          TULUS SANTOSO
+        </td>
+        <td valign="top">
+          tes
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          DP202605150001
+        </td>
+        <td valign="top">
+          2026/05/11/000001
+        </td>
+        <td valign="top">
+          000023
+        </td>
+        <td valign="top">
+          RAHMA NIA
+        </td>
+        <td valign="top">
+          2026-05-15 21:43:46.0
+        </td>
+        <td valign="top">
+          Bank BCA
+        </td>
+        <td valign="top">
+          3.000.000
+        </td>
+        <td valign="top">
+          1.0
+        </td>
+        <td valign="top">
+          30.000
+        </td>
+        <td valign="top">
+          3.030.000
+        </td>
+        <td valign="top">
+          120000134
+        </td>
+        <td valign="top">
+          TULUS SANTOSO
+        </td>
+        <td valign="top">
+          tes
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          DP202603130001
+        </td>
+        <td valign="top">
+          2026/03/11/000003
+        </td>
+        <td valign="top">
+          000006
+        </td>
+        <td valign="top">
+          Sakha Hamizan Aqila
+        </td>
+        <td valign="top">
+          2026-03-13 14:00:10.0
+        </td>
+        <td valign="top">
+          Bayar Cash
+        </td>
+        <td valign="top">
+          5.000.000
+        </td>
+        <td valign="top">
+          0.0
+        </td>
+        <td valign="top">
+          0
+        </td>
+        <td valign="top">
+          5.000.000
+        </td>
+        <td valign="top">
+          12/09/1988/001
+        </td>
+        <td valign="top">
+          ANJASMARA
+        </td>
+        <td valign="top">
+          OPERASI
+        </td>
+      </tr>
+      <tr class="isi">
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          Total :
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          11.000.000
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          40.000
+        </td>
+        <td valign="top">
+          11.040.000
+        </td>
+        <td valign="top">
+          
+        </td>
+        <td valign="top">
+          
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -48,7 +48,6 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private String kodeaktivitas;
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -63,7 +62,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbKamar.setModel(tabMode);
         tbKamar.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -88,7 +87,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
-    }    
+    }
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -236,7 +235,6 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             BtnCariActionPerformed(null);
@@ -279,7 +277,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
     }//GEN-LAST:event_BtnKeluarActionPerformed
 
     private void BtnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));        
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         PCRAICRAMatriksKelasKewaspadaan pcraicramatriks=new PCRAICRAMatriksKelasKewaspadaan(null,false);
         pcraicramatriks.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         pcraicramatriks.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -296,8 +294,8 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         pcraicramatriks.setLocationRelativeTo(internalFrame1);
         pcraicramatriks.setAlwaysOnTop(false);
         pcraicramatriks.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());   
-        
+        this.setCursor(Cursor.getDefaultCursor());
+
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -334,7 +332,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
                     }
                 }
             });
-        } 
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void tbKamarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbKamarKeyPressed
@@ -408,23 +406,23 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
                     ps.close();
                 }
             }
-            
+
             if (iyembuilder.length() > 0) {
                 iyembuilder.setLength(iyembuilder.length() - 1);
                 fileWriter.write("{\"pcramatrikskelaskewaspadaan\":["+iyembuilder+"]}");
                 fileWriter.flush();
             }
-            
+
             fileWriter.close();
             iyembuilder=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
-        }  
+        }
         LCount.setText(""+tabMode.getRowCount());
     }
-    
+
     private void tampil2() {
         try {
             myObj = new FileReader("./cache/pcramatrikskelaskewaspadaan.iyem");
@@ -437,7 +435,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
                         tabMode.addRow(new Object[]{
                             list.path("KodeAkt").asText(),list.path("NamaAkt").asText(),list.path("KodeKelas").asText(),list.path("NamaKelas").asText(),
                             list.path("KodeWaspada").asText(),list.path("NamaWaspada").asText(),list.path("PerluIzin").asText()
-                        }); 
+                        });
                     }
                 }else{
                     String cari=TCari.getText().toLowerCase();
@@ -448,7 +446,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
                             tabMode.addRow(new Object[]{
                                 list.path("KodeAkt").asText(),list.path("NamaAkt").asText(),list.path("KodeKelas").asText(),list.path("NamaKelas").asText(),
                                 list.path("KodeWaspada").asText(),list.path("NamaWaspada").asText(),list.path("PerluIzin").asText()
-                            });                    
+                            });
                         }
                     }
                 }
@@ -467,15 +465,15 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         }
         LCount.setText(""+tabMode.getRowCount());
     }
-    
+
     public void setKode(String KodeAktivitas) {
         try {
-            for(int i=0;i<tbKamar.getRowCount();i++){ 
+            for(int i=0;i<tbKamar.getRowCount();i++){
                 if(!tbKamar.getValueAt(i,0).toString().equals(KodeAktivitas)){
                     tabMode.removeRow(i);
                     i--;
                 }
-            } 
+            }
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
         }
@@ -485,15 +483,15 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
     public void emptTeks() {
         TCari.requestFocus();
     }
-    
+
     public JTable getTable(){
         return tbKamar;
     }
-    
-    public void isCek(){        
+
+    public void isCek(){
         BtnTambah.setEnabled(akses.getpcra_icra_matriks_kelas_kewaspadaan());
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -519,7 +517,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

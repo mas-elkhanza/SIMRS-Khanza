@@ -1094,7 +1094,6 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urine</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Antibiotik</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode kamar</b></td>"+
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -1122,7 +1121,6 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1178,7 +1176,6 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urine</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Antibiotik</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode kamar</b></td>"+
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -1206,7 +1203,6 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1262,7 +1258,6 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urine</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Antibiotik</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode kamar</b></td>"+
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -1290,7 +1285,6 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
