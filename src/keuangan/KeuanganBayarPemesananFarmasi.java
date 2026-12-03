@@ -1161,8 +1161,6 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nip</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -1176,11 +1174,9 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1225,8 +1221,6 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nip</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -1240,11 +1234,9 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1289,8 +1281,6 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembayaran</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nip</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -1304,11 +1294,9 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1341,11 +1329,11 @@ public final class KeuanganBayarPemesananFarmasi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Tgl.Bayar\";\"Tgl.Faktur\";\"Tgl.Datang\";\"Tgl.Tempo\";\"No.Faktur\";\"Supplier\";\"Akun Bayar\";\"No.Bukti\";\"Pembayaran\";\"Keterangan\";\"Petugas\";\"Nip\";\"Nama\"\n"
+                            "\"Tgl.Bayar\";\"Tgl.Faktur\";\"Tgl.Datang\";\"Tgl.Tempo\";\"No.Faktur\";\"Supplier\";\"Akun Bayar\";\"No.Bukti\";\"Pembayaran\";\"Keterangan\";\"Petugas\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+tbKamar.getValueAt(i,8).toString()+"\";\""+tbKamar.getValueAt(i,9).toString()+"\";\""+tbKamar.getValueAt(i,10).toString()+"\";\""+tbKamar.getValueAt(i,11).toString()+"\";\""+tbKamar.getValueAt(i,12).toString()+"\"\n"
+                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"\";\""+tbKamar.getValueAt(i,9).toString()+"\";\""+tbKamar.getValueAt(i,10).toString()+"\"\n"
                             );
                         }
                         f = new File("BayarPemesanan.csv");

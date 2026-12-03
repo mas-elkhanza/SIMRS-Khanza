@@ -320,16 +320,16 @@ public final class DlgLhtBiaya extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Biaya</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -372,16 +372,16 @@ public final class DlgLhtBiaya extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Biaya</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -424,16 +424,16 @@ public final class DlgLhtBiaya extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Biaya</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -468,9 +468,9 @@ public final class DlgLhtBiaya extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"Keterangan\";\"Tagihan/Tindakan/Terapi\";\"\";\"Biaya\";\"Jumlah\";\"Tambahan\";\"Total Biaya\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\"\n"
+                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"\"\n"
                             );
                         }
                         f = new File("RekapTagihanMasuk.csv");

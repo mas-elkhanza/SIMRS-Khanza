@@ -1040,7 +1040,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
@@ -1114,7 +1114,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
@@ -1188,7 +1188,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
@@ -1243,9 +1243,9 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.Pengajuan\";\"Tanggal\";\"NIP\";\"Diajukan Oleh\";\"Bidang\";\"Departemen\";\"Urgensi\";\"Uraian\";\"Tujuan\";\"Target Sasaran\";\"Lokasi\";\"Jml\";\"Harga\";\"Total\";\"Keterangan\";\"NIP P.J.\";\"P.J. Terkait\";\"Status\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\"\n"
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,11).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,12).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbObat.getValueAt(i,13).toString()))+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\"\n"
                             );
                         }
                         f = new File("DataPengajuanBiaya.csv");

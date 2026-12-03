@@ -1062,21 +1062,17 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pengeluaran</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,7).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1116,21 +1112,17 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pengeluaran</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,7).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1170,21 +1162,17 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pengeluaran</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+tbResep.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbResep.getValueAt(i,7).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1217,11 +1205,11 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Nomor\";\"Tanggal\";\"Kategori\";\"Petugas\";\"Pengeluaran\";\"Keterangan\";\"Kode\";\"NIP\"\n"
+                            "\"Nomor\";\"Tanggal\";\"Kategori\";\"Petugas\";\"Pengeluaran\";\"Keterangan\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbResep.getValueAt(i,0).toString()+"\";\""+tbResep.getValueAt(i,1).toString()+"\";\""+tbResep.getValueAt(i,2).toString()+"\";\""+tbResep.getValueAt(i,3).toString()+"\";\""+tbResep.getValueAt(i,4).toString()+"\";\""+tbResep.getValueAt(i,5).toString()+"\";\""+tbResep.getValueAt(i,6).toString()+"\";\""+tbResep.getValueAt(i,7).toString()+"\"\n"
+                                "\""+tbResep.getValueAt(i,0).toString()+"\";\""+tbResep.getValueAt(i,1).toString()+"\";\""+tbResep.getValueAt(i,2).toString()+"\";\""+tbResep.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"\";\""+tbResep.getValueAt(i,5).toString()+"\"\n"
                             );
                         }
                         f = new File("DataPengeluaranHarian.csv");

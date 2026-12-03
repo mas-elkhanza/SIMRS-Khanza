@@ -426,7 +426,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -435,7 +434,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,3).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -472,7 +470,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -481,7 +478,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,3).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -518,7 +514,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -527,7 +522,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,3).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -560,11 +554,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"\";\"\";\"\";\"\"\n"
+                            "\"\";\"\";\"\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+Table1.getValueAt(i,0).toString()+"\";\""+Table1.getValueAt(i,1).toString()+"\";\""+Table1.getValueAt(i,2).toString()+"\";\""+Table1.getValueAt(i,3).toString()+"\"\n"
+                                "\""+Table1.getValueAt(i,0).toString()+"\";\""+Table1.getValueAt(i,1).toString()+"\";\""+Table1.getValueAt(i,2).toString()+"\"\n"
                             );
                         }
                         f = new File("LaporanKeuangan.csv");

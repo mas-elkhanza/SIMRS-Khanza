@@ -863,20 +863,20 @@ public final class DlgJnsPerawatanRadiologi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
@@ -927,20 +927,20 @@ public final class DlgJnsPerawatanRadiologi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
@@ -991,20 +991,20 @@ public final class DlgJnsPerawatanRadiologi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
@@ -1041,9 +1041,9 @@ public final class DlgJnsPerawatanRadiologi extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"P\";\"Kode Periksa\";\"Nama Pemeriksaan\";\"Jasa Sarana\";\"Paket BHP\";\"J.M. Perujuk\";\"J.M. Dokter\";\"J.M. Petugas\";\"K.S.O.\";\"Menejemen\";\"Total Tarif\";\"Jenis Bayar\";\"Kelas\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,3).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,4).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,5).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,6).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,7).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,8).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,9).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,10).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,11).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,12).toString()+"\"\n"
+                                "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"\";\""+tbJnsPerawatan.getValueAt(i,11).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,12).toString()+"\"\n"
                             );
                         }
                         f = new File("DataTarifRadiologi.csv");

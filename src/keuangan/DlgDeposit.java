@@ -1005,11 +1005,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dibayar Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rek</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
@@ -1024,7 +1023,6 @@ public class DlgDeposit extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -1071,11 +1069,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dibayar Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rek</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
@@ -1090,7 +1087,6 @@ public class DlgDeposit extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -1137,11 +1133,10 @@ public class DlgDeposit extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dibayar Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rek</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
@@ -1156,7 +1151,6 @@ public class DlgDeposit extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -1190,11 +1184,11 @@ public class DlgDeposit extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Pasien\";\"Tanggal\";\"Akun Bayar\";\"Besar Deposit\";\"PPN\";\"Biaya PPN/Admin\";\"Dibayar Pasien\";\"Kode Petugas\";\"Petugas\";\"Kode Rek\";\"Keterangan\"\n"
+                            "\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Pasien\";\"Tanggal\";\"Akun Bayar\";\"Besar Deposit\";\"PPN\";\"Biaya PPN/Admin\";\"Dibayar Pasien\";\"Kode Petugas\";\"Petugas\";\"Keterangan\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\"\n"
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\"\n"
                             );
                         }
                         f = new File("DataDepositTitipanPasien.csv");

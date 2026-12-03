@@ -640,7 +640,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -651,7 +650,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,5).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -690,7 +688,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -701,7 +698,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,5).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -740,7 +736,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>"+
                             "</tr>"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
@@ -751,7 +746,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,5).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -784,11 +778,11 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Nama Akun\";\"Kode Rekening\";\"Nama Rekening\";\"Cara Bayar\";\"Kode Bayar\"\n"
+                            "\"P\";\"Nama Akun\";\"Kode Rekening\";\"Nama Rekening\";\"Cara Bayar\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\";\""+tbJadwal.getValueAt(i,5).toString()+"\"\n"
+                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\"\n"
                             );
                         }
                         f = new File("AkunPiutang.csv");

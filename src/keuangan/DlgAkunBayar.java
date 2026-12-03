@@ -619,7 +619,7 @@ public class DlgAkunBayar extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -667,7 +667,7 @@ public class DlgAkunBayar extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -715,7 +715,7 @@ public class DlgAkunBayar extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -752,7 +752,7 @@ public class DlgAkunBayar extends javax.swing.JDialog {
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\"\n"
+                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"\"\n"
                             );
                         }
                         f = new File("AkunBayar.csv");

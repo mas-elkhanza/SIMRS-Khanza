@@ -1036,11 +1036,11 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Nomor\";\"Tanggal\";\"Kategori\";\"Petugas\";\"Pemasukan\";\"Terima Dari\";\"Keperluan\";\"Kode\";\"NIP\"\n"
+                            "\"Nomor\";\"Tanggal\";\"Kategori\";\"Petugas\";\"Pemasukan\";\"Terima Dari\";\"Keperluan\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbResep.getValueAt(i,0).toString()+"\";\""+tbResep.getValueAt(i,1).toString()+"\";\""+tbResep.getValueAt(i,2).toString()+"\";\""+tbResep.getValueAt(i,3).toString()+"\";\""+tbResep.getValueAt(i,4).toString()+"\";\""+tbResep.getValueAt(i,5).toString()+"\";\""+tbResep.getValueAt(i,6).toString()+"\";\""+tbResep.getValueAt(i,7).toString()+"\";\""+tbResep.getValueAt(i,8).toString()+"\"\n"
+                                "\""+tbResep.getValueAt(i,0).toString()+"\";\""+tbResep.getValueAt(i,1).toString()+"\";\""+tbResep.getValueAt(i,2).toString()+"\";\""+tbResep.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbResep.getValueAt(i,4).toString()))+"\";\""+tbResep.getValueAt(i,5).toString()+"\";\""+tbResep.getValueAt(i,6).toString()+"\"\n"
                             );
                         }
                         f = new File("DataPemasukanLainLain.csv");

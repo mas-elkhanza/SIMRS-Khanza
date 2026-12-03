@@ -1048,7 +1048,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1076,7 +1076,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1104,7 +1104,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPenjualanBebas.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1130,7 +1130,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPemasukanLain.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1158,7 +1158,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDeposit.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDeposit.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1186,7 +1186,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangPasienDibayar.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1212,7 +1212,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangUangDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1238,7 +1238,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangJasaDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1266,7 +1266,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLabKesehatanLingkungan.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1294,7 +1294,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPenjualanToko.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1320,7 +1320,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangTokoDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1376,7 +1376,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1404,7 +1404,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1432,7 +1432,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPenjualanBebas.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1458,7 +1458,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPemasukanLain.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1486,7 +1486,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDeposit.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDeposit.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1514,7 +1514,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangPasienDibayar.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1540,7 +1540,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangUangDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1566,7 +1566,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangJasaDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1594,7 +1594,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLabKesehatanLingkungan.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1622,7 +1622,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPenjualanToko.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1648,7 +1648,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangTokoDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1704,7 +1704,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatJalan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbRawatJalan.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1732,7 +1732,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbRawatInap.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbRawatInap.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1760,7 +1760,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPenjualanBebas.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPenjualanBebas.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1786,7 +1786,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPemasukanLain.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPemasukanLain.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPemasukanLain.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1814,7 +1814,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbDeposit.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDeposit.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDeposit.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1842,7 +1842,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangPasienDibayar.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1868,7 +1868,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangUangDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangUangDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1894,7 +1894,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangJasaDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1922,7 +1922,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLabKesehatanLingkungan.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1950,7 +1950,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,4).toString()+"</td>"+
                                         "<td valign='top'>"+tbPenjualanToko.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPenjualanToko.getValueAt(i,6).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPenjualanToko.getValueAt(i,6).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -1976,7 +1976,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"</td>"+
                                         "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"</td>"+
+                                        "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbPiutangTokoDibayar.getValueAt(i,5).toString()))+"</td>"+
                                 "</tr>");
                         }
                         htmlContent.append("</table><br>");
@@ -2013,7 +2013,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Pasien Rawat Jalan\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Nota\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\""+tbRawatJalan.getValueAt(i,0).toString()+"\";\""+tbRawatJalan.getValueAt(i,1).toString()+"\";\""+tbRawatJalan.getValueAt(i,2).toString()+"\";\""+tbRawatJalan.getValueAt(i,3).toString()+"\";\""+tbRawatJalan.getValueAt(i,4).toString()+"\";\""+tbRawatJalan.getValueAt(i,5).toString()+"\";\""+tbRawatJalan.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbRawatJalan.getValueAt(i,0).toString()+"\";\""+tbRawatJalan.getValueAt(i,1).toString()+"\";\""+tbRawatJalan.getValueAt(i,2).toString()+"\";\""+tbRawatJalan.getValueAt(i,3).toString()+"\";\""+tbRawatJalan.getValueAt(i,4).toString()+"\";\""+tbRawatJalan.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRawatJalan.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2021,7 +2021,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Pasien Rawat Inap\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Nota\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode2.getRowCount(); i++) {
-                            htmlContent.append("\""+tbRawatInap.getValueAt(i,0).toString()+"\";\""+tbRawatInap.getValueAt(i,1).toString()+"\";\""+tbRawatInap.getValueAt(i,2).toString()+"\";\""+tbRawatInap.getValueAt(i,3).toString()+"\";\""+tbRawatInap.getValueAt(i,4).toString()+"\";\""+tbRawatInap.getValueAt(i,5).toString()+"\";\""+tbRawatInap.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbRawatInap.getValueAt(i,0).toString()+"\";\""+tbRawatInap.getValueAt(i,1).toString()+"\";\""+tbRawatInap.getValueAt(i,2).toString()+"\";\""+tbRawatInap.getValueAt(i,3).toString()+"\";\""+tbRawatInap.getValueAt(i,4).toString()+"\";\""+tbRawatInap.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRawatInap.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2029,7 +2029,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Penjualan Bebas\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Nota\";\"Jenis Harga\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode3.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPenjualanBebas.getValueAt(i,0).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,1).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,2).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,3).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,4).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,5).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbPenjualanBebas.getValueAt(i,0).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,1).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,2).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,3).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,4).toString()+"\";\""+tbPenjualanBebas.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPenjualanBebas.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2037,7 +2037,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pemasukan Lain-lain\"\n");
                         htmlContent.append("\"Tanggal\";\"Nomor\";\"Terima Dari\";\"Keperluan\";\"Kategori\";\"Pemasukan\"\n");
                         for (int i = 0; i < tabMode4.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPemasukanLain.getValueAt(i,0).toString()+"\";\""+tbPemasukanLain.getValueAt(i,1).toString()+"\";\""+tbPemasukanLain.getValueAt(i,2).toString()+"\";\""+tbPemasukanLain.getValueAt(i,3).toString()+"\";\""+tbPemasukanLain.getValueAt(i,4).toString()+"\";\""+tbPemasukanLain.getValueAt(i,5).toString()+"\"\n");
+                            htmlContent.append("\""+tbPemasukanLain.getValueAt(i,0).toString()+"\";\""+tbPemasukanLain.getValueAt(i,1).toString()+"\";\""+tbPemasukanLain.getValueAt(i,2).toString()+"\";\""+tbPemasukanLain.getValueAt(i,3).toString()+"\";\""+tbPemasukanLain.getValueAt(i,4).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPemasukanLain.getValueAt(i,5).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2045,7 +2045,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Deposit Pasien\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Deposit\"\n");
                         for (int i = 0; i < tabMode5.getRowCount(); i++) {
-                            htmlContent.append("\""+tbDeposit.getValueAt(i,0).toString()+"\";\""+tbDeposit.getValueAt(i,1).toString()+"\";\""+tbDeposit.getValueAt(i,2).toString()+"\";\""+tbDeposit.getValueAt(i,3).toString()+"\";\""+tbDeposit.getValueAt(i,4).toString()+"\";\""+tbDeposit.getValueAt(i,5).toString()+"\";\""+tbDeposit.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbDeposit.getValueAt(i,0).toString()+"\";\""+tbDeposit.getValueAt(i,1).toString()+"\";\""+tbDeposit.getValueAt(i,2).toString()+"\";\""+tbDeposit.getValueAt(i,3).toString()+"\";\""+tbDeposit.getValueAt(i,4).toString()+"\";\""+tbDeposit.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDeposit.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2053,7 +2053,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Piutang\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"No.RM\";\"Nama Pasien\";\"Akun Bayar\";\"Akun Piutang\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode6.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPiutangPasienDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbPiutangPasienDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangPasienDibayar.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPiutangPasienDibayar.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2061,7 +2061,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Piutang Peminjaman Uang\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"Kode\";\"Peminjam\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode7.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPiutangUangDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,5).toString()+"\"\n");
+                            htmlContent.append("\""+tbPiutangUangDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangUangDibayar.getValueAt(i,4).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPiutangUangDibayar.getValueAt(i,5).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2069,7 +2069,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Piutang Jasa Perusahaan\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"Kode\";\"Instansi/Perusahaan\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode8.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPiutangJasaDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,5).toString()+"\"\n");
+                            htmlContent.append("\""+tbPiutangJasaDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangJasaDibayar.getValueAt(i,4).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPiutangJasaDibayar.getValueAt(i,5).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2077,7 +2077,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Laborat Kesehatan Lingkungan\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Bayar/Nota\";\"No.Permintaan\";\"No.Pelanggan\";\"Nama Pelanggan\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode9.getRowCount(); i++) {
-                            htmlContent.append("\""+tbLabKesehatanLingkungan.getValueAt(i,0).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,1).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,2).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbLabKesehatanLingkungan.getValueAt(i,0).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,1).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,2).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,3).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,4).toString()+"\";\""+tbLabKesehatanLingkungan.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLabKesehatanLingkungan.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2085,7 +2085,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Penjualan Toko\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Nota\";\"Jenis Jual\";\"No.Member\";\"Nama Member\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode10.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPenjualanToko.getValueAt(i,0).toString()+"\";\""+tbPenjualanToko.getValueAt(i,1).toString()+"\";\""+tbPenjualanToko.getValueAt(i,2).toString()+"\";\""+tbPenjualanToko.getValueAt(i,3).toString()+"\";\""+tbPenjualanToko.getValueAt(i,4).toString()+"\";\""+tbPenjualanToko.getValueAt(i,5).toString()+"\";\""+tbPenjualanToko.getValueAt(i,6).toString()+"\"\n");
+                            htmlContent.append("\""+tbPenjualanToko.getValueAt(i,0).toString()+"\";\""+tbPenjualanToko.getValueAt(i,1).toString()+"\";\""+tbPenjualanToko.getValueAt(i,2).toString()+"\";\""+tbPenjualanToko.getValueAt(i,3).toString()+"\";\""+tbPenjualanToko.getValueAt(i,4).toString()+"\";\""+tbPenjualanToko.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPenjualanToko.getValueAt(i,6).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }
@@ -2093,7 +2093,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                         htmlContent.append("\"Penerimaan Pembayaran Piutang Toko\"\n");
                         htmlContent.append("\"Tanggal\";\"No.Tagihan\";\"No.Member\";\"Nama Member\";\"Akun Bayar\";\"Pembayaran\"\n");
                         for (int i = 0; i < tabMode11.getRowCount(); i++) {
-                            htmlContent.append("\""+tbPiutangTokoDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,5).toString()+"\"\n");
+                            htmlContent.append("\""+tbPiutangTokoDibayar.getValueAt(i,0).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,1).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,2).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,3).toString()+"\";\""+tbPiutangTokoDibayar.getValueAt(i,4).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbPiutangTokoDibayar.getValueAt(i,5).toString()))+"\"\n");
                         }
                         htmlContent.append("\n");
                     }

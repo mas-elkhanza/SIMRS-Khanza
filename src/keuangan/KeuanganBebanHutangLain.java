@@ -892,8 +892,8 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -952,8 +952,8 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -1012,8 +1012,8 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -1051,7 +1051,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+tbKamar.getValueAt(i,8).toString()+"\";\""+tbKamar.getValueAt(i,9).toString()+"\";\""+tbKamar.getValueAt(i,10).toString()+"\"\n"
+                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,9).toString()))+"\";\""+tbKamar.getValueAt(i,10).toString()+"\"\n"
                             );
                         }
                         f = new File("DataBebanHutangLain.csv");

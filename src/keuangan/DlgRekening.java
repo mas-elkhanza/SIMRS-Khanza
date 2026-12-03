@@ -838,8 +838,6 @@ public final class DlgRekening extends javax.swing.JDialog {
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Balance</b></td>"+
                             "</tr>"
@@ -847,8 +845,6 @@ public final class DlgRekening extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
@@ -888,8 +884,6 @@ public final class DlgRekening extends javax.swing.JDialog {
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Balance</b></td>"+
                             "</tr>"
@@ -897,8 +891,6 @@ public final class DlgRekening extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
@@ -938,8 +930,6 @@ public final class DlgRekening extends javax.swing.JDialog {
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Rekening</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Rekening</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Balance</b></td>"+
                             "</tr>"
@@ -947,8 +937,6 @@ public final class DlgRekening extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
@@ -985,11 +973,11 @@ public final class DlgRekening extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Kode Rekening\";\"Nama Rekening\";\"Kode Rekening\";\"Nama Rekening\";\"Tipe\";\"Balance\"\n"
+                            "\"Kode Rekening\";\"Nama Rekening\";\"Tipe\";\"Balance\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\"\n"
+                                "\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\"\n"
                             );
                         }
                         f = new File("DataRekening.csv");

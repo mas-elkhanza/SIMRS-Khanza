@@ -573,7 +573,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRalan.getValueAt(i,0).toString()+"</td>"+
@@ -642,7 +642,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRalan.getValueAt(i,0).toString()+"</td>"+
@@ -711,7 +711,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRalan.getValueAt(i,0).toString()+"</td>"+
@@ -764,7 +764,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"No.Nota\";\"Nama Pasien\";\"Jenis Bayar\";\"Perujuk\";\"Registrasi\";\"Obat+Emb+Tsl\";\"Paket Tindakan\";\"Operasi\";\"Laborat\";\"Radiologi\";\"Tambahan\";\"Potongan\";\"Total\";\"Dokter\"\n"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbRalan.getValueAt(i,0).toString()+"\";\""+tbRalan.getValueAt(i,1).toString()+"\";\""+tbRalan.getValueAt(i,2).toString()+"\";\""+tbRalan.getValueAt(i,3).toString()+"\";\""+tbRalan.getValueAt(i,4).toString()+"\";\""+tbRalan.getValueAt(i,5).toString()+"\";\""+tbRalan.getValueAt(i,6).toString()+"\";\""+tbRalan.getValueAt(i,7).toString()+"\";\""+tbRalan.getValueAt(i,8).toString()+"\";\""+tbRalan.getValueAt(i,9).toString()+"\";\""+tbRalan.getValueAt(i,10).toString()+"\";\""+tbRalan.getValueAt(i,11).toString()+"\";\""+tbRalan.getValueAt(i,12).toString()+"\";\""+tbRalan.getValueAt(i,13).toString()+"\";\""+tbRalan.getValueAt(i,14).toString()+"\"\n"
                                     );
@@ -866,7 +866,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRanap.getValueAt(i,0).toString()+"</td>"+
@@ -941,7 +941,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRanap.getValueAt(i,0).toString()+"</td>"+
@@ -1016,7 +1016,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRanap.getValueAt(i,0).toString()+"</td>"+
@@ -1072,7 +1072,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"No.Nota\";\"Nama Pasien\";\"Jenis Bayar\";\"Perujuk\";\"Registrasi\";\"Tindakan\";\"Obt+Emb+Tsl\";\"Retur Obat\";\"Resep Pulang\";\"Laborat\";\"Radiologi\";\"Potongan\";\"Tambahan\";\"Kamar+Service\";\"Operasi\";\"Harian\";\"Total\"\n"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbRanap.getValueAt(i,0).toString()+"\";\""+tbRanap.getValueAt(i,1).toString()+"\";\""+tbRanap.getValueAt(i,2).toString()+"\";\""+tbRanap.getValueAt(i,3).toString()+"\";\""+tbRanap.getValueAt(i,4).toString()+"\";\""+tbRanap.getValueAt(i,5).toString()+"\";\""+tbRanap.getValueAt(i,6).toString()+"\";\""+tbRanap.getValueAt(i,7).toString()+"\";\""+tbRanap.getValueAt(i,8).toString()+"\";\""+tbRanap.getValueAt(i,9).toString()+"\";\""+tbRanap.getValueAt(i,10).toString()+"\";\""+tbRanap.getValueAt(i,11).toString()+"\";\""+tbRanap.getValueAt(i,12).toString()+"\";\""+tbRanap.getValueAt(i,13).toString()+"\";\""+tbRanap.getValueAt(i,14).toString()+"\";\""+tbRanap.getValueAt(i,15).toString()+"\";\""+tbRanap.getValueAt(i,16).toString()+"\";\""+tbRanap.getValueAt(i,17).toString()+"\"\n"
                                     );
@@ -1164,7 +1164,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPemasukan.getValueAt(i,0).toString()+"</td>"+
@@ -1211,7 +1211,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPemasukan.getValueAt(i,0).toString()+"</td>"+
@@ -1258,7 +1258,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPemasukan.getValueAt(i,0).toString()+"</td>"+
@@ -1300,7 +1300,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"Kategori\";\"Pemasukan\";\"Keterangan\"\n"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbPemasukan.getValueAt(i,0).toString()+"\";\""+tbPemasukan.getValueAt(i,1).toString()+"\";\""+tbPemasukan.getValueAt(i,2).toString()+"\";\""+tbPemasukan.getValueAt(i,3).toString()+"\"\n"
                                     );
@@ -1380,7 +1380,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Deposit</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
@@ -1431,7 +1431,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Deposit</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
@@ -1482,7 +1482,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Deposit</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
@@ -1526,7 +1526,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Pasien\";\"Besar Deposit\"\n"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbDeposit.getValueAt(i,0).toString()+"\";\""+tbDeposit.getValueAt(i,1).toString()+"\";\""+tbDeposit.getValueAt(i,2).toString()+"\";\""+tbDeposit.getValueAt(i,3).toString()+"\";\""+tbDeposit.getValueAt(i,4).toString()+"\";\""+tbDeposit.getValueAt(i,5).toString()+"\"\n"
                                     );
@@ -1606,7 +1606,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPengeluaran.getValueAt(i,0).toString()+"</td>"+
@@ -1653,7 +1653,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPengeluaran.getValueAt(i,0).toString()+"</td>"+
@@ -1700,7 +1700,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPengeluaran.getValueAt(i,0).toString()+"</td>"+
@@ -1742,7 +1742,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"Kategori\";\"Pengeluaran\";\"Keterangan\"\n"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbPengeluaran.getValueAt(i,0).toString()+"\";\""+tbPengeluaran.getValueAt(i,1).toString()+"\";\""+tbPengeluaran.getValueAt(i,2).toString()+"\";\""+tbPengeluaran.getValueAt(i,3).toString()+"\"\n"
                                     );

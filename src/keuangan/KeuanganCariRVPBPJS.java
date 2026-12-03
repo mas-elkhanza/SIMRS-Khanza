@@ -652,7 +652,7 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN Obat</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -862,7 +862,7 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN Obat</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -1072,7 +1072,7 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPN Obat</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -1195,7 +1195,7 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"P\";\"No.Rawat/No.tagihan\";\"No.SEP VClaim\";\"Tgl.Bayar\";\"Pasien\";\"Total Piutang\";\"Iur/Ekses\";\"Sudah Dibayar\";\"Sisa Piutang\";\"Tarif InaCBG\";\"Dibayar BPJS\";\"% Bayar\";\"Kerugian\";\"Lebih Bayar\";\"Status\";\"JS Ralan\";\"BHP Ralan\";\"JM Dr Ralan\";\"JM Pr Ralan\";\"KSO Ralan\";\"Men.Ralan\";\"Ttl Biaya Ralan\";\"JS Ranap\";\"BHP Ranap\";\"JM Dr Ranap\";\"JM Pr Ranap\";\"KSO Ranap\";\"Men.Ranap\";\"Ttl Biaya Ranap\";\"JS Lab Ralan\";\"BHP Lab Ralan\";\"JM Prjk Lab Ralan\";\"JM Dr Lab Ralan\";\"JM Pr Lab Ralan\";\"KSO Lab Ralan\";\"Men.Lab Ralan\";\"Ttl Biaya Lab Ralan\";\"JS Lab Ranap\";\"BHP Lab Ranap\";\"JM Prjk Lab Ranap\";\"JM Dr Lab Ranap\";\"JM Pr Lab Ranap\";\"KSO Lab Ranap\";\"Men.Lab Ranap\";\"Ttl Biaya Lab Ralan\";\"JS Rad Ralan\";\"BHP Rad Ralan\";\"JM Prjk Rad Ralan\";\"JM Dr Rad Ralan\";\"JM Pr Rad Ralan\";\"KSO Rad Ralan\";\"Men.Rad Ralan\";\"Ttl Biaya Rad Ralan\";\"JS Rad Ranap\";\"BHP Rad Ranap\";\"JM Prjk Rad Ranap\";\"JM Dr Rad Ranap\";\"JM Pr Rad Ranap\";\"KSO Rad Ranap\";\"Men.Rad Ranap\";\"Ttl Biaya Rad Ranap\";\"JM Dr Op Ralan\";\"JM Pr Op Ralan\";\"BHP Op Ralan\";\"Ttl Biaya Op Ralan\";\"JM Dr Op Ranap\";\"JM Pr Op Ranap\";\"BHP Op Ranap\";\"Ttl Biaya Op Ranap\";\"Obat Langsung\";\"Obat Ralan\";\"HPP Obat Ralan\";\"Obat Ranap\";\"HPP Obat Ranap\";\"Retur Obat\";\"Tambahan Biaya\";\"Potongan Biaya\";\"Biaya Kamar\";\"Resep Pulang\";\"Harian Ranap\";\"Registrasi\";\"Petugas Validasi\";\"Akun Rekening\";\"Kontra Akun\";\"Service\";\"PPN Obat\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\";\""+tbBangsal.getValueAt(i,15).toString()+"\";\""+tbBangsal.getValueAt(i,16).toString()+"\";\""+tbBangsal.getValueAt(i,17).toString()+"\";\""+tbBangsal.getValueAt(i,18).toString()+"\";\""+tbBangsal.getValueAt(i,19).toString()+"\";\""+tbBangsal.getValueAt(i,20).toString()+"\";\""+tbBangsal.getValueAt(i,21).toString()+"\";\""+tbBangsal.getValueAt(i,22).toString()+"\";\""+tbBangsal.getValueAt(i,23).toString()+"\";\""+tbBangsal.getValueAt(i,24).toString()+"\";\""+tbBangsal.getValueAt(i,25).toString()+"\";\""+tbBangsal.getValueAt(i,26).toString()+"\";\""+tbBangsal.getValueAt(i,27).toString()+"\";\""+tbBangsal.getValueAt(i,28).toString()+"\";\""+tbBangsal.getValueAt(i,29).toString()+"\";\""+tbBangsal.getValueAt(i,30).toString()+"\";\""+tbBangsal.getValueAt(i,31).toString()+"\";\""+tbBangsal.getValueAt(i,32).toString()+"\";\""+tbBangsal.getValueAt(i,33).toString()+"\";\""+tbBangsal.getValueAt(i,34).toString()+"\";\""+tbBangsal.getValueAt(i,35).toString()+"\";\""+tbBangsal.getValueAt(i,36).toString()+"\";\""+tbBangsal.getValueAt(i,37).toString()+"\";\""+tbBangsal.getValueAt(i,38).toString()+"\";\""+tbBangsal.getValueAt(i,39).toString()+"\";\""+tbBangsal.getValueAt(i,40).toString()+"\";\""+tbBangsal.getValueAt(i,41).toString()+"\";\""+tbBangsal.getValueAt(i,42).toString()+"\";\""+tbBangsal.getValueAt(i,43).toString()+"\";\""+tbBangsal.getValueAt(i,44).toString()+"\";\""+tbBangsal.getValueAt(i,45).toString()+"\";\""+tbBangsal.getValueAt(i,46).toString()+"\";\""+tbBangsal.getValueAt(i,47).toString()+"\";\""+tbBangsal.getValueAt(i,48).toString()+"\";\""+tbBangsal.getValueAt(i,49).toString()+"\";\""+tbBangsal.getValueAt(i,50).toString()+"\";\""+tbBangsal.getValueAt(i,51).toString()+"\";\""+tbBangsal.getValueAt(i,52).toString()+"\";\""+tbBangsal.getValueAt(i,53).toString()+"\";\""+tbBangsal.getValueAt(i,54).toString()+"\";\""+tbBangsal.getValueAt(i,55).toString()+"\";\""+tbBangsal.getValueAt(i,56).toString()+"\";\""+tbBangsal.getValueAt(i,57).toString()+"\";\""+tbBangsal.getValueAt(i,58).toString()+"\";\""+tbBangsal.getValueAt(i,59).toString()+"\";\""+tbBangsal.getValueAt(i,60).toString()+"\";\""+tbBangsal.getValueAt(i,61).toString()+"\";\""+tbBangsal.getValueAt(i,62).toString()+"\";\""+tbBangsal.getValueAt(i,63).toString()+"\";\""+tbBangsal.getValueAt(i,64).toString()+"\";\""+tbBangsal.getValueAt(i,65).toString()+"\";\""+tbBangsal.getValueAt(i,66).toString()+"\";\""+tbBangsal.getValueAt(i,67).toString()+"\";\""+tbBangsal.getValueAt(i,68).toString()+"\";\""+tbBangsal.getValueAt(i,69).toString()+"\";\""+tbBangsal.getValueAt(i,70).toString()+"\";\""+tbBangsal.getValueAt(i,71).toString()+"\";\""+tbBangsal.getValueAt(i,72).toString()+"\";\""+tbBangsal.getValueAt(i,73).toString()+"\";\""+tbBangsal.getValueAt(i,74).toString()+"\";\""+tbBangsal.getValueAt(i,75).toString()+"\";\""+tbBangsal.getValueAt(i,76).toString()+"\";\""+tbBangsal.getValueAt(i,77).toString()+"\";\""+tbBangsal.getValueAt(i,78).toString()+"\";\""+tbBangsal.getValueAt(i,79).toString()+"\";\""+tbBangsal.getValueAt(i,80).toString()+"\";\""+tbBangsal.getValueAt(i,81).toString()+"\";\""+tbBangsal.getValueAt(i,82).toString()+"\";\""+tbBangsal.getValueAt(i,83).toString()+"\";\""+tbBangsal.getValueAt(i,84).toString()+"\";\""+tbBangsal.getValueAt(i,85).toString()+"\"\n"
                             );
@@ -1209,7 +1209,7 @@ public final class KeuanganCariRVPBPJS extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                        int row=tabMode.getRowCount();
+                        row=tabMode.getRowCount();
                         ttlpiutang=0;ttliur=0;ttlsudahdibayar=0;ttlsisapiutang=0;ttlinacbg=0;total=0;rugi=0;lebih=0;
                         for(i=0;i<row;i++){
                             sisapiutang=0;

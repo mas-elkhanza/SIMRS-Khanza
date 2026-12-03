@@ -17,6 +17,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -63,6 +70,23 @@ public final class DlgDosisRadiologi extends javax.swing.JDialog {
     public DlgDosisRadiologi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(885,674);
 
@@ -135,6 +159,9 @@ public final class DlgDosisRadiologi extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         TKd = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -525,33 +552,300 @@ public final class DlgDosisRadiologi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal & Jam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Perujuk/Pengirim</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Proyeksi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>mAS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FFD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BSF</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Inak</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml.Penyinaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dosis</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,17).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1980px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("LaporanDosisRadiologi.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1980px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>LAPORAN DOSIS RADIOLOGI<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal & Jam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Perujuk/Pengirim</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Proyeksi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>mAS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FFD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BSF</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Inak</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml.Penyinaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dosis</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,17).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1980px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("LaporanDosisRadiologi.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1980px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>LAPORAN DOSIS RADIOLOGI<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal & Jam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Perujuk/Pengirim</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Proyeksi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>mAS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FFD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BSF</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Inak</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml.Penyinaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dosis</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,17).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1980px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("LaporanDosisRadiologi.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1980px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>LAPORAN DOSIS RADIOLOGI<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Tanggal & Jam\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Umur\";\"Alamat\";\"Pemeriksaan\";\"Dokter Perujuk/Pengirim\";\"Status\";\"Proyeksi\";\"kV\";\"mAS\";\"FFD\";\"BSF\";\"Inak\";\"Jml.Penyinaran\";\"Dosis\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\";\""+tbBangsal.getValueAt(i,15).toString()+"\";\""+tbBangsal.getValueAt(i,16).toString()+"\";\""+tbBangsal.getValueAt(i,17).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("LaporanDosisRadiologi.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
             
-            Map<String, Object> param = new HashMap<>();         
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            Valid.MyReportqry("rptDosisRadiologi.jasper","report","::[ Laporan Dosis Radiologi ]::",
-                    "select reg_periksa.no_rawat,periksa_radiologi.tgl_periksa,periksa_radiologi.jam,periksa_radiologi.dokter_perujuk,dokter.nm_dokter,"+
-                    "reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab)as almt_pj,"+
-                    "pasien.jk,concat(reg_periksa.umurdaftar,reg_periksa.sttsumur) as umur,periksa_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan,"+
-                    "periksa_radiologi.status,periksa_radiologi.proyeksi,periksa_radiologi.kV,periksa_radiologi.mAS,"+
-                    "periksa_radiologi.FFD,periksa_radiologi.BSF,periksa_radiologi.inak,periksa_radiologi.jml_penyinaran,periksa_radiologi.dosis " +
-                    "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
-                    "inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj " +
-                    "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                    "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                    "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
-                    "inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw "+
-                    "where periksa_radiologi.tgl_periksa between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
-                    "periksa_radiologi.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua Status","").replaceAll("Pemeriksaan Radiologi Rawat Jalan","Ralan").replaceAll("Pemeriksaan Radiologi Rawat Inap","Ranap")+"%' and "+
-                    "dokter.nm_dokter like '%"+nmdokter.getText().trim()+"%' and penjab.png_jawab like '%"+nmpenjab.getText().trim()+"%' and kabupaten.nm_kab like '%"+nmkabupaten.getText().trim()+"%' and kecamatan.nm_kec like '%"+nmkecamatan.getText().trim()+"%' and kelurahan.nm_kel like '%"+nmkelurahan.getText().trim()+"%' "+
-                    "and (jns_perawatan_radiologi.nm_perawatan like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%') "+
-                    "order by periksa_radiologi.tgl_periksa,reg_periksa.jam_reg",param);
+                        Map<String, Object> param = new HashMap<>();         
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());   
+                        Valid.MyReportqry("rptDosisRadiologi.jasper","report","::[ Laporan Dosis Radiologi ]::",
+                                "select reg_periksa.no_rawat,periksa_radiologi.tgl_periksa,periksa_radiologi.jam,periksa_radiologi.dokter_perujuk,dokter.nm_dokter,"+
+                                "reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab)as almt_pj,"+
+                                "pasien.jk,concat(reg_periksa.umurdaftar,reg_periksa.sttsumur) as umur,periksa_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan,"+
+                                "periksa_radiologi.status,periksa_radiologi.proyeksi,periksa_radiologi.kV,periksa_radiologi.mAS,"+
+                                "periksa_radiologi.FFD,periksa_radiologi.BSF,periksa_radiologi.inak,periksa_radiologi.jml_penyinaran,periksa_radiologi.dosis " +
+                                "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
+                                "inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter "+
+                                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                                "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj " +
+                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
+                                "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+                                "inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw "+
+                                "where periksa_radiologi.tgl_periksa between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
+                                "periksa_radiologi.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua Status","").replaceAll("Pemeriksaan Radiologi Rawat Jalan","Ralan").replaceAll("Pemeriksaan Radiologi Rawat Inap","Ranap")+"%' and "+
+                                "dokter.nm_dokter like '%"+nmdokter.getText().trim()+"%' and penjab.png_jawab like '%"+nmpenjab.getText().trim()+"%' and kabupaten.nm_kab like '%"+nmkabupaten.getText().trim()+"%' and kecamatan.nm_kec like '%"+nmkecamatan.getText().trim()+"%' and kelurahan.nm_kel like '%"+nmkelurahan.getText().trim()+"%' "+
+                                "and (jns_perawatan_radiologi.nm_perawatan like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%') "+
+                                "order by periksa_radiologi.tgl_periksa,reg_periksa.jam_reg",param);
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -925,6 +1219,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;

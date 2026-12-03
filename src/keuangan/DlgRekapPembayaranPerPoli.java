@@ -325,13 +325,13 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -371,13 +371,13 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -417,13 +417,13 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemasukan</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -458,9 +458,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent.append(
                             "\"No.\";\"Bagian/Unit\";\"Jumlah Pasien\";\"Pemasukan\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbDokter.getValueAt(i,0).toString()+"\";\""+tbDokter.getValueAt(i,1).toString()+"\";\""+tbDokter.getValueAt(i,2).toString()+"\";\""+tbDokter.getValueAt(i,3).toString()+"\"\n"
+                                "\""+tbDokter.getValueAt(i,0).toString()+"\";\""+tbDokter.getValueAt(i,1).toString()+"\";\""+tbDokter.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))+"\"\n"
                             );
                         }
                         f = new File("RekapPembayaranPerPoli.csv");

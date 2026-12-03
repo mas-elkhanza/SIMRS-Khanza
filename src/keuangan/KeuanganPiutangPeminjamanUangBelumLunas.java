@@ -543,7 +543,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -552,11 +552,11 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
@@ -607,7 +607,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -616,11 +616,11 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
@@ -671,7 +671,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
@@ -680,11 +680,11 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
                                 "</tr>");
@@ -721,9 +721,9 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                         htmlContent.append(
                             "\"P\";\"No.Piutang\";\"Tgl.Piutang\";\"Kode\";\"Peminjam\";\"Keterangan\";\"Total Piutang\";\"Cicilan\";\"Sisa Piutang\";\"Jatuh Tempo\";\"Bayar\";\"Kode Rek\";\"Akun\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\"\n"
+                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,10).toString()))+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\"\n"
                             );
                         }
                         f = new File("RekapPiutangPeminjamanUangBelumlunas.csv");
@@ -736,7 +736,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
                     case "Laporan 5 (Jasper)":
                         ////"P"0,"No.Piutang"1,"Tgl.Piutang"2,"Kode"3,"Instansi/Perusahaan"4,"Keterangan"5,"Total Piutang"6,"Cicilan"7,"Sisa Piutang"8,"Jatuh Tempo"9,"Bayar"10
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                        int row=tabMode.getRowCount();
+                        row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
                                 Sequel.menyimpan("temporary","'"+i+"','"+
                                             tabMode.getValueAt(i,1).toString()+"','"+

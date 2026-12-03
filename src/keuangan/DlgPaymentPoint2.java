@@ -440,14 +440,14 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Tabel.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Tabel.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,5).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -490,14 +490,14 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Tabel.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Tabel.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,5).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -540,14 +540,14 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Tabel.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Tabel.getValueAt(i,4).toString()))+"</td>"+
                                     "<td valign='top'>"+Tabel.getValueAt(i,5).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -583,9 +583,9 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Tanggal\";\"No.Rawat/No.Nota\";\"Nama Pasien\";\"Pembayaran\";\"Petugas\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+Tabel.getValueAt(i,0).toString()+"\";\""+Tabel.getValueAt(i,1).toString()+"\";\""+Tabel.getValueAt(i,2).toString()+"\";\""+Tabel.getValueAt(i,3).toString()+"\";\""+Tabel.getValueAt(i,4).toString()+"\";\""+Tabel.getValueAt(i,5).toString()+"\"\n"
+                                "\""+Tabel.getValueAt(i,0).toString()+"\";\""+Tabel.getValueAt(i,1).toString()+"\";\""+Tabel.getValueAt(i,2).toString()+"\";\""+Tabel.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(Tabel.getValueAt(i,4).toString()))+"\";\""+Tabel.getValueAt(i,5).toString()+"\"\n"
                             );
                         }
                         f = new File("PaymentPoint.csv");

@@ -365,7 +365,7 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         MnFormulir.setText("Formulir Monitoring ICRA");
         MnFormulir.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnFormulir.setName("MnFormulir"); // NOI18N
-        MnFormulir.setPreferredSize(new java.awt.Dimension(220, 26));
+        MnFormulir.setPreferredSize(new java.awt.Dimension(190, 26));
         MnFormulir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnFormulirActionPerformed(evt);

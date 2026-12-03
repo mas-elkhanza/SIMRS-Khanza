@@ -4977,18 +4977,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokter.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5036,18 +5036,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokter.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5095,18 +5095,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokter.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokter.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanDokter.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5143,9 +5143,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Tindakan\";\"Perawatan/Tindakan\";\"Jasa Sarana\";\"Paket BHP\";\"JM Dokter\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRalanDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokter.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRalanDokter.getValueAt(i,0).toString()+"\";\""+tbRalanDokter.getValueAt(i,1).toString()+"\";\""+tbRalanDokter.getValueAt(i,2).toString()+"\";\""+tbRalanDokter.getValueAt(i,3).toString()+"\";\""+tbRalanDokter.getValueAt(i,4).toString()+"\";\""+tbRalanDokter.getValueAt(i,5).toString()+"\";\""+tbRalanDokter.getValueAt(i,6).toString()+"\";\""+tbRalanDokter.getValueAt(i,7).toString()+"\";\""+tbRalanDokter.getValueAt(i,8).toString()+"\";\""+tbRalanDokter.getValueAt(i,9).toString()+"\"\n"
+                                "\""+tbRalanDokter.getValueAt(i,0).toString()+"\";\""+tbRalanDokter.getValueAt(i,1).toString()+"\";\""+tbRalanDokter.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokter.getValueAt(i,8).toString()))+"\";\""+tbRalanDokter.getValueAt(i,9).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanTindakanRalanYangDitanganiDokter.csv");
@@ -5299,18 +5299,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5358,18 +5358,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5417,18 +5417,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanParamedis.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanParamedis.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5465,9 +5465,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Tindakan\";\"Perawatan/Tindakan\";\"Jasa Sarana\";\"Paket BHP\";\"JM Paramedis\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRalanParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanParamedis.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRalanParamedis.getValueAt(i,0).toString()+"\";\""+tbRalanParamedis.getValueAt(i,1).toString()+"\";\""+tbRalanParamedis.getValueAt(i,2).toString()+"\";\""+tbRalanParamedis.getValueAt(i,3).toString()+"\";\""+tbRalanParamedis.getValueAt(i,4).toString()+"\";\""+tbRalanParamedis.getValueAt(i,5).toString()+"\";\""+tbRalanParamedis.getValueAt(i,6).toString()+"\";\""+tbRalanParamedis.getValueAt(i,7).toString()+"\";\""+tbRalanParamedis.getValueAt(i,8).toString()+"\";\""+tbRalanParamedis.getValueAt(i,9).toString()+"\"\n"
+                                "\""+tbRalanParamedis.getValueAt(i,0).toString()+"\";\""+tbRalanParamedis.getValueAt(i,1).toString()+"\";\""+tbRalanParamedis.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanParamedis.getValueAt(i,8).toString()))+"\";\""+tbRalanParamedis.getValueAt(i,9).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanTindakanRalanYangDitanganiParamedis.csv");
@@ -5625,19 +5625,19 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokterParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5686,19 +5686,19 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokterParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5747,19 +5747,19 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRalanDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokterParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRalanDokterParamedis.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -5796,9 +5796,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Tindakan\";\"Perawatan/Tindakan\";\"Jasa Sarana\";\"Paket BHP\";\"JM Dokter\";\"JM Paramedis\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRalanDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRalanDokterParamedis.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRalanDokterParamedis.getValueAt(i,0).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,1).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,2).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,3).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,4).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,5).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,6).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,7).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,8).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,9).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,10).toString()+"\"\n"
+                                "\""+tbRalanDokterParamedis.getValueAt(i,0).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,1).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,9).toString()))+"\";\""+tbRalanDokterParamedis.getValueAt(i,10).toString()+"\"\n"
                             );
                         }
                         f = new File("DetailTindakanRalanYangDitanganiDokterPetugas.csv");
@@ -5984,41 +5984,41 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                        for(i=0;i<tabModeOperasi.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,10).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,11).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,12).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,13).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,14).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,15).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,16).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,17).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,18).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,19).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,20).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,21).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,22).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,23).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,24).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,25).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,26).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,27).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,28).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,29).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,30).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,31).toString()))+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,32).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6089,41 +6089,41 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                        for(i=0;i<tabModeOperasi.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,10).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,11).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,12).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,13).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,14).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,15).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,16).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,17).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,18).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,19).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,20).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,21).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,22).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,23).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,24).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,25).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,26).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,27).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,28).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,29).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,30).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,31).toString()))+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,32).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6194,41 +6194,41 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                        for(i=0;i<tabModeOperasi.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbOperasi.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,10).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,11).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,12).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,13).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,14).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,15).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,16).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,17).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,18).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,19).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,20).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,21).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,22).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,23).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,24).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,25).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,26).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,27).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,28).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,29).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,30).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,31).toString()))+"</td>"+
                                     "<td valign='top'>"+tbOperasi.getValueAt(i,32).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6265,9 +6265,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Paket\";\"Paket Operasi/VK\";\"JM Operator 1\";\"JM Operator 2\";\"JM Operator 3\";\"JM AO 1\";\"JM AO 2\";\"JM AO 3\";\"JM Instrumen\";\"JM dr Anak\";\"JM P.R.\";\"JM dr Anastesi\";\"JM A.A. 1\";\"JM A.A. 2\";\"JM Bidan 1\";\"JM Bidan 2\";\"JM Bidan 3\";\"JM P.L.\";\"JM Onloop 1\";\"JM Onloop 2\";\"JM Onloop 3\";\"JM Onloop 4\";\"JM Onloop 5\";\"JM dr P.J. Anak\";\"JM dr Umum\";\"Sewa Alat\";\"Sewa OK/VK\";\"Akomodasi\";\"N.M.S.\";\"Sarpras\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                        for(i=0;i<tabModeOperasi.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbOperasi.getValueAt(i,0).toString()+"\";\""+tbOperasi.getValueAt(i,1).toString()+"\";\""+tbOperasi.getValueAt(i,2).toString()+"\";\""+tbOperasi.getValueAt(i,3).toString()+"\";\""+tbOperasi.getValueAt(i,4).toString()+"\";\""+tbOperasi.getValueAt(i,5).toString()+"\";\""+tbOperasi.getValueAt(i,6).toString()+"\";\""+tbOperasi.getValueAt(i,7).toString()+"\";\""+tbOperasi.getValueAt(i,8).toString()+"\";\""+tbOperasi.getValueAt(i,9).toString()+"\";\""+tbOperasi.getValueAt(i,10).toString()+"\";\""+tbOperasi.getValueAt(i,11).toString()+"\";\""+tbOperasi.getValueAt(i,12).toString()+"\";\""+tbOperasi.getValueAt(i,13).toString()+"\";\""+tbOperasi.getValueAt(i,14).toString()+"\";\""+tbOperasi.getValueAt(i,15).toString()+"\";\""+tbOperasi.getValueAt(i,16).toString()+"\";\""+tbOperasi.getValueAt(i,17).toString()+"\";\""+tbOperasi.getValueAt(i,18).toString()+"\";\""+tbOperasi.getValueAt(i,19).toString()+"\";\""+tbOperasi.getValueAt(i,20).toString()+"\";\""+tbOperasi.getValueAt(i,21).toString()+"\";\""+tbOperasi.getValueAt(i,22).toString()+"\";\""+tbOperasi.getValueAt(i,23).toString()+"\";\""+tbOperasi.getValueAt(i,24).toString()+"\";\""+tbOperasi.getValueAt(i,25).toString()+"\";\""+tbOperasi.getValueAt(i,26).toString()+"\";\""+tbOperasi.getValueAt(i,27).toString()+"\";\""+tbOperasi.getValueAt(i,28).toString()+"\";\""+tbOperasi.getValueAt(i,29).toString()+"\";\""+tbOperasi.getValueAt(i,30).toString()+"\";\""+tbOperasi.getValueAt(i,31).toString()+"\";\""+tbOperasi.getValueAt(i,32).toString()+"\"\n"
+                                "\""+tbOperasi.getValueAt(i,0).toString()+"\";\""+tbOperasi.getValueAt(i,1).toString()+"\";\""+tbOperasi.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,10).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,11).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,12).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,13).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,14).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,15).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,16).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,17).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,18).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,19).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,20).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,21).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,22).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,23).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,24).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,25).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,26).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,27).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,28).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,29).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,30).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,31).toString()))+"\";\""+tbOperasi.getValueAt(i,32).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanTindakanOperasi.csv");
@@ -6496,18 +6496,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokter.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6555,18 +6555,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokter.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6614,18 +6614,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokter.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokter.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapDokter.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6662,9 +6662,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Tindakan\";\"Perawatan/Tindakan\";\"Jasa Sarana\";\"Paket BHP\";\"JM Dokter\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRanapDokter.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokter.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRanapDokter.getValueAt(i,0).toString()+"\";\""+tbRanapDokter.getValueAt(i,1).toString()+"\";\""+tbRanapDokter.getValueAt(i,2).toString()+"\";\""+tbRanapDokter.getValueAt(i,3).toString()+"\";\""+tbRanapDokter.getValueAt(i,4).toString()+"\";\""+tbRanapDokter.getValueAt(i,5).toString()+"\";\""+tbRanapDokter.getValueAt(i,6).toString()+"\";\""+tbRanapDokter.getValueAt(i,7).toString()+"\";\""+tbRanapDokter.getValueAt(i,8).toString()+"\";\""+tbRanapDokter.getValueAt(i,9).toString()+"\"\n"
+                                "\""+tbRanapDokter.getValueAt(i,0).toString()+"\";\""+tbRanapDokter.getValueAt(i,1).toString()+"\";\""+tbRanapDokter.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokter.getValueAt(i,8).toString()))+"\";\""+tbRanapDokter.getValueAt(i,9).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanTindakanRanapYangDitanganiDokter.csv");
@@ -6815,18 +6815,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6874,18 +6874,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6933,18 +6933,18 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapParamedis.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,8).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapParamedis.getValueAt(i,9).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -6981,9 +6981,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Tindakan\";\"Perawatan/Tindakan\";\"Jasa Sarana\";\"Paket BHP\";\"JM Paramedis\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRanapParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapParamedis.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRanapParamedis.getValueAt(i,0).toString()+"\";\""+tbRanapParamedis.getValueAt(i,1).toString()+"\";\""+tbRanapParamedis.getValueAt(i,2).toString()+"\";\""+tbRanapParamedis.getValueAt(i,3).toString()+"\";\""+tbRanapParamedis.getValueAt(i,4).toString()+"\";\""+tbRanapParamedis.getValueAt(i,5).toString()+"\";\""+tbRanapParamedis.getValueAt(i,6).toString()+"\";\""+tbRanapParamedis.getValueAt(i,7).toString()+"\";\""+tbRanapParamedis.getValueAt(i,8).toString()+"\";\""+tbRanapParamedis.getValueAt(i,9).toString()+"\"\n"
+                                "\""+tbRanapParamedis.getValueAt(i,0).toString()+"\";\""+tbRanapParamedis.getValueAt(i,1).toString()+"\";\""+tbRanapParamedis.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapParamedis.getValueAt(i,8).toString()))+"\";\""+tbRanapParamedis.getValueAt(i,9).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanTindakanRanapYangDitanganiParamedis.csv");
@@ -7135,19 +7135,19 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokterParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7196,19 +7196,19 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokterParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7257,19 +7257,19 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRanapDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokterParamedis.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,9).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRanapDokterParamedis.getValueAt(i,10).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7306,9 +7306,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode Tindakan\";\"Perawatan/Tindakan\";\"Jasa Sarana\";\"Paket BHP\";\"JM Dokter\";\"JM Paramedis\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRanapDokterParamedis.getRowCount(); i++) {
+                        for(i=0;i<tabModeRanapDokterParamedis.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRanapDokterParamedis.getValueAt(i,0).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,1).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,2).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,3).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,4).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,5).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,6).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,7).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,8).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,9).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,10).toString()+"\"\n"
+                                "\""+tbRanapDokterParamedis.getValueAt(i,0).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,1).toString()+"\";\""+tbRanapDokterParamedis.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRanapDokterParamedis.getValueAt(i,9).toString()))+"\";\""+tbRanapDokterParamedis.getValueAt(i,10).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanTindakanRanapYangDitanganiDokterParamedis.csv");
@@ -7473,20 +7473,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRadiologi.getRowCount(); i++) {
+                        for(i=0;i<tabModeRadiologi.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7536,20 +7536,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRadiologi.getRowCount(); i++) {
+                        for(i=0;i<tabModeRadiologi.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7599,20 +7599,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeRadiologi.getRowCount(); i++) {
+                        for(i=0;i<tabModeRadiologi.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbRadiologi.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbRadiologi.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7649,9 +7649,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode\";\"Pemeriksaan\";\"Jasa Sarana\";\"Paket BHP\";\"JM P.J.Rad\";\"JM Petugas\";\"JM Perujuk\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeRadiologi.getRowCount(); i++) {
+                        for(i=0;i<tabModeRadiologi.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbRadiologi.getValueAt(i,0).toString()+"\";\""+tbRadiologi.getValueAt(i,1).toString()+"\";\""+tbRadiologi.getValueAt(i,2).toString()+"\";\""+tbRadiologi.getValueAt(i,3).toString()+"\";\""+tbRadiologi.getValueAt(i,4).toString()+"\";\""+tbRadiologi.getValueAt(i,5).toString()+"\";\""+tbRadiologi.getValueAt(i,6).toString()+"\";\""+tbRadiologi.getValueAt(i,7).toString()+"\";\""+tbRadiologi.getValueAt(i,8).toString()+"\";\""+tbRadiologi.getValueAt(i,9).toString()+"\";\""+tbRadiologi.getValueAt(i,10).toString()+"\";\""+tbRadiologi.getValueAt(i,11).toString()+"\"\n"
+                                "\""+tbRadiologi.getValueAt(i,0).toString()+"\";\""+tbRadiologi.getValueAt(i,1).toString()+"\";\""+tbRadiologi.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRadiologi.getValueAt(i,10).toString()))+"\";\""+tbRadiologi.getValueAt(i,11).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanPemeriksaanRadiologi.csv");
@@ -7823,20 +7823,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeLaborat.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7886,20 +7886,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeLaborat.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7949,20 +7949,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeLaborat.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbLaborat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbLaborat.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -7999,9 +7999,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Kode\";\"Pemeriksaan\";\"Jasa Sarana\";\"Paket BHP\";\"JM P.J.Lab\";\"JM Petugas\";\"JM Perujuk\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeLaborat.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbLaborat.getValueAt(i,0).toString()+"\";\""+tbLaborat.getValueAt(i,1).toString()+"\";\""+tbLaborat.getValueAt(i,2).toString()+"\";\""+tbLaborat.getValueAt(i,3).toString()+"\";\""+tbLaborat.getValueAt(i,4).toString()+"\";\""+tbLaborat.getValueAt(i,5).toString()+"\";\""+tbLaborat.getValueAt(i,6).toString()+"\";\""+tbLaborat.getValueAt(i,7).toString()+"\";\""+tbLaborat.getValueAt(i,8).toString()+"\";\""+tbLaborat.getValueAt(i,9).toString()+"\";\""+tbLaborat.getValueAt(i,10).toString()+"\";\""+tbLaborat.getValueAt(i,11).toString()+"\"\n"
+                                "\""+tbLaborat.getValueAt(i,0).toString()+"\";\""+tbLaborat.getValueAt(i,1).toString()+"\";\""+tbLaborat.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbLaborat.getValueAt(i,10).toString()))+"\";\""+tbLaborat.getValueAt(i,11).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanPemeriksaanLaborat.csv");
@@ -8172,20 +8172,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeDetailLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeDetailLaborat.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -8235,20 +8235,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeDetailLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeDetailLaborat.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -8298,20 +8298,20 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jumlah</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabModeDetailLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeDetailLaborat.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDetailLaborat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,3).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,4).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,5).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,6).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,8).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,9).toString()))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,10).toString()))+"</td>"+
                                     "<td valign='top'>"+tbDetailLaborat.getValueAt(i,11).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -8348,9 +8348,9 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"No.\";\"Id\";\"Pemeriksaan\";\"Jasa Sarana\";\"Paket BHP\";\"JM P.J.Lab\";\"JM Petugas\";\"JM Perujuk\";\"KSO\";\"Menejemen\";\"Total\";\"Jumlah\"\n"
                         );
-                        for (int i = 0; i < tabModeDetailLaborat.getRowCount(); i++) {
+                        for(i=0;i<tabModeDetailLaborat.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbDetailLaborat.getValueAt(i,0).toString()+"\";\""+tbDetailLaborat.getValueAt(i,1).toString()+"\";\""+tbDetailLaborat.getValueAt(i,2).toString()+"\";\""+tbDetailLaborat.getValueAt(i,3).toString()+"\";\""+tbDetailLaborat.getValueAt(i,4).toString()+"\";\""+tbDetailLaborat.getValueAt(i,5).toString()+"\";\""+tbDetailLaborat.getValueAt(i,6).toString()+"\";\""+tbDetailLaborat.getValueAt(i,7).toString()+"\";\""+tbDetailLaborat.getValueAt(i,8).toString()+"\";\""+tbDetailLaborat.getValueAt(i,9).toString()+"\";\""+tbDetailLaborat.getValueAt(i,10).toString()+"\";\""+tbDetailLaborat.getValueAt(i,11).toString()+"\"\n"
+                                "\""+tbDetailLaborat.getValueAt(i,0).toString()+"\";\""+tbDetailLaborat.getValueAt(i,1).toString()+"\";\""+tbDetailLaborat.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDetailLaborat.getValueAt(i,10).toString()))+"\";\""+tbDetailLaborat.getValueAt(i,11).toString()+"\"\n"
                             );
                         }
                         f = new File("RingkasanDetailPemeriksaanLaborat.csv");

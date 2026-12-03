@@ -815,7 +815,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kamar</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
@@ -823,7 +823,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,5).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -867,7 +867,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kamar</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
@@ -875,7 +875,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,5).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -919,7 +919,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kamar</b></td>"+
                             "</tr>"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
@@ -927,7 +927,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,5).toString()))+"</td>"+
                                     "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
                                 "</tr>");
                         }
@@ -963,9 +963,9 @@ public final class DlgKamar extends javax.swing.JDialog {
                         htmlContent.append(
                             "\"P\";\"Nomer Bed\";\"Kode Kamar\";\"Nama Kamar\";\"Kelas\";\"Tarif Kamar\";\"Status Kamar\"\n"
                         );
-                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                        for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\"\n"
+                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,5).toString()))+"\";\""+tbKamar.getValueAt(i,6).toString()+"\"\n"
                             );
                         }
                         f = new File("DataNomorKamar.csv");
