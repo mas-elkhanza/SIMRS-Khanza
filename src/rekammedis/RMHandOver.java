@@ -253,6 +253,7 @@ public final class RMHandOver extends javax.swing.JDialog {
         BtnHapus = new widget.Button();
         BtnEdit = new widget.Button();
         BtnPrint = new widget.Button();
+        BtnRiwayat = new widget.Button();
         jLabel7 = new widget.Label();
         LCount = new widget.Label();
         BtnKeluar = new widget.Button();
@@ -458,6 +459,24 @@ public final class RMHandOver extends javax.swing.JDialog {
             }
         });
         panelGlass8.add(BtnPrint);
+
+        BtnRiwayat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        BtnRiwayat.setMnemonic('R');
+        BtnRiwayat.setText("Riwayat");
+        BtnRiwayat.setToolTipText("Alt+R : Riwayat Handover");
+        BtnRiwayat.setName("BtnRiwayat"); // NOI18N
+        BtnRiwayat.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnRiwayat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnRiwayatActionPerformed(evt);
+            }
+        });
+        BtnRiwayat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnRiwayatKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnRiwayat);
 
         jLabel7.setText("Record :");
         jLabel7.setName("jLabel7"); // NOI18N
@@ -1123,9 +1142,34 @@ public final class RMHandOver extends javax.swing.JDialog {
         if (evt.getKeyCode() == KeyEvent.VK_SPACE) {
             BtnPrintActionPerformed(null);
         } else {
-            Valid.pindah(evt, BtnEdit, BtnKeluar);
+            Valid.pindah(evt, BtnEdit, BtnRiwayat);
         }
 }//GEN-LAST:event_BtnPrintKeyPressed
+
+    private void BtnRiwayatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRiwayatActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        RiwayatHandOver form = new RiwayatHandOver(null, false);
+        form.isCek();
+        form.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        form.setLocationRelativeTo(internalFrame1);
+        form.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                tampil();
+            }
+        });
+        form.setVisible(true);
+        form.setNoRawat(TNoRw.getText().trim(), "");
+        this.setCursor(Cursor.getDefaultCursor());
+}//GEN-LAST:event_BtnRiwayatActionPerformed
+
+    private void BtnRiwayatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnRiwayatKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_SPACE) {
+            BtnRiwayatActionPerformed(null);
+        } else {
+            Valid.pindah(evt, BtnPrint, BtnKeluar);
+        }
+}//GEN-LAST:event_BtnRiwayatKeyPressed
 
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
@@ -1360,6 +1404,7 @@ public final class RMHandOver extends javax.swing.JDialog {
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
+    private widget.Button BtnRiwayat;
     private widget.Button BtnSeekPegawai1;
     private widget.Button BtnSeekPegawai2;
     private widget.Button BtnSimpan;
@@ -1645,6 +1690,7 @@ public final class RMHandOver extends javax.swing.JDialog {
         BtnPrint.setEnabled(akses.gethandover());
         BtnValidasi.setEnabled(akses.getvalidasi_handover());
         BtnStatusValidasi.setEnabled(akses.gethandover() || akses.getvalidasi_handover());
+        BtnRiwayat.setEnabled(akses.gethandover() || akses.getvalidasi_handover());
         if (akses.getjml2() >= 1) {
             isiPetugasLogin(true);
         }

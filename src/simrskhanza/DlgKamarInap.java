@@ -231,9 +231,6 @@ import rekammedis.RMHasilPersalinanTOLAC;
 import rekammedis.RMPenilaianBishop;
 import rekammedis.RMReaksiTransfusi;
 import rekammedis.RMHandOver;
-import rekammedis.ValidasiHandOver;
-import rekammedis.StatusValidasiHandOver;
-import rekammedis.RiwayatHandOver;
 import surat.SuratPengajuanCutiPerawatan;
 import surat.SuratPenolakanResusitasi;
 import surat.SuratPermintaanBinrohtal;
@@ -16716,7 +16713,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         } 
     }
 
-    private widget.MenuItem MnHandoverPasien,MnValidasiHandover,MnStatusValidasiHandover,MnRiwayatHandover;
+    private widget.MenuItem MnHandoverPasien;
 
     private widget.MenuItem buatMenuHandover(String nama,String teks,java.awt.event.ActionListener aksi) {
         widget.MenuItem m=new widget.MenuItem();
@@ -16736,20 +16733,11 @@ public class DlgKamarInap extends javax.swing.JDialog {
     /** menu form Handover (ditambahkan ke submenu Catatan & Dokumentasi, tepat di bawah Catatan Keperawatan) */
     private void initMenuHandover() {
         MnHandoverPasien=buatMenuHandover("MnHandoverPasien","Handover Pasien (SBAR)",this::MnHandoverPasienActionPerformed);
-        MnValidasiHandover=buatMenuHandover("MnValidasiHandover","Validasi Handover",this::MnValidasiHandoverActionPerformed);
-        MnStatusValidasiHandover=buatMenuHandover("MnStatusValidasiHandover","Status Validasi Handover",this::MnStatusValidasiHandoverActionPerformed);
-        MnRiwayatHandover=buatMenuHandover("MnRiwayatHandover","Riwayat Handover",this::MnRiwayatHandoverActionPerformed);
         int idx=java.util.Arrays.asList(MnObservasi.getMenuComponents()).indexOf(MnCatatanKeperawatan);
         if(idx<0){
             MnObservasi.add(MnHandoverPasien);
-            MnObservasi.add(MnValidasiHandover);
-            MnObservasi.add(MnStatusValidasiHandover);
-            MnObservasi.add(MnRiwayatHandover);
         }else{
             MnObservasi.insert(MnHandoverPasien,++idx);
-            MnObservasi.insert(MnValidasiHandover,++idx);
-            MnObservasi.insert(MnStatusValidasiHandover,++idx);
-            MnObservasi.insert(MnRiwayatHandover,++idx);
         }
         isCekHandover();
     }
@@ -16758,10 +16746,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         if(MnHandoverPasien==null){
             return;
         }
-        MnHandoverPasien.setEnabled(akses.gethandover());
-        MnValidasiHandover.setEnabled(akses.getvalidasi_handover());
-        MnStatusValidasiHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
-        MnRiwayatHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
+        MnHandoverPasien.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
     }
 
     /** No.Rawat pasien yang dipilih di tabel (baris Ranap Gabung memakai No.Rawat bayi); "" bila belum ada yang dipilih */
@@ -16822,49 +16807,6 @@ public class DlgKamarInap extends javax.swing.JDialog {
             form.setVisible(true);
             form.emptTeks();
             form.setNoRm(rawat,tglHandover());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void MnValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        String rawat=noRawatHandover();
-        if(!rawat.equals("")){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            ValidasiHandOver form=new ValidasiHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.emptTeks();
-            form.setNoRm(rawat,tglHandover());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void MnStatusValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        String rawat=noRawatHandover();
-        if(!rawat.equals("")){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            StatusValidasiHandOver form=new StatusValidasiHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.setNoRawat(rawat,"");
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void MnRiwayatHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        String rawat=noRawatHandover();
-        if(!rawat.equals("")){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            RiwayatHandOver form=new RiwayatHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.setNoRawat(rawat,"");
             this.setCursor(Cursor.getDefaultCursor());
         }
     }

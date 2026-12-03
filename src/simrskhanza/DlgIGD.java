@@ -248,9 +248,6 @@ import rekammedis.RMPenilaianGRACE;
 import rekammedis.RMReaksiTransfusi;
 import rekammedis.RMSkriningTOLAC;
 import rekammedis.RMHandOver;
-import rekammedis.ValidasiHandOver;
-import rekammedis.StatusValidasiHandOver;
-import rekammedis.RiwayatHandOver;
 import surat.SuratKeteranganBerobat;
 import surat.SuratPengajuanCutiPerawatan;
 import surat.SuratPenolakanResusitasi;
@@ -10840,7 +10837,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnCheckList9ActionPerformed
 
-    private widget.MenuItem MnHandoverPasien,MnValidasiHandover,MnStatusValidasiHandover,MnRiwayatHandover;
+    private widget.MenuItem MnHandoverPasien;
 
     private widget.MenuItem buatMenuHandover(String nama,String teks,java.awt.event.ActionListener aksi) {
         widget.MenuItem m=new widget.MenuItem();
@@ -10860,20 +10857,11 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     /** menu form Handover (ditambahkan ke submenu Catatan & Monitoring, tepat di bawah Catatan Keperawatan) */
     private void initMenuHandover() {
         MnHandoverPasien=buatMenuHandover("MnHandoverPasien","Handover Pasien (SBAR)",this::MnHandoverPasienActionPerformed);
-        MnValidasiHandover=buatMenuHandover("MnValidasiHandover","Validasi Handover",this::MnValidasiHandoverActionPerformed);
-        MnStatusValidasiHandover=buatMenuHandover("MnStatusValidasiHandover","Status Validasi Handover",this::MnStatusValidasiHandoverActionPerformed);
-        MnRiwayatHandover=buatMenuHandover("MnRiwayatHandover","Riwayat Handover",this::MnRiwayatHandoverActionPerformed);
         int idx=java.util.Arrays.asList(MnRMCatatanMonitoring.getMenuComponents()).indexOf(MnCatatanKeperawatan);
         if(idx<0){
             MnRMCatatanMonitoring.add(MnHandoverPasien);
-            MnRMCatatanMonitoring.add(MnValidasiHandover);
-            MnRMCatatanMonitoring.add(MnStatusValidasiHandover);
-            MnRMCatatanMonitoring.add(MnRiwayatHandover);
         }else{
             MnRMCatatanMonitoring.insert(MnHandoverPasien,++idx);
-            MnRMCatatanMonitoring.insert(MnValidasiHandover,++idx);
-            MnRMCatatanMonitoring.insert(MnStatusValidasiHandover,++idx);
-            MnRMCatatanMonitoring.insert(MnRiwayatHandover,++idx);
         }
         isCekHandover();
     }
@@ -10882,10 +10870,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         if(MnHandoverPasien==null){
             return;
         }
-        MnHandoverPasien.setEnabled(akses.gethandover());
-        MnValidasiHandover.setEnabled(akses.getvalidasi_handover());
-        MnStatusValidasiHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
-        MnRiwayatHandover.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
+        MnHandoverPasien.setEnabled(akses.gethandover()||akses.getvalidasi_handover());
     }
 
     /** true bila ada pasien terpilih di tabel (pesan peringatan ditampilkan bila belum) */
@@ -10912,46 +10897,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             form.setVisible(true);
             form.emptTeks();
             form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void MnValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        if(pasienHandoverTerpilih()){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            ValidasiHandOver form=new ValidasiHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.emptTeks();
-            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void MnStatusValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        if(pasienHandoverTerpilih()){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            StatusValidasiHandOver form=new StatusValidasiHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.setNoRawat(TNoRw.getText(),"");
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void MnRiwayatHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        if(pasienHandoverTerpilih()){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            RiwayatHandOver form=new RiwayatHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.setNoRawat(TNoRw.getText(),"");
             this.setCursor(Cursor.getDefaultCursor());
         }
     }

@@ -198,9 +198,6 @@ import rekammedis.RMHasilPersalinanTOLAC;
 import rekammedis.RMPenilaianBishop;
 import rekammedis.RMReaksiTransfusi;
 import rekammedis.RMHandOver;
-import rekammedis.ValidasiHandOver;
-import rekammedis.StatusValidasiHandOver;
-import rekammedis.RiwayatHandOver;
 
 /**
  *
@@ -7199,7 +7196,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
     }//GEN-LAST:event_TNoRwMouseClicked
 
-    private widget.Button BtnHandoverPasien,BtnValidasiHandover,BtnStatusValidasiHandover,BtnRiwayatHandover;
+    private widget.Button BtnHandoverPasien;
 
     private widget.Button buatTombolHandover(String nama,String teks,java.awt.event.ActionListener aksi) {
         widget.Button m=new widget.Button();
@@ -7220,35 +7217,17 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     /** tombol Handover (disisipkan berurutan setelah Catatan Keperawatan di FormMenu) */
     private void initMenuHandover() {
         BtnHandoverPasien=buatTombolHandover("BtnHandoverPasien","Handover Pasien (SBAR)",this::BtnHandoverPasienActionPerformed);
-        BtnValidasiHandover=buatTombolHandover("BtnValidasiHandover","Validasi Handover",this::BtnValidasiHandoverActionPerformed);
-        BtnStatusValidasiHandover=buatTombolHandover("BtnStatusValidasiHandover","Status Validasi Handover",this::BtnStatusValidasiHandoverActionPerformed);
-        BtnRiwayatHandover=buatTombolHandover("BtnRiwayatHandover","Riwayat Handover",this::BtnRiwayatHandoverActionPerformed);
         int idx=java.util.Arrays.asList(FormMenu.getComponents()).indexOf(BtnCatatanKeperawatan);
         if(idx<0){
             idx=FormMenu.getComponentCount()-1;
         }
         FormMenu.add(BtnHandoverPasien,++idx);
-        FormMenu.add(BtnValidasiHandover,++idx);
-        FormMenu.add(BtnStatusValidasiHandover,++idx);
-        FormMenu.add(BtnRiwayatHandover,++idx);
     }
 
     /** atur tampil tombol sesuai hak akses; mengembalikan tinggi tambahan untuk FormMenu */
     private int aturTombolHandover() {
         int tambahan=0;
-        BtnHandoverPasien.setVisible(akses.gethandover());
-        if(akses.gethandover()==true){
-            tambahan=tambahan+24;
-        }
-        BtnValidasiHandover.setVisible(akses.getvalidasi_handover());
-        if(akses.getvalidasi_handover()==true){
-            tambahan=tambahan+24;
-        }
-        BtnStatusValidasiHandover.setVisible(akses.gethandover()||akses.getvalidasi_handover());
-        if(akses.gethandover()||akses.getvalidasi_handover()){
-            tambahan=tambahan+24;
-        }
-        BtnRiwayatHandover.setVisible(akses.gethandover()||akses.getvalidasi_handover());
+        BtnHandoverPasien.setVisible(akses.gethandover()||akses.getvalidasi_handover());
         if(akses.gethandover()||akses.getvalidasi_handover()){
             tambahan=tambahan+24;
         }
@@ -7268,55 +7247,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             form.setVisible(true);
             form.emptTeks();
             form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void BtnValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
-            TCari.requestFocus();
-        }else{
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            ValidasiHandOver form=new ValidasiHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.emptTeks();
-            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void BtnStatusValidasiHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
-            TCari.requestFocus();
-        }else{
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            StatusValidasiHandOver form=new StatusValidasiHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.setNoRawat(TNoRw.getText(),"");
-            this.setCursor(Cursor.getDefaultCursor());
-        }
-    }
-
-    private void BtnRiwayatHandoverActionPerformed(java.awt.event.ActionEvent evt) {
-        if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
-            TCari.requestFocus();
-        }else{
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            RiwayatHandOver form=new RiwayatHandOver(null,false);
-            form.isCek();
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
-            form.setVisible(true);
-            form.setNoRawat(TNoRw.getText(),"");
             this.setCursor(Cursor.getDefaultCursor());
         }
     }
