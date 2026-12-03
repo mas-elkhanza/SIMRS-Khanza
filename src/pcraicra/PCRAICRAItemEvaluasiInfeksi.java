@@ -37,7 +37,7 @@ import javax.swing.table.TableColumn;
  *
  * @author dosen
  */
-public final class PCRAICRAItemEvaluasi extends javax.swing.JDialog {
+public final class PCRAICRAItemEvaluasiInfeksi extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -50,7 +50,7 @@ public final class PCRAICRAItemEvaluasi extends javax.swing.JDialog {
     /** Creates new form DlgJabatan
      * @param parent
      * @param modal */
-    public PCRAICRAItemEvaluasi(java.awt.Frame parent, boolean modal) {
+    public PCRAICRAItemEvaluasiInfeksi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.setLocation(10,10);
@@ -539,7 +539,7 @@ public final class PCRAICRAItemEvaluasi extends javax.swing.JDialog {
     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            PCRAICRAItemEvaluasi dialog = new PCRAICRAItemEvaluasi(new javax.swing.JFrame(), true);
+            PCRAICRAItemEvaluasiInfeksi dialog = new PCRAICRAItemEvaluasiInfeksi(new javax.swing.JFrame(), true);
             dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent e) {

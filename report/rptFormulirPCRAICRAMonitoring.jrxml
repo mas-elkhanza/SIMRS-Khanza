@@ -10,6 +10,7 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select pcra_icra_monitoring.no_monitoring,pcra_icra_monitoring.no_icra,pcra_icra_monitoring.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_monitoring.lokasi_pengukuran,pcra_icra_monitoring.partikel,pcra_icra_monitoring.tekanan_diferensial,pcra_icra_monitoring.suhu,pcra_icra_monitoring.kelembapan,pcra_icra_monitoring.temuan,pcra_icra_monitoring.tindak_lanjut,pcra_icra_monitoring.kesimpulan,pcra_icra_monitoring.pengawas_pelaksana,pegawai.nama as nama_ppi,pcra_icra_item_monitoring.nama_item,pcra_icra_monitoring_item.hasil,pcra_icra_monitoring_item.keterangan from pcra_icra_monitoring inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring.nik_ppi inner join pcra_icra_monitoring_item on pcra_icra_monitoring_item.no_monitoring=pcra_icra_monitoring.no_monitoring inner join pcra_icra_item_monitoring on pcra_icra_item_monitoring.kode_item=pcra_icra_monitoring_item.kode_item where pcra_icra_monitoring.no_monitoring='' order by pcra_icra_item_monitoring.kode_item]]>
 	</queryString>
@@ -611,7 +612,7 @@
 			</textField>
 			</frame>
 		</band>
-		<band height="100" splitType="Prevent">
+		<band height="134" splitType="Prevent">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="0" y="4" width="557" height="14" uuid="fa05403a-9b55-4b29-a83a-9f9041335650"></reportElement>
 				
@@ -631,7 +632,7 @@
 				<textFieldExpression><![CDATA["Pengawas Pelaksana/Kontraktor"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="40" y="76" width="180" height="14" uuid="ec2b45dd-d9c6-4b37-bf6e-540a5730db91"></reportElement>
+				<reportElement x="40" y="110" width="180" height="14" uuid="ec2b45dd-d9c6-4b37-bf6e-540a5730db91"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -648,14 +649,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Petugas Pemantau (Tim PPI)"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="395" y="38" width="70" height="70" uuid="7fb281f4-923d-465e-9569-3ce2206d72e1"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="340" y="76" width="180" height="14" uuid="ec279a39-74b5-4d08-a83a-93a7582cb69f"></reportElement>
+				<reportElement x="340" y="110" width="180" height="14" uuid="ec279a39-74b5-4d08-a83a-93a7582cb69f"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_ppi}!=null && !$F{nama_ppi}.trim().equals("") ? $F{nama_ppi} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_ppi}+" )"]]></textFieldExpression>
 			</textField>
 		</band>
 		</groupFooter>

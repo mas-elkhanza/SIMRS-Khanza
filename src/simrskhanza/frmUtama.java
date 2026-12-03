@@ -865,8 +865,8 @@ import pcraicra.PCRAICRAKelasRisikoPencegahan;
 import pcraicra.PCRAICRALokasiKelompokRisikoArea;
 import pcraicra.PCRAICRAMatriksKelasKewaspadaan;
 import pcraicra.PCRAICRAMonitoringRisikoInfeksi;
-import pcraicra.PCRAICRAItemEvaluasi;
-import pcraicra.PCRAICRAEvaluasiAkhir;
+import pcraicra.PCRAICRAItemEvaluasiInfeksi;
+import pcraicra.PCRAICRAEvaluasiAkhirRisikoInfeksi;
 import pcraicra.PCRAICRAPengkajianRisikoInfeksi;
 import pcraicra.PCRAICRAPengkajianRisikoPraKonstruksi;
 import pcraicra.PCRAICRAPersyaratanHarusDipenuhi;
@@ -23266,7 +23266,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private void btnPCRAICRAItemEvaluasiActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));        
         isTutup();
-        PCRAICRAItemEvaluasi form=new PCRAICRAItemEvaluasi(this,false);
+        PCRAICRAItemEvaluasiInfeksi form=new PCRAICRAItemEvaluasiInfeksi(this,false);
         form.emptTeks();
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
@@ -23278,7 +23278,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private void btnPCRAICRAEvaluasiAkhirActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));        
         isTutup();
-        PCRAICRAEvaluasiAkhir form=new PCRAICRAEvaluasiAkhir(this,false);
+        PCRAICRAEvaluasiAkhirRisikoInfeksi form=new PCRAICRAEvaluasiAkhirRisikoInfeksi(this,false);
         form.setTampil();
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
@@ -52015,7 +52015,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnPCRAICRAMatriksKelasKewaspadaan.addActionListener(this::btnPCRAICRAMatriksKelasKewaspadaanActionPerformed);
         
         btnPCRAICRAItemEvaluasi = new widget.ButtonBig();
-        btnPCRAICRAItemEvaluasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/checklist_pencil-o.png")));
+        btnPCRAICRAItemEvaluasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/item_evaluasi_icra.png")));
         btnPCRAICRAItemEvaluasi.setText("Item Evaluasi ICRA");
         btnPCRAICRAItemEvaluasi.setIconTextGap(0);
         btnPCRAICRAItemEvaluasi.setName("btnPCRAICRAItemEvaluasi"); 
@@ -52023,7 +52023,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnPCRAICRAItemEvaluasi.addActionListener(this::btnPCRAICRAItemEvaluasiActionPerformed);
 
         btnPCRAICRAEvaluasiAkhir = new widget.ButtonBig();
-        btnPCRAICRAEvaluasiAkhir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/2570321_business_checklist_company_economic_finance_icon.png")));
+        btnPCRAICRAEvaluasiAkhir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/evaluasi_akhir_icra.png")));
         btnPCRAICRAEvaluasiAkhir.setText("Evaluasi Akhir Pengendalian Infeksi/ICRA");
         btnPCRAICRAEvaluasiAkhir.setIconTextGap(0);
         btnPCRAICRAEvaluasiAkhir.setName("btnPCRAICRAEvaluasiAkhir"); 

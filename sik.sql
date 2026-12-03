@@ -19075,6 +19075,7 @@ CREATE TABLE `pcra_icra_evaluasi_akhir` (
 
 LOCK TABLES `pcra_icra_evaluasi_akhir` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_evaluasi_akhir` DISABLE KEYS */;
+INSERT INTO `pcra_icra_evaluasi_akhir` VALUES ('121212','ICRA20261201001','2026-12-03 20:55:27','1','2','3','4','Layak Dengan Catatan','tes','D0000003','D0000003','123124');
 /*!40000 ALTER TABLE `pcra_icra_evaluasi_akhir` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19103,6 +19104,7 @@ CREATE TABLE `pcra_icra_evaluasi_akhir_item` (
 
 LOCK TABLES `pcra_icra_evaluasi_akhir_item` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_evaluasi_akhir_item` DISABLE KEYS */;
+INSERT INTO `pcra_icra_evaluasi_akhir_item` VALUES ('121212','IE001','Sesuai','1212'),('121212','IE002','Sesuai','21212');
 /*!40000 ALTER TABLE `pcra_icra_evaluasi_akhir_item` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -46137,4 +46139,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03 13:42:39
+-- Dump completed on 2026-12-04  3:37:39

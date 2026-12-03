@@ -10,8 +10,13 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="finger2" class="java.lang.String"/>
+	<parameter name="finger3" class="java.lang.String"/>
+	<parameter name="finger4" class="java.lang.String"/>
+	<parameter name="finger5" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.kegiatan_lainnya,pcra_icra_pengkajian_risiko_infeksi.pekerjaan_lainnya,pcra_icra_pengkajian_risiko_infeksi.gangguan_lainnya,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi left join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs left join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs left join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Jenis Kegiatan' as jenis union all select 2,'Jenis Pekerjaan' union all select 3,'Potensi Gangguan' union all select 4,'Kelompok Pasien / Area Terdampak' union all select 5,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,pcra_icra_jenis_kegiatan.nama_kegiatan as uraian,'' as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_kegiatan inner join pcra_icra_jenis_kegiatan on pcra_icra_jenis_kegiatan.kode_kegiatan=pcra_icra_pengkajian_risiko_infeksi_kegiatan.kode_kegiatan where pcra_icra_pengkajian_risiko_infeksi_kegiatan.no_icra='' union all select 2,pcra_icra_jenis_pekerjaan.nama_pekerjaan as uraian,'' as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_pekerjaan inner join pcra_icra_jenis_pekerjaan on pcra_icra_jenis_pekerjaan.kode_pekerjaan=pcra_icra_pengkajian_risiko_infeksi_pekerjaan.kode_pekerjaan where pcra_icra_pengkajian_risiko_infeksi_pekerjaan.no_icra='' union all select 3,pcra_icra_potensi_gangguan.nama_gangguan as uraian,'' as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_gangguan inner join pcra_icra_potensi_gangguan on pcra_icra_potensi_gangguan.kode_gangguan=pcra_icra_pengkajian_risiko_infeksi_gangguan.kode_gangguan where pcra_icra_pengkajian_risiko_infeksi_gangguan.no_icra='' union all select 4,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where pcra_icra_pengkajian_risiko_infeksi_area.no_icra='' union all select 5,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic as pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='' order by daftar_jenis.urut,isi_jenis.uraian]]>
+		<![CDATA[select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.kegiatan_lainnya,pcra_icra_pengkajian_risiko_infeksi.pekerjaan_lainnya,pcra_icra_pengkajian_risiko_infeksi.gangguan_lainnya,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Jenis Kegiatan' as jenis union all select 2,'Jenis Pekerjaan' union all select 3,'Potensi Gangguan' union all select 4,'Kelompok Pasien / Area Terdampak' union all select 5,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,pcra_icra_jenis_kegiatan.nama_kegiatan as uraian,'' as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_kegiatan inner join pcra_icra_jenis_kegiatan on pcra_icra_jenis_kegiatan.kode_kegiatan=pcra_icra_pengkajian_risiko_infeksi_kegiatan.kode_kegiatan where pcra_icra_pengkajian_risiko_infeksi_kegiatan.no_icra='' union all select 2,pcra_icra_jenis_pekerjaan.nama_pekerjaan as uraian,'' as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_pekerjaan inner join pcra_icra_jenis_pekerjaan on pcra_icra_jenis_pekerjaan.kode_pekerjaan=pcra_icra_pengkajian_risiko_infeksi_pekerjaan.kode_pekerjaan where pcra_icra_pengkajian_risiko_infeksi_pekerjaan.no_icra='' union all select 3,pcra_icra_potensi_gangguan.nama_gangguan as uraian,'' as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_gangguan inner join pcra_icra_potensi_gangguan on pcra_icra_potensi_gangguan.kode_gangguan=pcra_icra_pengkajian_risiko_infeksi_gangguan.kode_gangguan where pcra_icra_pengkajian_risiko_infeksi_gangguan.no_icra='' union all select 4,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan as keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where pcra_icra_pengkajian_risiko_infeksi_area.no_icra='' union all select 5,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic as pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='' order by daftar_jenis.urut,isi_jenis.uraian]]>
 	</queryString>
 	<field name="no_icra" class="java.lang.String"/>
 	<field name="no_pcra" class="java.lang.String"/>
@@ -383,7 +388,7 @@
 			</textField>
 			</frame>
 		</band>
-		<band height="100" splitType="Prevent">
+		<band height="134" splitType="Prevent">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="0" y="4" width="557" height="14" uuid="f31297bd-90ac-4248-bd97-1a86bb5c8285"></reportElement>
 				
@@ -402,14 +407,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Pemohon/Unit"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="19" y="38" width="70" height="70" uuid="4ef7db1a-dcfd-47ba-8085-c078ab8e3739"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="0" y="76" width="109" height="14" uuid="756ce46c-310c-490c-a6f8-cce2041d5f48"></reportElement>
+				<reportElement x="0" y="110" width="109" height="14" uuid="756ce46c-310c-490c-a6f8-cce2041d5f48"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_pemohon}!=null && !$F{nama_pemohon}.trim().equals("") ? $F{nama_pemohon} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_pemohon}+" )"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="112" y="22" width="109" height="14" uuid="4dbfa29c-30d1-42f1-aab6-67b9741c7d49"></reportElement>
@@ -420,14 +431,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["IPSRS"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="131" y="38" width="70" height="70" uuid="ac38bde7-446a-4725-91b3-28ff55cbaa08"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger2}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="112" y="76" width="109" height="14" uuid="0a247323-ad22-48a4-a6c9-f943720c169e"></reportElement>
+				<reportElement x="112" y="110" width="109" height="14" uuid="0a247323-ad22-48a4-a6c9-f943720c169e"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_ipsrs}!=null && !$F{nama_ipsrs}.trim().equals("") ? $F{nama_ipsrs} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_ipsrs}+" )"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="224" y="22" width="109" height="14" uuid="a1f66613-3f35-4f25-9c85-da0a05f443bf"></reportElement>
@@ -438,14 +455,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["K3RS"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="243" y="38" width="70" height="70" uuid="dd7b757a-000b-4b4a-aa2a-044f619e60b4"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger3}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="224" y="76" width="109" height="14" uuid="08c1964b-9f7e-4e84-8809-ceaddffce21e"></reportElement>
+				<reportElement x="224" y="110" width="109" height="14" uuid="08c1964b-9f7e-4e84-8809-ceaddffce21e"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_k3rs}!=null && !$F{nama_k3rs}.trim().equals("") ? $F{nama_k3rs} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_k3rs}+" )"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="336" y="22" width="109" height="14" uuid="2cf43c28-c038-40e0-905d-94d858e13076"></reportElement>
@@ -456,14 +479,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Tim PPI"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="355" y="38" width="70" height="70" uuid="5bc87906-9eba-44ca-b95b-130bc060b1d8"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger4}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="336" y="76" width="109" height="14" uuid="187dee94-e9a6-4100-b8ff-00dc045be4c3"></reportElement>
+				<reportElement x="336" y="110" width="109" height="14" uuid="187dee94-e9a6-4100-b8ff-00dc045be4c3"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_ppi}!=null && !$F{nama_ppi}.trim().equals("") ? $F{nama_ppi} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_ppi}+" )"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="448" y="22" width="109" height="14" uuid="2b386a2c-5e03-488c-944a-570f15665b2a"></reportElement>
@@ -474,14 +503,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Manajemen"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="467" y="38" width="70" height="70" uuid="21599331-d702-4bca-9f36-6c75d4ad4d55"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger5}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="448" y="76" width="109" height="14" uuid="9b7b27a5-9cee-4fd7-ac1a-8e0c8dc1db35"></reportElement>
+				<reportElement x="448" y="110" width="109" height="14" uuid="9b7b27a5-9cee-4fd7-ac1a-8e0c8dc1db35"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_manajemen}!=null && !$F{nama_manajemen}.trim().equals("") ? $F{nama_manajemen} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_manajemen}+" )"]]></textFieldExpression>
 			</textField>
 		</band>
 		</groupFooter>

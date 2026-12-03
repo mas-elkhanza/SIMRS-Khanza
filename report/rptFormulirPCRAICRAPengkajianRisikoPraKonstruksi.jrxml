@@ -10,6 +10,10 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="finger2" class="java.lang.String"/>
+	<parameter name="finger3" class="java.lang.String"/>
+	<parameter name="finger4" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select h.no_pcra,h.no_proyek,h.nama_proyek,h.lokasi_proyek,h.mulai_proyek,h.perkiraan_selesai,h.deskripsi_pekerjaan,h.penangung_jawab_proyek,h.pelaksana_proyek,a.nama_aktivitas,h.deskripsi_lokasi_proyek,h.penyebab_risiko_lainnya,k.nama_kelas,h.dibutuhkan_icra,h.rekomendasi_selama_pengerjaan,h.rekomendasi_setelah_pengerjaan,h.hal_yang_perlu_dimonitor,h.catatan_tim_ppi_k3_lainnya,timk3.nama as nama_timk3,pjproyek.nama as nama_pjproyek,manager.nama as nama_manajer,direktur.nama as nama_direktur,h.tanggal_pengkajian,j.urut,j.jenis,i.uraian from pcra_icra_pengkajian_risiko_prakonstruksi h inner join pegawai as timk3 on timk3.nik=h.nik_timk3 inner join pegawai as pjproyek on pjproyek.nik=h.nik_pjproyek inner join pegawai as manager on manager.nik=h.nik_manajer inner join pegawai as direktur on direktur.nik=h.nik_direktur inner join pcra_icra_jenis_aktivitas_proyek a on a.kode_aktivitas=h.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan k on k.kode_kelas=h.kode_kelas_risiko inner join (select 1 as urut,'Kelompok Area Yang Terdampak' as jenis union all select 2,'Identifikasi Risiko Kebakaran' union all select 3,'Identifikasi Risiko Infeksi' union all select 4,'Identifikasi Risiko Keselamatan' union all select 5,'Identifikasi Risiko Utilitas' union all select 6,'Tindakan Pengendalian Yang Bisa Dilakukan' union all select 7,'Persyaratan Yang Harus Dipenuhi Sebelum Pengerjaan') as j left join (select 1 as urut,'' as uraian from dual where 1=0) as i on i.urut=j.urut order by j.urut,i.uraian]]>
 	</queryString>
@@ -394,7 +398,7 @@
 		</band>
 		</groupHeader>
 		<groupFooter>
-		<band height="100" splitType="Stretch">
+		<band height="138" splitType="Stretch">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="0" y="6" width="557" height="14" uuid="2bcd29fe-1146-46e3-a3d2-8625f867b910"></reportElement>
 				
@@ -413,8 +417,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Tim K3 / PPI"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="34" y="42" width="70" height="70" uuid="8de6d795-6659-4ab0-b991-0e04f3e25b2c"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="0" y="80" width="139" height="14" uuid="1bdcce1c-2b58-4fa8-8535-cd42f40ecfe4"></reportElement>
+				<reportElement x="0" y="114" width="139" height="14" uuid="1bdcce1c-2b58-4fa8-8535-cd42f40ecfe4"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -431,8 +441,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Penanggung Jawab Proyek"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="173" y="42" width="70" height="70" uuid="9d0f6607-6db0-4e93-a320-dc15ba84dc0b"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger2}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="139" y="80" width="139" height="14" uuid="7076fc1a-b63d-4e7f-ac9e-611c07633417"></reportElement>
+				<reportElement x="139" y="114" width="139" height="14" uuid="7076fc1a-b63d-4e7f-ac9e-611c07633417"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -449,8 +465,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Manajer"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="312" y="42" width="70" height="70" uuid="26139e46-0539-473e-b693-289776b7c075"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger3}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="278" y="80" width="139" height="14" uuid="e6d22980-1516-45a0-bcef-075da2cfd810"></reportElement>
+				<reportElement x="278" y="114" width="139" height="14" uuid="e6d22980-1516-45a0-bcef-075da2cfd810"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -467,8 +489,14 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Direktur"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="451" y="42" width="70" height="70" uuid="1dd48c7b-d139-4394-83f2-b1af0da2bcae"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger4}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="417" y="80" width="139" height="14" uuid="b865cb13-31c9-4f48-a2a7-8f1ce46cae38"></reportElement>
+				<reportElement x="417" y="114" width="139" height="14" uuid="b865cb13-31c9-4f48-a2a7-8f1ce46cae38"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>

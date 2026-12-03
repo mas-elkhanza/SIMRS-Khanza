@@ -10,8 +10,11 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="finger2" class="java.lang.String"/>
+	<parameter name="finger3" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.no_icra,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_evaluasi_akhir.jenis_sampel,pcra_icra_evaluasi_akhir.hasil_sampel,pcra_icra_evaluasi_akhir.temuan,pcra_icra_evaluasi_akhir.rekomendasi,pcra_icra_evaluasi_akhir.kesimpulan,pcra_icra_evaluasi_akhir.pengawas_pelaksana,ppi.nama as nama_ppi,ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,pcra_icra_item_evaluasi.nama_item,pcra_icra_evaluasi_akhir_item.hasil,pcra_icra_evaluasi_akhir_item.keterangan from pcra_icra_evaluasi_akhir inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_evaluasi_akhir.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as ppi on ppi.nik=pcra_icra_evaluasi_akhir.nik_ppi left join pegawai as ipsrs on ipsrs.nik=pcra_icra_evaluasi_akhir.nik_ipsrs left join pegawai as k3rs on k3rs.nik=pcra_icra_evaluasi_akhir.nik_k3rs inner join pcra_icra_evaluasi_akhir_item on pcra_icra_evaluasi_akhir_item.no_evaluasi=pcra_icra_evaluasi_akhir.no_evaluasi inner join pcra_icra_item_evaluasi on pcra_icra_item_evaluasi.kode_item=pcra_icra_evaluasi_akhir_item.kode_item where pcra_icra_evaluasi_akhir.no_evaluasi='' order by pcra_icra_item_evaluasi.kode_item]]>
+		<![CDATA[select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.no_icra,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_evaluasi_akhir.jenis_sampel,pcra_icra_evaluasi_akhir.hasil_sampel,pcra_icra_evaluasi_akhir.temuan,pcra_icra_evaluasi_akhir.rekomendasi,pcra_icra_evaluasi_akhir.kesimpulan,pcra_icra_evaluasi_akhir.pengawas_pelaksana,ppi.nama as nama_ppi,ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,pcra_icra_item_evaluasi.nama_item,pcra_icra_evaluasi_akhir_item.hasil,pcra_icra_evaluasi_akhir_item.keterangan from pcra_icra_evaluasi_akhir inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_evaluasi_akhir.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as ppi on ppi.nik=pcra_icra_evaluasi_akhir.nik_ppi inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_evaluasi_akhir.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_evaluasi_akhir.nik_k3rs inner join pcra_icra_evaluasi_akhir_item on pcra_icra_evaluasi_akhir_item.no_evaluasi=pcra_icra_evaluasi_akhir.no_evaluasi inner join pcra_icra_item_evaluasi on pcra_icra_item_evaluasi.kode_item=pcra_icra_evaluasi_akhir_item.kode_item where pcra_icra_evaluasi_akhir.no_evaluasi='' order by pcra_icra_item_evaluasi.kode_item]]>
 	</queryString>
 	<field name="no_evaluasi" class="java.lang.String"/>
 	<field name="no_icra" class="java.lang.String"/>
@@ -520,7 +523,7 @@
 			</textField>
 			</frame>
 		</band>
-		<band height="100" splitType="Prevent">
+		<band height="134" splitType="Prevent">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="0" y="4" width="557" height="14" uuid="16d98d0f-029e-4c9d-baef-e325bbf52222"></reportElement>
 				
@@ -540,7 +543,7 @@
 				<textFieldExpression><![CDATA["Pelaksana/Kontraktor"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="0" y="76" width="137" height="14" uuid="a7212ff1-5ef4-4e8a-93eb-aa7bcf529f57"></reportElement>
+				<reportElement x="0" y="110" width="137" height="14" uuid="a7212ff1-5ef4-4e8a-93eb-aa7bcf529f57"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -557,14 +560,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["IPSRS"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="173" y="38" width="70" height="70" uuid="570c86f0-eb27-438c-a4b4-3a52a8758a92"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="140" y="76" width="137" height="14" uuid="dae0ca65-3d51-4c1b-9e8b-deeaa86092fc"></reportElement>
+				<reportElement x="140" y="110" width="137" height="14" uuid="dae0ca65-3d51-4c1b-9e8b-deeaa86092fc"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_ipsrs}!=null && !$F{nama_ipsrs}.trim().equals("") ? $F{nama_ipsrs} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_ipsrs}+" )"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="280" y="22" width="137" height="14" uuid="75ad2a30-0a53-4bde-a5b2-48bf1f24c65e"></reportElement>
@@ -575,14 +584,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["K3RS"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="313" y="38" width="70" height="70" uuid="eaa0f4d6-7233-432b-8b97-00ea263507fb"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger2}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="280" y="76" width="137" height="14" uuid="ab8a28f9-b367-48a9-9934-ebbd22360c11"></reportElement>
+				<reportElement x="280" y="110" width="137" height="14" uuid="ab8a28f9-b367-48a9-9934-ebbd22360c11"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_k3rs}!=null && !$F{nama_k3rs}.trim().equals("") ? $F{nama_k3rs} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_k3rs}+" )"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="420" y="22" width="137" height="14" uuid="30fed5e5-18bd-4c47-b8aa-14f1493048a3"></reportElement>
@@ -593,14 +608,20 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Tim PPI"]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="453" y="38" width="70" height="70" uuid="e8b2b074-98f3-405e-828c-ddce92945881"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger3}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="420" y="76" width="137" height="14" uuid="9a5bd215-1bd2-4006-b81b-bec0488e9c09"></reportElement>
+				<reportElement x="420" y="110" width="137" height="14" uuid="9a5bd215-1bd2-4006-b81b-bec0488e9c09"></reportElement>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["( "+($F{nama_ppi}!=null && !$F{nama_ppi}.trim().equals("") ? $F{nama_ppi} : "..................")+" )"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["( "+$F{nama_ppi}+" )"]]></textFieldExpression>
 			</textField>
 		</band>
 		</groupFooter>
