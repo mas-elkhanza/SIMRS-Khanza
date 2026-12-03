@@ -42080,41 +42080,41 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"component\" : ["+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8480-6\"," +
-                                        "\"display\" : \"Systolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+sistole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+","+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8462-4\"," +
-                                        "\"display\" : \"Diastolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+diastole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+
-                        "]" +
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42179,11 +42179,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42248,11 +42248,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42317,11 +42317,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"degree Celsius\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"Cel\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"degree Celsius\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"Cel\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -43170,16 +43170,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
@@ -43187,39 +43187,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
                             if((!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/"+tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()+"\"},");
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append(
-                                    "{" +
-                                        "\"title\": \"Rencana Keperawatan\"," +
-                                        "\"entry\": [" +
-                                            rencanabuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder2.append("{\"title\": \"Rencana Keperawatan\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
                                 masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append(
-                                    "{" +
-                                        "\"title\": \"Masalah Keperawatan\"," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11450-4\"," +
-                                                    "\"display\": \"Problem list - Reported\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"entry\": [" +
-                                            masalahbuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder3.append("{\"title\": \"Masalah Keperawatan\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
                             }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -43621,41 +43598,41 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"component\" : ["+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8480-6\"," +
-                                        "\"display\" : \"Systolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+sistole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+","+
-                        "{" +
-                            "\"code\" : {" +
-                                "\"coding\" : ["+
-                                    "{" +
-                                        "\"system\" : \"http://loinc.org\"," +
-                                        "\"code\" : \"8462-4\"," +
-                                        "\"display\" : \"Diastolic blood pressure\"" +
-                                    "}"+
-                                "]" +
-                            "}," +
-                            "\"valueQuantity\" : {" +
-                                "\"value\" : "+diastole+"," +
-                                "\"unit\" : \"mmHg\"," +
-                                "\"system\" : \"http://unitsofmeasure.org\"," +
-                                "\"code\" : \"mm[Hg]\"" +
-                            "}" +
-                        "}"+
-                        "]" +
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -43712,11 +43689,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -43773,11 +43750,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"/min\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"/min\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -43834,11 +43811,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
-                            "\"unit\": \"degree Celsius\","+
-                            "\"system\": \"http://unitsofmeasure.org\","+
-                            "\"code\": \"Cel\""+
-                        "}" +
+                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"degree Celsius\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"Cel\""+
+                                        "}" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -44574,16 +44551,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()).append("\"},");
                             }
                             if(!tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()+"\"},");
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
@@ -44591,39 +44568,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
                             if((!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/"+tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()+"\"},");
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append(
-                                    "{" +
-                                        "\"title\": \"Rencana Keperawatan\"," +
-                                        "\"entry\": [" +
-                                            rencanabuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder2.append("{\"title\": \"Rencana Keperawatan\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
                                 masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append(
-                                    "{" +
-                                        "\"title\": \"Masalah Keperawatan\"," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"11450-4\"," +
-                                                    "\"display\": \"Problem list - Reported\"" +
-                                                "}" +
-                                            "]" +
-                                        "}," +
-                                        "\"entry\": [" +
-                                            masalahbuilder.toString() +
-                                        "]" +
-                                    "}"
-                                );
+                                iyembuilder3.append("{\"title\": \"Masalah Keperawatan\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
                             }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);

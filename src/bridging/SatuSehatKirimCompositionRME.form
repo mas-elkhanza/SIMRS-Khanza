@@ -1725,7 +1725,6 @@
                     </Component>
                   </SubComponents>
                 </Container>
-
               </SubComponents>
             </Container>
             <Container class="widget.ScrollPane" name="Scroll9">
