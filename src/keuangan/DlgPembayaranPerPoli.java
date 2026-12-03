@@ -398,7 +398,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
@@ -442,7 +442,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
@@ -459,7 +459,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
 

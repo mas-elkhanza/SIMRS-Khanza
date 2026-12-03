@@ -147,11 +147,11 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==1){
-                column.setPreferredWidth(250);
+                column.setPreferredWidth(320);
             }else if(i==2){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(80);
             }else if(i==3){
-                column.setPreferredWidth(130);
+                column.setPreferredWidth(250);
             }
         }
         tbItemData.setDefaultRenderer(Object.class, new WarnaTable());
@@ -191,10 +191,10 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
             }else if(i==2){
                 column.setPreferredWidth(390);
             }else if(i==3){
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(80);
                 column.setCellEditor(new javax.swing.DefaultCellEditor(new javax.swing.JComboBox(new String[]{"Sesuai","Tidak Sesuai","Tidak Berlaku"})));
             }else if(i==4){
-                column.setPreferredWidth(270);
+                column.setPreferredWidth(308);
             }
         }
         tbItem.setDefaultRenderer(Object.class, new WarnaTable());
@@ -365,7 +365,7 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         MnFormulir.setText("Formulir Monitoring ICRA");
         MnFormulir.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnFormulir.setName("MnFormulir"); // NOI18N
-        MnFormulir.setPreferredSize(new java.awt.Dimension(300, 26));
+        MnFormulir.setPreferredSize(new java.awt.Dimension(220, 26));
         MnFormulir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnFormulirActionPerformed(evt);
@@ -1723,7 +1723,7 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_UP){
             BtnICRAActionPerformed(null);
         }else{            
-            Valid.pindah(evt,TanggalMonitoring,LokasiPengukuran);
+            Valid.pindah(evt,TanggalMonitoring,TCariItem);
         }
     }//GEN-LAST:event_NoICRAKeyPressed
 
@@ -1791,11 +1791,11 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
     }//GEN-LAST:event_KelembapanKeyPressed
 
     private void TemuanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TemuanKeyPressed
-        Valid.pindah2(evt,Kelembapan,TindakLanjut);
+        Valid.pindah(evt,Kelembapan,TindakLanjut);
     }//GEN-LAST:event_TemuanKeyPressed
 
     private void TindakLanjutKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TindakLanjutKeyPressed
-        Valid.pindah2(evt,Temuan,Kesimpulan);
+        Valid.pindah(evt,Temuan,Kesimpulan);
     }//GEN-LAST:event_TindakLanjutKeyPressed
 
     private void KesimpulanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KesimpulanKeyPressed
@@ -1843,6 +1843,8 @@ public final class PCRAICRAMonitoring extends javax.swing.JDialog {
     private void BtnPPIKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPPIKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPPIActionPerformed(null);
+        }else{            
+            Valid.pindah(evt,Kesimpulan,PengawasPelaksana);
         }
     }//GEN-LAST:event_BtnPPIKeyPressed
 

@@ -640,7 +640,7 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
@@ -700,7 +700,7 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
@@ -717,7 +717,7 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
                         ////"P"0,"No.Piutang"1,"Tgl.Piutang"2,"Kode"3,"Instansi/Perusahaan"4,"Keterangan"5,"Total Piutang"6,"Cicilan"7,"Sisa Piutang"8,"Jatuh Tempo"9,"Bayar"10

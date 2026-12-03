@@ -377,21 +377,21 @@ public final class DlgPendapatanPerCaraBayar extends javax.swing.JDialog {
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 3 (XLS)":
                     f= new File("PendapatanPerCaraBayar.xls");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (CSV)":
                     f = new File("PendapatanPerCaraBayar.csv");
                     bw = new BufferedWriter(new FileWriter(f));
-                    bw.write(LoadHTML.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
+                    bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
 
             }

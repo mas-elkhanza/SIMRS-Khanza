@@ -9,11 +9,15 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Cursor;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -424,26 +428,233 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
-        }else if(tabMode.getRowCount()!=0){            
-            Map<String, Object> param = new HashMap<>();    
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            Valid.MyReportqry("rptRValidasiPiutang.jasper","report","::[ Data Tagihan Piutang ]::",
-                "select penagihan_piutang.no_tagihan,penagihan_piutang.tanggal,penagihan_piutang.tanggaltempo,bagianpenagihan.nama,"+
-                 "penjab.nama_perusahaan,akun_penagihan_piutang.nama_bank,sum(detail_penagihan_piutang.sisapiutang) as total "+
-                 "from penagihan_piutang inner join pegawai as bagianpenagihan on bagianpenagihan.nik=penagihan_piutang.nip "+
-                 "inner join penjab on penagihan_piutang.kd_pj=penjab.kd_pj "+
-                 "inner join akun_penagihan_piutang on akun_penagihan_piutang.kd_rek=penagihan_piutang.kd_rek "+
-                 "inner join detail_penagihan_piutang on detail_penagihan_piutang.no_tagihan=penagihan_piutang.no_tagihan "+
-                 "where penagihan_piutang.status='Proses Penagihan' and penjab.nama_perusahaan like '%"+nmpenjab.getText()+"%' and "+
-                 "(penagihan_piutang.no_tagihan like '%"+TCari.getText()+"%' or bagianpenagihan.nama like '%"+TCari.getText()+"%' or "+
-                 "penjab.nama_perusahaan like '%"+TCari.getText()+"%' or akun_penagihan_piutang.nama_bank like '%"+TCari.getText()+"%')"+
-                 "group by penagihan_piutang.no_tagihan order by penagihan_piutang.tanggal",param);
+        }else if(tabMode.getRowCount()!=0){
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penjamin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Transfer Ke</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Tagihan</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataTagihanPiutang.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA TAGIHAN PIUTANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penjamin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Transfer Ke</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Tagihan</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataTagihanPiutang.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA TAGIHAN PIUTANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                        break;
+
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Penagihan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penjamin</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Transfer Ke</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Tagihan</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataTagihanPiutang.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA TAGIHAN PIUTANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                        break;
+
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Penagihan\";\"Tgl.Penagihan\";\"Bagian Penagihan\";\"Jatuh Tempo\";\"Penjamin\";\"Transfer Ke\";\"Total Tagihan\"\n"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataTagihanPiutang.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+
+                    case "Laporan 5 (Jasper)":
+            
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptRValidasiPiutang.jasper","report","::[ Data Tagihan Piutang ]::",
+                            "select penagihan_piutang.no_tagihan,penagihan_piutang.tanggal,penagihan_piutang.tanggaltempo,bagianpenagihan.nama,"+
+                             "penjab.nama_perusahaan,akun_penagihan_piutang.nama_bank,sum(detail_penagihan_piutang.sisapiutang) as total "+
+                             "from penagihan_piutang inner join pegawai as bagianpenagihan on bagianpenagihan.nik=penagihan_piutang.nip "+
+                             "inner join penjab on penagihan_piutang.kd_pj=penjab.kd_pj "+
+                             "inner join akun_penagihan_piutang on akun_penagihan_piutang.kd_rek=penagihan_piutang.kd_rek "+
+                             "inner join detail_penagihan_piutang on detail_penagihan_piutang.no_tagihan=penagihan_piutang.no_tagihan "+
+                             "where penagihan_piutang.status='Proses Penagihan' and penjab.nama_perusahaan like '%"+nmpenjab.getText()+"%' and "+
+                             "(penagihan_piutang.no_tagihan like '%"+TCari.getText()+"%' or bagianpenagihan.nama like '%"+TCari.getText()+"%' or "+
+                             "penjab.nama_perusahaan like '%"+TCari.getText()+"%' or akun_penagihan_piutang.nama_bank like '%"+TCari.getText()+"%')"+
+                             "group by penagihan_piutang.no_tagihan order by penagihan_piutang.tanggal",param);
+        
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed

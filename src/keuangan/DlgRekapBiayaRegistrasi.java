@@ -473,7 +473,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bh.close();
-                        Desktop.getDesktop().browse(h.toURI());
+                        Valid.panggilUrl2(h.toString());
                     break;
                 case "Laporan 3 (XLS)":
                         File z = new File("RekapBiayaPendaftaran.xls");
@@ -491,14 +491,14 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bz.close();
-                        Desktop.getDesktop().browse(z.toURI());
+                        Valid.panggilUrl2(z.toString());
                     break;
                 case "Laporan 4 (CSV)":
                     File zcsv = new File("RekapBiayaPendaftaran.csv");
                     BufferedWriter bzcsv = new BufferedWriter(new FileWriter(zcsv));
-                    bzcsv.write(LoadHTML.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
+                    bzcsv.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
                     bzcsv.close();
-                    Desktop.getDesktop().browse(zcsv.toURI());
+                    Valid.panggilUrl2(zcsv.toString());
                     break;
             }
         } catch (Exception e) {

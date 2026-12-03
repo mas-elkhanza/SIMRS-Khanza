@@ -646,7 +646,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             );
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                             f = new File("RHDokter.xls");
@@ -672,14 +672,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             );
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                             f = new File("RHDokter.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                             break;
                 }
                 htmlContent=null;

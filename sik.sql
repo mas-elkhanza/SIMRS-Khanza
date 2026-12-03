@@ -19319,6 +19319,7 @@ CREATE TABLE `pcra_icra_monitoring` (
 
 LOCK TABLES `pcra_icra_monitoring` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_monitoring` DISABLE KEYS */;
+INSERT INTO `pcra_icra_monitoring` VALUES ('MIC20261203001','ICRA20261201001','2026-12-03 11:06:46','1','2','3','4','5','6','7','Pekerjaan Dihentikan','ok','123124');
 /*!40000 ALTER TABLE `pcra_icra_monitoring` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19347,6 +19348,7 @@ CREATE TABLE `pcra_icra_monitoring_item` (
 
 LOCK TABLES `pcra_icra_monitoring_item` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_monitoring_item` DISABLE KEYS */;
+INSERT INTO `pcra_icra_monitoring_item` VALUES ('MIC20261203001','IM001','Tidak Sesuai','perbaiki'),('MIC20261203001','IM004','Sesuai','lanjut');
 /*!40000 ALTER TABLE `pcra_icra_monitoring_item` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -45952,4 +45954,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03  7:36:21
+-- Dump completed on 2026-12-03 11:20:31

@@ -687,7 +687,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
@@ -756,7 +756,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -774,7 +774,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
@@ -989,7 +989,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
@@ -1064,7 +1064,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1082,7 +1082,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
@@ -1245,7 +1245,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
@@ -1292,7 +1292,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1310,7 +1310,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
@@ -1467,7 +1467,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
@@ -1518,7 +1518,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1536,7 +1536,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
@@ -1687,7 +1687,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
@@ -1734,7 +1734,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1752,7 +1752,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
