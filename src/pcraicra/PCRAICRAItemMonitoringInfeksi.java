@@ -37,7 +37,7 @@ import javax.swing.table.TableColumn;
  *
  * @author dosen
  */
-public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
+public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -50,7 +50,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
     /** Creates new form DlgJabatan
      * @param parent
      * @param modal */
-    public PCRAICRAItemMonitoring(java.awt.Frame parent, boolean modal) {
+    public PCRAICRAItemMonitoringInfeksi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.setLocation(10,10);
@@ -68,7 +68,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
             if(i==0){
                 column.setPreferredWidth(70);
             }else if(i==1){
-                column.setPreferredWidth(460);
+                column.setPreferredWidth(450);
             }
         }
         tbJabatan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -119,7 +119,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Item Monitoring ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Item Monitoring ICRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
@@ -361,9 +361,9 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(KodeItem.getText().trim().equals("")){
-            Valid.textKosong(KodeItem,"kode");
+            Valid.textKosong(KodeItem,"Kode");
         }else if(NamaItem.getText().trim().equals("")){
-            Valid.textKosong(NamaItem,"item monitoring");
+            Valid.textKosong(NamaItem,"Item Monitoring");
         }else{
             if(Sequel.menyimpantf("pcra_icra_item_monitoring","'"+KodeItem.getText()+"','"+NamaItem.getText()+"'","Kode")==true){
                 tabMode.addRow(new Object[]{
@@ -415,9 +415,9 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(KodeItem.getText().trim().equals("")){
-            Valid.textKosong(KodeItem,"kode");
+            Valid.textKosong(KodeItem,"Kode");
         }else if(NamaItem.getText().trim().equals("")){
-            Valid.textKosong(NamaItem,"item monitoring");
+            Valid.textKosong(NamaItem,"Item Monitoring");
         }else{
             if(tbJabatan.getSelectedRow()>-1){
                 if(Sequel.mengedittf("pcra_icra_item_monitoring","kode_item=?","kode_item=?,nama_item=?",3,new String[]{
@@ -537,7 +537,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            PCRAICRAItemMonitoring dialog = new PCRAICRAItemMonitoring(new javax.swing.JFrame(), true);
+            PCRAICRAItemMonitoringInfeksi dialog = new PCRAICRAItemMonitoringInfeksi(new javax.swing.JFrame(), true);
             dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent e) {
