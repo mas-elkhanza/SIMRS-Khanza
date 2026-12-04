@@ -66,7 +66,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
         initComponents();
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tanggal","Informasi","Keluhan Utama","Riwayat Peyakit Sekarang","Riwayat Penyakit Dahulu & Penyerta", 
+            "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tanggal","Informasi","Keluhan Utama","Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu & Penyerta",
             "TD(mmHg)","HR(x/menit)","RR(x/menit)","Suhu(°C)","Nyeri Tekan","Nyeri Gerak","Nyeri Diam","Palpasi","Luas Gerak Sendi","Kekuatan Otot","Statis","Dinamis","Kognitif",
             "Auskultasi","Alat Bantu","Ket Alat Bantu","Prothesa","Keteranga Prothesa","Deformitas","Keterangan Deformitas","Resiko Jatuh","Keterangan Resiko Jatuh","ADL","Fungsional Lain",
             "Keterangan Fisik","Pemeriksaan Musculoskeletal","Pemeriksaan Neuromuscular","Pemeriksaan Cardiopulmonal","Pemeriksaan Integument","Pengukuran Musculoskeletal", 
@@ -1802,7 +1802,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='85px'><b>Informasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='270px'><b>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Peyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Sekarang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Dahulu & Penyerta</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='50px'><b>TD</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='30px'><b>HR</b></td>"+
@@ -1938,7 +1938,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='85px'><b>Informasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='270px'><b>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Peyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Sekarang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Dahulu & Penyerta</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='50px'><b>TD</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='30px'><b>HR</b></td>"+
@@ -2074,7 +2074,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='85px'><b>Informasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='270px'><b>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Peyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Sekarang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Dahulu & Penyerta</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='50px'><b>TD</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='30px'><b>HR</b></td>"+
@@ -2201,7 +2201,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tanggal\";\"Informasi\";\"Keluhan Utama\";\"Riwayat Peyakit Sekarang\";\"Riwayat Penyakit Dahulu & Penyerta\";\"TD\";\"HR\";\"RR\";\"Suhu\";\"Nyeri Tekan\";\"Nyeri Gerak\";\"Nyeri Diam\";\"Palpasi\";\"Luas Gerak Sendi\";\"Kekuatan Otot\";\"Statis\";\"Dinamis\";\"Kognitif\";\"Auskultasi\";\"Alat Bantu\";\"Ket Alat Bantu\";\"Prothesa\";\"Keteranga Prothesa\";\"Deformitas\";\"Keterangan Deformitas\";\"Resiko Jatuh\";\"Keterangan Resiko Jatuh\";\"ADL\";\"Fungsional Lain\";\"Keterangan Fisik\";\"Pemeriksaan Musculoskeletal\";\"Pemeriksaan Neuromuscular\";\"Pemeriksaan Cardiopulmonal\";\"Pemeriksaan Integument\";\"Pengukuran Musculoskeletal\";\"Pengukuran Neuromuscular\";\"Pengukuran Cardiopulmonal\";\"Pengukuran Integument\";\"Pemeriksaan Penunjang\";\"Diagnosis Fisio\";\"Rencana Intervensi Fisioterapi\";\"NIP\";\"Nama Petugas\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tanggal\";\"Informasi\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu & Penyerta\";\"TD\";\"HR\";\"RR\";\"Suhu\";\"Nyeri Tekan\";\"Nyeri Gerak\";\"Nyeri Diam\";\"Palpasi\";\"Luas Gerak Sendi\";\"Kekuatan Otot\";\"Statis\";\"Dinamis\";\"Kognitif\";\"Auskultasi\";\"Alat Bantu\";\"Ket Alat Bantu\";\"Prothesa\";\"Keteranga Prothesa\";\"Deformitas\";\"Keterangan Deformitas\";\"Resiko Jatuh\";\"Keterangan Resiko Jatuh\";\"ADL\";\"Fungsional Lain\";\"Keterangan Fisik\";\"Pemeriksaan Musculoskeletal\";\"Pemeriksaan Neuromuscular\";\"Pemeriksaan Cardiopulmonal\";\"Pemeriksaan Integument\";\"Pengukuran Musculoskeletal\";\"Pengukuran Neuromuscular\";\"Pengukuran Cardiopulmonal\";\"Pengukuran Integument\";\"Pemeriksaan Penunjang\";\"Diagnosis Fisio\";\"Rencana Intervensi Fisioterapi\";\"NIP\";\"Nama Petugas\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(

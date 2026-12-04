@@ -1013,7 +1013,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+TglBeli1.getSelectedItem()+" s.d. "+TglBeli2.getSelectedItem()+"<br><br></font>"+        
+                                                            "<font size='2' face='Tahoma'>REKAP PENERIMAAN OBAT, ALKES & BHP PERIODE "+TglBeli1.getSelectedItem()+" s.d. "+TglBeli2.getSelectedItem()+"<br><br></font>"+
                                                         "</td>"+
                                                    "</tr>"+
                                                 "</table>"+
@@ -1088,7 +1088,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+TglBeli1.getSelectedItem()+" s.d. "+TglBeli2.getSelectedItem()+"<br><br></font>"+        
+                                                            "<font size='2' face='Tahoma'>REKAP PENERIMAAN OBAT, ALKES & BHP PERIODE "+TglBeli1.getSelectedItem()+" s.d. "+TglBeli2.getSelectedItem()+"<br><br></font>"+
                                                         "</td>"+
                                                    "</tr>"+
                                                 "</table>"+
