@@ -383,7 +383,7 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanLamaPelayananLaboratorium.html");
+                            f = new File("LaporanLamaPelayananLaboratoriumMikrobiologiBioMolekuler.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -393,12 +393,13 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -444,7 +445,7 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanLamaPelayananLaboratorium.wps");
+                            f = new File("LaporanLamaPelayananLaboratoriumMikrobiologiBioMolekuler.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -454,12 +455,13 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -505,7 +507,7 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanLamaPelayananLaboratorium.xls");
+                            f = new File("LaporanLamaPelayananLaboratoriumMikrobiologiBioMolekuler.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -515,12 +517,13 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -534,7 +537,7 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\"\n"
                                 );
                             }
-                            f = new File("LaporanLamaPelayananLaboratorium.csv");
+                            f = new File("LaporanLamaPelayananLaboratoriumMikrobiologiBioMolekuler.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             bw.close();
@@ -543,16 +546,16 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                             break;
 
                         case "Laporan 5 (Jasper)":
-                            Map<String, Object> param = new HashMap<>();         
+                            Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
+                            param.put("emailrs",akses.getemailrs());
                             param.put("tanggal",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             Sequel.queryu("delete from temporary_lama_pelayanan_radiologi");
-                            for(int r=0;r<tabMode.getRowCount();r++){ 
+                            for(int r=0;r<tabMode.getRowCount();r++){
                                 Sequel.menyimpan("temporary_lama_pelayanan_radiologi","'0','"+
                                     tabMode.getValueAt(r,0).toString()+"','"+
                                     tabMode.getValueAt(r,1).toString()+"','"+
@@ -568,7 +571,7 @@ public final class DlgPelayananLabMB extends javax.swing.JDialog {
                             }
 
                             Valid.MyReport("rptPelayananLab.jasper","report","::[ Laporan Lama Pelayanan Laboratorium ]::",param);
-            
+
                             break;
                     }
                 }catch(Exception e){

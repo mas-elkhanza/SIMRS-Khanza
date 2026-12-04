@@ -1131,7 +1131,7 @@ public final class KeuanganHutangObatBelumLunas extends javax.swing.JDialog {
                         break;
 
                     case "Laporan 5 (Jasper)":
-            
+
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                         row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
@@ -1163,7 +1163,7 @@ public final class KeuanganHutangObatBelumLunas extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                         Valid.MyReportqry("rptHutangBelumLunas.jasper","report","::[ Data Hutang Obat, Alkes & BHP Medis ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-        
+
                         break;
                 }
             }catch(Exception e){

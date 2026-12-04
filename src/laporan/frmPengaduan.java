@@ -813,6 +813,7 @@ public class frmPengaduan extends javax.swing.JFrame {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -865,6 +866,7 @@ public class frmPengaduan extends javax.swing.JFrame {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -917,6 +919,7 @@ public class frmPengaduan extends javax.swing.JFrame {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -937,14 +940,14 @@ public class frmPengaduan extends javax.swing.JFrame {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Map<String, Object> param = new HashMap<>();   
+                        Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             Valid.MyReportqry("rptPengaduan.jasper","report","::[ Data Pengaduan ]::",
                                     "select id, date_time, username, message from pengaduan where "+
                                     "date_time between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 00:00:00' and id like '%"+TCari.getText().trim()+"%' or "+

@@ -2707,7 +2707,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
                 CetakRalanDokterParamedis();
                 break;
             case 3:
-                CetakOperasi();   
+                CetakOperasi();
                 break;
             case 4:
                 CetakRanapDokter();

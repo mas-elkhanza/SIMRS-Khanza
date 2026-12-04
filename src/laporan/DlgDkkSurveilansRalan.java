@@ -342,7 +342,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("SurveilansPD3I.html");
+                        f = new File("SurveilansRawatJalanKasusBaru.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -352,12 +352,13 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>SURVEILANS PD3I<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>SURVEILANS RAWAT JALAN KASUS BARU<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -418,7 +419,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("SurveilansPD3I.wps");
+                        f = new File("SurveilansRawatJalanKasusBaru.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -428,12 +429,13 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>SURVEILANS PD3I<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>SURVEILANS RAWAT JALAN KASUS BARU<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -494,7 +496,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("SurveilansPD3I.xls");
+                        f = new File("SurveilansRawatJalanKasusBaru.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -504,12 +506,13 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>SURVEILANS PD3I<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>SURVEILANS RAWAT JALAN KASUS BARU<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -522,7 +525,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                                 "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\";\""+tbBangsal.getValueAt(i,15).toString()+"\";\""+tbBangsal.getValueAt(i,16).toString()+"\";\""+tbBangsal.getValueAt(i,17).toString()+"\";\""+tbBangsal.getValueAt(i,18).toString()+"\"\n"
                             );
                         }
-                        f = new File("SurveilansPD3I.csv");
+                        f = new File("SurveilansRawatJalanKasusBaru.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();
@@ -535,7 +538,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                             Map<String, Object> param = new HashMap<>();
                             param.put("tanggal",Tgl2.getDate());
                             param.put("jmltotal",jmltotal+"");
-                            for(int r=0;r<tabMode.getRowCount();r++){  
+                            for(int r=0;r<tabMode.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
                                                     tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
                                                     tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
@@ -565,7 +568,7 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                             Valid.MyReportqry("rptSurveilansRalan.jasper","report","::[ Surveilans PD3I ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         }else{
                             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
-                        } 
+                        }
                         break;
                 }
             }catch(Exception e){

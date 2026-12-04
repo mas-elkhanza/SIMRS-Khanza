@@ -385,6 +385,7 @@ public final class DlgPenyiapanRM extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -439,6 +440,7 @@ public final class DlgPenyiapanRM extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -493,6 +495,7 @@ public final class DlgPenyiapanRM extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -513,23 +516,23 @@ public final class DlgPenyiapanRM extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-            
-                        Map<String, Object> param = new HashMap<>();         
+
+                        Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
                         param.put("kotars",akses.getkabupatenrs());
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
-                        param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                        param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));   
-                        param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));   
-                        param.put("parameter","%"+TCari.getText().trim()+"%");    
-                        param.put("limabelas",""+limabelas);  
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                        param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                        param.put("parameter","%"+TCari.getText().trim()+"%");
+                        param.put("limabelas",""+limabelas);
                         param.put("rata",""+Valid.SetAngka6(totaljam/(i-1)));
-                        param.put("tigapuluh",""+tigapuluh);  
-                        param.put("satujam",""+satujam);  
-                        param.put("lebihsatujam",""+lebihsatujam);  
+                        param.put("tigapuluh",""+tigapuluh);
+                        param.put("satujam",""+satujam);
+                        param.put("lebihsatujam",""+lebihsatujam);
                         Valid.MyReport("rptPenyiapanRM.jasper",param,"::[ Laporan Data Penyiapan Berkas RM ]::");
                         break;
                 }

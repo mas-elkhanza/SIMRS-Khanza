@@ -470,6 +470,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -517,6 +518,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -564,6 +566,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -586,7 +589,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                 break;
 
                             case "Laporan 5 (Jasper)":
-                                Map<String, Object> param = new HashMap<>();         
+                                Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
                                 param.put("kotars",akses.getkabupatenrs());
@@ -594,26 +597,26 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 if(nmpenjab.getText().equals("")){
-                                    param.put("ruang","SEMUA CARA BAYAR"); 
+                                    param.put("ruang","SEMUA CARA BAYAR");
                                 }else{
-                                    param.put("ruang",nmpenjab.getText().toUpperCase()); 
-                                }                       
-                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());  
-                                param.put("tanggal",Tgl2.getDate());  
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));  
+                                    param.put("ruang",nmpenjab.getText().toUpperCase());
+                                }
+                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+                                param.put("tanggal",Tgl2.getDate());
+                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                                for(int r=0;r<tabMode.getRowCount();r++){ 
+                                for(int r=0;r<tabMode.getRowCount();r++){
                                     if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
                                         Sequel.menyimpan("temporary","'"+r+"','"+
                                                         tabMode.getValueAt(r,0).toString()+"','"+
                                                         tabMode.getValueAt(r,1).toString()+"','"+
                                                         tabMode.getValueAt(r,2).toString()+"','"+
                                                         tabMode.getValueAt(r,3).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
-                                    }                    
+                                    }
                                 }
 
                                 Valid.MyReportqry("rptRanapPerRuang.jasper","report","::[ Laporan Rawat Inap Per Ruang ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                
+
                                 break;
                         }
                     }catch(Exception e){
@@ -693,6 +696,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -740,6 +744,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -787,6 +792,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -809,7 +815,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                 break;
 
                             case "Laporan 5 (Jasper)":
-                                Map<String, Object> param = new HashMap<>();         
+                                Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
                                 param.put("kotars",akses.getkabupatenrs());
@@ -817,26 +823,26 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 if(nmpenjab.getText().equals("")){
-                                    param.put("ruang","SEMUA CARA BAYAR"); 
+                                    param.put("ruang","SEMUA CARA BAYAR");
                                 }else{
-                                    param.put("ruang",nmpenjab.getText().toUpperCase()); 
-                                }                       
-                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());  
-                                param.put("tanggal",Tgl2.getDate());  
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));  
+                                    param.put("ruang",nmpenjab.getText().toUpperCase());
+                                }
+                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+                                param.put("tanggal",Tgl2.getDate());
+                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                                for(int r=0;r<tabMode2.getRowCount();r++){ 
+                                for(int r=0;r<tabMode2.getRowCount();r++){
                                     if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
                                         Sequel.menyimpan("temporary","'"+r+"','"+
                                                         tabMode2.getValueAt(r,0).toString()+"','"+
                                                         tabMode2.getValueAt(r,1).toString()+"','"+
                                                         tabMode2.getValueAt(r,2).toString()+"','"+
                                                         tabMode2.getValueAt(r,3).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
-                                    }                    
+                                    }
                                 }
 
                                 Valid.MyReportqry("rptRanapPerRuang.jasper","report","::[ Laporan Rawat Inap Per Ruang ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                
+
                                 break;
                         }
                     }catch(Exception e){

@@ -804,7 +804,7 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        file = new File("RekapPiutangMasuk.html");
+                        file = new File("RekapPiutangBelumLunas.html");
                         bw = new BufferedWriter(new FileWriter(file));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -814,12 +814,13 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP PIUTANG MASUK<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>REKAP PIUTANG BELUM LUNAS<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(file.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -870,7 +871,7 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        file = new File("RekapPiutangMasuk.wps");
+                        file = new File("RekapPiutangBelumLunas.wps");
                         bw = new BufferedWriter(new FileWriter(file));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -880,12 +881,13 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP PIUTANG MASUK<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>REKAP PIUTANG BELUM LUNAS<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -936,7 +938,7 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        file = new File("RekapPiutangMasuk.xls");
+                        file = new File("RekapPiutangBelumLunas.xls");
                         bw = new BufferedWriter(new FileWriter(file));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -946,12 +948,13 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP PIUTANG MASUK<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>REKAP PIUTANG BELUM LUNAS<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -964,7 +967,7 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
                                 "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,11).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,12).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,13).toString()))+"\"\n"
                             );
                         }
-                        file = new File("RekapPiutangMasuk.csv");
+                        file = new File("RekapPiutangBelumLunas.csv");
                         bw = new BufferedWriter(new FileWriter(file));
                         bw.write(htmlContent.toString());
                         bw.close();

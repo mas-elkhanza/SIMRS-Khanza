@@ -1679,6 +1679,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
+                    LoadHTML.setText("");
 
                     Desktop.getDesktop().browse(f.toURI());
                     break;
@@ -2109,6 +2110,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
+                    LoadHTML.setText("");
 
                     Valid.panggilUrl2(f.toString());
                     break;
@@ -2539,6 +2541,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
+                    LoadHTML.setText("");
 
                     Valid.panggilUrl2(f.toString());
                     break;
@@ -2681,7 +2684,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join petugas on petugas.nip=bayar_pemesanan.nip "+
                             "where bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by bayar_pemesanan.tgl_bayar ",param);
                     }
-        
+
                     if(tabModeBayarPesanNonMedis.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2699,7 +2702,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join petugas on petugas.nip=bayar_pemesanan_non_medis.nip "+
                             "where bayar_pemesanan_non_medis.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by bayar_pemesanan_non_medis.tgl_bayar",param);
                     }
-        
+
                     if(tabModeBayarPesanAset.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2717,7 +2720,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join petugas on petugas.nip=bayar_pemesanan_inventaris.nip "+
                             "where bayar_pemesanan_inventaris.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by bayar_pemesanan_inventaris.tgl_bayar",param);
                     }
-        
+
                     if(tabModeBayarPesanDapur.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2735,7 +2738,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join petugas on petugas.nip=bayar_pemesanan_dapur.nip "+
                             "where bayar_pemesanan_dapur.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by bayar_pemesanan_dapur.tgl_bayar",param);
                     }
-        
+
                     if(tabModeBayarJM.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2750,7 +2753,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "bayar_jm_dokter.besar_bayar from bayar_jm_dokter inner join dokter on bayar_jm_dokter.kd_dokter=dokter.kd_dokter "+
                             "where bayar_jm_dokter.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by bayar_jm_dokter.tanggal",param);
                     }
-        
+
                     if(tabModePengeluaranHarian.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2767,7 +2770,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join petugas on pengeluaran_harian.nip=petugas.nip "+
                             "where pengeluaran_harian.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by pengeluaran_harian.tanggal ",param);
                     }
-        
+
                     if(tabModeBebanHutang.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2783,7 +2786,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join pemberi_hutang_lain on bayar_beban_hutang_lain.kode_pemberi_hutang=pemberi_hutang_lain.kode_pemberi_hutang where "+
                             "bayar_beban_hutang_lain.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by bayar_beban_hutang_lain.tgl_bayar ",param);
                     }
-        
+
                     if(tabModePengadaanObat.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2801,7 +2804,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join rekening on rekening.kd_rek=pembelian.kd_rek "+
                             "where pembelian.tgl_beli between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by pembelian.tgl_beli",param);
                     }
-        
+
                     if(tabModePengadaanNonMedis.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2819,7 +2822,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join rekening on rekening.kd_rek=ipsrspembelian.kd_rek "+
                             "where ipsrspembelian.tgl_beli between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by ipsrspembelian.tgl_beli",param);
                     }
-        
+
                     if(tabModePengadaanInventaris.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2837,7 +2840,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join rekening on rekening.kd_rek=inventaris_pembelian.kd_rek "+
                             "where inventaris_pembelian.tgl_beli between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by inventaris_pembelian.tgl_beli",param);
                     }
-        
+
                     if(tabModePengadaanDapur.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2855,7 +2858,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join rekening on rekening.kd_rek=dapurpembelian.kd_rek "+
                             "where dapurpembelian.tgl_beli between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by dapurpembelian.tgl_beli",param);
                     }
-        
+
                     if(tabModeBayarPesanToko.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2873,7 +2876,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join petugas on petugas.nip=toko_bayar_pemesanan.nip "+
                             "where toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by toko_bayar_pemesanan.tgl_bayar",param);
                     }
-        
+
                     if(tabModePengadaanToko.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2891,7 +2894,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                             "inner join rekening on rekening.kd_rek=tokopembelian.kd_rek "+
                             "where tokopembelian.tgl_beli between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by tokopembelian.tgl_beli",param);
                     }
-        
+
                     if(tabModePengembalianDeposit.getRowCount()!=0){
                         Sequel.queryu("delete from temporary_payment");
                         for(int r=0;r<tabModePengembalianDeposit.getRowCount();r++){
@@ -2900,7 +2903,7 @@ public final class DlgPengeluaranPengeluaran extends javax.swing.JDialog {
                                 tabModePengembalianDeposit.getValueAt(r,4).toString(),tabModePengembalianDeposit.getValueAt(r,5).toString(),Valid.SetAngka(Double.parseDouble(tabModePengembalianDeposit.getValueAt(r,6).toString()))
                             });
                         }
-            
+
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());

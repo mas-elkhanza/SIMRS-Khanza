@@ -19,6 +19,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -90,6 +97,23 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
     public BPJSProgramPRB(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(628,674);        
         tabMode=new DefaultTableModel(null,new Object[]{
@@ -205,6 +229,9 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         jPopupMenu1 = new widget.PopupMenu();
         MnSurat = new widget.MenuItem();
         MnTampilkanObatPRB = new widget.MenuItem();
@@ -863,24 +890,276 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>();  
-                param.put("namars",akses.getnamars());
-                param.put("alamatrs",akses.getalamatrs());
-                param.put("kotars",akses.getkabupatenrs());
-                param.put("propinsirs",akses.getpropinsirs());
-                param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            Valid.MyReportqry("rptDataSRBBPJS.jasper","report","::[ Data Resep Pulang ]::",
-                    "select bridging_sep.no_rawat,bridging_sep.nomr,bridging_sep.nama_pasien,bridging_srb_bpjs.alamat,"+
-                    "bridging_srb_bpjs.email,bridging_sep.no_kartu,bridging_sep.no_sep,bridging_srb_bpjs.no_srb,bridging_srb_bpjs.tgl_srb,"+
-                    "bridging_srb_bpjs.kodedpjp,bridging_srb_bpjs.nmdpjp,bridging_srb_bpjs.kodeprogram,bridging_srb_bpjs.namaprogram,"+
-                    "bridging_srb_bpjs.keterangan,bridging_srb_bpjs.saran from bridging_sep inner join bridging_srb_bpjs "+
-                    "on bridging_srb_bpjs.no_sep=bridging_sep.no_sep where bridging_srb_bpjs.tgl_srb between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                    (TCari.getText().trim().equals("")?"":" and (bridging_sep.no_rawat like '%"+TCari.getText().trim()+"%' or bridging_sep.nomr like '%"+TCari.getText().trim()+"%' or "+
-                    "bridging_sep.nama_pasien like '%"+TCari.getText().trim()+"%' or bridging_sep.no_kartu like '%"+TCari.getText().trim()+"%' or bridging_sep.no_sep like '%"+TCari.getText().trim()+"%' or "+
-                    "bridging_srb_bpjs.no_srb like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.kodedpjp like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.nmdpjp like '%"+TCari.getText().trim()+"%' or "+
-                    "bridging_srb_bpjs.kodeprogram like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.namaprogram like '%"+TCari.getText().trim()+"%')")+"order by bridging_srb_bpjs.tgl_srb",param);
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,14).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1650px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataResepPulang.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,14).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1650px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataResepPulang.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,14).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1650px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataResepPulang.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Alamat\";\"Email\";\"No.Kartu\";\"No.SEP\";\"No.SRB\";\"Tgl.PRB\";\"Kode DPJP\";\"Dokter DPJP\";\"Kode PRB\";\"Program PRB\";\"Keterangan\";\"Saran\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "\""+tbProgramPRB.getValueAt(i,0).toString()+"\";\""+tbProgramPRB.getValueAt(i,1).toString()+"\";\""+tbProgramPRB.getValueAt(i,2).toString()+"\";\""+tbProgramPRB.getValueAt(i,3).toString()+"\";\""+tbProgramPRB.getValueAt(i,4).toString()+"\";\""+tbProgramPRB.getValueAt(i,5).toString()+"\";\""+tbProgramPRB.getValueAt(i,6).toString()+"\";\""+tbProgramPRB.getValueAt(i,7).toString()+"\";\""+tbProgramPRB.getValueAt(i,8).toString()+"\";\""+tbProgramPRB.getValueAt(i,9).toString()+"\";\""+tbProgramPRB.getValueAt(i,10).toString()+"\";\""+tbProgramPRB.getValueAt(i,11).toString()+"\";\""+tbProgramPRB.getValueAt(i,12).toString()+"\";\""+tbProgramPRB.getValueAt(i,13).toString()+"\";\""+tbProgramPRB.getValueAt(i,14).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataResepPulang.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptDataSRBBPJS.jasper","report","::[ Data Resep Pulang ]::",
+                                "select bridging_sep.no_rawat,bridging_sep.nomr,bridging_sep.nama_pasien,bridging_srb_bpjs.alamat,"+
+                                "bridging_srb_bpjs.email,bridging_sep.no_kartu,bridging_sep.no_sep,bridging_srb_bpjs.no_srb,bridging_srb_bpjs.tgl_srb,"+
+                                "bridging_srb_bpjs.kodedpjp,bridging_srb_bpjs.nmdpjp,bridging_srb_bpjs.kodeprogram,bridging_srb_bpjs.namaprogram,"+
+                                "bridging_srb_bpjs.keterangan,bridging_srb_bpjs.saran from bridging_sep inner join bridging_srb_bpjs "+
+                                "on bridging_srb_bpjs.no_sep=bridging_sep.no_sep where bridging_srb_bpjs.tgl_srb between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
+                                (TCari.getText().trim().equals("")?"":" and (bridging_sep.no_rawat like '%"+TCari.getText().trim()+"%' or bridging_sep.nomr like '%"+TCari.getText().trim()+"%' or "+
+                                "bridging_sep.nama_pasien like '%"+TCari.getText().trim()+"%' or bridging_sep.no_kartu like '%"+TCari.getText().trim()+"%' or bridging_sep.no_sep like '%"+TCari.getText().trim()+"%' or "+
+                                "bridging_srb_bpjs.no_srb like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.kodedpjp like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.nmdpjp like '%"+TCari.getText().trim()+"%' or "+
+                                "bridging_srb_bpjs.kodeprogram like '%"+TCari.getText().trim()+"%' or bridging_srb_bpjs.namaprogram like '%"+TCari.getText().trim()+"%')")+"order by bridging_srb_bpjs.tgl_srb",param);
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -1466,6 +1745,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.TextBox Alamat;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;

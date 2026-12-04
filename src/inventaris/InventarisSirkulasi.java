@@ -7,6 +7,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -54,6 +61,23 @@ public class InventarisSirkulasi extends javax.swing.JDialog {
     public InventarisSirkulasi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -125,6 +149,9 @@ public class InventarisSirkulasi extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         WindowInput = new javax.swing.JDialog();
         internalFrame2 = new widget.InternalFrame();
         BtnCloseIn = new widget.Button();
@@ -804,62 +831,307 @@ public class InventarisSirkulasi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-                inventariscari="";
-                tglcari="";
-                
-                if(ChkTanggal.isSelected()==true){
-                    tglcari=" inventaris_peminjaman.tgl_pinjam between '"+Valid.SetTgl(TglPinjam1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglPinjam2.getSelectedItem()+"")+"' and ";
-                }
-                
-                if(!InventarisCari.getText().equals("")){
-                    inventariscari="inventaris_barang.nama_barang='"+InventarisCari.getText()+"' and ";
-                }
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
 
-                Map<String, Object> param = new HashMap<>(); 
-                param.put("namars",akses.getnamars());
-                param.put("alamatrs",akses.getalamatrs());
-                param.put("kotars",akses.getkabupatenrs());
-                param.put("propinsirs",akses.getpropinsirs());
-                param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                Valid.MyReportqry("rptSirkulasiInventaris.jasper","report","::[ Data Sirkulasi Inventaris ]::","select inventaris_peminjaman.no_inventaris,"+
-                           "inventaris.kode_barang,"+
-                           "inventaris_barang.nama_barang,"+
-                           "inventaris_produsen.nama_produsen,"+
-                           "inventaris_merk.nama_merk,"+
-                           "inventaris_barang.thn_produksi, "+
-                           "inventaris_barang.isbn,"+
-                           "inventaris_kategori.nama_kategori,"+
-                           "inventaris_jenis.nama_jenis,"+
-                           "inventaris_peminjaman.peminjam,"+
-                           "inventaris_peminjaman.tlp,"+
-                           "inventaris_peminjaman.tgl_pinjam,"+
-                           "inventaris_peminjaman.tgl_kembali,"+
-                           "petugas.nama "+
-                           "from inventaris_peminjaman inner join inventaris inner join inventaris_barang inner join inventaris_produsen "+
-                           "inner join inventaris_merk inner join inventaris_kategori inner join inventaris_jenis inner join petugas "+
-                           "on inventaris_peminjaman.no_inventaris=inventaris.no_inventaris "+
-                           "and inventaris_barang.kode_barang=inventaris.kode_barang "+
-                           "and inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen "+
-                           "and inventaris_barang.id_merk=inventaris_merk.id_merk "+
-                           "and inventaris_barang.id_kategori=inventaris_kategori.id_kategori "+
-                           "and inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
-                           "and petugas.nip=inventaris_peminjaman.nip "+
-                           "where "+inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_peminjaman.no_inventaris like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.kode_barang like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_produsen.nama_produsen like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_merk.nama_merk like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.thn_produksi like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.isbn like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_jenis.nama_jenis like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_peminjaman.peminjam like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                           inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_peminjaman.tlp like '%"+TCari.getText().trim()+"%' "+
-                           " order by inventaris_peminjaman.tgl_pinjam",param);
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
 
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Inventaris</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Produsen</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Type/Merk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thn.Produksi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ISBN</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peminjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tlp.Peminjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Pinjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Kembali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,13).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1540px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataSirkulasiInventaris.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1540px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA SIRKULASI INVENTARIS<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Inventaris</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Produsen</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Type/Merk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thn.Produksi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ISBN</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peminjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tlp.Peminjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Pinjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Kembali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,13).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1540px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataSirkulasiInventaris.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1540px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA SIRKULASI INVENTARIS<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Inventaris</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Produsen</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Type/Merk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Thn.Produksi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ISBN</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peminjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tlp.Peminjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Pinjam</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Kembali</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbKamIn.getValueAt(i,13).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1540px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataSirkulasiInventaris.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1540px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA SIRKULASI INVENTARIS<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Inventaris\";\"Kode Barang\";\"Nama Barang\";\"Produsen\";\"Type/Merk\";\"Thn.Produksi\";\"ISBN\";\"Kategori Barang\";\"Jenis Barang\";\"Peminjam\";\"Tlp.Peminjam\";\"Tgl.Pinjam\";\"Tgl.Kembali\";\"Petugas\"\n"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbKamIn.getValueAt(i,0).toString()+"\";\""+tbKamIn.getValueAt(i,1).toString()+"\";\""+tbKamIn.getValueAt(i,2).toString()+"\";\""+tbKamIn.getValueAt(i,3).toString()+"\";\""+tbKamIn.getValueAt(i,4).toString()+"\";\""+tbKamIn.getValueAt(i,5).toString()+"\";\""+tbKamIn.getValueAt(i,6).toString()+"\";\""+tbKamIn.getValueAt(i,7).toString()+"\";\""+tbKamIn.getValueAt(i,8).toString()+"\";\""+tbKamIn.getValueAt(i,9).toString()+"\";\""+tbKamIn.getValueAt(i,10).toString()+"\";\""+tbKamIn.getValueAt(i,11).toString()+"\";\""+tbKamIn.getValueAt(i,12).toString()+"\";\""+tbKamIn.getValueAt(i,13).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataSirkulasiInventaris.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                            inventariscari="";
+                            tglcari="";
+                
+                            if(ChkTanggal.isSelected()==true){
+                                tglcari=" inventaris_peminjaman.tgl_pinjam between '"+Valid.SetTgl(TglPinjam1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglPinjam2.getSelectedItem()+"")+"' and ";
+                            }
+                
+                            if(!InventarisCari.getText().equals("")){
+                                inventariscari="inventaris_barang.nama_barang='"+InventarisCari.getText()+"' and ";
+                            }
+
+                            Map<String, Object> param = new HashMap<>(); 
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());   
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            Valid.MyReportqry("rptSirkulasiInventaris.jasper","report","::[ Data Sirkulasi Inventaris ]::","select inventaris_peminjaman.no_inventaris,"+
+                                       "inventaris.kode_barang,"+
+                                       "inventaris_barang.nama_barang,"+
+                                       "inventaris_produsen.nama_produsen,"+
+                                       "inventaris_merk.nama_merk,"+
+                                       "inventaris_barang.thn_produksi, "+
+                                       "inventaris_barang.isbn,"+
+                                       "inventaris_kategori.nama_kategori,"+
+                                       "inventaris_jenis.nama_jenis,"+
+                                       "inventaris_peminjaman.peminjam,"+
+                                       "inventaris_peminjaman.tlp,"+
+                                       "inventaris_peminjaman.tgl_pinjam,"+
+                                       "inventaris_peminjaman.tgl_kembali,"+
+                                       "petugas.nama "+
+                                       "from inventaris_peminjaman inner join inventaris inner join inventaris_barang inner join inventaris_produsen "+
+                                       "inner join inventaris_merk inner join inventaris_kategori inner join inventaris_jenis inner join petugas "+
+                                       "on inventaris_peminjaman.no_inventaris=inventaris.no_inventaris "+
+                                       "and inventaris_barang.kode_barang=inventaris.kode_barang "+
+                                       "and inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen "+
+                                       "and inventaris_barang.id_merk=inventaris_merk.id_merk "+
+                                       "and inventaris_barang.id_kategori=inventaris_kategori.id_kategori "+
+                                       "and inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
+                                       "and petugas.nip=inventaris_peminjaman.nip "+
+                                       "where "+inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_peminjaman.no_inventaris like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.kode_barang like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_produsen.nama_produsen like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_merk.nama_merk like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.thn_produksi like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_barang.isbn like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_jenis.nama_jenis like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_peminjaman.peminjam like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" petugas.nama like '%"+TCari.getText().trim()+"%' or "+
+                                       inventariscari+" inventaris_peminjaman.status_pinjam like '%"+StatusCari.getSelectedItem().toString().replaceAll("Semua","")+"%' and "+tglcari+" inventaris_peminjaman.tlp like '%"+TCari.getText().trim()+"%' "+
+                                       " order by inventaris_peminjaman.tgl_pinjam",param);
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -1241,6 +1513,7 @@ private void tlpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tlpKe
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;

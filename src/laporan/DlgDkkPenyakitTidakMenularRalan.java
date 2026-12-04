@@ -378,6 +378,7 @@ public final class DlgDkkPenyakitTidakMenularRalan extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -456,6 +457,7 @@ public final class DlgDkkPenyakitTidakMenularRalan extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -534,6 +536,7 @@ public final class DlgDkkPenyakitTidakMenularRalan extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -555,7 +558,7 @@ public final class DlgDkkPenyakitTidakMenularRalan extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
                         if(ceksukses==false){
-                            Map<String, Object> param = new HashMap<>();            
+                            Map<String, Object> param = new HashMap<>();
                             param.put("tkr1l",(tkr1l+tkr1p));
                             param.put("tth1s4l",(tth1s4l+tth1s4p));
                             param.put("tth5s14l",(tth5s14l+th5s14p));
@@ -571,10 +574,10 @@ public final class DlgDkkPenyakitTidakMenularRalan extends javax.swing.JDialog {
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                            for(int r=0;r<tabMode.getRowCount();r++){  
+                            for(int r=0;r<tabMode.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
                                                     tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
                                                     tabMode.getValueAt(r,1).toString().replaceAll("'","`") +"','"+

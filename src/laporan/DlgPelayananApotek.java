@@ -433,6 +433,7 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -494,6 +495,7 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -555,6 +557,7 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -577,23 +580,23 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                             break;
 
                         case "Laporan 5 (Jasper)":
-                            Map<String, Object> param = new HashMap<>();         
+                            Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            param.put("limabelas",""+limabelas);  
-                            param.put("rata",""+Valid.SetAngka6(lamajam/(i-1)));  
-                            param.put("tigapuluh",""+tigapuluh);  
-                            param.put("satujam",""+satujam);  
-                            param.put("lebihsatujam",""+lebihsatujam);  
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("limabelas",""+limabelas);
+                            param.put("rata",""+Valid.SetAngka6(lamajam/(i-1)));
+                            param.put("tigapuluh",""+tigapuluh);
+                            param.put("satujam",""+satujam);
+                            param.put("lebihsatujam",""+lebihsatujam);
 
                             Sequel.queryu("delete from temporary_resep where temp37='"+akses.getalamatip()+"'");
 
-                            for(int i=0;i<tabMode.getRowCount();i++){  
+                            for(int i=0;i<tabMode.getRowCount();i++){
                                 Sequel.menyimpan("temporary_resep","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
                                     ""+i,tabMode.getValueAt(i,0).toString(),tabMode.getValueAt(i,1).toString(),tabMode.getValueAt(i,2).toString(),
                                     tabMode.getValueAt(i,3).toString(),tabMode.getValueAt(i,4).toString(),tabMode.getValueAt(i,5).toString(),
@@ -603,7 +606,7 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                                 });
                             }
                             Valid.MyReportqry("rptPelayananApotek.jasper","report","::[ Laporan Data Pelayanan Apotek ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
-            
+
                             break;
                     }
                 }catch(Exception e){

@@ -622,6 +622,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -788,6 +789,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -954,6 +956,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -974,10 +977,10 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-            
+
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                         int row=tabMode.getRowCount();
-                        for(int r=0;r<row;r++){  
+                        for(int r=0;r<row;r++){
                             Sequel.menyimpan("temporary","'"+r+"','"+
                                             tabMode.getValueAt(r,0).toString()+"','"+
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,1).toString()))+"','"+
@@ -1011,18 +1014,18 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,29).toString()))+"','"+
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,30).toString()))+"','"+
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,31).toString()))+"','"+
-                                            Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,32).toString()))+"','','','','"+akses.getalamatip()+"'","kedatangan pasien per jam"); 
+                                            Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,32).toString()))+"','','','','"+akses.getalamatip()+"'","kedatangan pasien per jam");
                         }
-            
-                        Map<String, Object> param = new HashMap<>();   
+
+                        Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("periode","01 - 31 BULAN "+BlnCari.getSelectedItem()+" TAHUN "+ThnCari.getSelectedItem());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("periode","01 - 31 BULAN "+BlnCari.getSelectedItem()+" TAHUN "+ThnCari.getSelectedItem());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("jd1","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)+")");
                             param.put("jd2","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)+")");
                             param.put("jd3","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)+")");
@@ -1054,7 +1057,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                             param.put("jd29","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)+")");
                             param.put("jd30","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)+")");
                             param.put("jd31","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)+")");
-                            Valid.MyReportqry("rptKedatanganPasienPerJam.jasper","report","::[ Kedatangan Pasien Per Jam ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);   
+                            Valid.MyReportqry("rptKedatanganPasienPerJam.jasper","report","::[ Kedatangan Pasien Per Jam ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }
             }catch(Exception e){

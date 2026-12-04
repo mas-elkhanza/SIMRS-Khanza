@@ -2512,6 +2512,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
         BtnSimpan.setEnabled(akses.getpcra_icra_evaluasi_akhir());
         BtnHapus.setEnabled(akses.getpcra_icra_evaluasi_akhir());
         BtnEdit.setEnabled(akses.getpcra_icra_evaluasi_akhir());
+        BtnTambahItem.setEnabled(akses.getpcra_icra_item_evaluasi());
         if(akses.getjml2()>=1){
             KodePPI.setEditable(false);
             BtnPPI.setEnabled(false);
@@ -2532,7 +2533,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select pcra_icra_item_evaluasi.kode_item,pcra_icra_item_evaluasi.nama_item from pcra_icra_item_evaluasi order by pcra_icra_item_evaluasi.kode_item"
+                "select pcra_icra_item_evaluasi.kode_item,pcra_icra_item_evaluasi.nama_item from pcra_icra_item_evaluasi"
             );
             try {
                 rs=ps.executeQuery();
@@ -2570,7 +2571,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
         try{
             jml=0;
             for(i=0;i<tbItem.getRowCount();i++){
-                if(tbItem.getValueAt(i,0).toString().equals("true")||!tbItem.getValueAt(i,3).toString().equals("Sesuai")||!tbItem.getValueAt(i,4).toString().equals("")){
+                if(tbItem.getValueAt(i,0).toString().equals("true")){
                     jml++;
                 }
             }

@@ -298,7 +298,7 @@ public final class DlgPendapatanPerAKun extends javax.swing.JDialog {
             BufferedWriter bw;
             File f;
 
-            String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                     f = new File("PendapatanPerAkunRekening.html");
@@ -325,7 +325,7 @@ public final class DlgPendapatanPerAKun extends javax.swing.JDialog {
                     bw.close();
                     Valid.panggilUrl2(f.toString());
                     break;
-                case "Laporan 3 (XLS)":
+                case "Laporan 3 (Excel)":
                     f= new File("PendapatanPerAkunRekening.xls");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());

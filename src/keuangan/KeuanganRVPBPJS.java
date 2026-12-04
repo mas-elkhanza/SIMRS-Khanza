@@ -945,6 +945,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(file.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -1151,6 +1152,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -1357,6 +1359,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(file.toString());
                         break;
                     case "Laporan 4 (CSV)":

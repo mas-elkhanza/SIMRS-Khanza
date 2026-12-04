@@ -681,14 +681,14 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(ceksukses==false){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Map<String, Object> param = new HashMap<>();         
+            Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
             param.put("kotars",akses.getkabupatenrs());
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("periode",Tgl1.getSelectedItem()+" S.D. "+Tgl2.getSelectedItem()); 
+            param.put("emailrs",akses.getemailrs());
+            param.put("periode",Tgl1.getSelectedItem()+" S.D. "+Tgl2.getSelectedItem());
             if(TabRawat.getSelectedIndex()==0){
                 if(tabmode.getRowCount()==0){
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
@@ -794,6 +794,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -875,6 +876,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -956,6 +958,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -979,7 +982,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 Sequel.queryu("delete from temporary_sensus_harian");
-                                for(int r=0;r<tabmode.getRowCount();r++){ 
+                                for(int r=0;r<tabmode.getRowCount();r++){
                                     Sequel.menyimpan("temporary_sensus_harian","'0',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''",21,new String[]{
                                             tabmode.getValueAt(r,0).toString(),tabmode.getValueAt(r,1).toString(),tabmode.getValueAt(r,2).toString(),
                                             tabmode.getValueAt(r,3).toString(),tabmode.getValueAt(r,4).toString(),tabmode.getValueAt(r,5).toString(),
@@ -992,7 +995,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                 }
 
                                 Valid.MyReport("rptSensusHarianRalan.jasper","report","::[ Laporan Sensus Harian Ralan ]::",param);
-                
+
                                 break;
                         }
                     }catch(Exception e){
@@ -1104,6 +1107,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1185,6 +1189,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1266,6 +1271,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1289,7 +1295,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 Sequel.queryu("delete from temporary_sensus_harian");
-                                for(int r=0;r<tabmode2.getRowCount();r++){ 
+                                for(int r=0;r<tabmode2.getRowCount();r++){
                                     Sequel.menyimpan("temporary_sensus_harian","'0',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''",21,new String[]{
                                             tabmode2.getValueAt(r,0).toString(),tabmode2.getValueAt(r,1).toString(),tabmode2.getValueAt(r,2).toString(),
                                             tabmode2.getValueAt(r,3).toString(),tabmode2.getValueAt(r,4).toString(),tabmode2.getValueAt(r,5).toString(),
@@ -1302,14 +1308,14 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                                 }
 
                                 Valid.MyReport("rptSensusHarianRalan.jasper","report","::[ Laporan Sensus Harian Ralan ]::",param);
-                
+
                                 break;
                         }
                     }catch(Exception e){
                         System.out.println("Notifikasi : "+e);
                     }
-                }            
-            }        
+                }
+            }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");

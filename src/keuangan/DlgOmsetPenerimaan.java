@@ -1348,6 +1348,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
+                    LoadHTML.setText("");
 
                     Desktop.getDesktop().browse(f.toURI());
                     break;
@@ -1676,6 +1677,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
+                    LoadHTML.setText("");
 
                     Valid.panggilUrl2(f.toString());
                     break;
@@ -2004,6 +2006,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
+                    LoadHTML.setText("");
 
                     Valid.panggilUrl2(f.toString());
                     break;
@@ -2122,7 +2125,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "inner join detail_nota_jalan on detail_nota_jalan.no_rawat=reg_periksa.no_rawat "+
                             "where nota_jalan.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by nota_jalan.tanggal,nota_jalan.jam ",param);
                     }
-        
+
                     if(tabMode2.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2140,7 +2143,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "inner join detail_nota_inap on detail_nota_inap.no_rawat=reg_periksa.no_rawat "+
                             "where nota_inap.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' order by nota_inap.tanggal,nota_inap.jam ",param);
                     }
-        
+
                     if(tabMode3.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2157,7 +2160,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "where penjualan.status='Sudah Dibayar' and penjualan.tgl_jual between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' "+
                             "group by penjualan.nota_jual order by penjualan.tgl_jual,penjualan.nota_jual ",param);
                     }
-        
+
                     if(tabMode4.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2173,7 +2176,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "from pemasukan_lain inner join kategori_pemasukan_lain on pemasukan_lain.kode_kategori=kategori_pemasukan_lain.kode_kategori "+
                             "where pemasukan_lain.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by pemasukan_lain.tanggal ",param);
                     }
-        
+
                     if(tabMode5.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2188,7 +2191,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "deposit.besar_deposit from deposit inner join reg_periksa on deposit.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                             "where deposit.tgl_deposit between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59"+"' order by deposit.tgl_deposit ",param);
                     }
-        
+
                     if(tabMode6.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2206,7 +2209,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "inner join rekening as rekening2 on rekening2.kd_rek=bayar_piutang.kd_rek_kontra "+
                             "where bayar_piutang.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang.tgl_bayar ",param);
                     }
-        
+
                     if(tabMode7.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2222,7 +2225,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "from bayar_piutang_lainlain inner join peminjampiutang on bayar_piutang_lainlain.kode_peminjam=peminjampiutang.kode_peminjam "+
                             "where bayar_piutang_lainlain.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang_lainlain.tgl_bayar ",param);
                     }
-        
+
                     if(tabMode8.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2238,7 +2241,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "from bayar_piutang_jasa_perusahaan inner join perusahaan_pasien on bayar_piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan "+
                             "where bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by bayar_piutang_jasa_perusahaan.tgl_bayar ",param);
                     }
-        
+
                     if(tabMode9.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2256,7 +2259,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "inner join labkesling_detail_pembayaran_pengujian_sampel on labkesling_detail_pembayaran_pengujian_sampel.no_pembayaran=labkesling_pembayaran_pengujian_sampel.no_pembayaran "+
                             "where labkesling_pembayaran_pengujian_sampel.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+" 23:59:59' order by labkesling_pembayaran_pengujian_sampel.tanggal ",param);
                     }
-        
+
                     if(tabMode10.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -2272,7 +2275,7 @@ public final class DlgOmsetPenerimaan extends javax.swing.JDialog {
                             "from tokopenjualan where tokopenjualan.tgl_jual between '"+Valid.SetTgl(DTPCari1.getSelectedItem().toString()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem().toString()+"")+"' "+
                             "order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual ",param);
                     }
-        
+
                     if(tabMode11.getRowCount()!=0){
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());

@@ -458,25 +458,25 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                 BtnPrint.requestFocus();
             }else if(tabMode.getRowCount()!=0){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                try {            
-                    File g = new File("file2.css");            
+                try {
+                    File g = new File("file2.css");
                     BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                     bg.write(
                             ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                            ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                            ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                             ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                             ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
                     );
                     bg.close();
 
-                    File f;            
-                    BufferedWriter bw; 
+                    File f;
+                    BufferedWriter bw;
 
-                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
+                                htmlContent.append(
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'>No.Rawat</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tanggal</td>"+
@@ -494,9 +494,9 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54px'>ICD 10</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54px'>ICD 9</td>"+
                                     "</tr>"
-                                ); 
-                                for(i=0;i<tabMode.getRowCount();i++){  
-                                    htmlContent.append(                             
+                                );
+                                for(i=0;i<tabMode.getRowCount();i++){
+                                    htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
                                             "<td valign='top' align='center'>"+tabMode.getValueAt(i,1)+"</td>"+
@@ -514,11 +514,11 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                                             "<td valign='top' align='center'>"+tabMode.getValueAt(i,13)+"</td>"+
                                             "<td valign='top' align='center'>"+tabMode.getValueAt(i,14)+"</td>"+
                                         "</tr>"
-                                    ); 
-                                }            
+                                    );
+                                }
 
-                                f = new File("StatusDataRM.html");            
-                                bw = new BufferedWriter(new FileWriter(f));            
+                                f = new File("StatusDataRM.html");
+                                bw = new BufferedWriter(new FileWriter(f));
                                 bw.write("<html>"+
                                             "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
                                             "<body>"+
@@ -528,24 +528,24 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>REKAP STATUS DATA RM PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                            "<font size='2' face='Tahoma'>REKAP STATUS DATA RM PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                         "</td>"+
                                                    "</tr>"+
                                                 "</table>"+
                                                 "<table width='1408px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                                     htmlContent.toString()+
                                                 "</table>"+
-                                            "</body>"+                   
+                                            "</body>"+
                                          "</html>"
                                 );
                                 htmlContent=null;
 
-                                bw.close();                         
+                                bw.close();
                                 Desktop.getDesktop().browse(f.toURI());
                             break;
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
+                                htmlContent.append(
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'>No.Rawat</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tanggal</td>"+
@@ -563,9 +563,9 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54px'>ICD 10</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54px'>ICD 9</td>"+
                                     "</tr>"
-                                ); 
-                                for(i=0;i<tabMode.getRowCount();i++){  
-                                    htmlContent.append(                             
+                                );
+                                for(i=0;i<tabMode.getRowCount();i++){
+                                    htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
                                             "<td valign='top' align='center'>"+tabMode.getValueAt(i,1)+"</td>"+
@@ -583,11 +583,11 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                                             "<td valign='top' align='center'>"+tabMode.getValueAt(i,13)+"</td>"+
                                             "<td valign='top' align='center'>"+tabMode.getValueAt(i,14)+"</td>"+
                                         "</tr>"
-                                    ); 
-                                }            
+                                    );
+                                }
 
-                                f = new File("StatusDataRM.wps");            
-                                bw = new BufferedWriter(new FileWriter(f));            
+                                f = new File("StatusDataRM.wps");
+                                bw = new BufferedWriter(new FileWriter(f));
                                 bw.write("<html>"+
                                             "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
                                             "<body>"+
@@ -597,45 +597,114 @@ public final class DlgStatusDataRM extends javax.swing.JDialog {
                                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>REKAP STATUS DATA RM PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                            "<font size='2' face='Tahoma'>REKAP STATUS DATA RM PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                         "</td>"+
                                                    "</tr>"+
                                                 "</table>"+
                                                 "<table width='1408px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                                     htmlContent.toString()+
                                                 "</table>"+
-                                            "</body>"+                   
+                                            "</body>"+
                                          "</html>"
                                 );
                                 htmlContent=null;
 
-                                bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
                             break;
-                        case "Laporan 3 (CSV)":
+                        case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'>No.Rawat</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tanggal</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Dokter Dituju</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Nomer RM</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Pasien</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'>Poliklinik</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='43px'>Status</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>SOAPI Ralan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>SOAPI Ranap</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Resume Ralan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Resume Ranap</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Triase IGD</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Askep IGD</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54px'>ICD 10</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54px'>ICD 9</td>"+
+                                    "</tr>"
+                                );
+                                for(i=0;i<tabMode.getRowCount();i++){
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,1)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,4)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,5)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,6)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,7)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,8)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,9)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,10)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,11)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,12)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,13)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,14)+"</td>"+
+                                        "</tr>"
+                                    );
+                                }
+
+                                f = new File("StatusDataRM.xls");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write("<html>"+
+                                            "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                            "<body>"+
+                                                "<table width='1408px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    "<tr class='isi2'>"+
+                                                        "<td valign='top' align='center'>"+
+                                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                            "<font size='2' face='Tahoma'>REKAP STATUS DATA RM PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "</td>"+
+                                                   "</tr>"+
+                                                "</table>"+
+                                                "<table width='1408px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    htmlContent.toString()+
+                                                "</table>"+
+                                            "</body>"+
+                                         "</html>"
+                                );
+                                htmlContent=null;
+
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                            break;
+                        case "Laporan 4 (CSV)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
                                     "\"No.Rawat\";\"Tanggal\";\"Dokter Dituju\";\"Nomer RM\";\"Pasien\";\"Poliklinik\";\"Status\";\"SOAPI Ralan\";\"SOAPI Ranap\";\"Resume Ralan\";\"Resume Ranap\";\"Triase IGD\";\"Askep IGD\";\"ICD 10\";\"ICD 9\"\n"
-                                ); 
-                                for(i=0;i<tabMode.getRowCount();i++){  
-                                    htmlContent.append(                             
+                                );
+                                for(i=0;i<tabMode.getRowCount();i++){
+                                    htmlContent.append(
                                         "\""+tabMode.getValueAt(i,0)+"\";\""+tabMode.getValueAt(i,1)+"\";\""+tabMode.getValueAt(i,2)+"\";\""+tabMode.getValueAt(i,3)+"\";\""+tabMode.getValueAt(i,4)+"\";"+
                                         "\""+tabMode.getValueAt(i,5)+"\";\""+tabMode.getValueAt(i,6)+"\";\""+tabMode.getValueAt(i,7)+"\";\""+tabMode.getValueAt(i,8)+"\";\""+tabMode.getValueAt(i,9)+"\";"+
                                         "\""+tabMode.getValueAt(i,10)+"\";\""+tabMode.getValueAt(i,11)+"\";\""+tabMode.getValueAt(i,12)+"\";\""+tabMode.getValueAt(i,13)+"\";\""+tabMode.getValueAt(i,14)+"\"\n"
-                                    ); 
-                                }            
+                                    );
+                                }
 
-                                f = new File("StatusDataRM.csv");            
-                                bw = new BufferedWriter(new FileWriter(f));            
+                                f = new File("StatusDataRM.csv");
+                                bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 htmlContent=null;
 
-                                bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
-                            break; 
-                    }                 
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                            break;
+                    }
                 } catch (Exception e) {
-                }     
+                }
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }else{

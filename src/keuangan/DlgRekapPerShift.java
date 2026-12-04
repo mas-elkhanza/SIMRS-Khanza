@@ -618,6 +618,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -687,6 +688,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -756,6 +758,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -779,7 +782,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModeRalan.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -798,7 +801,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModeRalan.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
                                             tabModeRalan.getValueAt(r,13).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -914,6 +917,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -989,6 +993,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1064,6 +1069,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1087,7 +1093,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModeRanap.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1110,7 +1116,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModeRanap.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
                                             tabModeRanap.getValueAt(r,17).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1198,6 +1204,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1245,6 +1252,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1292,6 +1300,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1315,7 +1324,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModePemasukan.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1324,7 +1333,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModePemasukan.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
                                             tabModePemasukan.getValueAt(r,3).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1416,6 +1425,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1467,6 +1477,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1518,6 +1529,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1541,7 +1553,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModeDeposit.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1552,7 +1564,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModeDeposit.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
                                             tabModeDeposit.getValueAt(r,5).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1640,6 +1652,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1687,6 +1700,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1734,6 +1748,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1757,7 +1772,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModePengeluaran.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1766,7 +1781,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModePengeluaran.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
                                             tabModePengeluaran.getValueAt(r,3).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1784,7 +1799,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         System.out.println("Notifikasi : "+e);
                     }
                 }   break;
-            default:            
+            default:
                 break;
         }
     }//GEN-LAST:event_BtnPrintActionPerformed

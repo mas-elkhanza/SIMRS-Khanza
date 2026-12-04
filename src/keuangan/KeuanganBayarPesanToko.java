@@ -1194,7 +1194,7 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("BayarPemesanan.html");
+                        f = new File("BayarPemesananToko.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1204,12 +1204,13 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>BAYAR PEMESANAN<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>BAYAR PEMESANAN TOKO<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -1254,7 +1255,7 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("BayarPemesanan.wps");
+                        f = new File("BayarPemesananToko.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1264,12 +1265,13 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>BAYAR PEMESANAN<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>BAYAR PEMESANAN TOKO<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -1314,7 +1316,7 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("BayarPemesanan.xls");
+                        f = new File("BayarPemesananToko.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1324,12 +1326,13 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>BAYAR PEMESANAN<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>BAYAR PEMESANAN TOKO<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -1342,7 +1345,7 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                                 "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,8).toString()))+"\";\""+tbKamar.getValueAt(i,9).toString()+"\";\""+tbKamar.getValueAt(i,10).toString()+"\"\n"
                             );
                         }
-                        f = new File("BayarPemesanan.csv");
+                        f = new File("BayarPemesananToko.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();

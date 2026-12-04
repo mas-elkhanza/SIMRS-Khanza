@@ -355,6 +355,7 @@ public final class DlgRl36 extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -408,6 +409,7 @@ public final class DlgRl36 extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -461,6 +463,7 @@ public final class DlgRl36 extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -483,18 +486,18 @@ public final class DlgRl36 extends javax.swing.JDialog {
                             break;
 
                         case "Laporan 5 (Jasper)":
-                            Map<String, Object> param = new HashMap<>();         
+                            Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());   
-                            param.put("tanggal",Tgl2.getDate());  
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));  
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+                            param.put("tanggal",Tgl2.getDate());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                            for(int r=0;r<tabMode.getRowCount();r++){ 
+                            for(int r=0;r<tabMode.getRowCount();r++){
                                 if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
                                                     tabMode.getValueAt(r,0).toString()+"','"+
@@ -504,11 +507,11 @@ public final class DlgRl36 extends javax.swing.JDialog {
                                                     tabMode.getValueAt(r,4).toString()+"','"+
                                                     tabMode.getValueAt(r,5).toString()+"','"+
                                                     tabMode.getValueAt(r,6).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
-                                }                    
+                                }
                             }
 
                             Valid.MyReportqry("rptRl36.jasper","report","::[ Formulir RL 3.6 ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-            
+
                             break;
                     }
                 }catch(Exception e){

@@ -629,7 +629,7 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
                         break;
 
                     case "Laporan 5 (Jasper)":
-            
+
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -649,7 +649,7 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
                              "(penagihan_piutang.no_tagihan like '%"+TCari.getText()+"%' or bagianpenagihan.nama like '%"+TCari.getText()+"%' or "+
                              "penjab.nama_perusahaan like '%"+TCari.getText()+"%' or akun_penagihan_piutang.nama_bank like '%"+TCari.getText()+"%')"+
                              "group by penagihan_piutang.no_tagihan order by penagihan_piutang.tanggal",param);
-        
+
                         break;
                 }
             }catch(Exception e){

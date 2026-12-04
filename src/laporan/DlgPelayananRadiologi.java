@@ -397,6 +397,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -457,6 +458,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -517,6 +519,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -537,17 +540,17 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-            
-                        Map<String, Object> param = new HashMap<>();         
+
+                        Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
                         param.put("kotars",akses.getkabupatenrs());
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
-                        param.put("emailrs",akses.getemailrs());   
+                        param.put("emailrs",akses.getemailrs());
                         param.put("tanggal",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                         Sequel.queryu("delete from temporary_lama_pelayanan_radiologi");
-                        for(int r=0;r<tabMode.getRowCount();r++){ 
+                        for(int r=0;r<tabMode.getRowCount();r++){
                             Sequel.menyimpan("temporary_lama_pelayanan_radiologi","'0','"+
                                 tabMode.getValueAt(r,0).toString()+"','"+
                                 tabMode.getValueAt(r,1).toString()+"','"+
@@ -561,7 +564,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                                 tabMode.getValueAt(r,9).toString()+"','"+
                                 tabMode.getValueAt(r,10).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','',''","Rekap Nota Pembayaran");
                         }
-               
+
                         Valid.MyReport("rptPelayananRadiologi.jasper","report","::[ Laporan Lama Pelayanan Radiologi ]::",param);
                         break;
                 }

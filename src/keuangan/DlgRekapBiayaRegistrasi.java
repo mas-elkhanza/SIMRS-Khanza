@@ -437,7 +437,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
             );
             bg.close();
 
-            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                         File f = new File("RekapBiayaPendaftaran.html");
@@ -475,7 +475,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                         bh.close();
                         Valid.panggilUrl2(h.toString());
                     break;
-                case "Laporan 3 (XLS)":
+                case "Laporan 3 (Excel)":
                         File z = new File("RekapBiayaPendaftaran.xls");
                         BufferedWriter bz = new BufferedWriter(new FileWriter(z));
                         bz.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+

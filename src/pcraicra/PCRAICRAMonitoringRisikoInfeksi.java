@@ -2413,6 +2413,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpcra_icra_monitoring());
         BtnHapus.setEnabled(akses.getpcra_icra_monitoring());
         BtnEdit.setEnabled(akses.getpcra_icra_monitoring());
+        BtnTambahItem.setEnabled(akses.getpcra_icra_item_monitoring());
         if(akses.getjml2()>=1){
             KodePPI.setEditable(false);
             BtnPPI.setEnabled(false);
@@ -2484,7 +2485,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
 
             index=0;
             for(i=0;i<tbItem.getRowCount();i++){
-                if(tbItem.getValueAt(i,0).toString().equals("true")){
+                if(tbItem.getValueAt(i,0).toString().equals("true")||!tbItem.getValueAt(i,3).toString().equals("Sesuai")||!tbItem.getValueAt(i,4).toString().equals("")){
                     pilih[index]=Boolean.parseBoolean(tbItem.getValueAt(i,0).toString());
                     kode[index]=tbItem.getValueAt(i,1).toString();
                     nama[index]=tbItem.getValueAt(i,2).toString();

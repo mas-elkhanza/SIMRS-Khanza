@@ -428,7 +428,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("RekapKehadiranNonJadwalTambahan.html");
+                        f = new File("RekapJumlahPorsiDietYangDilayaniGizi.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -438,12 +438,13 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP KEHADIRAN NON JADWAL TAMBAHAN<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>REKAP JUMLAH PORSI DIET YANG DILAYANI GIZI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -596,7 +597,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("RekapKehadiranNonJadwalTambahan.wps");
+                        f = new File("RekapJumlahPorsiDietYangDilayaniGizi.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -606,12 +607,13 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP KEHADIRAN NON JADWAL TAMBAHAN<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>REKAP JUMLAH PORSI DIET YANG DILAYANI GIZI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -764,7 +766,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("RekapKehadiranNonJadwalTambahan.xls");
+                        f = new File("RekapJumlahPorsiDietYangDilayaniGizi.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -774,12 +776,13 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP KEHADIRAN NON JADWAL TAMBAHAN<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>REKAP JUMLAH PORSI DIET YANG DILAYANI GIZI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -792,7 +795,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                 "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\";\""+tbJadwal.getValueAt(i,5).toString()+"\";\""+tbJadwal.getValueAt(i,6).toString()+"\";\""+tbJadwal.getValueAt(i,7).toString()+"\";\""+tbJadwal.getValueAt(i,8).toString()+"\";\""+tbJadwal.getValueAt(i,9).toString()+"\";\""+tbJadwal.getValueAt(i,10).toString()+"\";\""+tbJadwal.getValueAt(i,11).toString()+"\";\""+tbJadwal.getValueAt(i,12).toString()+"\";\""+tbJadwal.getValueAt(i,13).toString()+"\";\""+tbJadwal.getValueAt(i,14).toString()+"\";\""+tbJadwal.getValueAt(i,15).toString()+"\";\""+tbJadwal.getValueAt(i,16).toString()+"\";\""+tbJadwal.getValueAt(i,17).toString()+"\";\""+tbJadwal.getValueAt(i,18).toString()+"\";\""+tbJadwal.getValueAt(i,19).toString()+"\";\""+tbJadwal.getValueAt(i,20).toString()+"\";\""+tbJadwal.getValueAt(i,21).toString()+"\";\""+tbJadwal.getValueAt(i,22).toString()+"\";\""+tbJadwal.getValueAt(i,23).toString()+"\";\""+tbJadwal.getValueAt(i,24).toString()+"\";\""+tbJadwal.getValueAt(i,25).toString()+"\";\""+tbJadwal.getValueAt(i,26).toString()+"\";\""+tbJadwal.getValueAt(i,27).toString()+"\";\""+tbJadwal.getValueAt(i,28).toString()+"\";\""+tbJadwal.getValueAt(i,29).toString()+"\";\""+tbJadwal.getValueAt(i,30).toString()+"\";\""+tbJadwal.getValueAt(i,31).toString()+"\";\""+tbJadwal.getValueAt(i,32).toString()+"\";\""+tbJadwal.getValueAt(i,33).toString()+"\";\""+tbJadwal.getValueAt(i,34).toString()+"\";\""+tbJadwal.getValueAt(i,35).toString()+"\";\""+tbJadwal.getValueAt(i,36).toString()+"\";\""+tbJadwal.getValueAt(i,37).toString()+"\";\""+tbJadwal.getValueAt(i,38).toString()+"\";\""+tbJadwal.getValueAt(i,39).toString()+"\";\""+tbJadwal.getValueAt(i,40).toString()+"\";\""+tbJadwal.getValueAt(i,41).toString()+"\";\""+tbJadwal.getValueAt(i,42).toString()+"\";\""+tbJadwal.getValueAt(i,43).toString()+"\";\""+tbJadwal.getValueAt(i,44).toString()+"\";\""+tbJadwal.getValueAt(i,45).toString()+"\";\""+tbJadwal.getValueAt(i,46).toString()+"\";\""+tbJadwal.getValueAt(i,47).toString()+"\";\""+tbJadwal.getValueAt(i,48).toString()+"\";\""+tbJadwal.getValueAt(i,49).toString()+"\";\""+tbJadwal.getValueAt(i,50).toString()+"\";\""+tbJadwal.getValueAt(i,51).toString()+"\";\""+tbJadwal.getValueAt(i,52).toString()+"\";\""+tbJadwal.getValueAt(i,53).toString()+"\";\""+tbJadwal.getValueAt(i,54).toString()+"\";\""+tbJadwal.getValueAt(i,55).toString()+"\";\""+tbJadwal.getValueAt(i,56).toString()+"\";\""+tbJadwal.getValueAt(i,57).toString()+"\";\""+tbJadwal.getValueAt(i,58).toString()+"\";\""+tbJadwal.getValueAt(i,59).toString()+"\";\""+tbJadwal.getValueAt(i,60).toString()+"\";\""+tbJadwal.getValueAt(i,61).toString()+"\";\""+tbJadwal.getValueAt(i,62).toString()+"\";\""+tbJadwal.getValueAt(i,63).toString()+"\";\""+tbJadwal.getValueAt(i,64).toString()+"\"\n"
                             );
                         }
-                        f = new File("RekapKehadiranNonJadwalTambahan.csv");
+                        f = new File("RekapJumlahPorsiDietYangDilayaniGizi.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();
@@ -803,7 +806,7 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                         if(ceksukses==false){
                             Sequel.queryu("delete from temporary_gizi");
                             int row=tabMode.getRowCount();
-                            for(int r=0;r<row;r++){  
+                            for(int r=0;r<row;r++){
                                 Sequel.menyimpan("temporary_gizi","'0','"+
                                                 tabMode.getValueAt(r,1).toString()+"','"+
                                                 tabMode.getValueAt(r,2).toString()+"','"+
@@ -837,18 +840,18 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                                                 tabMode.getValueAt(r,30).toString()+"','"+
                                                 tabMode.getValueAt(r,31).toString()+"','"+
                                                 tabMode.getValueAt(r,32).toString()+"','"+
-                                                tabMode.getValueAt(r,33).toString()+"','','','',''","Rekap Gizi"); 
+                                                tabMode.getValueAt(r,33).toString()+"','','','',''","Rekap Gizi");
                             }
 
-                            Map<String, Object> param = new HashMap<>();   
+                            Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("periode","01 - 31 BULAN "+BlnCari.getSelectedItem()+" TAHUN "+ThnCari.getSelectedItem());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("periode","01 - 31 BULAN "+BlnCari.getSelectedItem()+" TAHUN "+ThnCari.getSelectedItem());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("jd1","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)+")");
                             param.put("jd2","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)+")");
                             param.put("jd3","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)+")");
@@ -882,11 +885,11 @@ public class DlgJumlahPorsiDiet extends javax.swing.JDialog {
                             param.put("jd31","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)+")");
 
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                            Valid.MyReport("rptRekapGizi.jasper","report","::[ Rekap Kehadiran Non Jadwal Tambahan ]::",param);            
-                            this.setCursor(Cursor.getDefaultCursor());      
+                            Valid.MyReport("rptRekapGizi.jasper","report","::[ Rekap Kehadiran Non Jadwal Tambahan ]::",param);
+                            this.setCursor(Cursor.getDefaultCursor());
                         }else{
                             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
-                        }                 
+                        }
                         break;
                 }
             }catch(Exception e){

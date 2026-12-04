@@ -684,20 +684,20 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(ceksukses==false){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Map<String, Object> param = new HashMap<>();         
+            Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
             param.put("kotars",akses.getkabupatenrs());
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());   
-            param.put("lama",lama);   
-            param.put("baru",baru);   
-            param.put("total",(lama+baru));   
-            param.put("laki",laki);   
-            param.put("perempuan",per);   
-            param.put("tanggal",Tgl2.getDate());  
+            param.put("emailrs",akses.getemailrs());
+            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+            param.put("lama",lama);
+            param.put("baru",baru);
+            param.put("total",(lama+baru));
+            param.put("laki",laki);
+            param.put("perempuan",per);
+            param.put("tanggal",Tgl2.getDate());
             if(TabRawat.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
@@ -787,6 +787,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -852,6 +853,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -917,6 +919,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -941,7 +944,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                             case "Laporan 5 (Jasper)":
                                 if(ceksukses==false){
                                     Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                                    for(int r=0;r<tabMode.getRowCount();r++){ 
+                                    for(int r=0;r<tabMode.getRowCount();r++){
                                         if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
                                             try {
                                                 Sequel.menyimpan("temporary","'"+r+"','"+
@@ -959,15 +962,15 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                                             tabMode.getValueAt(r,11).toString()+"','"+
                                                             tabMode.getValueAt(r,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
                                             } catch (Exception e) {
-                                            }   
-                                        }                    
+                                            }
+                                        }
                                     }
 
                                     Valid.MyReportqry("rptKunjunganRanap.jasper","report","::[ Laporan Kunjungan Rawat Inap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                                 }
-                
+
                                 break;
                         }
                     }catch(Exception e){
@@ -1063,6 +1066,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1128,6 +1132,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1193,6 +1198,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1217,7 +1223,7 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                             case "Laporan 5 (Jasper)":
                                 if(ceksukses==false){
                                     Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                                    for(int r=0;r<tabMode2.getRowCount();r++){ 
+                                    for(int r=0;r<tabMode2.getRowCount();r++){
                                         if(!tbBangsal2.getValueAt(r,0).toString().contains(">>")){
                                             try{
                                                 Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1235,22 +1241,22 @@ public final class DlgKunjunganRanap extends javax.swing.JDialog {
                                                             tabMode2.getValueAt(r,11).toString()+"','"+
                                                             tabMode2.getValueAt(r,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
                                             } catch (Exception e) {
-                                            }  
-                                        }                    
+                                            }
+                                        }
                                     }
 
                                     Valid.MyReportqry("rptKunjunganRanap.jasper","report","::[ Laporan Kunjungan Rawat Inap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                                 }
-                
+
                                 break;
                         }
                     }catch(Exception e){
                         System.out.println("Notifikasi : "+e);
                     }
-                }            
-            }        
+                }
+            }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");

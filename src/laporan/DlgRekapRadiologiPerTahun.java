@@ -345,7 +345,7 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanRekapLaboratoriumPerTahun.html");
+                            f = new File("LaporanRekapRadiologiPerTahun.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -355,12 +355,13 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP LABORATORIUM PER TAHUN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP RADIOLOGI PER TAHUN<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -414,7 +415,7 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanRekapLaboratoriumPerTahun.wps");
+                            f = new File("LaporanRekapRadiologiPerTahun.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -424,12 +425,13 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP LABORATORIUM PER TAHUN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP RADIOLOGI PER TAHUN<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -483,7 +485,7 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanRekapLaboratoriumPerTahun.xls");
+                            f = new File("LaporanRekapRadiologiPerTahun.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -493,12 +495,13 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP LABORATORIUM PER TAHUN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP RADIOLOGI PER TAHUN<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -512,7 +515,7 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\"\n"
                                 );
                             }
-                            f = new File("LaporanRekapLaboratoriumPerTahun.csv");
+                            f = new File("LaporanRekapRadiologiPerTahun.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             bw.close();
@@ -521,15 +524,15 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                             break;
 
                         case "Laporan 5 (Jasper)":
-                            Map<String, Object> param = new HashMap<>();         
+                            Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
+                            param.put("emailrs",akses.getemailrs());
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                            for(int r=0;r<tabMode.getRowCount();r++){ 
+                            for(int r=0;r<tabMode.getRowCount();r++){
                                 if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
                                                     tabMode.getValueAt(r,0).toString()+"','"+
@@ -547,11 +550,11 @@ public final class DlgRekapRadiologiPerTahun extends javax.swing.JDialog {
                                                     tabMode.getValueAt(r,12).toString()+"','"+
                                                     tabMode.getValueAt(r,13).toString()+"','"+
                                                     tabMode.getValueAt(r,14).toString()+"','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
-                                }                    
+                                }
                             }
 
                             Valid.MyReportqry("rptRekapRadiologiPerTahun.jasper","report","::[ Laporan Rekap Laboratorium Per Tahun ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-            
+
                             break;
                     }
                 }catch(Exception e){

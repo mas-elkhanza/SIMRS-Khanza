@@ -17,6 +17,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -69,6 +76,23 @@ public final class ReklasifikasiRalan extends javax.swing.JDialog {
     public ReklasifikasiRalan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(885,674);
 
@@ -154,6 +178,9 @@ public final class ReklasifikasiRalan extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         TKd = new widget.TextBox();
         jPopupMenu1 = new widget.PopupMenu();
         MnBilling = new widget.MenuItem();
@@ -398,112 +425,832 @@ public final class ReklasifikasiRalan extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Sequel.queryu("delete from temporary2 where temp37='"+akses.getalamatip()+"'");
-            for(int r=0;r<tabMode.getRowCount();r++){  
-                    Sequel.menyimpan("temporary2","'"+r+"','"+
-                                    tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
-                                    tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,13).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,14).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,15).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,17).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,18).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,19).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,20).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,21).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,22).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,23).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,24).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,25).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,26).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,27).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,28).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,29).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,30).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,31).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,32).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,33).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,34).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,35).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,36).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,37).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,38).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,39).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,40).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,41).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,42).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,43).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,44).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,45).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,46).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,47).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,48).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,49).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,50).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,51).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,52).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,53).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,54).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,55).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,56).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,57).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,58).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,59).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,60).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,61).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,62).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,63).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,64).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,65).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,67).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,68).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,69).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,70).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,71).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,72).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,73).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,74).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,75).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,76).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,77).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,78).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,79).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,80).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,81).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,82).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,83).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,84).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,85).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,86).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,87).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,88).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,89).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,90).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,91).toString().replaceAll("'","`")+"','"+
-                                    tabMode.getValueAt(r,92).toString().replaceAll("'","`")+"','','','','','','','','"+akses.getalamatip()+"'","data");
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Masuk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Keluar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LOS(hari)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Keluar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.U</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 1</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 2</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 4</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 5</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 6</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 7</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 8</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 9</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 10</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 11</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 12</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 13</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 14</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 15</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 16</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 17</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 18</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 19</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 20</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 21</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 22</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 23</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 24</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 25</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 26</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 27</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 28</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 29</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 1</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 2</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 4</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 5</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 6</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 7</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 8</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 9</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 10</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 11</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 12</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 13</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 14</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 15</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 16</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 17</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 18</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 19</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 20</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 21</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 22</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 23</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 24</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 25</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 26</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 27</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 28</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 29</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 30</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>INA-CBG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Trf RS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf P. Non-Bedah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf P. Bedah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ksl/Vst Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ksl/Vst Tng. Ahli</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Tnd Keperawatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Penunjang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Radioterapi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Lab</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf UTD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Radiologi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Rehabilitasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Akomodasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ruang Intensif</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Alkes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf BMHP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Sewa Alat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Potongan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif InaCBG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Untung/Rugi InaCBG</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,32).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,33).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,34).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,35).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,36).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,37).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,38).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,39).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,40).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,41).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,42).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,43).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,44).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,45).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,46).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,47).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,48).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,49).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,50).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,51).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,52).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,53).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,54).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,55).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,56).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,57).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,58).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,59).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,60).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,61).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,62).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,63).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,64).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,65).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,66).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,67).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,68).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,69).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,70).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,71).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,72).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,73).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,74).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,75).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,76).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,77).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,78).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,79).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,80).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,81).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,82).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,83).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,84).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,85).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,86).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,87).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,88).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,89).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,90).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,91).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,92).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='10230px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("ReklasifikasiRalan.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='10230px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>REKLASIFIKASI RALAN<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Masuk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Keluar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LOS(hari)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Keluar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.U</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 1</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 2</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 4</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 5</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 6</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 7</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 8</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 9</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 10</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 11</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 12</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 13</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 14</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 15</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 16</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 17</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 18</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 19</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 20</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 21</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 22</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 23</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 24</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 25</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 26</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 27</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 28</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 29</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 1</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 2</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 4</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 5</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 6</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 7</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 8</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 9</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 10</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 11</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 12</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 13</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 14</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 15</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 16</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 17</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 18</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 19</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 20</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 21</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 22</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 23</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 24</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 25</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 26</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 27</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 28</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 29</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 30</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>INA-CBG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Trf RS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf P. Non-Bedah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf P. Bedah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ksl/Vst Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ksl/Vst Tng. Ahli</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Tnd Keperawatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Penunjang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Radioterapi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Lab</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf UTD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Radiologi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Rehabilitasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Akomodasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ruang Intensif</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Alkes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf BMHP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Sewa Alat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Potongan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif InaCBG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Untung/Rugi InaCBG</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,32).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,33).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,34).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,35).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,36).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,37).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,38).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,39).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,40).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,41).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,42).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,43).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,44).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,45).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,46).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,47).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,48).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,49).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,50).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,51).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,52).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,53).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,54).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,55).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,56).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,57).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,58).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,59).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,60).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,61).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,62).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,63).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,64).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,65).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,66).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,67).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,68).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,69).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,70).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,71).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,72).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,73).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,74).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,75).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,76).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,77).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,78).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,79).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,80).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,81).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,82).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,83).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,84).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,85).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,86).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,87).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,88).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,89).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,90).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,91).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,92).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='10230px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("ReklasifikasiRalan.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='10230px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>REKLASIFIKASI RALAN<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Masuk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Keluar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LOS(hari)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Keluar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.U</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 1</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 2</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 4</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 5</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 6</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 7</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 8</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 9</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 10</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 11</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 12</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 13</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 14</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 15</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 16</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 17</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 18</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 19</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 20</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 21</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 22</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 23</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 24</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 25</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 26</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 27</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 28</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>D.S 29</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 1</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 2</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 4</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 5</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 6</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 7</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 8</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 9</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 10</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 11</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 12</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 13</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 14</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 15</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 16</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 17</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 18</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 19</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 20</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 21</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 22</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 23</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 24</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 25</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 26</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 27</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 28</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 29</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P 30</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>INA-CBG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Trf RS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf P. Non-Bedah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf P. Bedah</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ksl/Vst Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ksl/Vst Tng. Ahli</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Tnd Keperawatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif Penunjang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Radioterapi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Lab</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf UTD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Radiologi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Rehabilitasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Akomodasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Ruang Intensif</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Alkes</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf BMHP</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Trf Sewa Alat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Potongan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tarif InaCBG</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Untung/Rugi InaCBG</b></td>"+
+                            "</tr>"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,31).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,32).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,33).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,34).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,35).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,36).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,37).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,38).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,39).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,40).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,41).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,42).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,43).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,44).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,45).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,46).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,47).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,48).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,49).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,50).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,51).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,52).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,53).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,54).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,55).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,56).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,57).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,58).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,59).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,60).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,61).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,62).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,63).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,64).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,65).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,66).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,67).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,68).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,69).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,70).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,71).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,72).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,73).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,74).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,75).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,76).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,77).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,78).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,79).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,80).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,81).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,82).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,83).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,84).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,85).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,86).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,87).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,88).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,89).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,90).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,91).toString()+"</td>"+
+                                    "<td valign='top'>"+tbBangsal.getValueAt(i,92).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='10230px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("ReklasifikasiRalan.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='10230px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>REKLASIFIKASI RALAN<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Rawat\";\"No.RM\";\"Cara Bayar\";\"Waktu Masuk\";\"Waktu Keluar\";\"LOS(hari)\";\"J.K.\";\"Tgl.Lahir\";\"Tipe Rawat\";\"Kelas Rawat\";\"Stts Keluar\";\"D.U\";\"D.S 1\";\"D.S 2\";\"D.S 3\";\"D.S 4\";\"D.S 5\";\"D.S 6\";\"D.S 7\";\"D.S 8\";\"D.S 9\";\"D.S 10\";\"D.S 11\";\"D.S 12\";\"D.S 13\";\"D.S 14\";\"D.S 15\";\"D.S 16\";\"D.S 17\";\"D.S 18\";\"D.S 19\";\"D.S 20\";\"D.S 21\";\"D.S 22\";\"D.S 23\";\"D.S 24\";\"D.S 25\";\"D.S 26\";\"D.S 27\";\"D.S 28\";\"D.S 29\";\"P 1\";\"P 2\";\"P 3\";\"P 4\";\"P 5\";\"P 6\";\"P 7\";\"P 8\";\"P 9\";\"P 10\";\"P 11\";\"P 12\";\"P 13\";\"P 14\";\"P 15\";\"P 16\";\"P 17\";\"P 18\";\"P 19\";\"P 20\";\"P 21\";\"P 22\";\"P 23\";\"P 24\";\"P 25\";\"P 26\";\"P 27\";\"P 28\";\"P 29\";\"P 30\";\"INA-CBG\";\"Total Trf RS\";\"Trf P. Non-Bedah\";\"Trf P. Bedah\";\"Trf Ksl/Vst Dokter\";\"Trf Ksl/Vst Tng. Ahli\";\"Trf Tnd Keperawatan\";\"Tarif Penunjang\";\"Trf Radioterapi\";\"Trf Lab\";\"Trf UTD\";\"Trf Radiologi\";\"Trf Rehabilitasi\";\"Trf Akomodasi\";\"Trf Ruang Intensif\";\"Trf Obat\";\"Trf Alkes\";\"Trf BMHP\";\"Trf Sewa Alat\";\"Potongan\";\"Tarif InaCBG\";\"Untung/Rugi InaCBG\"\n"
+                        );
+                        for (int i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\";\""+tbBangsal.getValueAt(i,15).toString()+"\";\""+tbBangsal.getValueAt(i,16).toString()+"\";\""+tbBangsal.getValueAt(i,17).toString()+"\";\""+tbBangsal.getValueAt(i,18).toString()+"\";\""+tbBangsal.getValueAt(i,19).toString()+"\";\""+tbBangsal.getValueAt(i,20).toString()+"\";\""+tbBangsal.getValueAt(i,21).toString()+"\";\""+tbBangsal.getValueAt(i,22).toString()+"\";\""+tbBangsal.getValueAt(i,23).toString()+"\";\""+tbBangsal.getValueAt(i,24).toString()+"\";\""+tbBangsal.getValueAt(i,25).toString()+"\";\""+tbBangsal.getValueAt(i,26).toString()+"\";\""+tbBangsal.getValueAt(i,27).toString()+"\";\""+tbBangsal.getValueAt(i,28).toString()+"\";\""+tbBangsal.getValueAt(i,29).toString()+"\";\""+tbBangsal.getValueAt(i,30).toString()+"\";\""+tbBangsal.getValueAt(i,31).toString()+"\";\""+tbBangsal.getValueAt(i,32).toString()+"\";\""+tbBangsal.getValueAt(i,33).toString()+"\";\""+tbBangsal.getValueAt(i,34).toString()+"\";\""+tbBangsal.getValueAt(i,35).toString()+"\";\""+tbBangsal.getValueAt(i,36).toString()+"\";\""+tbBangsal.getValueAt(i,37).toString()+"\";\""+tbBangsal.getValueAt(i,38).toString()+"\";\""+tbBangsal.getValueAt(i,39).toString()+"\";\""+tbBangsal.getValueAt(i,40).toString()+"\";\""+tbBangsal.getValueAt(i,41).toString()+"\";\""+tbBangsal.getValueAt(i,42).toString()+"\";\""+tbBangsal.getValueAt(i,43).toString()+"\";\""+tbBangsal.getValueAt(i,44).toString()+"\";\""+tbBangsal.getValueAt(i,45).toString()+"\";\""+tbBangsal.getValueAt(i,46).toString()+"\";\""+tbBangsal.getValueAt(i,47).toString()+"\";\""+tbBangsal.getValueAt(i,48).toString()+"\";\""+tbBangsal.getValueAt(i,49).toString()+"\";\""+tbBangsal.getValueAt(i,50).toString()+"\";\""+tbBangsal.getValueAt(i,51).toString()+"\";\""+tbBangsal.getValueAt(i,52).toString()+"\";\""+tbBangsal.getValueAt(i,53).toString()+"\";\""+tbBangsal.getValueAt(i,54).toString()+"\";\""+tbBangsal.getValueAt(i,55).toString()+"\";\""+tbBangsal.getValueAt(i,56).toString()+"\";\""+tbBangsal.getValueAt(i,57).toString()+"\";\""+tbBangsal.getValueAt(i,58).toString()+"\";\""+tbBangsal.getValueAt(i,59).toString()+"\";\""+tbBangsal.getValueAt(i,60).toString()+"\";\""+tbBangsal.getValueAt(i,61).toString()+"\";\""+tbBangsal.getValueAt(i,62).toString()+"\";\""+tbBangsal.getValueAt(i,63).toString()+"\";\""+tbBangsal.getValueAt(i,64).toString()+"\";\""+tbBangsal.getValueAt(i,65).toString()+"\";\""+tbBangsal.getValueAt(i,66).toString()+"\";\""+tbBangsal.getValueAt(i,67).toString()+"\";\""+tbBangsal.getValueAt(i,68).toString()+"\";\""+tbBangsal.getValueAt(i,69).toString()+"\";\""+tbBangsal.getValueAt(i,70).toString()+"\";\""+tbBangsal.getValueAt(i,71).toString()+"\";\""+tbBangsal.getValueAt(i,72).toString()+"\";\""+tbBangsal.getValueAt(i,73).toString()+"\";\""+tbBangsal.getValueAt(i,74).toString()+"\";\""+tbBangsal.getValueAt(i,75).toString()+"\";\""+tbBangsal.getValueAt(i,76).toString()+"\";\""+tbBangsal.getValueAt(i,77).toString()+"\";\""+tbBangsal.getValueAt(i,78).toString()+"\";\""+tbBangsal.getValueAt(i,79).toString()+"\";\""+tbBangsal.getValueAt(i,80).toString()+"\";\""+tbBangsal.getValueAt(i,81).toString()+"\";\""+tbBangsal.getValueAt(i,82).toString()+"\";\""+tbBangsal.getValueAt(i,83).toString()+"\";\""+tbBangsal.getValueAt(i,84).toString()+"\";\""+tbBangsal.getValueAt(i,85).toString()+"\";\""+tbBangsal.getValueAt(i,86).toString()+"\";\""+tbBangsal.getValueAt(i,87).toString()+"\";\""+tbBangsal.getValueAt(i,88).toString()+"\";\""+tbBangsal.getValueAt(i,89).toString()+"\";\""+tbBangsal.getValueAt(i,90).toString()+"\";\""+tbBangsal.getValueAt(i,91).toString()+"\";\""+tbBangsal.getValueAt(i,92).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("ReklasifikasiRalan.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Sequel.queryu("delete from temporary2 where temp37='"+akses.getalamatip()+"'");
+                        for(int r=0;r<tabMode.getRowCount();r++){
+                                Sequel.menyimpan("temporary2","'"+r+"','"+
+                                                tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                                tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,13).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,14).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,15).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,17).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,18).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,19).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,20).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,21).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,22).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,23).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,24).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,25).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,26).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,27).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,28).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,29).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,30).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,31).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,32).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,33).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,34).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,35).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,36).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,37).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,38).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,39).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,40).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,41).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,42).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,43).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,44).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,45).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,46).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,47).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,48).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,49).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,50).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,51).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,52).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,53).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,54).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,55).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,56).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,57).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,58).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,59).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,60).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,61).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,62).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,63).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,64).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,65).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,67).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,68).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,69).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,70).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,71).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,72).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,73).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,74).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,75).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,76).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,77).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,78).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,79).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,80).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,81).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,82).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,83).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,84).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,85).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,86).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,87).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,88).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,89).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,90).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,91).toString().replaceAll("'","`")+"','"+
+                                                tabMode.getValueAt(r,92).toString().replaceAll("'","`")+"','','','','','','','','"+akses.getalamatip()+"'","data");
+                        }
+
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptReklasifikasiRalan.jasper","report","::[ Reklasifikasi Ralan ]::","select * from temporary2 where temporary2.temp100='"+akses.getalamatip()+"' order by temporary2.no",param);
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
             }
-            
-            Map<String, Object> param = new HashMap<>();                 
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            Valid.MyReportqry("rptReklasifikasiRalan.jasper","report","::[ Reklasifikasi Ralan ]::","select * from temporary2 where temporary2.temp100='"+akses.getalamatip()+"' order by temporary2.no",param);
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -675,6 +1422,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnCari1;
     private widget.Button BtnKeluar;

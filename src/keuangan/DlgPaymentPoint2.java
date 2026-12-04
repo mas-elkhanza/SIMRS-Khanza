@@ -460,7 +460,7 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("PaymentPoint.html");
+                        f = new File("PaymentPoint2.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -470,12 +470,13 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>PAYMENT POINT<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>PAYMENT POINT 2<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -510,7 +511,7 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("PaymentPoint.wps");
+                        f = new File("PaymentPoint2.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -520,12 +521,13 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>PAYMENT POINT<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>PAYMENT POINT 2<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -560,7 +562,7 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("PaymentPoint.xls");
+                        f = new File("PaymentPoint2.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -570,12 +572,13 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>PAYMENT POINT<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>PAYMENT POINT 2<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -588,7 +591,7 @@ public final class DlgPaymentPoint2 extends javax.swing.JDialog {
                                 "\""+Tabel.getValueAt(i,0).toString()+"\";\""+Tabel.getValueAt(i,1).toString()+"\";\""+Tabel.getValueAt(i,2).toString()+"\";\""+Tabel.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(Tabel.getValueAt(i,4).toString()))+"\";\""+Tabel.getValueAt(i,5).toString()+"\"\n"
                             );
                         }
-                        f = new File("PaymentPoint.csv");
+                        f = new File("PaymentPoint2.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();

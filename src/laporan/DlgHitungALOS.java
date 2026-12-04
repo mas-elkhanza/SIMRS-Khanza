@@ -555,7 +555,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DataHitungBOR.html");
+                                f = new File("DataHitungALOS.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -565,12 +565,13 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA HITUNG BOR<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DATA HITUNG ALOS<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -612,7 +613,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DataHitungBOR.wps");
+                                f = new File("DataHitungALOS.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -622,12 +623,13 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA HITUNG BOR<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DATA HITUNG ALOS<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -669,7 +671,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DataHitungBOR.xls");
+                                f = new File("DataHitungALOS.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -679,12 +681,13 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA HITUNG BOR<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DATA HITUNG ALOS<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -698,7 +701,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                         "\""+Tabel1.getValueAt(i,0).toString()+"\";\""+Tabel1.getValueAt(i,1).toString()+"\";\""+Tabel1.getValueAt(i,2).toString()+"\";\""+Tabel1.getValueAt(i,3).toString()+"\";\""+Tabel1.getValueAt(i,4).toString()+"\";\""+Tabel1.getValueAt(i,5).toString()+"\";\""+Tabel1.getValueAt(i,6).toString()+"\";\""+Tabel1.getValueAt(i,7).toString()+"\";\""+Tabel1.getValueAt(i,8).toString()+"\"\n"
                                     );
                                 }
-                                f = new File("DataHitungBOR.csv");
+                                f = new File("DataHitungALOS.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 bw.close();
@@ -707,17 +710,17 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 break;
 
                             case "Laporan 5 (Jasper)":
-                                Map<String, Object> param = new HashMap<>();         
+                                Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
                                 param.put("kotars",akses.getkabupatenrs());
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
-                                param.put("emailrs",akses.getemailrs());   
-                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()); 
-                                param.put("tanggal",Tgl2.getDate());   
+                                param.put("emailrs",akses.getemailrs());
+                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+                                param.put("tanggal",Tgl2.getDate());
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                                for(int r=0;r<tabMode.getRowCount();r++){ 
+                                for(int r=0;r<tabMode.getRowCount();r++){
                                     if(!Tabel1.getValueAt(r,0).toString().contains(">>")){
                                         Sequel.menyimpan("temporary","'"+r+"','"+
                                                         tabMode.getValueAt(r,0).toString()+"','"+
@@ -729,11 +732,11 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         tabMode.getValueAt(r,6).toString()+"','"+
                                                         tabMode.getValueAt(r,7).toString()+"','"+
                                                         tabMode.getValueAt(r,8).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
-                                    }                    
+                                    }
                                 }
 
                                 Valid.MyReportqry("rptHitungAlos.jasper","report","::[ Data Hitung BOR ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                
+
                                 break;
                         }
                     }catch(Exception e){
@@ -805,7 +808,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DataHitungBOR.html");
+                                f = new File("DataHitungALOS.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -815,12 +818,13 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA HITUNG BOR<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DATA HITUNG ALOS<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -862,7 +866,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DataHitungBOR.wps");
+                                f = new File("DataHitungALOS.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -872,12 +876,13 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA HITUNG BOR<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DATA HITUNG ALOS<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -919,7 +924,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DataHitungBOR.xls");
+                                f = new File("DataHitungALOS.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -929,12 +934,13 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA HITUNG BOR<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DATA HITUNG ALOS<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -948,7 +954,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                         "\""+Tabel2.getValueAt(i,0).toString()+"\";\""+Tabel2.getValueAt(i,1).toString()+"\";\""+Tabel2.getValueAt(i,2).toString()+"\";\""+Tabel2.getValueAt(i,3).toString()+"\";\""+Tabel2.getValueAt(i,4).toString()+"\";\""+Tabel2.getValueAt(i,5).toString()+"\";\""+Tabel2.getValueAt(i,6).toString()+"\";\""+Tabel2.getValueAt(i,7).toString()+"\";\""+Tabel2.getValueAt(i,8).toString()+"\"\n"
                                     );
                                 }
-                                f = new File("DataHitungBOR.csv");
+                                f = new File("DataHitungALOS.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 bw.close();
@@ -957,17 +963,17 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                 break;
 
                             case "Laporan 5 (Jasper)":
-                                Map<String, Object> param = new HashMap<>();         
+                                Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
                                 param.put("kotars",akses.getkabupatenrs());
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
-                                param.put("emailrs",akses.getemailrs());   
-                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()); 
-                                param.put("tanggal",Tgl2.getDate());   
+                                param.put("emailrs",akses.getemailrs());
+                                param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+                                param.put("tanggal",Tgl2.getDate());
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                                for(int r=0;r<tabMode2.getRowCount();r++){ 
+                                for(int r=0;r<tabMode2.getRowCount();r++){
                                     if(!Tabel2.getValueAt(r,0).toString().contains(">>")){
                                         Sequel.menyimpan("temporary","'"+r+"','"+
                                                         tabMode2.getValueAt(r,0).toString()+"','"+
@@ -979,11 +985,11 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
                                                         tabMode2.getValueAt(r,6).toString()+"','"+
                                                         tabMode2.getValueAt(r,7).toString()+"','"+
                                                         tabMode2.getValueAt(r,8).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");
-                                    }                    
+                                    }
                                 }
 
                                 Valid.MyReportqry("rptHitungAlos.jasper","report","::[ Data Hitung BOR ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                
+
                                 break;
                         }
                     }catch(Exception e){
@@ -995,7 +1001,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }else{
             JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
-        } 
+        }
 }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed

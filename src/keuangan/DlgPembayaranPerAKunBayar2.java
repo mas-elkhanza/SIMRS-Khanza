@@ -402,10 +402,10 @@ public final class DlgPembayaranPerAKunBayar2 extends javax.swing.JDialog {
             BufferedWriter bw;
             File f;
 
-            String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
-                    f = new File("PembayaranPerAkunBayar.html");
+                    f = new File("PembayaranPerAkunBayar2.html");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                 "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -414,7 +414,7 @@ public final class DlgPembayaranPerAKunBayar2 extends javax.swing.JDialog {
                                             "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                             akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                             akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>PEMBAYARAN PER AKUN BAYAR<br>TANGGAL "+Tgl1.getSelectedItem()+"<br><br></font>"+
+                                            "<font size='2' face='Tahoma'>PEMBAYARAN PER AKUN BAYAR 2<br>TANGGAL "+Tgl1.getSelectedItem()+"<br><br></font>"+
                                         "</td>"+
                                    "</tr>"+
                                 "</table>")
@@ -423,21 +423,21 @@ public final class DlgPembayaranPerAKunBayar2 extends javax.swing.JDialog {
                     Desktop.getDesktop().browse(f.toURI());
                     break;
                 case "Laporan 2 (WPS)":
-                    f = new File("PembayaranPerAkunBayar.wps");
+                    f = new File("PembayaranPerAkunBayar2.wps");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());
                     bw.close();
                     Valid.panggilUrl2(f.toString());
                     break;
-                case "Laporan 3 (XLS)":
-                    f= new File("PembayaranPerAkunBayar.xls");
+                case "Laporan 3 (Excel)":
+                    f= new File("PembayaranPerAkunBayar2.xls");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());
                     bw.close();
                     Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (CSV)":
-                    f = new File("PembayaranPerAkunBayar.csv");
+                    f = new File("PembayaranPerAkunBayar2.csv");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
                     bw.close();

@@ -11,6 +11,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -63,6 +70,23 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
     public DlgAuditPengelolaanLinenKotor(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -130,6 +154,9 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -804,35 +831,269 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            Map<String, Object> param = new HashMap<>(); 
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1320px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataAuditPengelolaanLinenKotor.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1320px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1320px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataAuditPengelolaanLinenKotor.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1320px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='1320px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataAuditPengelolaanLinenKotor.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1320px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Tanggal Audit\";\"ID Ruang\";\"Ruang/Unit\";\"1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang\";\"2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar\";\"3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan\";\"4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar\";\"5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan\";\"6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan\";\"7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal\";\"8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius\";\"Ttl.Nilai(%)\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataAuditPengelolaanLinenKotor.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Map<String, Object> param = new HashMap<>(); 
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());   
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
             
-            if(TCari.getText().trim().equals("")){
-                Valid.MyReportqry("rptAuditPengelolaanLinenKotor.jasper","report","::[ Data Audit Pengelolaan Linen Kotor ]::",
-                    "select audit_pengelolaan_linen_kotor.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pengelolaan_linen_kotor.tanggal,audit_pengelolaan_linen_kotor.audit1,"+
-                    "audit_pengelolaan_linen_kotor.audit2,audit_pengelolaan_linen_kotor.audit3,"+
-                    "audit_pengelolaan_linen_kotor.audit4,audit_pengelolaan_linen_kotor.audit5,"+
-                    "audit_pengelolaan_linen_kotor.audit6,audit_pengelolaan_linen_kotor.audit7,"+
-                    "audit_pengelolaan_linen_kotor.audit8 from audit_pengelolaan_linen_kotor "+
-                    "inner join ruang_audit_kepatuhan on audit_pengelolaan_linen_kotor.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pengelolaan_linen_kotor.tanggal between "+
-                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_pengelolaan_linen_kotor.tanggal",param);
-            }else{
-                Valid.MyReportqry("rptAuditPengelolaanLinenKotor.jasper","report","::[ Data Audit Pengelolaan Linen Kotor ]::",
-                    "select audit_pengelolaan_linen_kotor.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pengelolaan_linen_kotor.tanggal,audit_pengelolaan_linen_kotor.audit1,"+
-                    "audit_pengelolaan_linen_kotor.audit2,audit_pengelolaan_linen_kotor.audit3,"+
-                    "audit_pengelolaan_linen_kotor.audit4,audit_pengelolaan_linen_kotor.audit5,"+
-                    "audit_pengelolaan_linen_kotor.audit6,audit_pengelolaan_linen_kotor.audit7,"+
-                    "audit_pengelolaan_linen_kotor.audit8 from audit_pengelolaan_linen_kotor "+
-                    "inner join ruang_audit_kepatuhan on audit_pengelolaan_linen_kotor.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pengelolaan_linen_kotor.tanggal between "+
-                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                    "and (audit_pengelolaan_linen_kotor.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pengelolaan_linen_kotor.tanggal",param);
-            }  
+                        if(TCari.getText().trim().equals("")){
+                            Valid.MyReportqry("rptAuditPengelolaanLinenKotor.jasper","report","::[ Data Audit Pengelolaan Linen Kotor ]::",
+                                "select audit_pengelolaan_linen_kotor.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pengelolaan_linen_kotor.tanggal,audit_pengelolaan_linen_kotor.audit1,"+
+                                "audit_pengelolaan_linen_kotor.audit2,audit_pengelolaan_linen_kotor.audit3,"+
+                                "audit_pengelolaan_linen_kotor.audit4,audit_pengelolaan_linen_kotor.audit5,"+
+                                "audit_pengelolaan_linen_kotor.audit6,audit_pengelolaan_linen_kotor.audit7,"+
+                                "audit_pengelolaan_linen_kotor.audit8 from audit_pengelolaan_linen_kotor "+
+                                "inner join ruang_audit_kepatuhan on audit_pengelolaan_linen_kotor.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pengelolaan_linen_kotor.tanggal between "+
+                                "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_pengelolaan_linen_kotor.tanggal",param);
+                        }else{
+                            Valid.MyReportqry("rptAuditPengelolaanLinenKotor.jasper","report","::[ Data Audit Pengelolaan Linen Kotor ]::",
+                                "select audit_pengelolaan_linen_kotor.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pengelolaan_linen_kotor.tanggal,audit_pengelolaan_linen_kotor.audit1,"+
+                                "audit_pengelolaan_linen_kotor.audit2,audit_pengelolaan_linen_kotor.audit3,"+
+                                "audit_pengelolaan_linen_kotor.audit4,audit_pengelolaan_linen_kotor.audit5,"+
+                                "audit_pengelolaan_linen_kotor.audit6,audit_pengelolaan_linen_kotor.audit7,"+
+                                "audit_pengelolaan_linen_kotor.audit8 from audit_pengelolaan_linen_kotor "+
+                                "inner join ruang_audit_kepatuhan on audit_pengelolaan_linen_kotor.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pengelolaan_linen_kotor.tanggal between "+
+                                "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                                "and (audit_pengelolaan_linen_kotor.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pengelolaan_linen_kotor.tanggal",param);
+                        }  
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -1039,6 +1300,7 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.ComboBox Audit1;
     private widget.ComboBox Audit2;
     private widget.ComboBox Audit3;

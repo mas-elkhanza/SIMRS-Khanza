@@ -645,7 +645,7 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanKunjunganLaboratoriumRawatJalan.html");
+                            f = new File("LaporanKunjunganLaboratoriumRawatInap.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -655,12 +655,13 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN KUNJUNGAN LABORATORIUM RAWAT JALAN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN KUNJUNGAN LABORATORIUM RAWAT INAP<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -710,7 +711,7 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanKunjunganLaboratoriumRawatJalan.wps");
+                            f = new File("LaporanKunjunganLaboratoriumRawatInap.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -720,12 +721,13 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN KUNJUNGAN LABORATORIUM RAWAT JALAN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN KUNJUNGAN LABORATORIUM RAWAT INAP<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -775,7 +777,7 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanKunjunganLaboratoriumRawatJalan.xls");
+                            f = new File("LaporanKunjunganLaboratoriumRawatInap.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -785,12 +787,13 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN KUNJUNGAN LABORATORIUM RAWAT JALAN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN KUNJUNGAN LABORATORIUM RAWAT INAP<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -804,7 +807,7 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\"\n"
                                 );
                             }
-                            f = new File("LaporanKunjunganLaboratoriumRawatJalan.csv");
+                            f = new File("LaporanKunjunganLaboratoriumRawatInap.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             bw.close();
@@ -813,48 +816,48 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                             break;
 
                         case "Laporan 5 (Jasper)":
-                            Map<String, Object> param = new HashMap<>();         
+                            Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());  
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             if(nmdokter.getText().equals("")){
-                                param.put("perujuk","Semua Perujuk/Pengirim"); 
+                                param.put("perujuk","Semua Perujuk/Pengirim");
                             }else{
-                                param.put("perujuk",nmdokter.getText()); 
+                                param.put("perujuk",nmdokter.getText());
                             }
                             if(nmkamar.getText().equals("")){
-                                param.put("unit","Semua Unit/Poli"); 
+                                param.put("unit","Semua Unit/Poli");
                             }else{
-                                param.put("unit",nmkamar.getText()); 
+                                param.put("unit",nmkamar.getText());
                             }
                             if(nmpenjab.getText().equals("")){
-                                param.put("carabayar","Semua Cara Bayar"); 
+                                param.put("carabayar","Semua Cara Bayar");
                             }else{
-                                param.put("carabayar",nmpenjab.getText()); 
+                                param.put("carabayar",nmpenjab.getText());
                             }
                             if(nmkabupaten.getText().equals("")){
-                                param.put("kab","Semua Kabupaten"); 
+                                param.put("kab","Semua Kabupaten");
                             }else{
-                                param.put("kab",nmkabupaten.getText()); 
+                                param.put("kab",nmkabupaten.getText());
                             }
                             if(nmkecamatan.getText().equals("")){
-                                param.put("kec","Semua Kecamatan"); 
+                                param.put("kec","Semua Kecamatan");
                             }else{
-                                param.put("kec",nmkecamatan.getText()); 
+                                param.put("kec",nmkecamatan.getText());
                             }
                             if(nmkelurahan.getText().equals("")){
-                                param.put("kel","Semua Kelurahan"); 
+                                param.put("kel","Semua Kelurahan");
                             }else{
-                                param.put("kel",nmkelurahan.getText()); 
+                                param.put("kel",nmkelurahan.getText());
                             }
 
-                            param.put("tanggal",Tgl2.getDate());   
+                            param.put("tanggal",Tgl2.getDate());
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                            for(int r=0;r<tabMode.getRowCount();r++){ 
+                            for(int r=0;r<tabMode.getRowCount();r++){
                                 try {
                                     Sequel.menyimpan("temporary","'"+r+"','"+
                                         tabMode.getValueAt(r,0).toString()+"','"+
@@ -876,7 +879,7 @@ public final class DlgKunjunganLabRanap extends javax.swing.JDialog {
                             }
 
                             Valid.MyReportqry("rptKunjunganLabRanap.jasper","report","::[ Laporan Kunjungan Laboratorium Rawat Jalan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-            
+
                             break;
                     }
                 }catch(Exception e){

@@ -1148,6 +1148,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -1230,6 +1231,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -1312,6 +1314,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -1332,17 +1335,17 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Map<String, Object> param = new HashMap<>(); 
+                        Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("tanggal1",Valid.SetTgl(DTPCari1.getSelectedItem()+""));   
-                            param.put("tanggal2",Valid.SetTgl(DTPCari2.getSelectedItem()+""));   
-                            param.put("parameter","%"+TCari.getText().trim()+"%");   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("tanggal1",Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                            param.put("tanggal2",Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                            param.put("parameter","%"+TCari.getText().trim()+"%");
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             Valid.MyReport("rptDataHAIs.jasper",param,"::[ Data HAIs Pasien ]::");
                         break;
                 }
