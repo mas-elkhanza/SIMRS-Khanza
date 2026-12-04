@@ -468,6 +468,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             BufferedWriter bw;
 
             String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                     f = new File("SOAPRalanAnggotaTni.html");
@@ -501,7 +504,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "</table>")
                     );
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 3 (Excel)":
                     f = new File("SOAPRalanAnggotaTni.xls");
@@ -518,14 +521,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "</table>")
                     );
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (CSV)":
                     f = new File("SOAPRalanAnggotaTni.csv");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
             }
         } catch (Exception e) {

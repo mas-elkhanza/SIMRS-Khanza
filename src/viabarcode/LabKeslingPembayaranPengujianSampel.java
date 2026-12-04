@@ -661,7 +661,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 BufferedWriter bw;
                 StringBuilder htmlContent;
 
-                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -708,6 +711,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataValidasiPengujianSampel.html");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -725,6 +729,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         "</table>")
                             );
                             bw.close();                         
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -772,6 +777,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataValidasiPengujianSampel.wps");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -789,9 +795,76 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         "</table>")
                             );
                             bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            LoadHTML.setText("");
+                            Valid.panggilUrl2(f.toString());
                         break;
-                    case "Laporan 3 (CSV)":
+                    case "Laporan 3 (Excel)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP PJ Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PJ Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Pelanggan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelanggan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Titik Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penerimaan Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP PJ Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PJ Verifikasi</b></td>").
+                                        append("</tr>");
+                            for (int i = 0; i < tabModeValidasi.getRowCount(); i++) {
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,9).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,10).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,11).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,12).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,13).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbValidasi.getValueAt(i,14).toString()).append("</td>").
+                                            append("</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataValidasiPengujianSampel.xls");
+                            bw = new BufferedWriter(new FileWriter(f));            
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA VALIDASI PENGUJIAN SAMPEL<br><br></font>"+        
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();                         
+                            LoadHTML.setText("");
+                            Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(                             
                                 "\"Tgl.Validasi\";\"No.Validasi\";\"NIP PJ Validasi\";\"Nama PJ Validasi\";\"No.Permintaan\";\"No.Pelanggan\";\"Nama Pelanggan\";\"Kode Sampel\";\"Nama Sampel\";\"Titik Sampel\";\"Penerimaan Sampel\";\"Status Bayar\";\"Catatan\";\"NIP PJ Verifikasi\";\"Nama PJ Verifikasi\"\n"
@@ -803,7 +876,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             bw = new BufferedWriter(new FileWriter(f));            
                             bw.write(htmlContent.toString());
                             bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
                         break; 
                 }   
             }catch(Exception e){

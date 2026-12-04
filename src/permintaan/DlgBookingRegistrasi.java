@@ -1031,12 +1031,14 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Booking</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Booking</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
@@ -1068,7 +1070,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
@@ -1129,7 +1130,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Booking</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Booking</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
@@ -1161,7 +1161,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
@@ -1222,7 +1221,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Booking</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Booking</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
@@ -1254,7 +1252,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
@@ -1314,11 +1311,11 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Tgl.Booking\";\"Jam Booking\";\"No.RM\";\"Nama Pasien\";\"Tgl.Periksa\";\"Kode Dokter\";\"Nama Dokter\";\"Kode Poli\";\"Nama Poli\";\"No.Reg\";\"Nama PJ\";\"Alamat PJ\";\"kelurahanpj\";\"kecamatanpj\";\"kabupatenpj\";\"propinsipj\";\"Hubungan\";\"Bayar\";\"Tahun\";\"Bulan\";\"Hari\";\"Asal Booking\";\"Status\";\"Kd PJ\";\"Cara Bayar\";\"No.Telp/HP\"\n"
+                            "\"Tgl.Booking\";\"Jam Booking\";\"No.RM\";\"Nama Pasien\";\"Tgl.Periksa\";\"Kode Dokter\";\"Nama Dokter\";\"Kode Poli\";\"Nama Poli\";\"No.Reg\";\"Nama PJ\";\"Alamat PJ\";\"kelurahanpj\";\"kecamatanpj\";\"kabupatenpj\";\"propinsipj\";\"Hubungan\";\"Bayar\";\"Tahun\";\"Bulan\";\"Hari\";\"Asal Booking\";\"Status\";\"Kd PJ\";\"Cara Bayar\";\"No.Telp/HP\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\"\n"
+                                "\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\"\n"
                             );
                         }
                         f = new File("LaporanDaftarBookingRegistrasi.csv");

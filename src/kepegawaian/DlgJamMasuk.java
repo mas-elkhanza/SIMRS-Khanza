@@ -611,12 +611,14 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Shift</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Masuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Pulang</b></td>"+
@@ -625,7 +627,6 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
@@ -663,7 +664,6 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Shift</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Masuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Pulang</b></td>"+
@@ -672,7 +672,6 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
@@ -710,7 +709,6 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Shift</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Masuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Pulang</b></td>"+
@@ -719,7 +717,6 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
@@ -756,11 +753,11 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Shift\";\"Jam Masuk\";\"Jam Pulang\"\n"
+                            "\"Shift\";\"Jam Masuk\";\"Jam Pulang\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\"\n"
+                                "\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\"\n"
                             );
                         }
                         f = new File("JamMasukPegawai.csv");

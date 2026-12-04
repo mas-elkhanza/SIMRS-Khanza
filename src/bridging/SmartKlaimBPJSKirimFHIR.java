@@ -22,7 +22,6 @@ import java.awt.Desktop;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -745,6 +744,9 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
             BufferedWriter bw;
 
             String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                     f = new File("DataSmartKlaimBPJS.html");

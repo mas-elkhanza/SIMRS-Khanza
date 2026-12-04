@@ -1373,12 +1373,14 @@ public class PanelDiagnosa extends widget.panelisi {
                     StringBuilder htmlContent;
 
                     String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        pilihan="";
+                    }
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -1393,7 +1395,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,0).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,1).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,3).toString()+"</td>"+
@@ -1430,6 +1431,7 @@ public class PanelDiagnosa extends widget.panelisi {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -1437,7 +1439,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -1452,7 +1453,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,0).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,1).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,3).toString()+"</td>"+
@@ -1489,6 +1489,7 @@ public class PanelDiagnosa extends widget.panelisi {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -1496,7 +1497,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -1511,7 +1511,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,0).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,1).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,3).toString()+"</td>"+
@@ -1548,17 +1547,18 @@ public class PanelDiagnosa extends widget.panelisi {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
                         case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
-                                "\"P\";\"Tgl.Rawat\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode\";\"Nama Penyakit\";\"Status\";\"Kasus\";\"Urut\"\n"
+                                "\"Tgl.Rawat\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode\";\"Nama Penyakit\";\"Status\";\"Kasus\";\"Urut\"\n"
                             );
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
                                 htmlContent.append(
-                                    "\""+tbDiagnosaPasien.getValueAt(i,0).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,1).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,2).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,3).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,4).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,5).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,6).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,7).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,8).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,9).toString()+"\"\n"
+                                    "\""+tbDiagnosaPasien.getValueAt(i,1).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,2).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,3).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,4).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,5).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,6).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,7).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,8).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,9).toString()+"\"\n"
                                 );
                             }
                             f = new File("DataDiagnosaPasien.csv");
@@ -1625,12 +1625,14 @@ public class PanelDiagnosa extends widget.panelisi {
                     StringBuilder htmlContent;
 
                     String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        pilihan="";
+                    }
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -1645,7 +1647,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,0).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,1).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,3).toString()+"</td>"+
@@ -1682,6 +1683,7 @@ public class PanelDiagnosa extends widget.panelisi {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -1689,7 +1691,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -1704,7 +1705,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,0).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,1).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,3).toString()+"</td>"+
@@ -1741,6 +1741,7 @@ public class PanelDiagnosa extends widget.panelisi {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -1748,7 +1749,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
@@ -1763,7 +1763,6 @@ public class PanelDiagnosa extends widget.panelisi {
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
                                 htmlContent.append(
                                     "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,0).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,1).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,2).toString()+"</td>"+
                                         "<td valign='top'>"+tbTindakanPasien.getValueAt(i,3).toString()+"</td>"+
@@ -1800,17 +1799,18 @@ public class PanelDiagnosa extends widget.panelisi {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
                         case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
-                                "\"P\";\"Tgl.Rawat\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode\";\"Nama Prosedur\";\"Status\";\"Urut\";\"Jml\"\n"
+                                "\"Tgl.Rawat\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode\";\"Nama Prosedur\";\"Status\";\"Urut\";\"Jml\"\n"
                             );
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
                                 htmlContent.append(
-                                    "\""+tbTindakanPasien.getValueAt(i,0).toString()+"\";\""+tbTindakanPasien.getValueAt(i,1).toString()+"\";\""+tbTindakanPasien.getValueAt(i,2).toString()+"\";\""+tbTindakanPasien.getValueAt(i,3).toString()+"\";\""+tbTindakanPasien.getValueAt(i,4).toString()+"\";\""+tbTindakanPasien.getValueAt(i,5).toString()+"\";\""+tbTindakanPasien.getValueAt(i,6).toString()+"\";\""+tbTindakanPasien.getValueAt(i,7).toString()+"\";\""+tbTindakanPasien.getValueAt(i,8).toString()+"\";\""+tbTindakanPasien.getValueAt(i,9).toString()+"\"\n"
+                                    "\""+tbTindakanPasien.getValueAt(i,1).toString()+"\";\""+tbTindakanPasien.getValueAt(i,2).toString()+"\";\""+tbTindakanPasien.getValueAt(i,3).toString()+"\";\""+tbTindakanPasien.getValueAt(i,4).toString()+"\";\""+tbTindakanPasien.getValueAt(i,5).toString()+"\";\""+tbTindakanPasien.getValueAt(i,6).toString()+"\";\""+tbTindakanPasien.getValueAt(i,7).toString()+"\";\""+tbTindakanPasien.getValueAt(i,8).toString()+"\";\""+tbTindakanPasien.getValueAt(i,9).toString()+"\"\n"
                                 );
                             }
                             f = new File("DataProsedurTindakanPasien.csv");

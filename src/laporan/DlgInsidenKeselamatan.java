@@ -612,12 +612,14 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Insiden</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Insiden</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Insiden</b></td>"+
@@ -627,7 +629,6 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,3).toString()+"</td>"+
@@ -666,7 +667,6 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Insiden</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Insiden</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Insiden</b></td>"+
@@ -676,7 +676,6 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,3).toString()+"</td>"+
@@ -715,7 +714,6 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Insiden</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Insiden</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Insiden</b></td>"+
@@ -725,7 +723,6 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(i,3).toString()+"</td>"+
@@ -763,11 +760,11 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Kode Insiden\";\"Nama Insiden\";\"Jenis Insiden\";\"Dampak/Severity\"\n"
+                            "\"Kode Insiden\";\"Nama Insiden\";\"Jenis Insiden\";\"Dampak/Severity\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbPenyakit.getValueAt(i,0).toString()+"\";\""+tbPenyakit.getValueAt(i,1).toString()+"\";\""+tbPenyakit.getValueAt(i,2).toString()+"\";\""+tbPenyakit.getValueAt(i,3).toString()+"\";\""+tbPenyakit.getValueAt(i,4).toString()+"\"\n"
+                                "\""+tbPenyakit.getValueAt(i,1).toString()+"\";\""+tbPenyakit.getValueAt(i,2).toString()+"\";\""+tbPenyakit.getValueAt(i,3).toString()+"\";\""+tbPenyakit.getValueAt(i,4).toString()+"\"\n"
                             );
                         }
                         f = new File("MasterInsidenKecelakaan.csv");

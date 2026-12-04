@@ -721,7 +721,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 BufferedWriter bw; 
                 StringBuilder htmlContent;
 
-                String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -807,6 +810,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             );
 
                             bw.close();                         
+                            htmlContent=null;
                             Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -893,9 +897,97 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             );
 
                             bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
                         break;
-                    case "Laporan 3 (CSV)":
+                    case "Laporan 3 (Excel)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(                             
+                                "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>JK</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Umur</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.HP</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.KTP</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Pegawai</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Booking</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Booking</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jam Booking</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Status MCU</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kode Instansi</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Instansi</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Pelayanan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Urut</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kode Dokter</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Dokter MCU</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kode Unit</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Unit/Poli MCU</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kode Bayar</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Cara/Jenis Bayar</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Stts Daftar</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Stts Poli</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.MCU</td>"+
+                                "</tr>"
+                            ); 
+                            for(i=0;i<tabMode.getRowCount();i++){  
+                                htmlContent.append(                             
+                                    "<tr class='isi'>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,4)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,5)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,6)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,7)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,8)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,9)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,10)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,11)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,12)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,13)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,14)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,15)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,16)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,17)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,18)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,19)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,20)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,21)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,22)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,23)+"</td>"+
+                                        "<td valign='top'>"+tabMode.getValueAt(i,24)+"</td>"+
+                                    "</tr>"
+                                ); 
+                            }            
+
+                            f = new File("LaporanMCUPerusahaan.xls");
+                            bw = new BufferedWriter(new FileWriter(f));            
+                            bw.write("<html>"+
+                                        "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                        "<body>"+
+                                            "<table width='2050px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>LAPORAN MCU PERUSAHAAN PERIODE "+Tgl1.getSelectedItem()+" S.D. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>"+
+                                            "<table width='2050px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                htmlContent.toString()+
+                                            "</table>"+
+                                        "</body>"+                   
+                                     "</html>"
+                            );
+
+                            bw.close();                         
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(                             
                                 "\"No.RM\";\"Nama Pasien\";\"JK\";\"Umur\";\"No.HP\";\"No.KTP\";\"No.Pegawai\";\"No.Booking\";\"Tgl.Booking\";\"Jam Booking\";\"Status MCU\";\"Kode Instansi\";\"Nama Instansi\";\"No.Pelayanan\";\"No.Urut\";\"Kode Dokter\";\"Nama Dokter MCU\";\"Kode Unit\";\"Nama Unit/Poli MCU\";\"Kode Bayar\";\"Cara/Jenis Bayar\";\"Stts Daftar\";\"Stts Poli\";\"Tgl.MCU\"\n"
@@ -911,7 +1003,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             bw.write(htmlContent.toString());
 
                             bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
                         break; 
                 }                 
             } catch (Exception e) {

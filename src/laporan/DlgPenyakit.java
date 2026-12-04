@@ -819,12 +819,14 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ciri-ciri Penyakit</b></td>"+
@@ -841,7 +843,6 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                         for (int r = 0; r < tabMode.getRowCount(); r++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(r,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,3).toString()+"</td>"+
@@ -887,7 +888,6 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ciri-ciri Penyakit</b></td>"+
@@ -904,7 +904,6 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                         for (int r = 0; r < tabMode.getRowCount(); r++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(r,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,3).toString()+"</td>"+
@@ -950,7 +949,6 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ciri-ciri Penyakit</b></td>"+
@@ -967,7 +965,6 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                         for (int r = 0; r < tabMode.getRowCount(); r++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(r,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPenyakit.getValueAt(r,3).toString()+"</td>"+
@@ -1012,11 +1009,11 @@ public final class DlgPenyakit extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Kode\";\"Nama Penyakit\";\"Ciri-ciri Penyakit\";\"Keterangan\";\"Kategori Penyakit\";\"Ciri-ciri Umum\";\"Status\";\"Valid Code\";\"ACC PDX\";\"Asterisk\";\"IM\"\n"
+                            "\"Kode\";\"Nama Penyakit\";\"Ciri-ciri Penyakit\";\"Keterangan\";\"Kategori Penyakit\";\"Ciri-ciri Umum\";\"Status\";\"Valid Code\";\"ACC PDX\";\"Asterisk\";\"IM\"\n"
                         );
                         for (int r = 0; r < tabMode.getRowCount(); r++) {
                             htmlContent.append(
-                                "\""+tbPenyakit.getValueAt(r,0).toString()+"\";\""+tbPenyakit.getValueAt(r,1).toString()+"\";\""+tbPenyakit.getValueAt(r,2).toString()+"\";\""+tbPenyakit.getValueAt(r,3).toString()+"\";\""+tbPenyakit.getValueAt(r,4).toString()+"\";\""+tbPenyakit.getValueAt(r,5).toString()+"\";\""+tbPenyakit.getValueAt(r,6).toString()+"\";\""+tbPenyakit.getValueAt(r,7).toString()+"\";\""+tbPenyakit.getValueAt(r,8).toString()+"\";\""+tbPenyakit.getValueAt(r,9).toString()+"\";\""+tbPenyakit.getValueAt(r,10).toString()+"\";\""+tbPenyakit.getValueAt(r,11).toString()+"\"\n"
+                                "\""+tbPenyakit.getValueAt(r,1).toString()+"\";\""+tbPenyakit.getValueAt(r,2).toString()+"\";\""+tbPenyakit.getValueAt(r,3).toString()+"\";\""+tbPenyakit.getValueAt(r,4).toString()+"\";\""+tbPenyakit.getValueAt(r,5).toString()+"\";\""+tbPenyakit.getValueAt(r,6).toString()+"\";\""+tbPenyakit.getValueAt(r,7).toString()+"\";\""+tbPenyakit.getValueAt(r,8).toString()+"\";\""+tbPenyakit.getValueAt(r,9).toString()+"\";\""+tbPenyakit.getValueAt(r,10).toString()+"\";\""+tbPenyakit.getValueAt(r,11).toString()+"\"\n"
                             );
                         }
                         f = new File("DataPenyakit.csv");

@@ -18,6 +18,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyAdapter;
@@ -76,6 +83,23 @@ public final class UTDDonor extends javax.swing.JDialog {
     public UTDDonor(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         this.setLocation(10,2);
         setSize(628,674);
         
@@ -238,6 +262,9 @@ public final class UTDDonor extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         jPopupMenu1 = new widget.PopupMenu();
         ppTampilkanBHPMedis = new widget.MenuItem();
         ppTampilkanBHPPenunjang = new widget.MenuItem();
@@ -1810,43 +1837,346 @@ public final class UTDDonor extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeTranfusi.getRowCount()!=0){
-            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-            jml=tabModeTranfusi.getRowCount();
-            for(i=0;i<jml;i++){  
-                Sequel.menyimpan("temporary","'"+i+"','"+
-                                tabModeTranfusi.getValueAt(i,0).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,1).toString()+" "+tabModeTranfusi.getValueAt(i,2).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,3).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,4).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,5).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,6).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,7).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,8).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,9).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,10).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,11).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,12).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,13).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,14).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,15).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,16).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,17).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,18).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,19).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,20).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,21).toString()+"','"+
-                                tabModeTranfusi.getValueAt(i,22).toString()+"','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Donor"); 
-            }           
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.ID</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pendonor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dinas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat & Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Resus</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bag</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.B.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.D.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat Aftap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas Aftap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HBSAg</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HCV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HIV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spilis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Malaria</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas U.Saring</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabModeTranfusi.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,22).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='2530px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataDonorDarah.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='2530px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA DONOR DARAH<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.ID</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pendonor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dinas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat & Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Resus</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bag</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.B.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.D.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat Aftap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas Aftap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HBSAg</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HCV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HIV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spilis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Malaria</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas U.Saring</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabModeTranfusi.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,22).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='2530px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataDonorDarah.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='2530px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA DONOR DARAH<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.ID</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pendonor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dinas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat & Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Resus</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tensi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bag</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.B.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.D.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat Aftap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas Aftap</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HBSAg</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HCV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>HIV</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spilis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Malaria</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas U.Saring</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabModeTranfusi.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbTranfusiDarah.getValueAt(i,22).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='2530px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataDonorDarah.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='2530px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA DONOR DARAH<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Nomor\";\"No.ID\";\"Nama Pendonor\";\"Tanggal\";\"Dinas\";\"J.K.\";\"Tempat & Tgl.Lahir\";\"Alamat\";\"G.D.\";\"Resus\";\"Tensi\";\"No.Bag\";\"No.Telp\";\"J.B.\";\"J.D.\";\"Tempat Aftap\";\"Petugas Aftap\";\"HBSAg\";\"HCV\";\"HIV\";\"Spilis\";\"Malaria\";\"Petugas U.Saring\"\n"
+                        );
+                        for(i=0;i<tabModeTranfusi.getRowCount();i++){
+                            htmlContent.append(
+                                "\""+tbTranfusiDarah.getValueAt(i,0).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,1).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,2).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,3).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,4).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,5).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,6).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,7).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,8).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,9).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,10).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,11).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,12).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,13).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,14).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,15).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,16).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,17).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,18).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,19).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,20).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,21).toString()+"\";\""+tbTranfusiDarah.getValueAt(i,22).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataDonorDarah.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        jml=tabModeTranfusi.getRowCount();
+                        for(i=0;i<jml;i++){  
+                            Sequel.menyimpan("temporary","'"+i+"','"+
+                                            tabModeTranfusi.getValueAt(i,0).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,1).toString()+" "+tabModeTranfusi.getValueAt(i,2).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,3).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,4).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,5).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,6).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,7).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,8).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,9).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,10).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,11).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,12).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,13).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,14).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,15).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,16).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,17).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,18).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,19).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,20).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,21).toString()+"','"+
+                                            tabModeTranfusi.getValueAt(i,22).toString()+"','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Donor"); 
+                        }           
             
-            Map<String, Object> param = new HashMap<>();    
-                param.put("namars",akses.getnamars());
-                param.put("alamatrs",akses.getalamatrs());
-                param.put("kotars",akses.getkabupatenrs());
-                param.put("propinsirs",akses.getpropinsirs());
-                param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            Valid.MyReportqry("rptDonorDarah.jasper","report","::[ Data Donor Darah ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Map<String, Object> param = new HashMap<>();    
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());   
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        Valid.MyReportqry("rptDonorDarah.jasper","report","::[ Data Donor Darah ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
@@ -2440,6 +2770,7 @@ public final class UTDDonor extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.TextBox Alamat;
     private widget.Button BtnAll;
     private widget.Button BtnAll1;

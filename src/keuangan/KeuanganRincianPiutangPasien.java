@@ -391,12 +391,15 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>TNo.Rawat/Tagihan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Rawat/Tagihan</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Piutang</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pasien</td>"+
@@ -485,7 +488,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>TNo.Rawat/Tagihan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Rawat/Tagihan</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Piutang</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pasien</td>"+
@@ -574,7 +577,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>TNo.Rawat/Tagihan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Rawat/Tagihan</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Piutang</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pasien</td>"+

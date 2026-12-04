@@ -37,6 +37,10 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import java.awt.Color;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyAdapter;
@@ -4267,105 +4271,553 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     BtnBatal.requestFocus();
                 }else if(tabMode.getRowCount()!=0){
-                    if(!cmbHlm.getSelectedItem().toString().equals("Semua")){
-                        if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
-                                "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj order by pasien.no_rkm_medis desc"+" LIMIT "+cmbHlm.getSelectedItem(),param);
-                        }else{
-                            Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
-                                "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
-                                 "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc"+" LIMIT "+cmbHlm.getSelectedItem(),param);
+                    try{
+                        widget.editorpane LoadHTMLCetak = new widget.editorpane();
+                        HTMLEditorKit kitCetak = new HTMLEditorKit();
+                        LoadHTMLCetak.setEditable(true);
+                        LoadHTMLCetak.setEditorKit(kitCetak);
+                        StyleSheet styleSheetCetak = kitCetak.getStyleSheet();
+                        styleSheetCetak.addRule(
+                            ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                            ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                            ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                            ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                            ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                            ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                        );
+                        Document docCetak = kitCetak.createDefaultDocument();
+                        LoadHTMLCetak.setDocument(docCetak);
+
+                        File g = new File("file2.css");
+                        BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                        bg.write(
+                            ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                            ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                            ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                            ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                            ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                            ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                        );
+                        bg.close();
+
+                        File f;
+                        BufferedWriter bw;
+                        StringBuilder htmlContent;
+
+                        String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
                         }
+                        switch (pilihan) {
+                            case "Laporan 1 (HTML)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penanggung Jawab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kd_pj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kel</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kec</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_prop</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>alamatpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kelurahanpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kecamatanpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kabupatenpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>propinsipj</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,41).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,42).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,43).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,44).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4950px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum.html");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4950px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Desktop.getDesktop().browse(f.toURI());
+                                break;
+                            case "Laporan 2 (WPS)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penanggung Jawab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kd_pj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kel</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kec</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_prop</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>alamatpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kelurahanpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kecamatanpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kabupatenpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>propinsipj</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,41).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,42).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,43).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,44).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4950px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum.wps");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4950px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penanggung Jawab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kd_pj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kel</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kec</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_kab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>nm_prop</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>alamatpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kelurahanpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kecamatanpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>kabupatenpj</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>propinsipj</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,41).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,42).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,43).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien.getValueAt(i,44).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4950px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum.xls");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4950px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 4 (CSV)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "\"No.R.M\";\"Nama Pasien\";\"No.SIM/KTP\";\"J.K.\";\"Tmp.Lahir\";\"Tgl.Lahir\";\"Nama Ibu\";\"Alamat\";\"G.D.\";\"Pekerjaan\";\"Stts.Nikah\";\"Agama\";\"Tgl.Daftar\";\"No.Telp/HP\";\"Umur\";\"Pendidikan\";\"Penanggung Jawab\";\"Nama Penanggung Jawab\";\"Asuransi/Askes\";\"No.Peserta\";\"Daftar\";\"Pekerjaan P.J.\";\"Alamat P.J.\";\"ID Suku\";\"Suku/Bangsa\";\"ID Bahasa\";\"Bahasa\";\"ID Peru\";\"Instansi/Perusahaan\";\"NIP/NRP\";\"Email\";\"Id Cacat\";\"Cacat Fisik\";\"kd_pj\";\"alamat\";\"nm_kel\";\"nm_kec\";\"nm_kab\";\"nm_prop\";\"alamatpj\";\"kelurahanpj\";\"kecamatanpj\";\"kabupatenpj\";\"propinsipj\"\n"
+                                );
+                                for (int i = 0; i < tabMode.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "\""+tbPasien.getValueAt(i,1).toString()+"\";\""+tbPasien.getValueAt(i,2).toString()+"\";\""+tbPasien.getValueAt(i,3).toString()+"\";\""+tbPasien.getValueAt(i,4).toString()+"\";\""+tbPasien.getValueAt(i,5).toString()+"\";\""+tbPasien.getValueAt(i,6).toString()+"\";\""+tbPasien.getValueAt(i,7).toString()+"\";\""+tbPasien.getValueAt(i,8).toString()+"\";\""+tbPasien.getValueAt(i,9).toString()+"\";\""+tbPasien.getValueAt(i,10).toString()+"\";\""+tbPasien.getValueAt(i,11).toString()+"\";\""+tbPasien.getValueAt(i,12).toString()+"\";\""+tbPasien.getValueAt(i,13).toString()+"\";\""+tbPasien.getValueAt(i,14).toString()+"\";\""+tbPasien.getValueAt(i,15).toString()+"\";\""+tbPasien.getValueAt(i,16).toString()+"\";\""+tbPasien.getValueAt(i,17).toString()+"\";\""+tbPasien.getValueAt(i,18).toString()+"\";\""+tbPasien.getValueAt(i,19).toString()+"\";\""+tbPasien.getValueAt(i,20).toString()+"\";\""+tbPasien.getValueAt(i,21).toString()+"\";\""+tbPasien.getValueAt(i,22).toString()+"\";\""+tbPasien.getValueAt(i,23).toString()+"\";\""+tbPasien.getValueAt(i,24).toString()+"\";\""+tbPasien.getValueAt(i,25).toString()+"\";\""+tbPasien.getValueAt(i,26).toString()+"\";\""+tbPasien.getValueAt(i,27).toString()+"\";\""+tbPasien.getValueAt(i,28).toString()+"\";\""+tbPasien.getValueAt(i,29).toString()+"\";\""+tbPasien.getValueAt(i,30).toString()+"\";\""+tbPasien.getValueAt(i,31).toString()+"\";\""+tbPasien.getValueAt(i,32).toString()+"\";\""+tbPasien.getValueAt(i,33).toString()+"\";\""+tbPasien.getValueAt(i,34).toString()+"\";\""+tbPasien.getValueAt(i,35).toString()+"\";\""+tbPasien.getValueAt(i,36).toString()+"\";\""+tbPasien.getValueAt(i,37).toString()+"\";\""+tbPasien.getValueAt(i,38).toString()+"\";\""+tbPasien.getValueAt(i,39).toString()+"\";\""+tbPasien.getValueAt(i,40).toString()+"\";\""+tbPasien.getValueAt(i,41).toString()+"\";\""+tbPasien.getValueAt(i,42).toString()+"\";\""+tbPasien.getValueAt(i,43).toString()+"\";\""+tbPasien.getValueAt(i,44).toString()+"\"\n"
+                                    );
+                                }
+                                f = new File("DataPasienUmum.csv");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(htmlContent.toString());
+                                bw.close();
+                                htmlContent=null;
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 5 (Jasper)":
+                                if(!cmbHlm.getSelectedItem().toString().equals("Semua")){
+                                    if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                                        Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
+                                            "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj order by pasien.no_rkm_medis desc"+" LIMIT "+cmbHlm.getSelectedItem(),param);
+                                    }else{
+                                        Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
+                                            "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
+                                             "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc"+" LIMIT "+cmbHlm.getSelectedItem(),param);
+                                    }
                             
-                    }else{
-                        if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
-                                "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj order by pasien.no_rkm_medis desc ",param);
-                        }else{
-                            Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
-                                "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
-                                 "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'   order by pasien.no_rkm_medis desc ",param);
-                        }   
+                                }else{
+                                    if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                                        Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
+                                            "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj order by pasien.no_rkm_medis desc ",param);
+                                    }else{
+                                        Valid.MyReportqry("rptPasien.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
+                                            "pasien.gol_darah, pasien.pekerjaan,pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj "+
+                                             "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'   order by pasien.no_rkm_medis desc ",param);
+                                    }   
+                                }
+                                break;
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi : "+e);
                     }
                 }
                 break;
@@ -4374,130 +4826,560 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     BtnBatal.requestFocus();
                 }else if(tabMode2.getRowCount()!=0){
-                    if(!cmbHlm.getSelectedItem().toString().equals("Semua")){
-                        if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
-                                "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
-                                "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
-                                "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
-                                "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
-                                "order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
-                        }else{
-                            Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
-                                "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
-                                "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
-                                "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
-                                "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
-                                 "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_tni.nama_golongan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_tni.nama_satuan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_tni.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_tni.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
+                    try{
+                        widget.editorpane LoadHTMLCetak = new widget.editorpane();
+                        HTMLEditorKit kitCetak = new HTMLEditorKit();
+                        LoadHTMLCetak.setEditable(true);
+                        LoadHTMLCetak.setEditorKit(kitCetak);
+                        StyleSheet styleSheetCetak = kitCetak.getStyleSheet();
+                        styleSheetCetak.addRule(
+                            ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                            ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                            ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                            ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                            ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                            ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                        );
+                        Document docCetak = kitCetak.createDefaultDocument();
+                        LoadHTMLCetak.setDocument(docCetak);
+
+                        File g = new File("file2.css");
+                        BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                        bg.write(
+                            ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                            ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                            ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                            ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                            ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                            ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                        );
+                        bg.close();
+
+                        File f;
+                        BufferedWriter bw;
+                        StringBuilder htmlContent;
+
+                        String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
                         }
-                    }else{
-                        if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
-                                "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
-                                "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
-                                "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
-                                "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
-                                "order by pasien.no_rkm_medis desc ",param);
-                        }else{
-                            Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
-                                "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
-                                "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
-                                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
-                                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
-                                "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
-                                "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
-                                "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
-                                 "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_tni.nama_golongan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_tni.nama_satuan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_tni.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_tni.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc ",param);
-                        }   
+                        switch (pilihan) {
+                            case "Laporan 1 (HTML)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Gol</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Kes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesatuan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Pang</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pangkat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>id Jab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jabatan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,41).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4620px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum2.html");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Desktop.getDesktop().browse(f.toURI());
+                                break;
+                            case "Laporan 2 (WPS)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Gol</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Kes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesatuan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Pang</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pangkat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>id Jab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jabatan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,41).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4620px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum2.wps");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Gol</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Kes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesatuan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Pang</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pangkat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>id Jab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jabatan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien2.getValueAt(i,41).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4620px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum2.xls");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 4 (CSV)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "\"No.R.M\";\"Nama Pasien\";\"No.SIM/KTP\";\"J.K.\";\"Tmp.Lahir\";\"Tgl.Lahir\";\"Nama Ibu\";\"Alamat\";\"G.D.\";\"Pekerjaan\";\"Stts.Nikah\";\"Agama\";\"Tgl.Daftar\";\"No.Telp/HP\";\"Umur\";\"Pendidikan\";\"Keluarga\";\"Nama Keluarga\";\"Asuransi/Askes\";\"No.Peserta\";\"Daftar\";\"Pekerjaan P.J.\";\"Alamat P.J.\";\"ID Suku\";\"Suku/Bangsa\";\"ID Bahasa\";\"Bahasa\";\"ID Peru\";\"Instansi/Perusahaan\";\"Id Gol\";\"Golongan\";\"Id Kes\";\"Kesatuan\";\"Id Pang\";\"Pangkat\";\"id Jab\";\"Jabatan\";\"NIP/NRP\";\"Email\";\"Id Cacat\";\"Cacat Fisik\"\n"
+                                );
+                                for (int i = 0; i < tabMode2.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "\""+tbPasien2.getValueAt(i,1).toString()+"\";\""+tbPasien2.getValueAt(i,2).toString()+"\";\""+tbPasien2.getValueAt(i,3).toString()+"\";\""+tbPasien2.getValueAt(i,4).toString()+"\";\""+tbPasien2.getValueAt(i,5).toString()+"\";\""+tbPasien2.getValueAt(i,6).toString()+"\";\""+tbPasien2.getValueAt(i,7).toString()+"\";\""+tbPasien2.getValueAt(i,8).toString()+"\";\""+tbPasien2.getValueAt(i,9).toString()+"\";\""+tbPasien2.getValueAt(i,10).toString()+"\";\""+tbPasien2.getValueAt(i,11).toString()+"\";\""+tbPasien2.getValueAt(i,12).toString()+"\";\""+tbPasien2.getValueAt(i,13).toString()+"\";\""+tbPasien2.getValueAt(i,14).toString()+"\";\""+tbPasien2.getValueAt(i,15).toString()+"\";\""+tbPasien2.getValueAt(i,16).toString()+"\";\""+tbPasien2.getValueAt(i,17).toString()+"\";\""+tbPasien2.getValueAt(i,18).toString()+"\";\""+tbPasien2.getValueAt(i,19).toString()+"\";\""+tbPasien2.getValueAt(i,20).toString()+"\";\""+tbPasien2.getValueAt(i,21).toString()+"\";\""+tbPasien2.getValueAt(i,22).toString()+"\";\""+tbPasien2.getValueAt(i,23).toString()+"\";\""+tbPasien2.getValueAt(i,24).toString()+"\";\""+tbPasien2.getValueAt(i,25).toString()+"\";\""+tbPasien2.getValueAt(i,26).toString()+"\";\""+tbPasien2.getValueAt(i,27).toString()+"\";\""+tbPasien2.getValueAt(i,28).toString()+"\";\""+tbPasien2.getValueAt(i,29).toString()+"\";\""+tbPasien2.getValueAt(i,30).toString()+"\";\""+tbPasien2.getValueAt(i,31).toString()+"\";\""+tbPasien2.getValueAt(i,32).toString()+"\";\""+tbPasien2.getValueAt(i,33).toString()+"\";\""+tbPasien2.getValueAt(i,34).toString()+"\";\""+tbPasien2.getValueAt(i,35).toString()+"\";\""+tbPasien2.getValueAt(i,36).toString()+"\";\""+tbPasien2.getValueAt(i,37).toString()+"\";\""+tbPasien2.getValueAt(i,38).toString()+"\";\""+tbPasien2.getValueAt(i,39).toString()+"\";\""+tbPasien2.getValueAt(i,40).toString()+"\";\""+tbPasien2.getValueAt(i,41).toString()+"\"\n"
+                                    );
+                                }
+                                f = new File("DataPasienUmum2.csv");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(htmlContent.toString());
+                                bw.close();
+                                htmlContent=null;
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 5 (Jasper)":
+                                if(!cmbHlm.getSelectedItem().toString().equals("Semua")){
+                                    if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                                        Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
+                                            "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
+                                            "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
+                                            "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
+                                            "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
+                                            "order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
+                                    }else{
+                                        Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
+                                            "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
+                                            "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
+                                            "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
+                                            "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
+                                             "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_tni.nama_golongan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_tni.nama_satuan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_tni.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_tni.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
+                                    }
+                                }else{
+                                    if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                                        Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
+                                            "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
+                                            "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
+                                            "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
+                                            "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
+                                            "order by pasien.no_rkm_medis desc ",param);
+                                    }else{
+                                        Valid.MyReportqry("rptPasien2.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_tni.golongan_tni,"+
+                                            "golongan_tni.nama_golongan,pasien_tni.satuan_tni,satuan_tni.nama_satuan,pasien_tni.pangkat_tni,"+
+                                            "pangkat_tni.nama_pangkat,pasien_tni.jabatan_tni,jabatan_tni.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                                            "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
+                                            "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                                            "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                                            "inner join penjab on pasien.kd_pj=penjab.kd_pj inner join pasien_tni on pasien.no_rkm_medis=pasien_tni.no_rkm_medis "+
+                                            "inner join golongan_tni on pasien_tni.golongan_tni=golongan_tni.id inner join satuan_tni on pasien_tni.satuan_tni=satuan_tni.id "+
+                                            "inner join pangkat_tni on pasien_tni.pangkat_tni=pangkat_tni.id inner join jabatan_tni on pasien_tni.jabatan_tni=jabatan_tni.id "+
+                                             "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_tni.nama_golongan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_tni.nama_satuan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_tni.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_tni.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc ",param);
+                                    }   
+                                }
+                                break;
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi : "+e);
                     }
                 }                    
                 break;
@@ -4506,130 +5388,560 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     BtnBatal.requestFocus();
                 }else if(tabMode3.getRowCount()!=0){
-                    if(!cmbHlm.getSelectedItem().toString().equals("Semua")){
-                        if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
-                                "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
-                                "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
-                                "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
-                                "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
-                                "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
-                                "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
-                                "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
-                                "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
-                                "order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
-                        }else{
-                            Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
-                                "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
-                                "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
-                                "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
-                                "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
-                                "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
-                                "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
-                                "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
-                                "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
-                                 "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_polri.nama_golongan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_polri.nama_satuan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_polri.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_polri.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
+                    try{
+                        widget.editorpane LoadHTMLCetak = new widget.editorpane();
+                        HTMLEditorKit kitCetak = new HTMLEditorKit();
+                        LoadHTMLCetak.setEditable(true);
+                        LoadHTMLCetak.setEditorKit(kitCetak);
+                        StyleSheet styleSheetCetak = kitCetak.getStyleSheet();
+                        styleSheetCetak.addRule(
+                            ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                            ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                            ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                            ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                            ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                            ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                        );
+                        Document docCetak = kitCetak.createDefaultDocument();
+                        LoadHTMLCetak.setDocument(docCetak);
+
+                        File g = new File("file2.css");
+                        BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                        bg.write(
+                            ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                            ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                            ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                            ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                            ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                            ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                            ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                        );
+                        bg.close();
+
+                        File f;
+                        BufferedWriter bw;
+                        StringBuilder htmlContent;
+
+                        String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
                         }
-                    }else{
-                        if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
-                            Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
-                                "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
-                                "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
-                                "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
-                                "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
-                                "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
-                                "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
-                                "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
-                                "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
-                                "order by pasien.no_rkm_medis desc ",param);
-                        }else{
-                            Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
-                                "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
-                                "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
-                                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
-                                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-                                "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
-                                "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
-                                "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
-                                "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
-                                "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
-                                "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
-                                "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
-                                "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
-                                "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
-                                "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
-                                 "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_polri.nama_golongan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_polri.nama_satuan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_polri.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_polri.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
-                                 "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%' order by pasien.no_rkm_medis desc ",param);
-                        }   
+                        switch (pilihan) {
+                            case "Laporan 1 (HTML)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Gol</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Kes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesatuan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Pang</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pangkat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>id Jab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jabatan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,41).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4620px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum3.html");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Desktop.getDesktop().browse(f.toURI());
+                                break;
+                            case "Laporan 2 (WPS)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Gol</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Kes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesatuan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Pang</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pangkat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>id Jab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jabatan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,41).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4620px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum3.wps");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SIM/KTP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tmp.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Ibu</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>G.D.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts.Nikah</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agama</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp/HP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendidikan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Keluarga</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asuransi/Askes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Peserta</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Daftar</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Suku</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suku/Bangsa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bahasa</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Peru</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Gol</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Kes</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesatuan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Pang</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pangkat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>id Jab</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jabatan</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/NRP</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id Cacat</b></td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cacat Fisik</b></td>"+
+                                    "</tr>"
+                                );
+                                for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,1).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,2).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,3).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,4).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,5).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,6).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,7).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,8).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,9).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,10).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,11).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,12).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,13).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,14).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,15).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,16).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,17).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,18).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,19).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,20).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,21).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,22).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,23).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,24).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,25).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,26).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,27).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,28).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,29).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,30).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,31).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,32).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,33).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,34).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,35).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,36).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,37).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,38).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,39).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,40).toString()+"</td>"+
+                                            "<td valign='top'>"+tbPasien3.getValueAt(i,41).toString()+"</td>"+
+                                        "</tr>");
+                                }
+                                LoadHTMLCetak.setText(
+                                    "<html>"+
+                                      "<table width='4620px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                       htmlContent.toString()+
+                                      "</table>"+
+                                    "</html>"
+                                );
+                                htmlContent=null;
+
+                                f = new File("DataPasienUmum3.xls");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                "<tr class='isi2'>"+
+                                                    "<td valign='top' align='center'>"+
+                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                                    "</td>"+
+                                               "</tr>"+
+                                            "</table>")
+                                );
+                                bw.close();
+                                LoadHTMLCetak.setText("");
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 4 (CSV)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(
+                                    "\"No.R.M\";\"Nama Pasien\";\"No.SIM/KTP\";\"J.K.\";\"Tmp.Lahir\";\"Tgl.Lahir\";\"Nama Ibu\";\"Alamat\";\"G.D.\";\"Pekerjaan\";\"Stts.Nikah\";\"Agama\";\"Tgl.Daftar\";\"No.Telp/HP\";\"Umur\";\"Pendidikan\";\"Keluarga\";\"Nama Keluarga\";\"Asuransi/Askes\";\"No.Peserta\";\"Daftar\";\"Pekerjaan P.J.\";\"Alamat P.J.\";\"ID Suku\";\"Suku/Bangsa\";\"ID Bahasa\";\"Bahasa\";\"ID Peru\";\"Instansi/Perusahaan\";\"Id Gol\";\"Golongan\";\"Id Kes\";\"Kesatuan\";\"Id Pang\";\"Pangkat\";\"id Jab\";\"Jabatan\";\"NIP/NRP\";\"Email\";\"Id Cacat\";\"Cacat Fisik\"\n"
+                                );
+                                for (int i = 0; i < tabMode3.getRowCount(); i++) {
+                                    htmlContent.append(
+                                        "\""+tbPasien3.getValueAt(i,1).toString()+"\";\""+tbPasien3.getValueAt(i,2).toString()+"\";\""+tbPasien3.getValueAt(i,3).toString()+"\";\""+tbPasien3.getValueAt(i,4).toString()+"\";\""+tbPasien3.getValueAt(i,5).toString()+"\";\""+tbPasien3.getValueAt(i,6).toString()+"\";\""+tbPasien3.getValueAt(i,7).toString()+"\";\""+tbPasien3.getValueAt(i,8).toString()+"\";\""+tbPasien3.getValueAt(i,9).toString()+"\";\""+tbPasien3.getValueAt(i,10).toString()+"\";\""+tbPasien3.getValueAt(i,11).toString()+"\";\""+tbPasien3.getValueAt(i,12).toString()+"\";\""+tbPasien3.getValueAt(i,13).toString()+"\";\""+tbPasien3.getValueAt(i,14).toString()+"\";\""+tbPasien3.getValueAt(i,15).toString()+"\";\""+tbPasien3.getValueAt(i,16).toString()+"\";\""+tbPasien3.getValueAt(i,17).toString()+"\";\""+tbPasien3.getValueAt(i,18).toString()+"\";\""+tbPasien3.getValueAt(i,19).toString()+"\";\""+tbPasien3.getValueAt(i,20).toString()+"\";\""+tbPasien3.getValueAt(i,21).toString()+"\";\""+tbPasien3.getValueAt(i,22).toString()+"\";\""+tbPasien3.getValueAt(i,23).toString()+"\";\""+tbPasien3.getValueAt(i,24).toString()+"\";\""+tbPasien3.getValueAt(i,25).toString()+"\";\""+tbPasien3.getValueAt(i,26).toString()+"\";\""+tbPasien3.getValueAt(i,27).toString()+"\";\""+tbPasien3.getValueAt(i,28).toString()+"\";\""+tbPasien3.getValueAt(i,29).toString()+"\";\""+tbPasien3.getValueAt(i,30).toString()+"\";\""+tbPasien3.getValueAt(i,31).toString()+"\";\""+tbPasien3.getValueAt(i,32).toString()+"\";\""+tbPasien3.getValueAt(i,33).toString()+"\";\""+tbPasien3.getValueAt(i,34).toString()+"\";\""+tbPasien3.getValueAt(i,35).toString()+"\";\""+tbPasien3.getValueAt(i,36).toString()+"\";\""+tbPasien3.getValueAt(i,37).toString()+"\";\""+tbPasien3.getValueAt(i,38).toString()+"\";\""+tbPasien3.getValueAt(i,39).toString()+"\";\""+tbPasien3.getValueAt(i,40).toString()+"\";\""+tbPasien3.getValueAt(i,41).toString()+"\"\n"
+                                    );
+                                }
+                                f = new File("DataPasienUmum3.csv");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(htmlContent.toString());
+                                bw.close();
+                                htmlContent=null;
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 5 (Jasper)":
+                                if(!cmbHlm.getSelectedItem().toString().equals("Semua")){
+                                    if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                                        Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
+                                            "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
+                                            "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
+                                            "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
+                                            "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
+                                            "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
+                                            "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
+                                            "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
+                                            "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
+                                            "order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
+                                    }else{
+                                        Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
+                                            "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
+                                            "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
+                                            "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
+                                            "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
+                                            "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
+                                            "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
+                                            "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
+                                            "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
+                                             "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_polri.nama_golongan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_polri.nama_satuan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_polri.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_polri.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc LIMIT "+cmbHlm.getSelectedItem(),param);
+                                    }
+                                }else{
+                                    if(Carialamat.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                                        Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
+                                            "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
+                                            "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
+                                            "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
+                                            "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
+                                            "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
+                                            "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
+                                            "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
+                                            "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
+                                            "order by pasien.no_rkm_medis desc ",param);
+                                    }else{
+                                        Valid.MyReportqry("rptPasien3.jasper","report","::[ Data Pasien Umum ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
+                                            "pasien.tmp_lahir, pasien.tgl_lahir,pasien.nm_ibu, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
+                                            "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
+                                            "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
+                                            "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
+                                            "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
+                                            "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien_polri.golongan_polri,"+
+                                            "golongan_polri.nama_golongan,pasien_polri.satuan_polri,satuan_polri.nama_satuan,pasien_polri.pangkat_polri,"+
+                                            "pangkat_polri.nama_pangkat,pasien_polri.jabatan_polri,jabatan_polri.nama_jabatan,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+                                            "inner join kelurahan inner join kecamatan inner join kabupaten inner join perusahaan_pasien inner join cacat_fisik inner join propinsi "+
+                                            "inner join bahasa_pasien inner join suku_bangsa inner join penjab inner join pasien_polri inner join golongan_polri "+
+                                            "inner join satuan_polri inner join pangkat_polri inner join jabatan_polri on pasien.kd_pj=penjab.kd_pj and pasien.cacat_fisik=cacat_fisik.id "+
+                                            "and pasien.no_rkm_medis=pasien_polri.no_rkm_medis and pasien_polri.golongan_polri=golongan_polri.id "+
+                                            "and pasien_polri.pangkat_polri=pangkat_polri.id and pasien_polri.satuan_polri=satuan_polri.id and pasien_polri.jabatan_polri=jabatan_polri.id "+
+                                            "and pasien.kd_kel=kelurahan.kd_kel and perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien and pasien.kd_prop=propinsi.kd_prop "+
+                                            "and bahasa_pasien.id=pasien.bahasa_pasien and suku_bangsa.id=pasien.suku_bangsa and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
+                                             "where concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_ktp like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and golongan_polri.nama_golongan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and satuan_polri.nama_satuan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pangkat_polri.nama_pangkat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and jabatan_polri.nama_jabatan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nip like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and cacat_fisik.nama_cacat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_peserta like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tmp_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and penjab.png_jawab like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.alamat like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.gol_darah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.pekerjaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.stts_nikah like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and bahasa_pasien.nama_bahasa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and suku_bangsa.nama_suku_bangsa like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.agama like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.tgl_daftar like '%"+TCari.getText().trim()+"%' "+
+                                             "or  concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) like '%"+Carialamat.getText().trim()+"%'  and pasien.no_tlp like '%"+TCari.getText().trim()+"%' order by pasien.no_rkm_medis desc ",param);
+                                    }   
+                                }
+                                break;
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi : "+e);
                     }
                 }
                 break;

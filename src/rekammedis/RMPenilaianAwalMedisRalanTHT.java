@@ -1597,47 +1597,50 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'>Tgl.Lahir</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='55px'>J.K.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='115px'>Tanggal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'>Anamnesis</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'>Hubungan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='300px'>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penyakit Sekarang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penyakit Dahulu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penggunaan Obat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Alergi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'>TD</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='40px'>Nadi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>RR</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>Suhu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>BB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>TB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Nyeri</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Status Nutrisi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Kondisi Umum</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Keterangan Lokalis</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Laboratorium</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Radiolgi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Tes Pendengaran</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Penunjang Lainnya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Diagnosis Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Diagnosis Banding</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Permasalahan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Terapi/Pengobatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Tindakan/Rencana Pengobatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Tatalaksana Lainnya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Edukasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='55px'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'><b>Kode Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Nama Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='115px'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'><b>Anamnesis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'><b>Hubungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='300px'><b>Keluhan Utama</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penyakit Dahulu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penggunaan Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Alergi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'><b>TD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='40px'><b>Nadi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>RR</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>Suhu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>BB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>TB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Nyeri</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Status Nutrisi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Kondisi Umum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Keterangan Lokalis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Laboratorium</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiolgi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Tes Pendengaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Penunjang Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Kerja</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Banding</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Permasalahan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Terapi/Pengobatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Tindakan/Rencana Pengobatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Tatalaksana Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Edukasi</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1706,48 +1709,49 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'>Tgl.Lahir</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='55px'>J.K.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='115px'>Tanggal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'>Anamnesis</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'>Hubungan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='300px'>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penyakit Sekarang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penyakit Dahulu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penggunaan Obat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Alergi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'>TD</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='40px'>Nadi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>RR</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>Suhu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>BB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>TB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Nyeri</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Status Nutrisi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Kondisi Umum</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Keterangan Lokalis</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Laboratorium</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Radiolgi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Tes Pendengaran</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Penunjang Lainnya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Diagnosis Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Diagnosis Banding</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Permasalahan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Terapi/Pengobatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Tindakan/Rencana Pengobatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Tatalaksana Lainnya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Edukasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='55px'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'><b>Kode Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Nama Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='115px'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'><b>Anamnesis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'><b>Hubungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='300px'><b>Keluhan Utama</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penyakit Dahulu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penggunaan Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Alergi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'><b>TD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='40px'><b>Nadi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>RR</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>Suhu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>BB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>TB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Nyeri</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Status Nutrisi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Kondisi Umum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Keterangan Lokalis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Laboratorium</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiolgi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Tes Pendengaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Penunjang Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Kerja</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Banding</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Permasalahan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Terapi/Pengobatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Tindakan/Rencana Pengobatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Tatalaksana Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Edukasi</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1816,48 +1820,49 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'>Tgl.Lahir</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='55px'>J.K.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='115px'>Tanggal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'>Anamnesis</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'>Hubungan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='300px'>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penyakit Sekarang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penyakit Dahulu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Riwayat Penggunaan Obat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Alergi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'>TD</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='40px'>Nadi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>RR</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>Suhu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>BB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'>TB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Nyeri</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'>Status Nutrisi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Kondisi Umum</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Keterangan Lokalis</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Laboratorium</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Radiolgi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Tes Pendengaran</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'>Penunjang Lainnya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Diagnosis Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Diagnosis Banding</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Permasalahan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Terapi/Pengobatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Tindakan/Rencana Pengobatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'>Tatalaksana Lainnya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'>Edukasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>No.RM</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Nama Pasien</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'><b>Tgl.Lahir</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='55px'><b>J.K.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'><b>Kode Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Nama Dokter</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='115px'><b>Tanggal</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='80px'><b>Anamnesis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'><b>Hubungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='300px'><b>Keluhan Utama</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penyakit Dahulu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Riwayat Penggunaan Obat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Alergi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'><b>TD</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='40px'><b>Nadi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>RR</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>Suhu</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>BB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35px'><b>TB</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Nyeri</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Status Nutrisi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Kondisi Umum</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Keterangan Lokalis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Laboratorium</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiolgi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Tes Pendengaran</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Penunjang Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Kerja</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Banding</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Permasalahan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Terapi/Pengobatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Tindakan/Rencana Pengobatan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Tatalaksana Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Edukasi</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1926,7 +1931,8 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
@@ -1943,7 +1949,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                 }
             } catch (Exception e) {

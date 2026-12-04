@@ -578,12 +578,14 @@ public final class DlgBangsal extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Kamar</b></td>"+
                             "</tr>"
@@ -591,7 +593,6 @@ public final class DlgBangsal extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
                                 "</tr>");
@@ -628,7 +629,6 @@ public final class DlgBangsal extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Kamar</b></td>"+
                             "</tr>"
@@ -636,7 +636,6 @@ public final class DlgBangsal extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
                                 "</tr>");
@@ -673,7 +672,6 @@ public final class DlgBangsal extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Kamar</b></td>"+
                             "</tr>"
@@ -681,7 +679,6 @@ public final class DlgBangsal extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
                                 "</tr>");
@@ -717,11 +714,11 @@ public final class DlgBangsal extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Kode Kamar\";\"Nama Kamar\"\n"
+                            "\"Kode Kamar\";\"Nama Kamar\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\"\n"
+                                "\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\"\n"
                             );
                         }
                         f = new File("LaporanDataKamar.csv");

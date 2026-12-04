@@ -722,7 +722,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 BufferedWriter bw;
                 StringBuilder htmlContent;
 
-                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -855,6 +858,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataRekapPelayananLabkesling.html");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -872,6 +876,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         "</table>")
                             );
                             bw.close();                         
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -1005,6 +1010,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
 
                             f = new File("DataRekapPelayananLabkesling.wps");            
                             bw = new BufferedWriter(new FileWriter(f));            
@@ -1022,9 +1028,162 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         "</table>")
                             );
                             bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            LoadHTML.setText("");
+                            Valid.panggilUrl2(f.toString());
                         break;
-                    case "Laporan 3 (CSV)":
+                    case "Laporan 3 (Excel)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Diterima</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Pelanggan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelanggan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat Pelanggan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kegiatan Usaha</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Personal Dihubungi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kontak Pelanggan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Diterima Oleh</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Waktu Sampling</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Sampling</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml.Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampling Dilakukan Oleh</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wadah Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Wadah Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Sampel</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Baku Mutu</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Penugasan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Penugasan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan Penugasan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP PJ Pengujian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PJ Pengujian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP Analis</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Analis</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mulai Pengujian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Selesai Pengujian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP PJ Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PJ Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP PJ Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama PJ Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Parameter</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode Pengujian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Satuan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nilai Normal</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Pemeriksaan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa P.J. Lab/Validasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa P.J. Pengujian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa P.J.Verifikasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Petugas/Analis</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>K.S.O</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Manajemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                        append("</tr>");
+                            for (int i = 0; i < tabModeRekapPelayanan.getRowCount(); i++) {
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,9).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,10).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,11).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,12).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,13).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,14).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,15).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,16).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,17).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,18).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,19).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,20).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,21).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,22).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,23).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,24).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,25).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,26).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,27).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,28).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,29).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,30).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,31).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,32).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,33).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,34).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,35).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,36).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,37).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,38).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,39).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,40).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,41).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,42).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,43).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,44).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,45).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,46).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,47).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,48).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,49).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,50).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,51).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,52).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,53).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,54).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,55).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,56).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbRekapPelayanan.getValueAt(i,57).toString()).append("</td>").
+                                            append("</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='5000px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataRekapPelayananLabkesling.xls");
+                            bw = new BufferedWriter(new FileWriter(f));            
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='5000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA REKAP PELAYANAN LAB KESEHATAN LINGKUNGAN<br><br></font>"+        
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();                         
+                            LoadHTML.setText("");
+                            Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(                             
                                 "\"Waktu Diterima\";\"No.Permintaan\";\"No.Pelanggan\";\"Nama Pelanggan\";\"Alamat Pelanggan\";\"Kegiatan Usaha\";\"Personal Dihubungi\";\"Kontak Pelanggan\";\"NIP\";\"Sampel Diterima Oleh\";\"Waktu Sampling\";\"Lokasi Sampling\";\"Deskripsi Sampel\";\"Jenis Sampel\";\"Jml.Sampel\";\"Sampling Dilakukan Oleh\";\"Volume Sampel\";\"Wadah Sampel\";\"Kondisi Wadah Sampel\";\"Kode Sampel\";\"Nama Sampel\";\"Baku Mutu\";\"Tanggal Penugasan\";\"Nomor Penugasan\";\"Catatan Penugasan\";\"NIP PJ Pengujian\";\"Nama PJ Pengujian\";\"NIP Analis\";\"Nama Analis\";\"Mulai Pengujian\";\"Selesai Pengujian\";\"Tanggal Verifikasi\";\"No.Verifikasi\";\"Catatan Verifikasi\";\"NIP PJ Verifikasi\";\"Nama PJ Verifikasi\";\"Tanggal Validasi\";\"No.Validasi\";\"Catatan Validasi\";\"NIP PJ Validasi\";\"Nama PJ Validasi\";\"Kode\";\"Nama Parameter\";\"Metode Pengujian\";\"Satuan\";\"Kategori\";\"Nilai Normal\";\"Hasil Pemeriksaan\";\"Keterangan\";\"Jasa Sarana\";\"Paket BHP\";\"Jasa P.J. Lab/Validasi\";\"Jasa P.J. Pengujian\";\"Jasa P.J.Verifikasi\";\"Jasa Petugas/Analis\";\"K.S.O\";\"Jasa Manajemen\";\"Total\"\n"
@@ -1036,7 +1195,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             bw = new BufferedWriter(new FileWriter(f));            
                             bw.write(htmlContent.toString());
                             bw.close();                         
-                            Desktop.getDesktop().browse(f.toURI());
+                            htmlContent=null;
+                            Valid.panggilUrl2(f.toString());
                         break; 
                 }   
             }catch(Exception e){

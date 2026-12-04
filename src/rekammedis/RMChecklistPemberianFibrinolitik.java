@@ -1634,6 +1634,9 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                 BufferedWriter bw;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
@@ -1680,6 +1683,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesimpulan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG Pre Streptase</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG Post Streptase</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cek Troponin</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1754,6 +1758,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -1801,6 +1806,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesimpulan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG Pre Streptase</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG Post Streptase</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cek Troponin</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1875,7 +1881,8 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
@@ -1922,6 +1929,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesimpulan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG Pre Streptase</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG Post Streptase</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cek Troponin</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1996,12 +2004,13 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"Kontra Indikasi 1\";\"Keterangan Kontra Indikasi 1\";\"Kontra Indikasi 2\";\"Keterangan Kontra Indikasi 2\";\"Kontra Indikasi 3\";\"Keterangan Kontra Indikasi 3\";\"Kontra Indikasi 4\";\"Keterangan Kontra Indikasi 4\";\"Kontra Indikasi 5\";\"Keterangan Kontra Indikasi 5\";\"Kontra Indikasi 6\";\"Keterangan Kontra Indikasi 6\";\"Kontra Indikasi 7\";\"Keterangan Kontra Indikasi 7\";\"Kontra Indikasi 8\";\"Keterangan Kontra Indikasi 8\";\"Kontra Indikasi 9\";\"Keterangan Kontra Indikasi 9\";\"Kontra Indikasi 10\";\"Keterangan Kontra Indikasi 10\";\"Risiko Tinggi 1\";\"Keterangan Risiko Tinggi 1\";\"Risiko Tinggi 2\";\"Keterangan Risiko Tinggi 2\";\"Risiko Tinggi 3\";\"Keterangan Risiko Tinggi 3\";\"Risiko Tinggi 4\";\"Keterangan Risiko Tinggi 4\";\"Risiko Tinggi 5\";\"Keterangan Risiko Tinggi 5\";\"Kesimpulan\";\"EKG Pre Streptase\";\"EKG Post Streptase\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"Kontra Indikasi 1\";\"Keterangan Kontra Indikasi 1\";\"Kontra Indikasi 2\";\"Keterangan Kontra Indikasi 2\";\"Kontra Indikasi 3\";\"Keterangan Kontra Indikasi 3\";\"Kontra Indikasi 4\";\"Keterangan Kontra Indikasi 4\";\"Kontra Indikasi 5\";\"Keterangan Kontra Indikasi 5\";\"Kontra Indikasi 6\";\"Keterangan Kontra Indikasi 6\";\"Kontra Indikasi 7\";\"Keterangan Kontra Indikasi 7\";\"Kontra Indikasi 8\";\"Keterangan Kontra Indikasi 8\";\"Kontra Indikasi 9\";\"Keterangan Kontra Indikasi 9\";\"Kontra Indikasi 10\";\"Keterangan Kontra Indikasi 10\";\"Risiko Tinggi 1\";\"Keterangan Risiko Tinggi 1\";\"Risiko Tinggi 2\";\"Keterangan Risiko Tinggi 2\";\"Risiko Tinggi 3\";\"Keterangan Risiko Tinggi 3\";\"Risiko Tinggi 4\";\"Keterangan Risiko Tinggi 4\";\"Risiko Tinggi 5\";\"Keterangan Risiko Tinggi 5\";\"Kesimpulan\";\"EKG Pre Streptase\";\"EKG Post Streptase\";\"Cek Troponin\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
@@ -2013,7 +2022,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                 }
 

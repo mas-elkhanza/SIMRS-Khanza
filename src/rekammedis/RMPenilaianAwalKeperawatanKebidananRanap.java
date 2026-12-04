@@ -4788,6 +4788,9 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
             File f;
             BufferedWriter bw;
                 pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -5543,7 +5546,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
@@ -5921,7 +5924,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
@@ -5939,7 +5942,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                 }                       }catch(Exception e){
                 System.out.println("Notifikasi : "+e);

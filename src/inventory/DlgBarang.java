@@ -18,6 +18,13 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.HeadlessException;
@@ -68,6 +75,23 @@ public class DlgBarang extends javax.swing.JDialog {
     public DlgBarang(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        HTMLEditorKit kit = new HTMLEditorKit();
+        LoadHTML.setEditable(true);
+        LoadHTML.setEditorKit(kit);
+        StyleSheet styleSheet = kit.getStyleSheet();
+        styleSheet.addRule(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+        );
+        Document doc = kit.createDefaultDocument();
+        LoadHTML.setDocument(doc);
         
         tabMode = new DefaultTableModel(null,new Object[]{
             "P", "Kode Barang", "Nama Barang", "Kd.Sat Besar", "Nm.Satuan Besar","Isi", "Kd.Sat Kecil", "Nm.Satuan Kecil",
@@ -216,6 +240,9 @@ public class DlgBarang extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        LoadHTML = new widget.editorpane();
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
         Popup = new widget.PopupMenu();
         ppBarcode = new widget.MenuItem();
         ppBarcodeItem = new widget.MenuItem();
@@ -1501,58 +1528,409 @@ public class DlgBarang extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         } else if (tabMode.getRowCount() != 0) {
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars", akses.getnamars());
-            param.put("alamatrs", akses.getalamatrs());
-            param.put("kotars", akses.getkabupatenrs());
-            param.put("propinsirs", akses.getpropinsirs());
-            param.put("kontakrs", akses.getkontakrs());
-            param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
-            if(TCari.getText().trim().equals("")){
-                Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::", 
-                        "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
-                        + " databarang.isi,databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang,databarang.dasar,databarang.h_beli,"
-                        + " databarang.ralan,databarang.kelas1,databarang.kelas2,databarang.kelas3,"
-                        + " databarang.utama,databarang.vip,databarang.vvip,databarang.beliluar,databarang.jualbebas,"
-                        + " databarang.karyawan,databarang.stokminimal, databarang.kdjns,"
-                        + " jenis.nama,kapasitas,databarang.expire,databarang.kode_industri,industrifarmasi.nama_industri, "
-                        + " databarang.kode_kategori,kategori_barang.nama as kategori,databarang.kode_golongan,golongan_barang.nama as golongan "
-                        + " from databarang inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "
-                        + " inner join kodesatuan as satuanbesar on databarang.kode_satbesar=satuanbesar.kode_sat "
-                        + " inner join jenis on databarang.kdjns=jenis.kdjns "
-                        + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
-                        + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
-                        + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
-                        + " where databarang.status='1' order by databarang.nama_brng", param);
-            }else{
-                Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::", 
-                        "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
-                        + " databarang.isi,databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang,databarang.dasar,databarang.h_beli,"
-                        + " databarang.ralan,databarang.kelas1,databarang.kelas2,databarang.kelas3,"
-                        + " databarang.utama,databarang.vip,databarang.vvip,databarang.beliluar,databarang.jualbebas,"
-                        + " databarang.karyawan,databarang.stokminimal, databarang.kdjns,"
-                        + " jenis.nama,kapasitas,databarang.expire,databarang.kode_industri,industrifarmasi.nama_industri, "
-                        + " databarang.kode_kategori,kategori_barang.nama as kategori,databarang.kode_golongan,golongan_barang.nama as golongan "
-                        + " from databarang inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "
-                        + " inner join kodesatuan as satuanbesar on databarang.kode_satbesar=satuanbesar.kode_sat "
-                        + " inner join jenis on databarang.kdjns=jenis.kdjns "
-                        + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
-                        + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
-                        + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
-                        + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and databarang.kode_satbesar like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and satuanbesar.satuan like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                        + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng", param);
+            try{
+                File g = new File("file2.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+                );
+                bg.close();
+
+                File f;
+                BufferedWriter bw;
+                StringBuilder htmlContent;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Sat Besar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nm.Satuan Besar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Isi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Sat Kecil</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nm.Satuan Kecil</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kps</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kandungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hrg.Dasar(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hrg.Beli(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ralan(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K1(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K2(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K3(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas Utama/BPJS(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap VIP(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap VVIP(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Beli Luar(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jual Bebas(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Karyawan(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Min</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kadaluwarsa</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode I.F.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Industri Farmasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kategori</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Golongan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3520px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataBarang.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3520px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Sat Besar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nm.Satuan Besar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Isi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Sat Kecil</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nm.Satuan Kecil</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kps</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kandungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hrg.Dasar(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hrg.Beli(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ralan(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K1(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K2(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K3(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas Utama/BPJS(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap VIP(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap VVIP(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Beli Luar(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jual Bebas(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Karyawan(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Min</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kadaluwarsa</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode I.F.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Industri Farmasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kategori</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Golongan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3520px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataBarang.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3520px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Sat Besar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nm.Satuan Besar</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Isi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Sat Kecil</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nm.Satuan Kecil</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kps</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kandungan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hrg.Dasar(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hrg.Beli(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ralan(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K1(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K2(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap K3(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kelas Utama/BPJS(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap VIP(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ranap VVIP(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Beli Luar(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jual Bebas(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Karyawan(Rp)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stok Min</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Jenis</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kadaluwarsa</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode I.F.</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Industri Farmasi</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kategori</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Golongan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Golongan</b></td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='3520px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataBarang.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='3520px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"Kode Barang\";\"Nama Barang\";\"Kd.Sat Besar\";\"Nm.Satuan Besar\";\"Isi\";\"Kd.Sat Kecil\";\"Nm.Satuan Kecil\";\"Kps\";\"Kandungan\";\"Hrg.Dasar(Rp)\";\"Hrg.Beli(Rp)\";\"Ralan(Rp)\";\"Ranap K1(Rp)\";\"Ranap K2(Rp)\";\"Ranap K3(Rp)\";\"Kelas Utama/BPJS(Rp)\";\"Ranap VIP(Rp)\";\"Ranap VVIP(Rp)\";\"Beli Luar(Rp)\";\"Jual Bebas(Rp)\";\"Karyawan(Rp)\";\"Stok Min\";\"Kode Jenis\";\"Nama Jenis\";\"Kadaluwarsa\";\"Kode I.F.\";\"Industri Farmasi\";\"Kode Kategori\";\"Kategori\";\"Kode Golongan\";\"Golongan\"\n"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\";\""+tbObat.getValueAt(i,29).toString()+"\";\""+tbObat.getValueAt(i,30).toString()+"\";\""+tbObat.getValueAt(i,31).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataBarang.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 5 (Jasper)":
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars", akses.getnamars());
+                        param.put("alamatrs", akses.getalamatrs());
+                        param.put("kotars", akses.getkabupatenrs());
+                        param.put("propinsirs", akses.getpropinsirs());
+                        param.put("kontakrs", akses.getkontakrs());
+                        param.put("emailrs", akses.getemailrs());
+                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        if(TCari.getText().trim().equals("")){
+                            Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::", 
+                                    "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
+                                    + " databarang.isi,databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang,databarang.dasar,databarang.h_beli,"
+                                    + " databarang.ralan,databarang.kelas1,databarang.kelas2,databarang.kelas3,"
+                                    + " databarang.utama,databarang.vip,databarang.vvip,databarang.beliluar,databarang.jualbebas,"
+                                    + " databarang.karyawan,databarang.stokminimal, databarang.kdjns,"
+                                    + " jenis.nama,kapasitas,databarang.expire,databarang.kode_industri,industrifarmasi.nama_industri, "
+                                    + " databarang.kode_kategori,kategori_barang.nama as kategori,databarang.kode_golongan,golongan_barang.nama as golongan "
+                                    + " from databarang inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "
+                                    + " inner join kodesatuan as satuanbesar on databarang.kode_satbesar=satuanbesar.kode_sat "
+                                    + " inner join jenis on databarang.kdjns=jenis.kdjns "
+                                    + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
+                                    + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
+                                    + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
+                                    + " where databarang.status='1' order by databarang.nama_brng", param);
+                        }else{
+                            Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::", 
+                                    "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
+                                    + " databarang.isi,databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang,databarang.dasar,databarang.h_beli,"
+                                    + " databarang.ralan,databarang.kelas1,databarang.kelas2,databarang.kelas3,"
+                                    + " databarang.utama,databarang.vip,databarang.vvip,databarang.beliluar,databarang.jualbebas,"
+                                    + " databarang.karyawan,databarang.stokminimal, databarang.kdjns,"
+                                    + " jenis.nama,kapasitas,databarang.expire,databarang.kode_industri,industrifarmasi.nama_industri, "
+                                    + " databarang.kode_kategori,kategori_barang.nama as kategori,databarang.kode_golongan,golongan_barang.nama as golongan "
+                                    + " from databarang inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "
+                                    + " inner join kodesatuan as satuanbesar on databarang.kode_satbesar=satuanbesar.kode_sat "
+                                    + " inner join jenis on databarang.kdjns=jenis.kdjns "
+                                    + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
+                                    + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
+                                    + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
+                                    + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and databarang.kode_satbesar like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and satuanbesar.satuan like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
+                                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng", param);
+                        }
+                        break;
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
             }
                 
         }
@@ -2349,6 +2727,7 @@ private void KapasitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;

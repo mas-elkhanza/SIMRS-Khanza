@@ -874,7 +874,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     File f;            
                     BufferedWriter bw; 
 
-                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)","Laporan 4 (Jasper)"},"Laporan 1 (HTML)");
+                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        pilihan="";
+                    }
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
@@ -1023,9 +1026,84 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
                                 htmlContent=null;
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break;
-                        case "Laporan 3 (CSV)":
+                        case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(                             
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No.Faktur</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No.Order</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Suplier</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Petugas</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>Tgl.Pesan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>Tgl.Faktur</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>Jatuh Tempo</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>Kadaluarsa</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.Batch</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Barang</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Satuan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Jml.Beli</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Harga Beli(Rp)</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>SubTotal(Rp)</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Disk(%)</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Bsr.Disk(Rp)</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Total(Rp)</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>Status Bayar</td>"+
+                                    "</tr>"
+                                ); 
+                                for(i=0;i<tabMode.getRowCount();i++){  
+                                    htmlContent.append(                             
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,4)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,5)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,6)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,7)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,8)+"</td>"+
+                                            "<td valign='top'>"+tabMode.getValueAt(i,9)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,10)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,11)+"</td>"+
+                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,12)+"</td>"+
+                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,13)+"</td>"+
+                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,14)+"</td>"+
+                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,15)+"</td>"+
+                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,16)+"</td>"+
+                                            "<td valign='top' align='center'>"+tabMode.getValueAt(i,17)+"</td>"+
+                                        "</tr>"
+                                    ); 
+                                }          
+
+                                f = new File("RekapPenerimaanObatBHP.xls");
+                                bw = new BufferedWriter(new FileWriter(f));            
+                                bw.write("<html>"+
+                                            "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                            "<body>"+
+                                                "<table width='2000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    "<tr class='isi2'>"+
+                                                        "<td valign='top' align='center'>"+
+                                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                            "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+TglBeli1.getSelectedItem()+" s.d. "+TglBeli2.getSelectedItem()+"<br><br></font>"+        
+                                                        "</td>"+
+                                                   "</tr>"+
+                                                "</table>"+
+                                                "<table width='2000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    htmlContent.toString()+
+                                                "</table>"+
+                                            "</body>"+                   
+                                         "</html>"
+                                );
+
+                                htmlContent=null;
+                                bw.close();                         
+                                Valid.panggilUrl2(f.toString());
+                            break;
+                        case "Laporan 4 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(                             
                                     "\"No.Faktur\";\"No.Order\";\"Suplier\";\"Petugas\";\"Tgl.Pesan\";\"Tgl.Faktur\";\"Jatuh Tempo\";\"Kadaluarsa\";\"No.Batch\";\"Barang\";\"Satuan\";\"Jml.Beli\";\"Harga Beli(Rp)\";\"SubTotal(Rp)\";\"Disk(%)\";\"Bsr.Disk(Rp)\";\"Total(Rp)\";\"Status Bayar\"\n"
@@ -1041,9 +1119,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 bw.write(htmlContent.toString());
                                 htmlContent=null;
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break; 
-                        case "Laporan 4 (Jasper)":
+                        case "Laporan 5 (Jasper)":
                                 Map<String, Object> param = new HashMap<>();    
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
