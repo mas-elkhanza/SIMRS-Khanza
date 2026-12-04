@@ -43,7 +43,8 @@ import org.springframework.http.MediaType;
  * @author dosen
  */
 public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
-    private final DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi;
+    private final DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
+            tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -2677,6 +2678,242 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
         tbAwalFisioterapi.setDefaultRenderer(Object.class, new WarnaTable());
 
+        tabModeTerapiWicara=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Anamnesa","ID Observation Anamnesa","Diagnosa Medis","ID Condition Diagnosa Medis","Diagnosa Terapi Wicara","ID Condition Diagnosa Terapi Wicara",
+                "Suhu","ID Observation Suhu","RR","ID Observation RR","Nadi","ID Observation Nadi","TD","ID Observation TD","Perilaku Adaptif Kontak Mata","Perilaku Adaptif Atensi","Perilaku Adaptif Perilaku","ID Observation Perilaku","Kemampuan Bahasa Bicara Spontan",
+                "Kemampuan Bahasa Pemahaman Bahasa","Kemampuan Bahasa Pengujaran","Kemampuan Bahasa Membaca","Kemampuan Bahasa Penamaan","ID Observation Bahasa","Organ Wicara Anatomis Lip","Organ Wicara Anatomis Tongue","Organ Wicara Anatomis Hard Palate",
+                "Organ Wicara Anatomis Soft Palate","Organ Wicara Anatomis Uvula","Organ Wicara Anatomis Mandibula","Organ Wicara Anatomis Maxila","Organ Wicara Anatomis Dental","Organ Wicara Anatomis Faring","ID Observation Anatomis","Organ Wicara Fisiologis Lip",
+                "Organ Wicara Fisiologis Tongue","Organ Wicara Fisiologis Hard Palate","Organ Wicara Fisiologis Soft Palate","Organ Wicara Fisiologis Uvula","Organ Wicara Fisiologis Mandibula","Organ Wicara Fisiologis Maxilla","Organ Wicara Fisiologis Dental",
+                "Organ Wicara Fisiologis Faring","ID Observation Fisiologis","Aktifitas Oral Menghisap","Aktifitas Oral Mengunyah","Aktifitas Oral Meniup","ID Observation Aktifitas Oral","Kemampuan Artikulasi Subtitusi","Kemampuan Artikulasi Omisi","Kemampuan Artikulasi Distorsi",
+                "Kemampuan Artikulasi Adisi","ID Observation Artikulasi","Resonasi","Kemampuan Suara Nada","Kemampuan Suara Kualitas","Kemampuan Suara Kenyaringan","Kemampuan Irama Kelancaran","ID Observation Suara","Kemampuan Menelan","Pernafasan","ID Observation Menelan",
+                "Tingkat Komunikasi Dekoding Pendengaran","Tingkat Komunikasi Dekoding Penglihatan","Tingkat Komunikasi Dekoding Kinesik","Tingkat Komunikasi Enkoding Bicara","Tingkat Komunikasi Enkoding Tulisan","Tingkat Komunikasi Enkoding Mimik","Tingkat Komunikasi Enkoding Gesture",
+                "ID Observation Komunikasi","Penunjang Medis","ID Observation Penunjang","Tujuan Perencanaan Terapi","Program Perencanaan Terapi","ID Careplan Perencanaan Terapi","Edukasi","ID Observation Edukasi","Tindak Lanjut","ID Observation Tindak Lanjut","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbTerapiWicara.setModel(tabModeTerapiWicara);
+        tbTerapiWicara.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbTerapiWicara.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 89; i++) {
+            TableColumn column = tbTerapiWicara.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(110);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(110);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(110);
+            }else if(i==24){
+                column.setPreferredWidth(110);
+            }else if(i==25){
+                column.setPreferredWidth(110);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(110);
+            }else if(i==29){
+                column.setPreferredWidth(110);
+            }else if(i==30){
+                column.setPreferredWidth(110);
+            }else if(i==31){
+                column.setPreferredWidth(110);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(110);
+            }else if(i==34){
+                column.setPreferredWidth(110);
+            }else if(i==35){
+                column.setPreferredWidth(110);
+            }else if(i==36){
+                column.setPreferredWidth(110);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(110);
+            }else if(i==39){
+                column.setPreferredWidth(110);
+            }else if(i==40){
+                column.setPreferredWidth(110);
+            }else if(i==41){
+                column.setPreferredWidth(110);
+            }else if(i==42){
+                column.setPreferredWidth(215);
+            }else if(i==43){
+                column.setPreferredWidth(110);
+            }else if(i==44){
+                column.setPreferredWidth(110);
+            }else if(i==45){
+                column.setPreferredWidth(110);
+            }else if(i==46){
+                column.setPreferredWidth(110);
+            }else if(i==47){
+                column.setPreferredWidth(110);
+            }else if(i==48){
+                column.setPreferredWidth(110);
+            }else if(i==49){
+                column.setPreferredWidth(110);
+            }else if(i==50){
+                column.setPreferredWidth(110);
+            }else if(i==51){
+                column.setPreferredWidth(110);
+            }else if(i==52){
+                column.setPreferredWidth(215);
+            }else if(i==53){
+                column.setPreferredWidth(110);
+            }else if(i==54){
+                column.setPreferredWidth(110);
+            }else if(i==55){
+                column.setPreferredWidth(110);
+            }else if(i==56){
+                column.setPreferredWidth(215);
+            }else if(i==57){
+                column.setPreferredWidth(110);
+            }else if(i==58){
+                column.setPreferredWidth(110);
+            }else if(i==59){
+                column.setPreferredWidth(110);
+            }else if(i==60){
+                column.setPreferredWidth(110);
+            }else if(i==61){
+                column.setPreferredWidth(215);
+            }else if(i==62){
+                column.setPreferredWidth(110);
+            }else if(i==63){
+                column.setPreferredWidth(110);
+            }else if(i==64){
+                column.setPreferredWidth(110);
+            }else if(i==65){
+                column.setPreferredWidth(110);
+            }else if(i==66){
+                column.setPreferredWidth(110);
+            }else if(i==67){
+                column.setPreferredWidth(215);
+            }else if(i==68){
+                column.setPreferredWidth(110);
+            }else if(i==69){
+                column.setPreferredWidth(110);
+            }else if(i==70){
+                column.setPreferredWidth(215);
+            }else if(i==71){
+                column.setPreferredWidth(110);
+            }else if(i==72){
+                column.setPreferredWidth(110);
+            }else if(i==73){
+                column.setPreferredWidth(110);
+            }else if(i==74){
+                column.setPreferredWidth(110);
+            }else if(i==75){
+                column.setPreferredWidth(110);
+            }else if(i==76){
+                column.setPreferredWidth(110);
+            }else if(i==77){
+                column.setPreferredWidth(110);
+            }else if(i==78){
+                column.setPreferredWidth(215);
+            }else if(i==79){
+                column.setPreferredWidth(180);
+            }else if(i==80){
+                column.setPreferredWidth(215);
+            }else if(i==81){
+                column.setPreferredWidth(180);
+            }else if(i==82){
+                column.setPreferredWidth(180);
+            }else if(i==83){
+                column.setPreferredWidth(215);
+            }else if(i==84){
+                column.setPreferredWidth(180);
+            }else if(i==85){
+                column.setPreferredWidth(215);
+            }else if(i==86){
+                column.setPreferredWidth(180);
+            }else if(i==87){
+                column.setPreferredWidth(215);
+            }else if(i==88){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbTerapiWicara.setDefaultRenderer(Object.class, new WarnaTable());
+
         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
@@ -2851,8 +3088,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalAwalFisioterapi = new widget.InternalFrame();
         ScrollAwalFisioterapi = new widget.ScrollPane();
         tbAwalFisioterapi = new widget.Table();
-        Scroll9 = new widget.ScrollPane();
-        tbLP = new widget.Table();
+        internalTerapiWicara = new widget.InternalFrame();
+        ScrollTerapiWicara = new widget.ScrollPane();
+        tbTerapiWicara = new widget.Table();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -3648,15 +3886,21 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Pengkajian Awal Fisioterapi", internalAwalFisioterapi);
 
-        Scroll9.setComponentPopupMenu(jPopupMenu1);
-        Scroll9.setName("Scroll9"); // NOI18N
-        Scroll9.setOpaque(true);
+        internalTerapiWicara.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalTerapiWicara.setName("internalTerapiWicara"); // NOI18N
+        internalTerapiWicara.setLayout(new java.awt.BorderLayout(1, 1));
 
-        tbLP.setComponentPopupMenu(jPopupMenu1);
-        tbLP.setName("tbLP"); // NOI18N
-        Scroll9.setViewportView(tbLP);
+        ScrollTerapiWicara.setComponentPopupMenu(jPopupMenu1);
+        ScrollTerapiWicara.setName("ScrollTerapiWicara"); // NOI18N
+        ScrollTerapiWicara.setOpaque(true);
 
-        TabRawat.addTab("Pengkajian Terapi Wicara", Scroll9);
+        tbTerapiWicara.setComponentPopupMenu(jPopupMenu1);
+        tbTerapiWicara.setName("tbTerapiWicara"); // NOI18N
+        ScrollTerapiWicara.setViewportView(tbTerapiWicara);
+
+        internalTerapiWicara.add(ScrollTerapiWicara, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pengkajian Terapi Wicara", internalTerapiWicara);
 
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
@@ -3729,6 +3973,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 tabel=tbAwalFisioterapi;
                 judul="PENGKAJIAN AWAL FISIOTERAPI";
                 namaFile="DataSatuSehatCompositionRMEPengkajianAwalFisioterapi";
+                break;
+            case 10:
+                tabel=tbTerapiWicara;
+                judul="PENGKAJIAN TERAPI WICARA";
+                namaFile="DataSatuSehatCompositionRMEPengkajianTerapiWicara";
                 break;
             default:
                 break;
@@ -3912,6 +4161,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimAwalKeperawatanGeriatri();
         }else if(TabRawat.getSelectedIndex()==9){
             KirimAwalFisioterapi();
+        }else if(TabRawat.getSelectedIndex()==10){
+            KirimTerapiWicara();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -3956,6 +4207,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 9:
                 for(i=0;i<tbAwalFisioterapi.getRowCount();i++){
                     tbAwalFisioterapi.setValueAt(true,i,0);
+                }   break;
+            case 10:
+                for(i=0;i<tbTerapiWicara.getRowCount();i++){
+                    tbTerapiWicara.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -4004,6 +4259,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbAwalFisioterapi.getRowCount();i++){
                     tbAwalFisioterapi.setValueAt(false,i,0);
                 }   break;
+            case 10:
+                for(i=0;i<tbTerapiWicara.getRowCount();i++){
+                    tbTerapiWicara.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -4049,6 +4308,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
             case 9:
                 runBackground(() ->tampilAwalFisioterapi());
+                break;
+            case 10:
+                runBackground(() ->tampilTerapiWicara());
                 break;
             default:
                 break;
@@ -4171,6 +4433,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateAwalKeperawatanGeriatri();
         }else if(TabRawat.getSelectedIndex()==9){
             UpdateAwalFisioterapi();
+        }else if(TabRawat.getSelectedIndex()==10){
+            UpdateTerapiWicara();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -4425,8 +4689,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.PanelBiasa PanelAccorAwalKeperawatanRalan;
     private widget.PanelBiasa PanelAccorIGDPrimer;
     private widget.PanelBiasa PanelAccorIGDSekunder;
-    private widget.ScrollPane Scroll9;
     private widget.ScrollPane ScrollAwalFisioterapi;
+    private widget.ScrollPane ScrollTerapiWicara;
     private widget.ScrollPane ScrollAwalKeperawatanBayi;
     private widget.ScrollPane ScrollAwalKeperawatanGeriatri;
     private widget.ScrollPane ScrollAwalKeperawatanGigi;
@@ -4448,6 +4712,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.TextBox TCari;
     private widget.TabPane TabRawat;
     private widget.InternalFrame internalAwalFisioterapi;
+    private widget.InternalFrame internalTerapiWicara;
     private widget.InternalFrame internalAwalKeperawatanBayi;
     private widget.InternalFrame internalAwalKeperawatanGeriatri;
     private widget.InternalFrame internalAwalKeperawatanGigi;
@@ -4470,6 +4735,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.MenuItem ppBersihkan;
     private widget.MenuItem ppPilihSemua;
     private widget.Table tbAwalFisioterapi;
+    private widget.Table tbTerapiWicara;
     private widget.Table tbAwalKeperawatanBayi;
     private widget.Table tbAwalKeperawatanGeriatri;
     private widget.Table tbAwalKeperawatanGigi;
@@ -4479,7 +4745,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbAwalKeperawatanRalan;
     private widget.Table tbIGDPrimer;
     private widget.Table tbIGDSekunder;
-    private widget.Table tbLP;
     // End of variables declaration//GEN-END:variables
     
     private void tampilIGDPrimer() {
@@ -6291,6 +6556,89 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         LCount.setText(""+tabModeAwalFisioterapi.getRowCount());
     }
 
+
+    private void tampilTerapiWicara() {
+        Valid.tabelKosong(tabModeTerapiWicara);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,"+
+               "pegawai.no_ktp as ktppraktisi,penilaian_terapi_wicara.tanggal,"+
+               "penilaian_terapi_wicara.anamnesa,penilaian_terapi_wicara.id_observation_anamnesa,penilaian_terapi_wicara.diagnosa_medis,penilaian_terapi_wicara.id_condition_diagnosa_medis,"+
+               "penilaian_terapi_wicara.diagnosa_terapi_wicara,penilaian_terapi_wicara.id_condition_diagnosa_wicara,penilaian_terapi_wicara.suhu,penilaian_terapi_wicara.id_observation_suhu,"+
+               "penilaian_terapi_wicara.rr,penilaian_terapi_wicara.id_observation_rr,penilaian_terapi_wicara.nadi,penilaian_terapi_wicara.id_observation_nadi,"+
+               "penilaian_terapi_wicara.td,penilaian_terapi_wicara.id_observation_td,penilaian_terapi_wicara.perilaku_adaptif_kontak_mata,penilaian_terapi_wicara.perilaku_adaptif_atensi,"+
+               "penilaian_terapi_wicara.perilaku_adaptif_perilaku,penilaian_terapi_wicara.id_observation_perilaku,penilaian_terapi_wicara.kemampuan_bahasa_bicara_spontan,penilaian_terapi_wicara.kemampuan_bahasa_pemahaman_bahasa,"+
+               "penilaian_terapi_wicara.kemampuan_bahasa_pengujaran,penilaian_terapi_wicara.kemampuan_bahasa_membaca,penilaian_terapi_wicara.kemampuan_bahasa_penamaan,penilaian_terapi_wicara.id_observation_bahasa,"+
+               "penilaian_terapi_wicara.organ_wicara_anatomis_lip,penilaian_terapi_wicara.organ_wicara_anatomis_tongue,penilaian_terapi_wicara.organ_wicara_anatomis_hard_palate,penilaian_terapi_wicara.organ_wicara_anatomis_soft_palate,"+
+               "penilaian_terapi_wicara.organ_wicara_anatomis_uvula,penilaian_terapi_wicara.organ_wicara_anatomis_mandibula,penilaian_terapi_wicara.organ_wicara_anatomis_maxila,penilaian_terapi_wicara.organ_wicara_anatomis_dental,"+
+               "penilaian_terapi_wicara.organ_wicara_anatomis_faring,penilaian_terapi_wicara.id_observation_anatomis,penilaian_terapi_wicara.organ_wicara_fisiologis_lip,penilaian_terapi_wicara.organ_wicara_fisiologis_tongue,"+
+               "penilaian_terapi_wicara.organ_wicara_fisiologis_hard_palate,penilaian_terapi_wicara.organ_wicara_fisiologis_soft_palate,penilaian_terapi_wicara.organ_wicara_fisiologis_uvula,penilaian_terapi_wicara.organ_wicara_fisiologis_mandibula,"+
+               "penilaian_terapi_wicara.organ_wicara_fisiologis_maxilla,penilaian_terapi_wicara.organ_wicara_fisiologis_dental,penilaian_terapi_wicara.organ_wicara_fisiologis_faring,penilaian_terapi_wicara.id_observation_fisiologis,"+
+               "penilaian_terapi_wicara.aktifitas_oral_menghisap,penilaian_terapi_wicara.aktifitas_oral_mengunyah,penilaian_terapi_wicara.aktifitas_oral_meniup,penilaian_terapi_wicara.id_observation_aktifitas_oral,"+
+               "penilaian_terapi_wicara.kemampuan_artikulasi_subtitusi,penilaian_terapi_wicara.kemampuan_artikulasi_omisi,penilaian_terapi_wicara.kemampuan_artikulasi_distorsi,penilaian_terapi_wicara.kemampuan_artikulasi_adisi,"+
+               "penilaian_terapi_wicara.id_observation_artikulasi,penilaian_terapi_wicara.resonasi,penilaian_terapi_wicara.kemampuan_suara_nada,penilaian_terapi_wicara.kemampuan_suara_kualitas,"+
+               "penilaian_terapi_wicara.kemampuan_suara_kenyaringan,penilaian_terapi_wicara.kemampuan_irama_kelancaran,penilaian_terapi_wicara.id_observation_suara,penilaian_terapi_wicara.kemampuan_menelan,"+
+               "penilaian_terapi_wicara.pernafasan,penilaian_terapi_wicara.id_observation_menelan,penilaian_terapi_wicara.tingkat_komunikasi_dekoding_pendengaran,penilaian_terapi_wicara.tingkat_komunikasi_dekoding_penglihatan,"+
+               "penilaian_terapi_wicara.tingkat_komunikasi_dekoding_kinesik,penilaian_terapi_wicara.tingkat_komunikasi_enkoding_bicara,penilaian_terapi_wicara.tingkat_komunikasi_enkoding_tulisan,penilaian_terapi_wicara.tingkat_komunikasi_enkoding_mimik,"+
+               "penilaian_terapi_wicara.tingkat_komunikasi_enkoding_gesture,penilaian_terapi_wicara.id_observation_komunikasi,penilaian_terapi_wicara.penunjang_medis,penilaian_terapi_wicara.id_observation_penunjang,"+
+               "penilaian_terapi_wicara.perencanaan_terapi_tujuan,penilaian_terapi_wicara.perencanaan_terapi_program,penilaian_terapi_wicara.id_careplan_rencana_terapi,penilaian_terapi_wicara.edukasi,"+
+               "penilaian_terapi_wicara.id_observation_edukasi,penilaian_terapi_wicara.tindak_lanjut,penilaian_terapi_wicara.id_observation_tindak_lanjut,penilaian_terapi_wicara.id_composition "+
+               "from reg_periksa inner join penilaian_terapi_wicara on reg_periksa.no_rawat=penilaian_terapi_wicara.no_rawat inner join pegawai on penilaian_terapi_wicara.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_terapi_wicara.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeTerapiWicara.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("anamnesa"),rs.getString("id_observation_anamnesa"),rs.getString("diagnosa_medis"),rs.getString("id_condition_diagnosa_medis"),
+                        rs.getString("diagnosa_terapi_wicara"),rs.getString("id_condition_diagnosa_wicara"),rs.getString("suhu"),rs.getString("id_observation_suhu"),
+                        rs.getString("rr"),rs.getString("id_observation_rr"),rs.getString("nadi"),rs.getString("id_observation_nadi"),
+                        rs.getString("td"),rs.getString("id_observation_td"),rs.getString("perilaku_adaptif_kontak_mata"),rs.getString("perilaku_adaptif_atensi"),
+                        rs.getString("perilaku_adaptif_perilaku"),rs.getString("id_observation_perilaku"),rs.getString("kemampuan_bahasa_bicara_spontan"),rs.getString("kemampuan_bahasa_pemahaman_bahasa"),
+                        rs.getString("kemampuan_bahasa_pengujaran"),rs.getString("kemampuan_bahasa_membaca"),rs.getString("kemampuan_bahasa_penamaan"),rs.getString("id_observation_bahasa"),
+                        rs.getString("organ_wicara_anatomis_lip"),rs.getString("organ_wicara_anatomis_tongue"),rs.getString("organ_wicara_anatomis_hard_palate"),rs.getString("organ_wicara_anatomis_soft_palate"),
+                        rs.getString("organ_wicara_anatomis_uvula"),rs.getString("organ_wicara_anatomis_mandibula"),rs.getString("organ_wicara_anatomis_maxila"),rs.getString("organ_wicara_anatomis_dental"),
+                        rs.getString("organ_wicara_anatomis_faring"),rs.getString("id_observation_anatomis"),rs.getString("organ_wicara_fisiologis_lip"),rs.getString("organ_wicara_fisiologis_tongue"),
+                        rs.getString("organ_wicara_fisiologis_hard_palate"),rs.getString("organ_wicara_fisiologis_soft_palate"),rs.getString("organ_wicara_fisiologis_uvula"),rs.getString("organ_wicara_fisiologis_mandibula"),
+                        rs.getString("organ_wicara_fisiologis_maxilla"),rs.getString("organ_wicara_fisiologis_dental"),rs.getString("organ_wicara_fisiologis_faring"),rs.getString("id_observation_fisiologis"),
+                        rs.getString("aktifitas_oral_menghisap"),rs.getString("aktifitas_oral_mengunyah"),rs.getString("aktifitas_oral_meniup"),rs.getString("id_observation_aktifitas_oral"),
+                        rs.getString("kemampuan_artikulasi_subtitusi"),rs.getString("kemampuan_artikulasi_omisi"),rs.getString("kemampuan_artikulasi_distorsi"),rs.getString("kemampuan_artikulasi_adisi"),
+                        rs.getString("id_observation_artikulasi"),rs.getString("resonasi"),rs.getString("kemampuan_suara_nada"),rs.getString("kemampuan_suara_kualitas"),
+                        rs.getString("kemampuan_suara_kenyaringan"),rs.getString("kemampuan_irama_kelancaran"),rs.getString("id_observation_suara"),rs.getString("kemampuan_menelan"),
+                        rs.getString("pernafasan"),rs.getString("id_observation_menelan"),rs.getString("tingkat_komunikasi_dekoding_pendengaran"),rs.getString("tingkat_komunikasi_dekoding_penglihatan"),
+                        rs.getString("tingkat_komunikasi_dekoding_kinesik"),rs.getString("tingkat_komunikasi_enkoding_bicara"),rs.getString("tingkat_komunikasi_enkoding_tulisan"),rs.getString("tingkat_komunikasi_enkoding_mimik"),
+                        rs.getString("tingkat_komunikasi_enkoding_gesture"),rs.getString("id_observation_komunikasi"),rs.getString("penunjang_medis"),rs.getString("id_observation_penunjang"),
+                        rs.getString("perencanaan_terapi_tujuan"),rs.getString("perencanaan_terapi_program"),rs.getString("id_careplan_rencana_terapi"),rs.getString("edukasi"),
+                        rs.getString("id_observation_edukasi"),rs.getString("tindak_lanjut"),rs.getString("id_observation_tindak_lanjut"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Terapi Wicara : "+e);
+        }
+        LCount.setText(""+tabModeTerapiWicara.getRowCount());
+    }
 
     private void KirimTriaseIGDPrimer() {
         for(i=0;i<tbIGDPrimer.getRowCount();i++){
@@ -44654,7 +45002,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
 
-                    //Rencana Keperawatan Lainnya
+                    //Rencana Terapi
                     if((tbAwalFisioterapi.getValueAt(i,69).toString().equals("")||tbAwalFisioterapi.getValueAt(i,69).toString().equals("-"))&&(!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
@@ -44664,7 +45012,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"resourceType\": \"CarePlan\"," +
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
-                                        "\"title\": \"Rencana Keperawatan Lainnya\"," +
+                                        "\"title\": \"Rencana Terapi\"," +
                                         "\"description\": \""+tbAwalFisioterapi.getValueAt(i,68).toString().replace("\"", "'")+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
@@ -44705,11 +45053,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 }
                             }
                         }catch(Exception e){
-                            System.out.println("Notifikasi Rencana Keperawatan : "+e);
+                            System.out.println("Notifikasi Rencana Terapi : "+e);
                         }
                     }
 
-                    //Masalah Keperawatan
+                    //Diagnosis Fisioterapi
                     if((tbAwalFisioterapi.getValueAt(i,67).toString().equals("")||tbAwalFisioterapi.getValueAt(i,67).toString().equals("-"))&&(!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
@@ -44766,7 +45114,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 }
                             }
                         }catch(Exception e){
-                            System.out.println("Notifikasi Masalah Keperawatan : "+e);
+                            System.out.println("Notifikasi Diagnosis Fisioterapi : "+e);
                         }
                     }
                     if((!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")){
@@ -44799,12 +45147,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append("{\"title\": \"Rencana Keperawatan\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                                iyembuilder2.append("{\"title\": \"Rencana Terapi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
                                 masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Masalah Keperawatan\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                                iyembuilder3.append("{\"title\": \"Diagnosis Fisioterapi\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
                             }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -46051,7 +46399,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
 
-                    //Rencana Keperawatan Lainnya
+                    //Rencana Terapi
                     if(!tbAwalFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("-")&&(!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
@@ -46062,7 +46410,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"id\": \""+tbAwalFisioterapi.getValueAt(i,69).toString()+"\"," +
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
-                                        "\"title\": \"Rencana Keperawatan Lainnya\"," +
+                                        "\"title\": \"Rencana Terapi\"," +
                                         "\"description\": \""+tbAwalFisioterapi.getValueAt(i,68).toString().replace("\"", "'")+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
@@ -46094,11 +46442,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             json=api.getRest().exchange(link+"/CarePlan/"+tbAwalFisioterapi.getValueAt(i,69).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
-                            System.out.println("Notifikasi Rencana Keperawatan : "+e);
+                            System.out.println("Notifikasi Rencana Terapi : "+e);
                         }
                     }
 
-                    //Masalah Keperawatan
+                    //Diagnosis Fisioterapi
                     if(!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")&&(!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
@@ -46147,7 +46495,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             json=api.getRest().exchange(link+"/Condition/"+tbAwalFisioterapi.getValueAt(i,67).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
-                            System.out.println("Notifikasi Masalah Keperawatan : "+e);
+                            System.out.println("Notifikasi Diagnosis Fisioterapi : "+e);
                         }
                     }
                     if((!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")){
@@ -46180,12 +46528,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
-                                iyembuilder2.append("{\"title\": \"Rencana Keperawatan\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                                iyembuilder2.append("{\"title\": \"Rencana Terapi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
                                 masalahbuilder.setLength(masalahbuilder.length()-1);
-                                iyembuilder3.append("{\"title\": \"Masalah Keperawatan\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                                iyembuilder3.append("{\"title\": \"Diagnosis Fisioterapi\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
                             }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -46273,6 +46621,2814 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Awal Fisioterapi : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimTerapiWicara() {
+        for(i=0;i<tbTerapiWicara.getRowCount();i++){
+            if(tbTerapiWicara.getValueAt(i,0).toString().equals("true")&&(!tbTerapiWicara.getValueAt(i,4).toString().equals(""))&&(!tbTerapiWicara.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbTerapiWicara.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbTerapiWicara.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //Anamnesa
+                    if(tbTerapiWicara.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10164-2\"," +
+                                                    "\"display\": \"History of Present illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Anamnesa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,9).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,9).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_anamnesa=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Anamnesa : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(tbTerapiWicara.getValueAt(i,16).toString().equals("")&&!tbTerapiWicara.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {"+
+                                            "\"value\": " + tbTerapiWicara.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"degree Celsius\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"Cel\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_suhu=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(tbTerapiWicara.getValueAt(i,18).toString().equals("")&&!tbTerapiWicara.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {"+
+                                            "\"value\": " + tbTerapiWicara.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_rr=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(tbTerapiWicara.getValueAt(i,20).toString().equals("")&&!tbTerapiWicara.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {"+
+                                            "\"value\": " + tbTerapiWicara.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_nadi=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(tbTerapiWicara.getValueAt(i,22).toString().equals("")&&!tbTerapiWicara.getValueAt(i,21).toString().replaceAll("[^0-9]","").equals("")){
+                        arrSplit = tbTerapiWicara.getValueAt(i,21).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_td=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Perilaku Adaptif
+                    if(tbTerapiWicara.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Perilaku Adaptif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Kontak Mata : "+tbTerapiWicara.getValueAt(i,23).toString()+", "+"Atensi : "+tbTerapiWicara.getValueAt(i,24).toString()+", "+"Perilaku : "+tbTerapiWicara.getValueAt(i,25).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_perilaku=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perilaku Adaptif : "+e);
+                        }
+                    }
+
+                    //Kemampuan Bahasa
+                    if(tbTerapiWicara.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kemampuan Bahasa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Bicara Spontan : "+tbTerapiWicara.getValueAt(i,27).toString()+", "+"Pemahaman Bahasa : "+tbTerapiWicara.getValueAt(i,28).toString()+", "+"Pengujaran : "+tbTerapiWicara.getValueAt(i,29).toString()+", "+"Membaca : "+tbTerapiWicara.getValueAt(i,30).toString()+", "+"Penamaan : "+tbTerapiWicara.getValueAt(i,31).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_bahasa=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kemampuan Bahasa : "+e);
+                        }
+                    }
+
+                    //Organ Wicara Anatomis
+                    if(tbTerapiWicara.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8704-9\"," +
+                                                    "\"display\": \"Physical findings of Mouth and Throat and Teeth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Organ Wicara : Anatomis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Lip : "+tbTerapiWicara.getValueAt(i,33).toString()+", "+"Tongue : "+tbTerapiWicara.getValueAt(i,34).toString()+", "+"Hard Palate : "+tbTerapiWicara.getValueAt(i,35).toString()+", "+"Soft Palate : "+tbTerapiWicara.getValueAt(i,36).toString()+", "+"Uvula : "+tbTerapiWicara.getValueAt(i,37).toString()+", "+"Mandibula : "+tbTerapiWicara.getValueAt(i,38).toString()+", "+"Maxila : "+tbTerapiWicara.getValueAt(i,39).toString()+", "+"Dental : "+tbTerapiWicara.getValueAt(i,40).toString()+", "+"Faring : "+tbTerapiWicara.getValueAt(i,41).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_anatomis=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,42);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Organ Wicara Anatomis : "+e);
+                        }
+                    }
+
+                    //Organ Wicara Fisiologis
+                    if(tbTerapiWicara.getValueAt(i,52).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8704-9\"," +
+                                                    "\"display\": \"Physical findings of Mouth and Throat and Teeth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Organ Wicara : Fisiologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Lip : "+tbTerapiWicara.getValueAt(i,43).toString()+", "+"Tongue : "+tbTerapiWicara.getValueAt(i,44).toString()+", "+"Hard Palate : "+tbTerapiWicara.getValueAt(i,45).toString()+", "+"Soft Palate : "+tbTerapiWicara.getValueAt(i,46).toString()+", "+"Uvula : "+tbTerapiWicara.getValueAt(i,47).toString()+", "+"Mandibula : "+tbTerapiWicara.getValueAt(i,48).toString()+", "+"Maxilla : "+tbTerapiWicara.getValueAt(i,49).toString()+", "+"Dental : "+tbTerapiWicara.getValueAt(i,50).toString()+", "+"Faring : "+tbTerapiWicara.getValueAt(i,51).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_fisiologis=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,52);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Organ Wicara Fisiologis : "+e);
+                        }
+                    }
+
+                    //Aktifitas Oral
+                    if(tbTerapiWicara.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Aktifitas Oral Motor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Menghisap : "+tbTerapiWicara.getValueAt(i,53).toString()+", "+"Mengunyah : "+tbTerapiWicara.getValueAt(i,54).toString()+", "+"Meniup : "+tbTerapiWicara.getValueAt(i,55).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_aktifitas_oral=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,56);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Aktifitas Oral : "+e);
+                        }
+                    }
+
+                    //Kemampuan Artikulasi
+                    if(tbTerapiWicara.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kemampuan Artikulasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Subtitusi : "+tbTerapiWicara.getValueAt(i,57).toString()+", "+"Omisi : "+tbTerapiWicara.getValueAt(i,58).toString()+", "+"Distorsi : "+tbTerapiWicara.getValueAt(i,59).toString()+", "+"Adisi : "+tbTerapiWicara.getValueAt(i,60).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_artikulasi=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,61);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kemampuan Artikulasi : "+e);
+                        }
+                    }
+
+                    //Kemampuan Suara
+                    if(tbTerapiWicara.getValueAt(i,67).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Resonasi, Suara, dan Irama\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Resonasi : "+tbTerapiWicara.getValueAt(i,62).toString()+", Nada : "+tbTerapiWicara.getValueAt(i,63).toString()+", Kualitas : "+tbTerapiWicara.getValueAt(i,64).toString()+", Kenyaringan : "+tbTerapiWicara.getValueAt(i,65).toString()+", Kelancaran : "+tbTerapiWicara.getValueAt(i,66).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_suara=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,67);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kemampuan Suara : "+e);
+                        }
+                    }
+
+                    //Menelan dan Pernafasan
+                    if(tbTerapiWicara.getValueAt(i,70).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kemampuan Menelan dan Pernafasan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Menelan : "+tbTerapiWicara.getValueAt(i,68).toString()+", Pernafasan : "+tbTerapiWicara.getValueAt(i,69).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_menelan=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,70);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Menelan dan Pernafasan : "+e);
+                        }
+                    }
+
+                    //Tingkat Komunikasi
+                    if(tbTerapiWicara.getValueAt(i,78).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tingkat Komunikasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Dekoding Pendengaran : "+tbTerapiWicara.getValueAt(i,71).toString()+", "+"Dekoding Penglihatan : "+tbTerapiWicara.getValueAt(i,72).toString()+", "+"Dekoding Kinesik : "+tbTerapiWicara.getValueAt(i,73).toString()+", "+"Enkoding Bicara : "+tbTerapiWicara.getValueAt(i,74).toString()+", "+"Enkoding Tulisan : "+tbTerapiWicara.getValueAt(i,75).toString()+", "+"Enkoding Mimik : "+tbTerapiWicara.getValueAt(i,76).toString()+", "+"Enkoding Gesture : "+tbTerapiWicara.getValueAt(i,77).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_komunikasi=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,78);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tingkat Komunikasi : "+e);
+                        }
+                    }
+
+                    //Penunjang Medis
+                    if(tbTerapiWicara.getValueAt(i,80).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30954-2\"," +
+                                                    "\"display\": \"Relevant diagnostic tests/laboratory data note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Penunjang Medis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,79).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,79).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_penunjang=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,80);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penunjang Medis : "+e);
+                        }
+                    }
+
+                    //Edukasi
+                    if(tbTerapiWicara.getValueAt(i,85).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"social-history\"," +
+                                                        "\"display\": \"Social History\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"311401005\"," +
+                                                    "\"display\": \"Patient education\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Edukasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,84).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,84).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_edukasi=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,85);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Edukasi : "+e);
+                        }
+                    }
+
+                    //Tindak Lanjut
+                    if(tbTerapiWicara.getValueAt(i,87).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"18776-5\"," +
+                                                    "\"display\": \"Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tindak Lanjut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,86).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,86).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_observation_tindak_lanjut=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,87);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tindak Lanjut : "+e);
+                        }
+                    }
+
+                    //Perencanaan Terapi Wicara
+                    if((tbTerapiWicara.getValueAt(i,83).toString().equals("")||tbTerapiWicara.getValueAt(i,83).toString().equals("-"))&&((!tbTerapiWicara.getValueAt(i,81).toString().equals("")&&!tbTerapiWicara.getValueAt(i,81).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,82).toString().equals("")&&!tbTerapiWicara.getValueAt(i,82).toString().equals("-")))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Perencanaan Terapi Wicara\"," +
+                                        "\"description\": \""+(tbTerapiWicara.getValueAt(i,81).toString()+(tbTerapiWicara.getValueAt(i,82).toString().equals("")?"":" Program : "+tbTerapiWicara.getValueAt(i,82).toString())).replace("\"", "'")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.kemkes.go.id\"," +
+                                                        "\"code\": \"TK000068\"," +
+                                                        "\"display\": \"Emergency care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tbTerapiWicara.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_careplan_rencana_terapi=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,83);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perencanaan Terapi Wicara : "+e);
+                        }
+                    }
+
+                    //Diagnosa Medis
+                    if((tbTerapiWicara.getValueAt(i,12).toString().equals("")||tbTerapiWicara.getValueAt(i,12).toString().equals("-"))&&(!tbTerapiWicara.getValueAt(i,11).toString().equals("")&&!tbTerapiWicara.getValueAt(i,11).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbTerapiWicara.getValueAt(i,11).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_condition_diagnosa_medis=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Medis : "+e);
+                        }
+                    }
+                    if((!tbTerapiWicara.getValueAt(i,11).toString().equals("")&&!tbTerapiWicara.getValueAt(i,11).toString().equals("-"))&&!tbTerapiWicara.getValueAt(i,12).toString().equals("")&&!tbTerapiWicara.getValueAt(i,12).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbTerapiWicara.getValueAt(i,12).toString()).append("\"},");
+                    }
+
+                    //Diagnosa Terapi Wicara
+                    if((tbTerapiWicara.getValueAt(i,14).toString().equals("")||tbTerapiWicara.getValueAt(i,14).toString().equals("-"))&&(!tbTerapiWicara.getValueAt(i,13).toString().equals("")&&!tbTerapiWicara.getValueAt(i,13).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbTerapiWicara.getValueAt(i,13).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_condition_diagnosa_wicara=?",2,new String[]{
+                                        response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Terapi Wicara : "+e);
+                        }
+                    }
+                    if((!tbTerapiWicara.getValueAt(i,13).toString().equals("")&&!tbTerapiWicara.getValueAt(i,13).toString().equals("-"))&&!tbTerapiWicara.getValueAt(i,14).toString().equals("")&&!tbTerapiWicara.getValueAt(i,14).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbTerapiWicara.getValueAt(i,14).toString()).append("\"},");
+                    }
+
+                    //Composition Terapi Wicara
+                    if((!(!tbTerapiWicara.getValueAt(i,11).toString().equals("")&&!tbTerapiWicara.getValueAt(i,11).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,12).toString().equals("")&&!tbTerapiWicara.getValueAt(i,12).toString().equals("-")))&&(!(!tbTerapiWicara.getValueAt(i,13).toString().equals("")&&!tbTerapiWicara.getValueAt(i,13).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,14).toString().equals("")&&!tbTerapiWicara.getValueAt(i,14).toString().equals("-")))&&!tbTerapiWicara.getValueAt(i,10).toString().equals("")&&!tbTerapiWicara.getValueAt(i,26).toString().equals("")&&!tbTerapiWicara.getValueAt(i,32).toString().equals("")&&!tbTerapiWicara.getValueAt(i,42).toString().equals("")&&!tbTerapiWicara.getValueAt(i,52).toString().equals("")&&!tbTerapiWicara.getValueAt(i,56).toString().equals("")&&!tbTerapiWicara.getValueAt(i,61).toString().equals("")&&!tbTerapiWicara.getValueAt(i,67).toString().equals("")&&!tbTerapiWicara.getValueAt(i,70).toString().equals("")&&!tbTerapiWicara.getValueAt(i,78).toString().equals("")&&!tbTerapiWicara.getValueAt(i,80).toString().equals("")&&!tbTerapiWicara.getValueAt(i,85).toString().equals("")&&!tbTerapiWicara.getValueAt(i,87).toString().equals("")&&(!((!tbTerapiWicara.getValueAt(i,81).toString().equals("")&&!tbTerapiWicara.getValueAt(i,81).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,82).toString().equals("")&&!tbTerapiWicara.getValueAt(i,82).toString().equals("-")))||(!tbTerapiWicara.getValueAt(i,83).toString().equals("")&&!tbTerapiWicara.getValueAt(i,83).toString().equals("-")))&&tbTerapiWicara.getValueAt(i,88).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbTerapiWicara.getValueAt(i,22).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,22).toString()).append("\"},");
+                            }
+                            if(!tbTerapiWicara.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(!tbTerapiWicara.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbTerapiWicara.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if(((!tbTerapiWicara.getValueAt(i,81).toString().equals("")&&!tbTerapiWicara.getValueAt(i,81).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,82).toString().equals("")&&!tbTerapiWicara.getValueAt(i,82).toString().equals("-")))&&!tbTerapiWicara.getValueAt(i,83).toString().equals("")&&!tbTerapiWicara.getValueAt(i,83).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbTerapiWicara.getValueAt(i,83).toString()).append("\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append("{\"title\": \"Perencanaan Terapi Wicara\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"28571-8\"," +
+                                                    "\"display\": \"Speech-Language Pathology Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Terapi Wicara\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesa\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Perilaku & Bahasa\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,32).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Organ Wicara\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,52).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Fungsi Wicara\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,61).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,67).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,70).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,78).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Penunjang\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,80).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Edukasi & Tindak Lanjut\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,85).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,87).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                    "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbTerapiWicara.getValueAt(i,1).toString()
+                                })==true){
+                                    tbTerapiWicara.setValueAt(response.asText(),i,88);
+                                    tbTerapiWicara.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder=null;
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Terapi Wicara : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateTerapiWicara() {
+        for(i=0;i<tbTerapiWicara.getRowCount();i++){
+            if(tbTerapiWicara.getValueAt(i,0).toString().equals("true")&&(!tbTerapiWicara.getValueAt(i,4).toString().equals(""))&&(!tbTerapiWicara.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbTerapiWicara.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbTerapiWicara.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //Anamnesa
+                    if(!tbTerapiWicara.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10164-2\"," +
+                                                    "\"display\": \"History of Present illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Anamnesa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,9).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,9).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Anamnesa : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(!tbTerapiWicara.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {"+
+                                            "\"value\": " + tbTerapiWicara.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"degree Celsius\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"Cel\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(!tbTerapiWicara.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {"+
+                                            "\"value\": " + tbTerapiWicara.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(!tbTerapiWicara.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {"+
+                                            "\"value\": " + tbTerapiWicara.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"unit\": \"/min\","+
+                                            "\"system\": \"http://unitsofmeasure.org\","+
+                                            "\"code\": \"/min\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(!tbTerapiWicara.getValueAt(i,22).toString().equals("")){
+                        arrSplit = tbTerapiWicara.getValueAt(i,21).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Perilaku Adaptif
+                    if(!tbTerapiWicara.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Perilaku Adaptif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Kontak Mata : "+tbTerapiWicara.getValueAt(i,23).toString()+", "+"Atensi : "+tbTerapiWicara.getValueAt(i,24).toString()+", "+"Perilaku : "+tbTerapiWicara.getValueAt(i,25).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perilaku Adaptif : "+e);
+                        }
+                    }
+
+                    //Kemampuan Bahasa
+                    if(!tbTerapiWicara.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kemampuan Bahasa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Bicara Spontan : "+tbTerapiWicara.getValueAt(i,27).toString()+", "+"Pemahaman Bahasa : "+tbTerapiWicara.getValueAt(i,28).toString()+", "+"Pengujaran : "+tbTerapiWicara.getValueAt(i,29).toString()+", "+"Membaca : "+tbTerapiWicara.getValueAt(i,30).toString()+", "+"Penamaan : "+tbTerapiWicara.getValueAt(i,31).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kemampuan Bahasa : "+e);
+                        }
+                    }
+
+                    //Organ Wicara Anatomis
+                    if(!tbTerapiWicara.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,42).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8704-9\"," +
+                                                    "\"display\": \"Physical findings of Mouth and Throat and Teeth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Organ Wicara : Anatomis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Lip : "+tbTerapiWicara.getValueAt(i,33).toString()+", "+"Tongue : "+tbTerapiWicara.getValueAt(i,34).toString()+", "+"Hard Palate : "+tbTerapiWicara.getValueAt(i,35).toString()+", "+"Soft Palate : "+tbTerapiWicara.getValueAt(i,36).toString()+", "+"Uvula : "+tbTerapiWicara.getValueAt(i,37).toString()+", "+"Mandibula : "+tbTerapiWicara.getValueAt(i,38).toString()+", "+"Maxila : "+tbTerapiWicara.getValueAt(i,39).toString()+", "+"Dental : "+tbTerapiWicara.getValueAt(i,40).toString()+", "+"Faring : "+tbTerapiWicara.getValueAt(i,41).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,42).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,42).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Organ Wicara Anatomis : "+e);
+                        }
+                    }
+
+                    //Organ Wicara Fisiologis
+                    if(!tbTerapiWicara.getValueAt(i,52).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,52).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8704-9\"," +
+                                                    "\"display\": \"Physical findings of Mouth and Throat and Teeth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Organ Wicara : Fisiologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Lip : "+tbTerapiWicara.getValueAt(i,43).toString()+", "+"Tongue : "+tbTerapiWicara.getValueAt(i,44).toString()+", "+"Hard Palate : "+tbTerapiWicara.getValueAt(i,45).toString()+", "+"Soft Palate : "+tbTerapiWicara.getValueAt(i,46).toString()+", "+"Uvula : "+tbTerapiWicara.getValueAt(i,47).toString()+", "+"Mandibula : "+tbTerapiWicara.getValueAt(i,48).toString()+", "+"Maxilla : "+tbTerapiWicara.getValueAt(i,49).toString()+", "+"Dental : "+tbTerapiWicara.getValueAt(i,50).toString()+", "+"Faring : "+tbTerapiWicara.getValueAt(i,51).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,52).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,52).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Organ Wicara Fisiologis : "+e);
+                        }
+                    }
+
+                    //Aktifitas Oral
+                    if(!tbTerapiWicara.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,56).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Aktifitas Oral Motor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Menghisap : "+tbTerapiWicara.getValueAt(i,53).toString()+", "+"Mengunyah : "+tbTerapiWicara.getValueAt(i,54).toString()+", "+"Meniup : "+tbTerapiWicara.getValueAt(i,55).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,56).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,56).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Aktifitas Oral : "+e);
+                        }
+                    }
+
+                    //Kemampuan Artikulasi
+                    if(!tbTerapiWicara.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,61).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kemampuan Artikulasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Subtitusi : "+tbTerapiWicara.getValueAt(i,57).toString()+", "+"Omisi : "+tbTerapiWicara.getValueAt(i,58).toString()+", "+"Distorsi : "+tbTerapiWicara.getValueAt(i,59).toString()+", "+"Adisi : "+tbTerapiWicara.getValueAt(i,60).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,61).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,61).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kemampuan Artikulasi : "+e);
+                        }
+                    }
+
+                    //Kemampuan Suara
+                    if(!tbTerapiWicara.getValueAt(i,67).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,67).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Resonasi, Suara, dan Irama\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Resonasi : "+tbTerapiWicara.getValueAt(i,62).toString()+", Nada : "+tbTerapiWicara.getValueAt(i,63).toString()+", Kualitas : "+tbTerapiWicara.getValueAt(i,64).toString()+", Kenyaringan : "+tbTerapiWicara.getValueAt(i,65).toString()+", Kelancaran : "+tbTerapiWicara.getValueAt(i,66).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,67).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,67).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kemampuan Suara : "+e);
+                        }
+                    }
+
+                    //Menelan dan Pernafasan
+                    if(!tbTerapiWicara.getValueAt(i,70).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,70).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kemampuan Menelan dan Pernafasan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Menelan : "+tbTerapiWicara.getValueAt(i,68).toString()+", Pernafasan : "+tbTerapiWicara.getValueAt(i,69).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,70).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,70).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Menelan dan Pernafasan : "+e);
+                        }
+                    }
+
+                    //Tingkat Komunikasi
+                    if(!tbTerapiWicara.getValueAt(i,78).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,78).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tingkat Komunikasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Dekoding Pendengaran : "+tbTerapiWicara.getValueAt(i,71).toString()+", "+"Dekoding Penglihatan : "+tbTerapiWicara.getValueAt(i,72).toString()+", "+"Dekoding Kinesik : "+tbTerapiWicara.getValueAt(i,73).toString()+", "+"Enkoding Bicara : "+tbTerapiWicara.getValueAt(i,74).toString()+", "+"Enkoding Tulisan : "+tbTerapiWicara.getValueAt(i,75).toString()+", "+"Enkoding Mimik : "+tbTerapiWicara.getValueAt(i,76).toString()+", "+"Enkoding Gesture : "+tbTerapiWicara.getValueAt(i,77).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,78).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,78).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tingkat Komunikasi : "+e);
+                        }
+                    }
+
+                    //Penunjang Medis
+                    if(!tbTerapiWicara.getValueAt(i,80).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,80).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30954-2\"," +
+                                                    "\"display\": \"Relevant diagnostic tests/laboratory data note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Penunjang Medis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,79).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,79).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,80).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,80).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penunjang Medis : "+e);
+                        }
+                    }
+
+                    //Edukasi
+                    if(!tbTerapiWicara.getValueAt(i,85).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,85).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"social-history\"," +
+                                                        "\"display\": \"Social History\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"311401005\"," +
+                                                    "\"display\": \"Patient education\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Edukasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,84).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,84).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,85).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,85).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Edukasi : "+e);
+                        }
+                    }
+
+                    //Tindak Lanjut
+                    if(!tbTerapiWicara.getValueAt(i,87).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,87).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"18776-5\"," +
+                                                    "\"display\": \"Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tindak Lanjut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbTerapiWicara.getValueAt(i,86).toString().equals("")?"-":tbTerapiWicara.getValueAt(i,86).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbTerapiWicara.getValueAt(i,87).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbTerapiWicara.getValueAt(i,87).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tindak Lanjut : "+e);
+                        }
+                    }
+
+                    //Perencanaan Terapi Wicara
+                    if(!tbTerapiWicara.getValueAt(i,83).toString().equals("")&&!tbTerapiWicara.getValueAt(i,83).toString().equals("-")&&((!tbTerapiWicara.getValueAt(i,81).toString().equals("")&&!tbTerapiWicara.getValueAt(i,81).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,82).toString().equals("")&&!tbTerapiWicara.getValueAt(i,82).toString().equals("-")))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,83).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Perencanaan Terapi Wicara\"," +
+                                        "\"description\": \""+(tbTerapiWicara.getValueAt(i,81).toString()+(tbTerapiWicara.getValueAt(i,82).toString().equals("")?"":" Program : "+tbTerapiWicara.getValueAt(i,82).toString())).replace("\"", "'")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.kemkes.go.id\"," +
+                                                        "\"code\": \"TK000068\"," +
+                                                        "\"display\": \"Emergency care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tbTerapiWicara.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan/"+tbTerapiWicara.getValueAt(i,83).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbTerapiWicara.getValueAt(i,83).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perencanaan Terapi Wicara : "+e);
+                        }
+                    }
+
+                    //Diagnosa Medis
+                    if(!tbTerapiWicara.getValueAt(i,12).toString().equals("")&&!tbTerapiWicara.getValueAt(i,12).toString().equals("-")&&(!tbTerapiWicara.getValueAt(i,11).toString().equals("")&&!tbTerapiWicara.getValueAt(i,11).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,12).toString()+"\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbTerapiWicara.getValueAt(i,11).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbTerapiWicara.getValueAt(i,12).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbTerapiWicara.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Medis : "+e);
+                        }
+                    }
+                    if((!tbTerapiWicara.getValueAt(i,11).toString().equals("")&&!tbTerapiWicara.getValueAt(i,11).toString().equals("-"))&&!tbTerapiWicara.getValueAt(i,12).toString().equals("")&&!tbTerapiWicara.getValueAt(i,12).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbTerapiWicara.getValueAt(i,12).toString()).append("\"},");
+                    }
+
+                    //Diagnosa Terapi Wicara
+                    if(!tbTerapiWicara.getValueAt(i,14).toString().equals("")&&!tbTerapiWicara.getValueAt(i,14).toString().equals("-")&&(!tbTerapiWicara.getValueAt(i,13).toString().equals("")&&!tbTerapiWicara.getValueAt(i,13).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,14).toString()+"\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbTerapiWicara.getValueAt(i,13).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbTerapiWicara.getValueAt(i,14).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbTerapiWicara.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Terapi Wicara : "+e);
+                        }
+                    }
+                    if((!tbTerapiWicara.getValueAt(i,13).toString().equals("")&&!tbTerapiWicara.getValueAt(i,13).toString().equals("-"))&&!tbTerapiWicara.getValueAt(i,14).toString().equals("")&&!tbTerapiWicara.getValueAt(i,14).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbTerapiWicara.getValueAt(i,14).toString()).append("\"},");
+                    }
+
+                    //Composition Terapi Wicara
+                    if((!(!tbTerapiWicara.getValueAt(i,11).toString().equals("")&&!tbTerapiWicara.getValueAt(i,11).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,12).toString().equals("")&&!tbTerapiWicara.getValueAt(i,12).toString().equals("-")))&&(!(!tbTerapiWicara.getValueAt(i,13).toString().equals("")&&!tbTerapiWicara.getValueAt(i,13).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,14).toString().equals("")&&!tbTerapiWicara.getValueAt(i,14).toString().equals("-")))&&!tbTerapiWicara.getValueAt(i,10).toString().equals("")&&!tbTerapiWicara.getValueAt(i,26).toString().equals("")&&!tbTerapiWicara.getValueAt(i,32).toString().equals("")&&!tbTerapiWicara.getValueAt(i,42).toString().equals("")&&!tbTerapiWicara.getValueAt(i,52).toString().equals("")&&!tbTerapiWicara.getValueAt(i,56).toString().equals("")&&!tbTerapiWicara.getValueAt(i,61).toString().equals("")&&!tbTerapiWicara.getValueAt(i,67).toString().equals("")&&!tbTerapiWicara.getValueAt(i,70).toString().equals("")&&!tbTerapiWicara.getValueAt(i,78).toString().equals("")&&!tbTerapiWicara.getValueAt(i,80).toString().equals("")&&!tbTerapiWicara.getValueAt(i,85).toString().equals("")&&!tbTerapiWicara.getValueAt(i,87).toString().equals("")&&(!((!tbTerapiWicara.getValueAt(i,81).toString().equals("")&&!tbTerapiWicara.getValueAt(i,81).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,82).toString().equals("")&&!tbTerapiWicara.getValueAt(i,82).toString().equals("-")))||(!tbTerapiWicara.getValueAt(i,83).toString().equals("")&&!tbTerapiWicara.getValueAt(i,83).toString().equals("-")))&&!tbTerapiWicara.getValueAt(i,88).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbTerapiWicara.getValueAt(i,22).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,22).toString()).append("\"},");
+                            }
+                            if(!tbTerapiWicara.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(!tbTerapiWicara.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbTerapiWicara.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbTerapiWicara.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if(((!tbTerapiWicara.getValueAt(i,81).toString().equals("")&&!tbTerapiWicara.getValueAt(i,81).toString().equals("-"))||(!tbTerapiWicara.getValueAt(i,82).toString().equals("")&&!tbTerapiWicara.getValueAt(i,82).toString().equals("-")))&&!tbTerapiWicara.getValueAt(i,83).toString().equals("")&&!tbTerapiWicara.getValueAt(i,83).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbTerapiWicara.getValueAt(i,83).toString()).append("\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append("{\"title\": \"Perencanaan Terapi Wicara\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbTerapiWicara.getValueAt(i,88).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"28571-8\"," +
+                                                    "\"display\": \"Speech-Language Pathology Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbTerapiWicara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbTerapiWicara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Terapi Wicara\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesa\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Perilaku & Bahasa\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,32).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Organ Wicara\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,52).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Fungsi Wicara\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,61).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,67).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,70).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,78).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Penunjang\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,80).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Edukasi & Tindak Lanjut\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,85).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbTerapiWicara.getValueAt(i,87).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                    "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbTerapiWicara.getValueAt(i,88).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbTerapiWicara.getValueAt(i,88).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbTerapiWicara.setValueAt(false,i,0);
+                            iyembuilder=null;
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Terapi Wicara : "+e);
                         }
                     }
                     masalahbuilder=null;

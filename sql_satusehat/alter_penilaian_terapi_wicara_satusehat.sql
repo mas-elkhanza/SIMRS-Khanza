@@ -1,0 +1,23 @@
+-- Kolom ID SATUSEHAT untuk Pengkajian Terapi Wicara
+ALTER TABLE `penilaian_terapi_wicara`
+  ADD COLUMN `id_observation_anamnesa` varchar(40) DEFAULT '',
+  ADD COLUMN `id_condition_diagnosa_medis` varchar(40) DEFAULT '',
+  ADD COLUMN `id_condition_diagnosa_wicara` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_suhu` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_rr` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_nadi` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_td` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_perilaku` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_bahasa` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_anatomis` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_fisiologis` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_aktifitas_oral` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_artikulasi` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_suara` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_menelan` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_komunikasi` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_penunjang` varchar(40) DEFAULT '',
+  ADD COLUMN `id_careplan_rencana_terapi` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_edukasi` varchar(40) DEFAULT '',
+  ADD COLUMN `id_observation_tindak_lanjut` varchar(40) DEFAULT '',
+  ADD COLUMN `id_composition` varchar(40) DEFAULT '';
