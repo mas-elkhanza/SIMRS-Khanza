@@ -8,8 +8,6 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
-import java.awt.Color;
-import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -54,12 +52,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private int i=0,jml=0,index=0;
+    private int i=0,jml=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String finger="";
-    private ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper = new ObjectMapper();
     private PCRAICRACariPCRA caripcra;
     private boolean listenerAktif=false;
     private PCRAICRAItemMonitoringKonstruksi itemmonitoring;
@@ -73,8 +71,8 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         initComponents();
 
         tabMode=new DefaultTableModel(null,new Object[]{
-                "No.Monitoring","No.PCRA","Nama Proyek","Lokasi Proyek","Kontraktor","Tgl.Monitoring","Tahap Pekerjaan","No.Izin Kerja","Kondisi Khusus",
-                "Kesimpulan","Keputusan","Keterangan/Instruksi/Alasan","Pengawas Kontraktor","NIP Petugas","Petugas MFK/IPSRS"
+                "No.Monitoring","No.PCRA","Nama Proyek","Lokasi Proyek","Kontraktor","Tgl.Monitoring","Tahap Pekerjaan",
+                "Kesimpulan","Keputusan","Keterangan/Instruksi/Alasan","Pengawas Kontraktor","NIP Petugas","Petugas MFK/IPSRS","No.Proyek","Keterangan Tahap"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -83,39 +81,9 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 15; i++) {
-            TableColumn column = tbObat.getColumnModel().getColumn(i);
-            if(i==0){
-                column.setPreferredWidth(100);
-            }else if(i==1){
-                column.setPreferredWidth(95);
-            }else if(i==2){
-                column.setPreferredWidth(200);
-            }else if(i==3){
-                column.setPreferredWidth(150);
-            }else if(i==4){
-                column.setPreferredWidth(150);
-            }else if(i==5){
-                column.setPreferredWidth(125);
-            }else if(i==6){
-                column.setPreferredWidth(130);
-            }else if(i==7){
-                column.setPreferredWidth(100);
-            }else if(i==8){
-                column.setPreferredWidth(150);
-            }else if(i==9){
-                column.setPreferredWidth(110);
-            }else if(i==10){
-                column.setPreferredWidth(150);
-            }else if(i==11){
-                column.setPreferredWidth(250);
-            }else if(i==12){
-                column.setPreferredWidth(130);
-            }else if(i==13){
-                column.setPreferredWidth(90);
-            }else if(i==14){
-                column.setPreferredWidth(140);
-            }
+        int[] lebarKolom={100,95,200,150,150,125,130,110,150,250,130,90,140,90,150};
+        for (i = 0; i < lebarKolom.length; i++) {
+            tbObat.getColumnModel().getColumn(i).setPreferredWidth(lebarKolom[i]);
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
@@ -150,19 +118,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
 
         tabModeItem=new DefaultTableModel(null,new Object[]{"P","Kode","Item Monitoring","Hasil","Temuan/Keterangan","Tindakan Koreksi","PIC"}){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                boolean a = false;
-                if (colIndex==0) {
-                    a=true;
-                }else if(getValueAt(rowIndex,0).toString().equals("true")){
-                    if(colIndex==3){
-                        a=true;
-                    }else if(colIndex==4){
-                        a=!getValueAt(rowIndex,3).toString().equals("Sesuai");
-                    }else if(colIndex==5||colIndex==6){
-                        a=getValueAt(rowIndex,3).toString().equals("Tidak Sesuai");
-                    }
-                }
-                return a;
+                return colIndex==0||(colIndex>=3&&colIndex<=6);
              }
              @Override public void setValueAt(Object aValue,int rowIndex,int colIndex){
                 super.setValueAt(aValue,rowIndex,colIndex);
@@ -171,15 +127,8 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                     super.setValueAt("",rowIndex,4);
                     super.setValueAt("",rowIndex,5);
                     super.setValueAt("",rowIndex,6);
-                }else if(colIndex==3){
-                    if(aValue.toString().equals("Sesuai")){
-                        super.setValueAt("",rowIndex,4);
-                        super.setValueAt("",rowIndex,5);
-                        super.setValueAt("",rowIndex,6);
-                    }else if(aValue.toString().equals("Tidak Berlaku")){
-                        super.setValueAt("",rowIndex,5);
-                        super.setValueAt("",rowIndex,6);
-                    }
+                }else if(colIndex>=3&&colIndex<=6&&aValue!=null&&!aValue.toString().trim().equals("")&&!getValueAt(rowIndex,0).toString().equals("true")){
+                    super.setValueAt(true,rowIndex,0);
                 }
              }
              Class<?>[] types = new Class<?>[] {
@@ -216,24 +165,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                 column.setPreferredWidth(100);
             }
         }
-        tbItem.setDefaultRenderer(Object.class, new WarnaTable(){
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-                Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                if(!isSelected&&column>2&&!table.isCellEditable(row,column)){
-                    component.setBackground(new Color(238,240,243));
-                }
-                return component;
-            }
-        });
+        tbItem.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         TCariItem.setDocument(new batasInput((int)100).getKata(TCariItem));
         NoMonitoring.setDocument(new batasInput((int)20).getKata(NoMonitoring));
-        NoIzinKerja.setDocument(new batasInput((int)30).getKata(NoIzinKerja));
-        KondisiKhusus.setDocument(new batasInput((int)100).getKata(KondisiKhusus));
         Alasan.setDocument(new batasInput((int)250).getKata(Alasan));
         PengawasKontraktor.setDocument(new batasInput((int)50).getKata(PengawasKontraktor));
+        KeteranganTahap.setDocument(new batasInput((int)100).getKata(KeteranganTahap));
 
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
@@ -280,8 +219,6 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
-        icSep1 = new javax.swing.JSeparator();
-        icLabel1 = new widget.Label();
         icLabel2 = new widget.Label();
         NoMonitoring = new widget.TextBox();
         icLabel3 = new widget.Label();
@@ -290,17 +227,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         NoPCRA = new widget.TextBox();
         BtnPCRA = new widget.Button();
         icLabel5 = new widget.Label();
-        NamaProyek = new widget.TextBox();
-        icLabel6 = new widget.Label();
-        LokasiProyek = new widget.TextBox();
         icLabel7 = new widget.Label();
         Pelaksana = new widget.TextBox();
         icLabel8 = new widget.Label();
         TahapPekerjaan = new widget.ComboBox();
-        icLabel9 = new widget.Label();
-        NoIzinKerja = new widget.TextBox();
-        icLabel10 = new widget.Label();
-        KondisiKhusus = new widget.TextBox();
+        icLabelKetTahap = new widget.Label();
+        KeteranganTahap = new widget.TextBox();
         icSep2 = new javax.swing.JSeparator();
         icLabel11 = new widget.Label();
         ScrollItem = new widget.ScrollPane();
@@ -326,6 +258,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         BtnPetugas = new widget.Button();
         icLabel18 = new widget.Label();
         PengawasKontraktor = new widget.TextBox();
+        NoProyek = new widget.TextBox();
+        icLabel19 = new widget.Label();
+        icLabel30 = new widget.Label();
+        icLabel32 = new widget.Label();
+        icLabel33 = new widget.Label();
+        LokasiProyek = new widget.TextBox();
+        icLabel9 = new widget.Label();
+        NamaProyek = new widget.TextBox();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -378,7 +318,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Monitoring Risiko Proyek Konstruksi ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Monitoring Risiko Pra Konstruksi/PCRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
@@ -529,25 +469,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(895, 710));
+        FormInput.setPreferredSize(new java.awt.Dimension(880, 610));
         FormInput.setLayout(null);
 
-        icSep1.setBackground(new java.awt.Color(239, 244, 234));
-        icSep1.setForeground(new java.awt.Color(239, 244, 234));
-        icSep1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        icSep1.setName("icSep1"); // NOI18N
-        FormInput.add(icSep1);
-        icSep1.setBounds(0, 8, 895, 1);
-
-        icLabel1.setText("I. IDENTITAS PEKERJAAN");
-        icLabel1.setName("icLabel1"); // NOI18N
-        FormInput.add(icLabel1);
-        icLabel1.setBounds(15, 8, 500, 23);
-
-        icLabel2.setText("No.Monitoring :");
+        icLabel2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel2.setText("No.Monitoring");
         icLabel2.setName("icLabel2"); // NOI18N
         FormInput.add(icLabel2);
-        icLabel2.setBounds(15, 34, 100, 23);
+        icLabel2.setBounds(15, 10, 78, 23);
 
         NoMonitoring.setHighlighter(null);
         NoMonitoring.setName("NoMonitoring"); // NOI18N
@@ -557,15 +486,15 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(NoMonitoring);
-        NoMonitoring.setBounds(118, 34, 120, 23);
+        NoMonitoring.setBounds(94, 10, 120, 23);
 
         icLabel3.setText("Tanggal :");
         icLabel3.setName("icLabel3"); // NOI18N
         FormInput.add(icLabel3);
-        icLabel3.setBounds(250, 34, 55, 23);
+        icLabel3.setBounds(223, 10, 60, 23);
 
         TanggalMonitoring.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalMonitoring.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-12-2026 13:40:00" }));
+        TanggalMonitoring.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-12-2026 08:40:42" }));
         TanggalMonitoring.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalMonitoring.setName("TanggalMonitoring"); // NOI18N
         TanggalMonitoring.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -574,12 +503,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(TanggalMonitoring);
-        TanggalMonitoring.setBounds(308, 34, 140, 23);
+        TanggalMonitoring.setBounds(287, 10, 140, 23);
 
         icLabel4.setText("No.PCRA :");
         icLabel4.setName("icLabel4"); // NOI18N
         FormInput.add(icLabel4);
-        icLabel4.setBounds(470, 34, 62, 23);
+        icLabel4.setBounds(439, 10, 62, 23);
 
         NoPCRA.setEditable(false);
         NoPCRA.setHighlighter(null);
@@ -590,7 +519,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(NoPCRA);
-        NoPCRA.setBounds(536, 34, 120, 23);
+        NoPCRA.setBounds(505, 10, 120, 23);
 
         BtnPCRA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPCRA.setMnemonic('2');
@@ -607,47 +536,32 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPCRA);
-        BtnPCRA.setBounds(659, 34, 28, 23);
+        BtnPCRA.setBounds(628, 10, 28, 23);
 
-        icLabel5.setText("Nama Pekerjaan :");
+        icLabel5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel5.setText("Nama Proyek");
         icLabel5.setName("icLabel5"); // NOI18N
         FormInput.add(icLabel5);
-        icLabel5.setBounds(15, 64, 100, 23);
+        icLabel5.setBounds(15, 40, 91, 23);
 
-        NamaProyek.setEditable(false);
-        NamaProyek.setHighlighter(null);
-        NamaProyek.setName("NamaProyek"); // NOI18N
-        FormInput.add(NamaProyek);
-        NamaProyek.setBounds(118, 64, 330, 23);
-
-        icLabel6.setText("Lokasi :");
-        icLabel6.setName("icLabel6"); // NOI18N
-        FormInput.add(icLabel6);
-        icLabel6.setBounds(470, 64, 62, 23);
-
-        LokasiProyek.setEditable(false);
-        LokasiProyek.setHighlighter(null);
-        LokasiProyek.setName("LokasiProyek"); // NOI18N
-        FormInput.add(LokasiProyek);
-        LokasiProyek.setBounds(536, 64, 339, 23);
-
-        icLabel7.setText("Kontraktor :");
+        icLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel7.setText("Pelaksana");
         icLabel7.setName("icLabel7"); // NOI18N
         FormInput.add(icLabel7);
-        icLabel7.setBounds(15, 94, 100, 23);
+        icLabel7.setBounds(15, 70, 60, 23);
 
         Pelaksana.setEditable(false);
         Pelaksana.setHighlighter(null);
         Pelaksana.setName("Pelaksana"); // NOI18N
         FormInput.add(Pelaksana);
-        Pelaksana.setBounds(118, 94, 330, 23);
+        Pelaksana.setBounds(75, 70, 372, 23);
 
         icLabel8.setText("Tahap :");
         icLabel8.setName("icLabel8"); // NOI18N
         FormInput.add(icLabel8);
-        icLabel8.setBounds(470, 94, 62, 23);
+        icLabel8.setBounds(460, 70, 39, 23);
 
-        TahapPekerjaan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Persiapan / mobilisasi", "Pembongkaran / bobok", "Struktur / pondasi", "Instalasi MEP", "Finishing", "Pembersihan akhir" }));
+        TahapPekerjaan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Persiapan / Mobilisasi", "Pembongkaran / Bobok", "Struktur / Pondasi", "Instalasi MEP", "Finishing", "Pembersihan akhir", "Lain-lain" }));
         TahapPekerjaan.setName("TahapPekerjaan"); // NOI18N
         TahapPekerjaan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -655,49 +569,35 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(TahapPekerjaan);
-        TahapPekerjaan.setBounds(536, 94, 220, 23);
+        TahapPekerjaan.setBounds(502, 70, 175, 23);
 
-        icLabel9.setText("No.Izin Kerja :");
-        icLabel9.setName("icLabel9"); // NOI18N
-        FormInput.add(icLabel9);
-        icLabel9.setBounds(15, 124, 100, 23);
+        icLabelKetTahap.setText("Ket. :");
+        icLabelKetTahap.setName("icLabelKetTahap"); // NOI18N
+        FormInput.add(icLabelKetTahap);
+        icLabelKetTahap.setBounds(681, 70, 34, 23);
 
-        NoIzinKerja.setHighlighter(null);
-        NoIzinKerja.setName("NoIzinKerja"); // NOI18N
-        NoIzinKerja.addKeyListener(new java.awt.event.KeyAdapter() {
+        KeteranganTahap.setHighlighter(null);
+        KeteranganTahap.setName("KeteranganTahap"); // NOI18N
+        KeteranganTahap.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                NoIzinKerjaKeyPressed(evt);
+                KeteranganTahapKeyPressed(evt);
             }
         });
-        FormInput.add(NoIzinKerja);
-        NoIzinKerja.setBounds(118, 124, 200, 23);
-
-        icLabel10.setText("Kondisi Khusus :");
-        icLabel10.setName("icLabel10"); // NOI18N
-        FormInput.add(icLabel10);
-        icLabel10.setBounds(330, 124, 100, 23);
-
-        KondisiKhusus.setHighlighter(null);
-        KondisiKhusus.setName("KondisiKhusus"); // NOI18N
-        KondisiKhusus.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                KondisiKhususKeyPressed(evt);
-            }
-        });
-        FormInput.add(KondisiKhusus);
-        KondisiKhusus.setBounds(432, 124, 443, 23);
+        FormInput.add(KeteranganTahap);
+        KeteranganTahap.setBounds(716, 70, 138, 23);
 
         icSep2.setBackground(new java.awt.Color(239, 244, 234));
         icSep2.setForeground(new java.awt.Color(239, 244, 234));
         icSep2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         icSep2.setName("icSep2"); // NOI18N
         FormInput.add(icSep2);
-        icSep2.setBounds(0, 160, 895, 1);
+        icSep2.setBounds(0, 100, 880, 1);
 
-        icLabel11.setText("II. CHECKLIST MONITORING LAPANGAN");
+        icLabel11.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel11.setText("I. CHECKLIST MONITORING LAPANGAN");
         icLabel11.setName("icLabel11"); // NOI18N
         FormInput.add(icLabel11);
-        icLabel11.setBounds(15, 160, 500, 23);
+        icLabel11.setBounds(15, 100, 500, 23);
 
         ScrollItem.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 253)));
         ScrollItem.setName("ScrollItem"); // NOI18N
@@ -707,13 +607,13 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         ScrollItem.setViewportView(tbItem);
 
         FormInput.add(ScrollItem);
-        ScrollItem.setBounds(15, 186, 860, 290);
+        ScrollItem.setBounds(40, 126, 814, 267);
 
         icLabelCariItem.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabelCariItem.setText("Key Word");
+        icLabelCariItem.setText("Key Word :");
         icLabelCariItem.setName("icLabelCariItem"); // NOI18N
         FormInput.add(icLabelCariItem);
-        icLabelCariItem.setBounds(15, 482, 62, 23);
+        icLabelCariItem.setBounds(40, 400, 57, 23);
 
         TCariItem.setHighlighter(null);
         TCariItem.setName("TCariItem"); // NOI18N
@@ -723,7 +623,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariItem);
-        TCariItem.setBounds(80, 482, 672, 23);
+        TCariItem.setBounds(98, 400, 660, 23);
 
         BtnCariItem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariItem.setMnemonic('1');
@@ -740,7 +640,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariItem);
-        BtnCariItem.setBounds(756, 482, 28, 23);
+        BtnCariItem.setBounds(762, 400, 28, 23);
 
         BtnAllItem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllItem.setMnemonic('2');
@@ -757,7 +657,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllItem);
-        BtnAllItem.setBounds(788, 482, 28, 23);
+        BtnAllItem.setBounds(794, 400, 28, 23);
 
         BtnTambahItem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahItem.setMnemonic('3');
@@ -769,24 +669,26 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahItem);
-        BtnTambahItem.setBounds(820, 482, 28, 23);
+        BtnTambahItem.setBounds(826, 400, 28, 23);
 
         icSep3.setBackground(new java.awt.Color(239, 244, 234));
         icSep3.setForeground(new java.awt.Color(239, 244, 234));
         icSep3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         icSep3.setName("icSep3"); // NOI18N
         FormInput.add(icSep3);
-        icSep3.setBounds(0, 518, 895, 1);
+        icSep3.setBounds(0, 430, 880, 1);
 
-        icLabel12.setText("III. KESIMPULAN DAN KEPUTUSAN");
+        icLabel12.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel12.setText("II. KESIMPULAN DAN KEPUTUSAN");
         icLabel12.setName("icLabel12"); // NOI18N
         FormInput.add(icLabel12);
-        icLabel12.setBounds(15, 518, 500, 23);
+        icLabel12.setBounds(15, 430, 500, 23);
 
+        icLabel13.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         icLabel13.setText("Kesimpulan :");
         icLabel13.setName("icLabel13"); // NOI18N
         FormInput.add(icLabel13);
-        icLabel13.setBounds(15, 544, 100, 23);
+        icLabel13.setBounds(40, 456, 67, 23);
 
         Kesimpulan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sesuai", "Perlu Perbaikan", "Tidak Aman" }));
         Kesimpulan.setName("Kesimpulan"); // NOI18N
@@ -796,12 +698,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kesimpulan);
-        Kesimpulan.setBounds(118, 544, 170, 23);
+        Kesimpulan.setBounds(108, 456, 170, 23);
 
         icLabel14.setText("Keputusan :");
         icLabel14.setName("icLabel14"); // NOI18N
         FormInput.add(icLabel14);
-        icLabel14.setBounds(305, 544, 70, 23);
+        icLabel14.setBounds(290, 456, 62, 23);
 
         Keputusan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Lanjut", "Lanjut dengan Perbaikan", "Hentikan Sementara" }));
         Keputusan.setName("Keputusan"); // NOI18N
@@ -811,12 +713,13 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(Keputusan);
-        Keputusan.setBounds(378, 544, 210, 23);
+        Keputusan.setBounds(355, 456, 210, 23);
 
-        icLabel15.setText("Keterangan / Instruksi / Alasan :");
+        icLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel15.setText("Keterangan/Instruksi/Alasan :");
         icLabel15.setName("icLabel15"); // NOI18N
         FormInput.add(icLabel15);
-        icLabel15.setBounds(15, 574, 190, 23);
+        icLabel15.setBounds(40, 486, 147, 23);
 
         Alasan.setHighlighter(null);
         Alasan.setName("Alasan"); // NOI18N
@@ -826,24 +729,26 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alasan);
-        Alasan.setBounds(208, 574, 667, 23);
+        Alasan.setBounds(188, 486, 666, 23);
 
         icSep4.setBackground(new java.awt.Color(239, 244, 234));
         icSep4.setForeground(new java.awt.Color(239, 244, 234));
         icSep4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         icSep4.setName("icSep4"); // NOI18N
         FormInput.add(icSep4);
-        icSep4.setBounds(0, 610, 895, 1);
+        icSep4.setBounds(0, 516, 880, 1);
 
-        icLabel16.setText("IV. PETUGAS");
+        icLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        icLabel16.setText("III. PETUGAS");
         icLabel16.setName("icLabel16"); // NOI18N
         FormInput.add(icLabel16);
-        icLabel16.setBounds(15, 610, 500, 23);
+        icLabel16.setBounds(15, 516, 500, 23);
 
+        icLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         icLabel17.setText("Petugas MFK/IPSRS :");
         icLabel17.setName("icLabel17"); // NOI18N
         FormInput.add(icLabel17);
-        icLabel17.setBounds(15, 636, 130, 23);
+        icLabel17.setBounds(40, 542, 112, 23);
 
         KodePetugas.setHighlighter(null);
         KodePetugas.setName("KodePetugas"); // NOI18N
@@ -853,13 +758,13 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodePetugas);
-        KodePetugas.setBounds(148, 636, 110, 23);
+        KodePetugas.setBounds(153, 542, 100, 23);
 
         NamaPetugas.setEditable(false);
         NamaPetugas.setHighlighter(null);
         NamaPetugas.setName("NamaPetugas"); // NOI18N
         FormInput.add(NamaPetugas);
-        NamaPetugas.setBounds(261, 636, 250, 23);
+        NamaPetugas.setBounds(256, 542, 250, 23);
 
         BtnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPetugas.setMnemonic('2');
@@ -876,12 +781,13 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPetugas);
-        BtnPetugas.setBounds(514, 636, 28, 23);
+        BtnPetugas.setBounds(509, 542, 28, 23);
 
+        icLabel18.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         icLabel18.setText("Pengawas Kontraktor :");
         icLabel18.setName("icLabel18"); // NOI18N
         FormInput.add(icLabel18);
-        icLabel18.setBounds(15, 666, 130, 23);
+        icLabel18.setBounds(40, 572, 114, 23);
 
         PengawasKontraktor.setHighlighter(null);
         PengawasKontraktor.setName("PengawasKontraktor"); // NOI18N
@@ -891,7 +797,50 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(PengawasKontraktor);
-        PengawasKontraktor.setBounds(148, 666, 363, 23);
+        PengawasKontraktor.setBounds(155, 572, 384, 23);
+
+        NoProyek.setEditable(false);
+        NoProyek.setHighlighter(null);
+        NoProyek.setName("NoProyek"); // NOI18N
+        FormInput.add(NoProyek);
+        NoProyek.setBounds(734, 10, 120, 23);
+
+        icLabel19.setText("No.Proyek :");
+        icLabel19.setName("icLabel19"); // NOI18N
+        FormInput.add(icLabel19);
+        icLabel19.setBounds(668, 10, 62, 23);
+
+        icLabel30.setText(":");
+        icLabel30.setName("icLabel30"); // NOI18N
+        FormInput.add(icLabel30);
+        icLabel30.setBounds(0, 10, 90, 23);
+
+        icLabel32.setText(":");
+        icLabel32.setName("icLabel32"); // NOI18N
+        FormInput.add(icLabel32);
+        icLabel32.setBounds(0, 40, 86, 23);
+
+        icLabel33.setText(":");
+        icLabel33.setName("icLabel33"); // NOI18N
+        FormInput.add(icLabel33);
+        icLabel33.setBounds(0, 70, 71, 23);
+
+        LokasiProyek.setEditable(false);
+        LokasiProyek.setHighlighter(null);
+        LokasiProyek.setName("LokasiProyek"); // NOI18N
+        FormInput.add(LokasiProyek);
+        LokasiProyek.setBounds(554, 40, 300, 23);
+
+        icLabel9.setText("Lokasi :");
+        icLabel9.setName("icLabel9"); // NOI18N
+        FormInput.add(icLabel9);
+        icLabel9.setBounds(500, 40, 50, 23);
+
+        NamaProyek.setEditable(false);
+        NamaProyek.setHighlighter(null);
+        NamaProyek.setName("NamaProyek"); // NOI18N
+        FormInput.add(NamaProyek);
+        NamaProyek.setBounds(90, 40, 395, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1009,7 +958,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1022,7 +971,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -1083,13 +1032,9 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         jml=0;
-        index=-1;
         for (i = 0; i < tbItem.getRowCount(); i++) {
             if(tbItem.getValueAt(i,0).toString().equals("true")){
                 jml++;
-                if(index==-1&&!tbItem.getValueAt(i,3).toString().equals("Sesuai")&&tbItem.getValueAt(i,4).toString().trim().equals("")){
-                    index=i;
-                }
             }
         }
         if(jml==0){
@@ -1102,12 +1047,10 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             Valid.textKosong(BtnPetugas,"Petugas MFK/IPSRS");
         }else if(PengawasKontraktor.getText().trim().equals("")){
             Valid.textKosong(PengawasKontraktor,"Pengawas Kontraktor");
-        }else if(index>-1){
-            JOptionPane.showMessageDialog(null,"Silahkan isi temuan/keterangan pada item "+tbItem.getValueAt(index,1).toString()+"..!!");
         }else{
-            if(Sequel.menyimpantf("pcra_icra_monitoring_konstruksi","?,?,?,?,?,?,?,?,?,?,?","Data",11,new String[]{
+            if(Sequel.menyimpantf("pcra_icra_monitoring_konstruksi","?,?,?,?,?,?,?,?,?,?","Data",10,new String[]{
                     NoMonitoring.getText(),NoPCRA.getText(),Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),
-                    TahapPekerjaan.getSelectedItem().toString(),NoIzinKerja.getText(),KondisiKhusus.getText(),Kesimpulan.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),
+                    tahap(),KeteranganTahap.getText().trim(),Kesimpulan.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),
                     Alasan.getText(),KodePetugas.getText(),PengawasKontraktor.getText()
                 })==true){
                     for (i = 0; i < tbItem.getRowCount(); i++) {
@@ -1120,8 +1063,8 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                     }
                     tabMode.addRow(new Object[]{
                         NoMonitoring.getText(),NoPCRA.getText(),NamaProyek.getText(),LokasiProyek.getText(),Pelaksana.getText(),Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),
-                        TahapPekerjaan.getSelectedItem().toString(),NoIzinKerja.getText(),KondisiKhusus.getText(),Kesimpulan.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),Alasan.getText(),
-                        PengawasKontraktor.getText(),KodePetugas.getText(),NamaPetugas.getText()
+                        tahap(),Kesimpulan.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),Alasan.getText(),
+                        PengawasKontraktor.getText(),KodePetugas.getText(),NamaPetugas.getText(),NoProyek.getText(),KeteranganTahap.getText().trim()
                     });
                     LCount.setText(""+tabMode.getRowCount());
                     emptTeks();
@@ -1152,7 +1095,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString())){
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString())){
                     if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true){
                         hapus();
                     }
@@ -1175,13 +1118,9 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         jml=0;
-        index=-1;
         for (i = 0; i < tbItem.getRowCount(); i++) {
             if(tbItem.getValueAt(i,0).toString().equals("true")){
                 jml++;
-                if(index==-1&&!tbItem.getValueAt(i,3).toString().equals("Sesuai")&&tbItem.getValueAt(i,4).toString().trim().equals("")){
-                    index=i;
-                }
             }
         }
         if(jml==0){
@@ -1194,14 +1133,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             Valid.textKosong(BtnPetugas,"Petugas MFK/IPSRS");
         }else if(PengawasKontraktor.getText().trim().equals("")){
             Valid.textKosong(PengawasKontraktor,"Pengawas Kontraktor");
-        }else if(index>-1){
-            JOptionPane.showMessageDialog(null,"Silahkan isi temuan/keterangan pada item "+tbItem.getValueAt(index,1).toString()+"..!!");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
                 }else{
-                    if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString())){
+                    if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString())){
                         if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true){
                             ganti();
                         }
@@ -1274,14 +1211,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kontraktor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Monitoring</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Tahap Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>No.Izin Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kondisi Khusus</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Kesimpulan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Keputusan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Keterangan/Instruksi/Alasan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Pengawas Kontraktor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Petugas MFK/IPSRS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>No.Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Keterangan Tahap</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1306,7 +1243,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         }
                         LoadHTML.setText(
                             "<html>"+
-                              "<table width='2080px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                              "<table width='2070px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                                htmlContent.toString()+
                               "</table>"+
                             "</html>"
@@ -1317,7 +1254,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='2080px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<table width='2070px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
                                             "<td valign='top' align='center'>"+
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
@@ -1343,14 +1280,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kontraktor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Monitoring</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Tahap Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>No.Izin Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kondisi Khusus</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Kesimpulan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Keputusan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Keterangan/Instruksi/Alasan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Pengawas Kontraktor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Petugas MFK/IPSRS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>No.Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Keterangan Tahap</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1375,7 +1312,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         }
                         LoadHTML.setText(
                             "<html>"+
-                              "<table width='2080px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                              "<table width='2070px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                                htmlContent.toString()+
                               "</table>"+
                             "</html>"
@@ -1386,7 +1323,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='2080px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<table width='2070px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
                                             "<td valign='top' align='center'>"+
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
@@ -1412,14 +1349,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kontraktor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Monitoring</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Tahap Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>No.Izin Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kondisi Khusus</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Kesimpulan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Keputusan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Keterangan/Instruksi/Alasan</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Pengawas Kontraktor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Petugas</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Petugas MFK/IPSRS</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>No.Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Keterangan Tahap</b></td>"+
                             "</tr>"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1444,7 +1381,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         }
                         LoadHTML.setText(
                             "<html>"+
-                              "<table width='2080px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                              "<table width='2070px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                                htmlContent.toString()+
                               "</table>"+
                             "</html>"
@@ -1455,7 +1392,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='2080px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<table width='2070px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
                                             "<td valign='top' align='center'>"+
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
@@ -1473,12 +1410,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Monitoring\";\"No.PCRA\";\"Nama Proyek\";\"Lokasi Proyek\";\"Kontraktor\";\"Tgl.Monitoring\";\"Tahap Pekerjaan\";\"No.Izin Kerja\";\"Kondisi Khusus\";\"Kesimpulan\";\"Keputusan\";\"Keterangan/Instruksi/Alasan\";\"Pengawas Kontraktor\";\"NIP Petugas\";\"Petugas MFK/IPSRS\"\n"
+                            "\"No.Monitoring\";\"No.PCRA\";\"Nama Proyek\";\"Lokasi Proyek\";\"Kontraktor\";\"Tgl.Monitoring\";\"Tahap Pekerjaan\";\"Kesimpulan\";\"Keputusan\";\"Keterangan/Instruksi/Alasan\";\"Pengawas Kontraktor\";\"NIP Petugas\";\"Petugas MFK/IPSRS\";\"No.Proyek\";\"Keterangan Tahap\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\"\n"
-                            );
+                            for (int kol = 0; kol < tbObat.getColumnCount(); kol++) {
+                                htmlContent.append("\""+tbObat.getValueAt(i,kol).toString().replace("\"","\"\"")+"\""+(kol<tbObat.getColumnCount()-1?";":"\n"));
+                            }
                         }
                         f = new File("DataPCRAICRAMonitoringKonstruksi.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1583,13 +1520,13 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),14).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),13).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(0,10));
-            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()+"\nPengawas Kontraktor "+tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(0,10));
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),11).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(0,10));
+            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),10).toString()+"\nPengawas Kontraktor "+tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(0,10));
             Valid.MyReportqry("rptFormulirPCRAICRAMonitoringKonstruksi.jasper","report","::[ Formulir Monitoring Risiko Proyek Konstruksi ]::",
                 "select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
                 "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,"+
-                "pcra_icra_monitoring_konstruksi.tahap_pekerjaan,pcra_icra_monitoring_konstruksi.no_izin_kerja,pcra_icra_monitoring_konstruksi.kondisi_khusus,pcra_icra_monitoring_konstruksi.kesimpulan,"+
+                "pcra_icra_monitoring_konstruksi.tahap_pekerjaan,pcra_icra_monitoring_konstruksi.kesimpulan,"+
                 "pcra_icra_monitoring_konstruksi.keputusan,pcra_icra_monitoring_konstruksi.alasan,pcra_icra_monitoring_konstruksi.pengawas_kontraktor,pegawai.nama as nama_petugas,"+
                 "pcra_icra_item_monitoring_konstruksi.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item,"+
                 "pcra_icra_monitoring_konstruksi_item.hasil,pcra_icra_monitoring_konstruksi_item.keterangan,pcra_icra_monitoring_konstruksi_item.tindakan_koreksi,pcra_icra_monitoring_konstruksi_item.pic "+
@@ -1608,7 +1545,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         }else if((evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN)||(evt.getKeyCode()==KeyEvent.VK_TAB)){
             Kesimpulan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            KondisiKhusus.requestFocus();
+            TahapPekerjaan.requestFocus();
         }
     }//GEN-LAST:event_TCariItemKeyPressed
 
@@ -1733,6 +1670,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                 public void windowClosed(WindowEvent e) {
                     if(caripcra.getTable().getSelectedRow()!= -1){
                         NoPCRA.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),0).toString());
+                        NoProyek.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),1).toString());
                         NamaProyek.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),2).toString());
                         LokasiProyek.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),3).toString());
                         Pelaksana.setText(caripcra.getTable().getValueAt(caripcra.getTable().getSelectedRow(),7).toString());
@@ -1760,16 +1698,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPCRAKeyPressed
 
     private void TahapPekerjaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TahapPekerjaanKeyPressed
-        Valid.pindah(evt,NoPCRA,NoIzinKerja);
+        Valid.pindah(evt,NoPCRA,KeteranganTahap);
     }//GEN-LAST:event_TahapPekerjaanKeyPressed
 
-    private void NoIzinKerjaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoIzinKerjaKeyPressed
-        Valid.pindah(evt,TahapPekerjaan,KondisiKhusus);
-    }//GEN-LAST:event_NoIzinKerjaKeyPressed
-
-    private void KondisiKhususKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KondisiKhususKeyPressed
-        Valid.pindah(evt,NoIzinKerja,TCariItem);
-    }//GEN-LAST:event_KondisiKhususKeyPressed
+    private void KeteranganTahapKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganTahapKeyPressed
+        Valid.pindah(evt,TahapPekerjaan,TCariItem);
+    }//GEN-LAST:event_KeteranganTahapKeyPressed
 
     private void KesimpulanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KesimpulanKeyPressed
         Valid.pindah(evt,TCariItem,Keputusan);
@@ -1876,8 +1810,32 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     private widget.PanelBiasa FormInput;
     private widget.PanelBiasa FormMenu;
     private widget.PanelBiasa FormRelasiData;
-    private widget.Label icLabel1;
-    private widget.Label icLabel10;
+    private widget.ComboBox Keputusan;
+    private widget.ComboBox Kesimpulan;
+    private widget.TextBox KodePetugas;
+    private widget.Label LCount;
+    private widget.editorpane LoadHTML;
+    private widget.TextBox LokasiProyek;
+    private widget.MenuItem MnFormulir;
+    private widget.TextBox NamaPetugas;
+    private widget.TextBox NamaProyek;
+    private widget.TextBox NoMonitoring;
+    private widget.TextBox NoPCRA;
+    private widget.TextBox NoProyek;
+    private widget.PanelBiasa PanelAccor;
+    private widget.TextBox Pelaksana;
+    private widget.TextBox PengawasKontraktor;
+    private widget.ScrollPane Scroll;
+    private widget.ScrollPane ScrollItem;
+    private widget.TextBox TCari;
+    private widget.TextBox TCariItem;
+    private widget.TextBox TNamaProyekData;
+    private widget.TextBox TNoMonitoringData;
+    private widget.TabPane TabRawat;
+    private widget.ComboBox TahapPekerjaan;
+    private widget.TextBox KeteranganTahap;
+    private widget.Label icLabelKetTahap;
+    private widget.Tanggal TanggalMonitoring;
     private widget.Label icLabel11;
     private widget.Label icLabel12;
     private widget.Label icLabel13;
@@ -1886,16 +1844,18 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     private widget.Label icLabel16;
     private widget.Label icLabel17;
     private widget.Label icLabel18;
+    private widget.Label icLabel19;
     private widget.Label icLabel2;
     private widget.Label icLabel3;
+    private widget.Label icLabel30;
+    private widget.Label icLabel32;
+    private widget.Label icLabel33;
     private widget.Label icLabel4;
     private widget.Label icLabel5;
-    private widget.Label icLabel6;
     private widget.Label icLabel7;
     private widget.Label icLabel8;
     private widget.Label icLabel9;
     private widget.Label icLabelCariItem;
-    private javax.swing.JSeparator icSep1;
     private javax.swing.JSeparator icSep2;
     private javax.swing.JSeparator icSep3;
     private javax.swing.JSeparator icSep4;
@@ -1908,39 +1868,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     private widget.Label jLabel7;
     private widget.Label jLabelMonitoringData;
     private widget.PopupMenu jPopupMenu1;
-    private widget.ComboBox Keputusan;
-    private widget.ComboBox Kesimpulan;
-    private widget.TextBox KodePetugas;
-    private widget.TextBox KondisiKhusus;
-    private widget.Label LCount;
-    private widget.editorpane LoadHTML;
-    private widget.TextBox LokasiProyek;
-    private widget.MenuItem MnFormulir;
-    private widget.TextBox NamaPetugas;
-    private widget.TextBox NamaProyek;
-    private widget.TextBox NoIzinKerja;
-    private widget.TextBox NoMonitoring;
-    private widget.TextBox NoPCRA;
-    private widget.PanelBiasa PanelAccor;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private widget.TextBox Pelaksana;
-    private widget.TextBox PengawasKontraktor;
-    private widget.ScrollPane Scroll;
     private widget.ScrollPane scrollInput;
-    private widget.ScrollPane ScrollItem;
     private widget.ScrollPane scrollItemData;
     private widget.ScrollPane scrollRelasiData;
-    private widget.TabPane TabRawat;
-    private widget.ComboBox TahapPekerjaan;
-    private widget.Tanggal TanggalMonitoring;
     private widget.Table tbItem;
     private widget.Table tbItemData;
     private widget.Table tbObat;
-    private widget.TextBox TCari;
-    private widget.TextBox TCariItem;
-    private widget.TextBox TNamaProyekData;
-    private widget.TextBox TNoMonitoringData;
     // End of variables declaration//GEN-END:variables
     private void tampil() {
         final List<Object[]> hasilData=new ArrayList<>();
@@ -1951,11 +1886,11 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             "select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.no_pcra,"+
             "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
             "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_monitoring_konstruksi.tanggal_monitoring,"+
-            "pcra_icra_monitoring_konstruksi.tahap_pekerjaan,ifnull(pcra_icra_monitoring_konstruksi.no_izin_kerja,"+
-            "'') as no_izin_kerja,ifnull(pcra_icra_monitoring_konstruksi.kondisi_khusus,'') as kondisi_khusus,"+
+            "pcra_icra_monitoring_konstruksi.tahap_pekerjaan,"+
             "pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan,"+
             "ifnull(pcra_icra_monitoring_konstruksi.alasan,'') as alasan,"+
             "pcra_icra_monitoring_konstruksi.pengawas_kontraktor,pcra_icra_monitoring_konstruksi.nik_petugas,"+
+            "ifnull(pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,'') as no_proyek,ifnull(pcra_icra_monitoring_konstruksi.keterangan_tahap,'') as keterangan_tahap,"+
             "pegawai.nama as nama_petugas from pcra_icra_monitoring_konstruksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra inner join pegawai on pegawai.nik=pcra_icra_monitoring_konstruksi.nik_petugas";
         final String sqlTanggal=" where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?";
         final String sqlCari=" and (pcra_icra_monitoring_konstruksi.no_monitoring like ? or pcra_icra_monitoring_konstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_monitoring_konstruksi.tahap_pekerjaan like ? or pcra_icra_monitoring_konstruksi.kesimpulan like ? or pcra_icra_monitoring_konstruksi.keputusan like ?)";
@@ -1972,8 +1907,8 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                 while(rs.next()){
                     hasilData.add(new Object[]{
                         rs.getString("no_monitoring"),rs.getString("no_pcra"),rs.getString("nama_proyek"),rs.getString("lokasi_proyek"),rs.getString("pelaksana_proyek"),rs.getString("tanggal_monitoring"),
-                        rs.getString("tahap_pekerjaan"),rs.getString("no_izin_kerja"),rs.getString("kondisi_khusus"),rs.getString("kesimpulan"),rs.getString("keputusan"),rs.getString("alasan"),
-                        rs.getString("pengawas_kontraktor"),rs.getString("nik_petugas"),rs.getString("nama_petugas")
+                        rs.getString("tahap_pekerjaan"),rs.getString("kesimpulan"),rs.getString("keputusan"),rs.getString("alasan"),
+                        rs.getString("pengawas_kontraktor"),rs.getString("nik_petugas"),rs.getString("nama_petugas"),rs.getString("no_proyek"),rs.getString("keterangan_tahap")
                     });
                 }
             }
@@ -1989,13 +1924,18 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         });
     }
 
+    private String tahap() {
+        Object o=TahapPekerjaan.getSelectedItem();
+        return o==null?"":o.toString();
+    }
+
     public void emptTeks() {
         NoPCRA.setText("");
+        NoProyek.setText("");
+        KeteranganTahap.setText("");
         NamaProyek.setText("");
         LokasiProyek.setText("");
         Pelaksana.setText("");
-        NoIzinKerja.setText("");
-        KondisiKhusus.setText("");
         Alasan.setText("");
         PengawasKontraktor.setText("");
         TanggalMonitoring.setDate(new Date());
@@ -2022,14 +1962,14 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             Pelaksana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             Valid.SetTgl2(TanggalMonitoring,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             TahapPekerjaan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
-            NoIzinKerja.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
-            KondisiKhusus.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            Kesimpulan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            Keputusan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            Alasan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            PengawasKontraktor.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
-            KodePetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            NamaPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
+            Kesimpulan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
+            Keputusan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
+            Alasan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            PengawasKontraktor.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+            KodePetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
+            NamaPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            NoProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
+            KeteranganTahap.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             Valid.tabelKosong(tabModeItem);
             for (i = 0; i < tbItemData.getRowCount(); i++) {
                 tabModeItem.addRow(new Object[]{
@@ -2079,9 +2019,8 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     }
 
     private void ganti() {
-        if(Sequel.mengedittf2("pcra_icra_monitoring_konstruksi","no_monitoring=?","no_pcra=?,tanggal_monitoring=?,tahap_pekerjaan=?,no_izin_kerja=?,kondisi_khusus=?,kesimpulan=?,keputusan=?,alasan=?,nik_petugas=?,pengawas_kontraktor=?,no_monitoring=?",12,new String[]{
-            NoPCRA.getText(),Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),TahapPekerjaan.getSelectedItem().toString(),NoIzinKerja.getText(),
-            KondisiKhusus.getText(),Kesimpulan.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),Alasan.getText(),KodePetugas.getText(),PengawasKontraktor.getText(),NoMonitoring.getText(),
+        if(Sequel.mengedittf2("pcra_icra_monitoring_konstruksi","no_monitoring=?","no_pcra=?,tanggal_monitoring=?,tahap_pekerjaan=?,keterangan_tahap=?,kesimpulan=?,keputusan=?,alasan=?,nik_petugas=?,pengawas_kontraktor=?,no_monitoring=?",11,new String[]{
+            NoPCRA.getText(),Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),tahap(),KeteranganTahap.getText().trim(),Kesimpulan.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),Alasan.getText(),KodePetugas.getText(),PengawasKontraktor.getText(),NoMonitoring.getText(),
             tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             Valid.tabelKosong(tabModeItemData);
@@ -2105,15 +2044,15 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             tabMode.setValueAt(LokasiProyek.getText(),baris,3);
             tabMode.setValueAt(Pelaksana.getText(),baris,4);
             tabMode.setValueAt(Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),baris,5);
-            tabMode.setValueAt(TahapPekerjaan.getSelectedItem().toString(),baris,6);
-            tabMode.setValueAt(NoIzinKerja.getText(),baris,7);
-            tabMode.setValueAt(KondisiKhusus.getText(),baris,8);
-            tabMode.setValueAt(Kesimpulan.getSelectedItem().toString(),baris,9);
-            tabMode.setValueAt(Keputusan.getSelectedItem().toString(),baris,10);
-            tabMode.setValueAt(Alasan.getText(),baris,11);
-            tabMode.setValueAt(PengawasKontraktor.getText(),baris,12);
-            tabMode.setValueAt(KodePetugas.getText(),baris,13);
-            tabMode.setValueAt(NamaPetugas.getText(),baris,14);
+            tabMode.setValueAt(tahap(),baris,6);
+            tabMode.setValueAt(Kesimpulan.getSelectedItem().toString(),baris,7);
+            tabMode.setValueAt(Keputusan.getSelectedItem().toString(),baris,8);
+            tabMode.setValueAt(Alasan.getText(),baris,9);
+            tabMode.setValueAt(PengawasKontraktor.getText(),baris,10);
+            tabMode.setValueAt(KodePetugas.getText(),baris,11);
+            tabMode.setValueAt(NamaPetugas.getText(),baris,12);
+            tabMode.setValueAt(NoProyek.getText(),baris,13);
+            tabMode.setValueAt(KeteranganTahap.getText().trim(),baris,14);
             TNoMonitoringData.setText(NoMonitoring.getText());
             TNamaProyekData.setText(NamaProyek.getText());
             emptTeks();

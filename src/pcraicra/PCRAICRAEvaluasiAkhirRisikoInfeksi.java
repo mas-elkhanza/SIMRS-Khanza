@@ -2678,6 +2678,15 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
     @Override
     public void dispose() {
         executor.shutdownNow();
+        if(cariicra!=null){
+            cariicra.dispose();
+        }
+        if(itemevaluasi!=null){
+            itemevaluasi.dispose();
+        }
+        if(pegawai!=null){
+            pegawai.dispose();
+        }
         super.dispose();
     }
 }

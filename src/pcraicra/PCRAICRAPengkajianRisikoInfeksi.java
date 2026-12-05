@@ -3671,6 +3671,21 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     @Override
     public void dispose() {
         executor.shutdownNow();
+        if(lokasiarea!=null){
+            lokasiarea.dispose();
+        }
+        if(tindakanpengendalian!=null){
+            tindakanpengendalian.dispose();
+        }
+        if(caripcra!=null){
+            caripcra.dispose();
+        }
+        if(matriks!=null){
+            matriks.dispose();
+        }
+        if(pegawai!=null){
+            pegawai.dispose();
+        }
         super.dispose();
     }
 }

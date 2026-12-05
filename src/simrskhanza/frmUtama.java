@@ -30647,12 +30647,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }
 
-            if(akses.getpcra_icra_item_monitoring()==true){
+            if(akses.getpcra_icra_item_monitoring_infeksi()==true){
                 Panelmenu.add(btnPCRAICRAItemMonitoring);
                 jmlmenu++;
             }
 
-            if(akses.getpcra_icra_monitoring()==true){
+            if(akses.getpcra_icra_monitoring_infeksi()==true){
                 Panelmenu.add(btnPCRAICRAMonitoring);
                 jmlmenu++;
             }
@@ -36815,12 +36815,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             jmlmenu++;
         }
 
-        if(akses.getpcra_icra_item_monitoring()==true){
+        if(akses.getpcra_icra_item_monitoring_infeksi()==true){
             Panelmenu.add(btnPCRAICRAItemMonitoring);
             jmlmenu++;
         }
 
-        if(akses.getpcra_icra_monitoring()==true){
+        if(akses.getpcra_icra_monitoring_infeksi()==true){
             Panelmenu.add(btnPCRAICRAMonitoring);
             jmlmenu++;
         }
@@ -45282,14 +45282,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             }
         }
 
-        if(akses.getpcra_icra_item_monitoring()==true){
+        if(akses.getpcra_icra_item_monitoring_infeksi()==true){
             if(btnPCRAICRAItemMonitoring.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnPCRAICRAItemMonitoring);
                 jmlmenu++;
             }
         }
 
-        if(akses.getpcra_icra_monitoring()==true){
+        if(akses.getpcra_icra_monitoring_infeksi()==true){
             if(btnPCRAICRAMonitoring.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnPCRAICRAMonitoring);
                 jmlmenu++;
@@ -52094,7 +52094,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
         btnPCRAICRAItemMonitoringKonstruksi = new widget.ButtonBig();
         btnPCRAICRAItemMonitoringKonstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/item_monitoring_konstruksi.png")));
-        btnPCRAICRAItemMonitoringKonstruksi.setText("Item Monitoring CRA");
+        btnPCRAICRAItemMonitoringKonstruksi.setText("Item Monitoring PCRA");
         btnPCRAICRAItemMonitoringKonstruksi.setIconTextGap(0);
         btnPCRAICRAItemMonitoringKonstruksi.setName("btnPCRAICRAItemMonitoringKonstruksi");
         btnPCRAICRAItemMonitoringKonstruksi.setPreferredSize(new java.awt.Dimension(200, 90));
@@ -52102,7 +52102,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
         btnPCRAICRAMonitoringKonstruksi = new widget.ButtonBig();
         btnPCRAICRAMonitoringKonstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/monitoring_konstruksi.png")));
-        btnPCRAICRAMonitoringKonstruksi.setText("Monitoring Risiko Proyek Konstruksi");
+        btnPCRAICRAMonitoringKonstruksi.setText("Monitoring Risiko Pra Konstruksi/PCRA");
         btnPCRAICRAMonitoringKonstruksi.setIconTextGap(0);
         btnPCRAICRAMonitoringKonstruksi.setName("btnPCRAICRAMonitoringKonstruksi");
         btnPCRAICRAMonitoringKonstruksi.setPreferredSize(new java.awt.Dimension(200, 90));

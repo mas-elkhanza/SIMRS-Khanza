@@ -2041,7 +2041,7 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penatalaksanaan_terapi_okupasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",16,new String[]{
+        if(Sequel.menyimpantf("penatalaksanaan_terapi_okupasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","No.Rawat",16,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),KeluhanUtama.getText(),
                 RPD.getText(),RPS.getText(),AnamnesaUmum.getText(),TandaVital.getText(),PemeriksaanPenunjang.getText(),Spesialisasi.getSelectedItem().toString(),
                 KeteranganSpesialisasi.getText(),PemeriksaanOkupasiTerapi.getText(),Aset.getText(),Limitasi.getText(),DiagnosaOkupasi.getText(),RencanaIntervensi.getText()

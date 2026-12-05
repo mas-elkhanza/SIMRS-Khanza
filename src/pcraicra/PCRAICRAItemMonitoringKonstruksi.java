@@ -1,14 +1,3 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
-/*
- * DlgJabatan.java
- *
- * Created on May 22, 2010, 9:37:21 PM
- */
-
 package pcraicra;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
@@ -74,7 +63,7 @@ public final class PCRAICRAItemMonitoringKonstruksi extends javax.swing.JDialog 
         tbJabatan.setDefaultRenderer(Object.class, new WarnaTable());
 
         KodeItem.setDocument(new batasInput((byte)5).getKata(KodeItem));
-        NamaItem.setDocument(new batasInput((byte)150).getKata(NamaItem));
+        NamaItem.setDocument(new batasInput((int)150).getKata(NamaItem));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 
@@ -119,7 +108,7 @@ public final class PCRAICRAItemMonitoringKonstruksi extends javax.swing.JDialog 
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Item Monitoring Risiko Proyek Konstruksi ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Item Monitoring PCRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 

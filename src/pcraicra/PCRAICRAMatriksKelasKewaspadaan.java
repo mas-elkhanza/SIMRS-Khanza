@@ -841,6 +841,15 @@ public final class PCRAICRAMatriksKelasKewaspadaan extends javax.swing.JDialog {
     @Override
     public void dispose() {
         executor.shutdownNow();
+        if(aktivitasproyek!=null){
+            aktivitasproyek.dispose();
+        }
+        if(kelasrisiko!=null){
+            kelasrisiko.dispose();
+        }
+        if(kelaskewaspadaan!=null){
+            kelaskewaspadaan.dispose();
+        }
         super.dispose();
     }
 }

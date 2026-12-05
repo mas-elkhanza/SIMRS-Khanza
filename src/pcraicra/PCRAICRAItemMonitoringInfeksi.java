@@ -365,7 +365,7 @@ public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
         }else if(NamaItem.getText().trim().equals("")){
             Valid.textKosong(NamaItem,"Item Monitoring");
         }else{
-            if(Sequel.menyimpantf("pcra_icra_item_monitoring","'"+KodeItem.getText()+"','"+NamaItem.getText()+"'","Kode")==true){
+            if(Sequel.menyimpantf("pcra_icra_item_monitoring_infeksi","'"+KodeItem.getText()+"','"+NamaItem.getText()+"'","Kode")==true){
                 tabMode.addRow(new Object[]{
                     KodeItem.getText(),NamaItem.getText()
                 });
@@ -395,7 +395,7 @@ public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbJabatan.getSelectedRow()!= -1){
-            if(Sequel.meghapustf("pcra_icra_item_monitoring","kode_item",tbJabatan.getValueAt(tbJabatan.getSelectedRow(),0).toString())==true){
+            if(Sequel.meghapustf("pcra_icra_item_monitoring_infeksi","kode_item",tbJabatan.getValueAt(tbJabatan.getSelectedRow(),0).toString())==true){
                 tabMode.removeRow(tbJabatan.getSelectedRow());
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -420,7 +420,7 @@ public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
             Valid.textKosong(NamaItem,"Item Monitoring");
         }else{
             if(tbJabatan.getSelectedRow()>-1){
-                if(Sequel.mengedittf("pcra_icra_item_monitoring","kode_item=?","kode_item=?,nama_item=?",3,new String[]{
+                if(Sequel.mengedittf("pcra_icra_item_monitoring_infeksi","kode_item=?","kode_item=?,nama_item=?",3,new String[]{
                         KodeItem.getText(),NamaItem.getText(),tbJabatan.getValueAt(tbJabatan.getSelectedRow(), 0).toString()
                     })==true){
                     tabMode.setValueAt(KodeItem.getText(),tbJabatan.getSelectedRow(),0);
@@ -577,9 +577,9 @@ public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-                "select pcra_icra_item_monitoring.kode_item,pcra_icra_item_monitoring.nama_item from pcra_icra_item_monitoring "+
-                (TCari.getText().trim().equals("")?"":"where pcra_icra_item_monitoring.kode_item like ? or pcra_icra_item_monitoring.nama_item like ? ")+
-                "order by pcra_icra_item_monitoring.kode_item"
+                "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item from pcra_icra_item_monitoring_infeksi "+
+                (TCari.getText().trim().equals("")?"":"where pcra_icra_item_monitoring_infeksi.kode_item like ? or pcra_icra_item_monitoring_infeksi.nama_item like ? ")+
+                "order by pcra_icra_item_monitoring_infeksi.kode_item"
             );
             try {
                 if(!TCari.getText().trim().equals("")){
@@ -619,7 +619,7 @@ public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
         NamaItem.setText("");
         TCari.setText("");
         KodeItem.requestFocus();
-        Valid.autoNomer(" pcra_icra_item_monitoring ","IM",3,KodeItem);
+        Valid.autoNomer(" pcra_icra_item_monitoring_infeksi ","IM",3,KodeItem);
     }
 
     public JTextField getTextField(){

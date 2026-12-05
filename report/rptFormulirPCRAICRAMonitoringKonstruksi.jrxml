@@ -13,7 +13,7 @@
 	<parameter name="finger" class="java.lang.String"/>
 	<parameter name="finger2" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_monitoring_konstruksi.tahap_pekerjaan,pcra_icra_monitoring_konstruksi.no_izin_kerja,pcra_icra_monitoring_konstruksi.kondisi_khusus,pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan,pcra_icra_monitoring_konstruksi.alasan,pcra_icra_monitoring_konstruksi.pengawas_kontraktor,pegawai.nama as nama_petugas,pcra_icra_item_monitoring_konstruksi.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item,pcra_icra_monitoring_konstruksi_item.hasil,pcra_icra_monitoring_konstruksi_item.keterangan,pcra_icra_monitoring_konstruksi_item.tindakan_koreksi,pcra_icra_monitoring_konstruksi_item.pic from pcra_icra_monitoring_konstruksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra inner join pegawai on pegawai.nik=pcra_icra_monitoring_konstruksi.nik_petugas inner join pcra_icra_monitoring_konstruksi_item on pcra_icra_monitoring_konstruksi_item.no_monitoring=pcra_icra_monitoring_konstruksi.no_monitoring inner join pcra_icra_item_monitoring_konstruksi on pcra_icra_item_monitoring_konstruksi.kode_item=pcra_icra_monitoring_konstruksi_item.kode_item where pcra_icra_monitoring_konstruksi.no_monitoring='' order by pcra_icra_item_monitoring_konstruksi.kode_item]]>
+		<![CDATA[select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_monitoring_konstruksi.tahap_pekerjaan,pcra_icra_monitoring_konstruksi.keterangan_tahap,pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan,pcra_icra_monitoring_konstruksi.alasan,pcra_icra_monitoring_konstruksi.pengawas_kontraktor,pegawai.nama as nama_petugas,pcra_icra_item_monitoring_konstruksi.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item,pcra_icra_monitoring_konstruksi_item.hasil,pcra_icra_monitoring_konstruksi_item.keterangan,pcra_icra_monitoring_konstruksi_item.tindakan_koreksi,pcra_icra_monitoring_konstruksi_item.pic from pcra_icra_monitoring_konstruksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra inner join pegawai on pegawai.nik=pcra_icra_monitoring_konstruksi.nik_petugas inner join pcra_icra_monitoring_konstruksi_item on pcra_icra_monitoring_konstruksi_item.no_monitoring=pcra_icra_monitoring_konstruksi.no_monitoring inner join pcra_icra_item_monitoring_konstruksi on pcra_icra_item_monitoring_konstruksi.kode_item=pcra_icra_monitoring_konstruksi_item.kode_item where pcra_icra_monitoring_konstruksi.no_monitoring='' order by pcra_icra_item_monitoring_konstruksi.kode_item]]>
 	</queryString>
 	<field name="no_monitoring" class="java.lang.String"/>
 	<field name="no_pcra" class="java.lang.String"/>
@@ -23,8 +23,7 @@
 	<field name="lokasi_proyek" class="java.lang.String"/>
 	<field name="pelaksana_proyek" class="java.lang.String"/>
 	<field name="tahap_pekerjaan" class="java.lang.String"/>
-	<field name="no_izin_kerja" class="java.lang.String"/>
-	<field name="kondisi_khusus" class="java.lang.String"/>
+	<field name="keterangan_tahap" class="java.lang.String"/>
 	<field name="kesimpulan" class="java.lang.String"/>
 	<field name="keputusan" class="java.lang.String"/>
 	<field name="alasan" class="java.lang.String"/>
@@ -51,7 +50,7 @@
 	<group name="mon">
 		<groupExpression><![CDATA[$F{no_monitoring}]]></groupExpression>
 		<groupHeader>
-		<band height="166" splitType="Stretch">
+		<band height="138" splitType="Stretch">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="557" height="22" uuid="37d3b833-6028-42e5-a13f-86928b6c5e3d"></reportElement>
 				
@@ -277,67 +276,7 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{tahap_pekerjaan}]]></textFieldExpression>
-			</textField>
-			</frame>
-			<frame>
-				<reportElement positionType="Float" x="0" y="134" width="557" height="14" uuid="5efbd1f9-cabf-4630-913d-4c7e098c8840"/>
-			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="130" height="14" uuid="265528d7-5c84-4ae8-8f31-78469b7db0d0"></reportElement>
-				
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="8" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA["No.Izin Kerja"]]></textFieldExpression>
-			</textField>
-			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="130" y="0" width="10" height="14" uuid="ef52a82b-657f-4432-b416-bc6255189135"></reportElement>
-				
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="8" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
-			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="140" y="0" width="417" height="14" uuid="d7325da0-775c-4012-a685-adc9b06019fe"></reportElement>
-				
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="8"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[($F{no_izin_kerja}!=null && !$F{no_izin_kerja}.trim().equals("") ? $F{no_izin_kerja} : "-")]]></textFieldExpression>
-			</textField>
-			</frame>
-			<frame>
-				<reportElement positionType="Float" x="0" y="148" width="557" height="14" uuid="c643192a-65ee-4d07-a760-06d22a8c0ef5"/>
-			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="130" height="14" uuid="02d193cc-9956-47d3-bd73-92ea5f235130"></reportElement>
-				
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="8" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Kondisi Khusus"]]></textFieldExpression>
-			</textField>
-			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="130" y="0" width="10" height="14" uuid="2d6510b6-2df1-44c7-bcb1-0a18d2a44f68"></reportElement>
-				
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="8" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
-			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="140" y="0" width="417" height="14" uuid="464578ae-febd-4572-a515-1bbfeff59fa7"></reportElement>
-				
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="8"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[($F{kondisi_khusus}!=null && !$F{kondisi_khusus}.trim().equals("") ? $F{kondisi_khusus} : "-")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{tahap_pekerjaan}+($F{keterangan_tahap}!=null && !$F{keterangan_tahap}.trim().equals("") ? " - "+$F{keterangan_tahap}.trim() : "")]]></textFieldExpression>
 			</textField>
 			</frame>
 		</band>

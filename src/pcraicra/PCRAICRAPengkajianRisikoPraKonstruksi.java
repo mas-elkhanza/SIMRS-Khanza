@@ -5600,6 +5600,36 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     @Override
     public void dispose() {
         executor.shutdownNow();
+        if(kelompokrisikoarea!=null){
+            kelompokrisikoarea.dispose();
+        }
+        if(identifikasirisikokebakaran!=null){
+            identifikasirisikokebakaran.dispose();
+        }
+        if(identifikasirisikoinfeksi!=null){
+            identifikasirisikoinfeksi.dispose();
+        }
+        if(identifikasirisikokeselamatan!=null){
+            identifikasirisikokeselamatan.dispose();
+        }
+        if(identifikasirisikoutilitas!=null){
+            identifikasirisikoutilitas.dispose();
+        }
+        if(tindakanpengendalian!=null){
+            tindakanpengendalian.dispose();
+        }
+        if(persyaratandipenuhi!=null){
+            persyaratandipenuhi.dispose();
+        }
+        if(aktivitasproyek!=null){
+            aktivitasproyek.dispose();
+        }
+        if(kelasrisikopencegahan!=null){
+            kelasrisikopencegahan.dispose();
+        }
+        if(pegawai!=null){
+            pegawai.dispose();
+        }
         super.dispose();
     }
 }

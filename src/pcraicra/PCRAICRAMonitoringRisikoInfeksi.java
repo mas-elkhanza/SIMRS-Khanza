@@ -1273,14 +1273,14 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         }else if(KodePPI.getText().trim().equals("")||NamaPPI.getText().trim().equals("")){
             Valid.textKosong(BtnPPI,"Petugas Pemantau (Tim PPI)");
         }else{
-            if(Sequel.menyimpantf("pcra_icra_monitoring","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
+            if(Sequel.menyimpantf("pcra_icra_monitoring_infeksi","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
                     NoMonitoring.getText(),NoICRA.getText(),Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),
                     LokasiPengukuran.getText(),Partikel.getText(),TekananDiferensial.getText(),Suhu.getText(),Kelembapan.getText(),Temuan.getText(),TindakLanjut.getText(),
                     Kesimpulan.getSelectedItem().toString(),PengawasPelaksana.getText(),KodePPI.getText()
                 })==true){
                     for (i = 0; i < tbItem.getRowCount(); i++) {
                         if(tbItem.getValueAt(i,0).toString().equals("true")){
-                            Sequel.menyimpantf2("pcra_icra_monitoring_item","?,?,?,?",4,new String[]{
+                            Sequel.menyimpantf2("pcra_icra_monitoring_infeksi_item","?,?,?,?",4,new String[]{
                                 NoMonitoring.getText(),tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString()
                             });
                         }
@@ -1783,18 +1783,18 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),20).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),19).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),9).toString().substring(0,10));
             Valid.MyReportqry("rptFormulirPCRAICRAMonitoring.jasper","report","::[ Formulir Monitoring ICRA ]::",
-                "select pcra_icra_monitoring.no_monitoring,pcra_icra_monitoring.no_icra,pcra_icra_monitoring.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                "select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
                 "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,"+
                 "pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
-                "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_monitoring.lokasi_pengukuran,pcra_icra_monitoring.partikel,pcra_icra_monitoring.tekanan_diferensial,pcra_icra_monitoring.suhu,"+
-                "pcra_icra_monitoring.kelembapan,pcra_icra_monitoring.temuan,pcra_icra_monitoring.tindak_lanjut,pcra_icra_monitoring.kesimpulan,pcra_icra_monitoring.pengawas_pelaksana,pegawai.nama "+
-                "as nama_ppi,pcra_icra_item_monitoring.nama_item,pcra_icra_monitoring_item.hasil,pcra_icra_monitoring_item.keterangan "+
-                "from pcra_icra_monitoring inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring.no_icra "+
+                "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,pcra_icra_monitoring_infeksi.tekanan_diferensial,pcra_icra_monitoring_infeksi.suhu,"+
+                "pcra_icra_monitoring_infeksi.kelembapan,pcra_icra_monitoring_infeksi.temuan,pcra_icra_monitoring_infeksi.tindak_lanjut,pcra_icra_monitoring_infeksi.kesimpulan,pcra_icra_monitoring_infeksi.pengawas_pelaksana,pegawai.nama "+
+                "as nama_ppi,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan "+
+                "from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                 "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
                 "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
-                "inner join pegawai on pegawai.nik=pcra_icra_monitoring.nik_ppi inner join pcra_icra_monitoring_item on pcra_icra_monitoring_item.no_monitoring=pcra_icra_monitoring.no_monitoring "+
-                "inner join pcra_icra_item_monitoring on pcra_icra_item_monitoring.kode_item=pcra_icra_monitoring_item.kode_item where pcra_icra_monitoring.no_monitoring='"+nomonitoring+"' "+
-                "order by pcra_icra_item_monitoring.kode_item",param
+                "inner join pegawai on pegawai.nik=pcra_icra_monitoring_infeksi.nik_ppi inner join pcra_icra_monitoring_infeksi_item on pcra_icra_monitoring_infeksi_item.no_monitoring=pcra_icra_monitoring_infeksi.no_monitoring "+
+                "inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item where pcra_icra_monitoring_infeksi.no_monitoring='"+nomonitoring+"' "+
+                "order by pcra_icra_item_monitoring_infeksi.kode_item",param
             );
         }
     }//GEN-LAST:event_MnFormulirActionPerformed
@@ -2186,27 +2186,27 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_monitoring.no_monitoring,pcra_icra_monitoring.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                    "select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
                     "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.keputusan,"+
-                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_monitoring.tanggal_monitoring,pcra_icra_monitoring.lokasi_pengukuran,pcra_icra_monitoring.partikel,pcra_icra_monitoring.tekanan_diferensial,"+
-                    "pcra_icra_monitoring.suhu,pcra_icra_monitoring.kelembapan,pcra_icra_monitoring.temuan,pcra_icra_monitoring.tindak_lanjut,pcra_icra_monitoring.kesimpulan,pcra_icra_monitoring.pengawas_pelaksana,"+
-                    "pcra_icra_monitoring.nik_ppi,pegawai.nama as nama_ppi from pcra_icra_monitoring inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring.no_icra "+
+                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,pcra_icra_monitoring_infeksi.tekanan_diferensial,"+
+                    "pcra_icra_monitoring_infeksi.suhu,pcra_icra_monitoring_infeksi.kelembapan,pcra_icra_monitoring_infeksi.temuan,pcra_icra_monitoring_infeksi.tindak_lanjut,pcra_icra_monitoring_infeksi.kesimpulan,pcra_icra_monitoring_infeksi.pengawas_pelaksana,"+
+                    "pcra_icra_monitoring_infeksi.nik_ppi,pegawai.nama as nama_ppi from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                     "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
-                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring.nik_ppi "+
-                    "where pcra_icra_monitoring.tanggal_monitoring between ? and ? order by pcra_icra_monitoring.tanggal_monitoring"
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring_infeksi.nik_ppi "+
+                    "where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ? order by pcra_icra_monitoring_infeksi.tanggal_monitoring"
                 );
             }else{
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_monitoring.no_monitoring,pcra_icra_monitoring.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                    "select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
                     "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.keputusan,"+
-                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_monitoring.tanggal_monitoring,pcra_icra_monitoring.lokasi_pengukuran,pcra_icra_monitoring.partikel,pcra_icra_monitoring.tekanan_diferensial,"+
-                    "pcra_icra_monitoring.suhu,pcra_icra_monitoring.kelembapan,pcra_icra_monitoring.temuan,pcra_icra_monitoring.tindak_lanjut,pcra_icra_monitoring.kesimpulan,pcra_icra_monitoring.pengawas_pelaksana,"+
-                    "pcra_icra_monitoring.nik_ppi,pegawai.nama as nama_ppi from pcra_icra_monitoring inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring.no_icra "+
+                    "pcra_icra_pengkajian_risiko_infeksi.persyaratan,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,pcra_icra_monitoring_infeksi.tekanan_diferensial,"+
+                    "pcra_icra_monitoring_infeksi.suhu,pcra_icra_monitoring_infeksi.kelembapan,pcra_icra_monitoring_infeksi.temuan,pcra_icra_monitoring_infeksi.tindak_lanjut,pcra_icra_monitoring_infeksi.kesimpulan,pcra_icra_monitoring_infeksi.pengawas_pelaksana,"+
+                    "pcra_icra_monitoring_infeksi.nik_ppi,pegawai.nama as nama_ppi from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                     "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
-                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring.nik_ppi "+
-                    "where pcra_icra_monitoring.tanggal_monitoring between ? and ? and (pcra_icra_monitoring.no_monitoring like ? or pcra_icra_monitoring.no_icra like ? or "+
-                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_kelas_kewaspadaan.nama_kewaspadaan like ? or pcra_icra_monitoring.kesimpulan "+
-                    "like ?) order by pcra_icra_monitoring.tanggal_monitoring"
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring_infeksi.nik_ppi "+
+                    "where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ? and (pcra_icra_monitoring_infeksi.no_monitoring like ? or pcra_icra_monitoring_infeksi.no_icra like ? or "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_kelas_kewaspadaan.nama_kewaspadaan like ? or pcra_icra_monitoring_infeksi.kesimpulan "+
+                    "like ?) order by pcra_icra_monitoring_infeksi.tanggal_monitoring"
                 );
             }
 
@@ -2270,7 +2270,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         NoMonitoring.requestFocus();
         TabRawat.setSelectedIndex(0);
         Valid.autoNomer3(
-            "select ifnull(MAX(CONVERT(RIGHT(pcra_icra_monitoring.no_monitoring,3),signed)),0) from pcra_icra_monitoring where date_format(pcra_icra_monitoring.tanggal_monitoring,'%Y-%m-%d')='"+Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+"' ",
+            "select ifnull(MAX(CONVERT(RIGHT(pcra_icra_monitoring_infeksi.no_monitoring,3),signed)),0) from pcra_icra_monitoring_infeksi where date_format(pcra_icra_monitoring_infeksi.tanggal_monitoring,'%Y-%m-%d')='"+Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+"' ",
             "MIC"+TanggalMonitoring.getSelectedItem().toString().substring(6,10)+TanggalMonitoring.getSelectedItem().toString().substring(3,5)+TanggalMonitoring.getSelectedItem().toString().substring(0,2),3,NoMonitoring
         );
     }
@@ -2328,9 +2328,9 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             try {
                 Valid.tabelKosong(tabModeItemData);
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_item_monitoring.kode_item,pcra_icra_item_monitoring.nama_item,pcra_icra_monitoring_item.hasil,pcra_icra_monitoring_item.keterangan "+
-                    "from pcra_icra_monitoring_item inner join pcra_icra_item_monitoring on pcra_icra_item_monitoring.kode_item=pcra_icra_monitoring_item.kode_item "+
-                    "where pcra_icra_monitoring_item.no_monitoring=? order by pcra_icra_item_monitoring.kode_item"
+                    "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan "+
+                    "from pcra_icra_monitoring_infeksi_item inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item "+
+                    "where pcra_icra_monitoring_infeksi_item.no_monitoring=? order by pcra_icra_item_monitoring_infeksi.kode_item"
                 );
                 try {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
@@ -2355,15 +2355,15 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
     }
 
     private void ganti() {
-        if(Sequel.mengedittf2("pcra_icra_monitoring","no_monitoring=?","no_icra=?,tanggal_monitoring=?,lokasi_pengukuran=?,partikel=?,tekanan_diferensial=?,suhu=?,kelembapan=?,temuan=?,tindak_lanjut=?,kesimpulan=?,pengawas_pelaksana=?,nik_ppi=?,no_monitoring=?",14,new String[]{
+        if(Sequel.mengedittf2("pcra_icra_monitoring_infeksi","no_monitoring=?","no_icra=?,tanggal_monitoring=?,lokasi_pengukuran=?,partikel=?,tekanan_diferensial=?,suhu=?,kelembapan=?,temuan=?,tindak_lanjut=?,kesimpulan=?,pengawas_pelaksana=?,nik_ppi=?,no_monitoring=?",14,new String[]{
             NoICRA.getText(),Valid.SetTgl(TanggalMonitoring.getSelectedItem()+"")+" "+TanggalMonitoring.getSelectedItem().toString().substring(11,19),LokasiPengukuran.getText(),Partikel.getText(),TekananDiferensial.getText(),Suhu.getText(),Kelembapan.getText(),Temuan.getText(),
             TindakLanjut.getText(),Kesimpulan.getSelectedItem().toString(),PengawasPelaksana.getText(),KodePPI.getText(),NoMonitoring.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             Valid.tabelKosong(tabModeItemData);
-            Sequel.meghapus("pcra_icra_monitoring_item","no_monitoring",NoMonitoring.getText());
+            Sequel.meghapus("pcra_icra_monitoring_infeksi_item","no_monitoring",NoMonitoring.getText());
             for (i = 0; i < tbItem.getRowCount(); i++) {
                 if(tbItem.getValueAt(i,0).toString().equals("true")){
-                    if(Sequel.menyimpantf2("pcra_icra_monitoring_item","?,?,?,?",4,new String[]{
+                    if(Sequel.menyimpantf2("pcra_icra_monitoring_infeksi_item","?,?,?,?",4,new String[]{
                             NoMonitoring.getText(),tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString()
                         })==true){
                             tabModeItemData.addRow(new Object[]{
@@ -2402,7 +2402,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
     }
 
     private void hapus() {
-        if(Sequel.queryu2tf("delete from pcra_icra_monitoring where no_monitoring=?",1,new String[]{
+        if(Sequel.queryu2tf("delete from pcra_icra_monitoring_infeksi where no_monitoring=?",1,new String[]{
             tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             tabMode.removeRow(tbObat.getSelectedRow());
@@ -2416,10 +2416,10 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnSimpan.setEnabled(akses.getpcra_icra_monitoring());
-        BtnHapus.setEnabled(akses.getpcra_icra_monitoring());
-        BtnEdit.setEnabled(akses.getpcra_icra_monitoring());
-        BtnTambahItem.setEnabled(akses.getpcra_icra_item_monitoring());
+        BtnSimpan.setEnabled(akses.getpcra_icra_monitoring_infeksi());
+        BtnHapus.setEnabled(akses.getpcra_icra_monitoring_infeksi());
+        BtnEdit.setEnabled(akses.getpcra_icra_monitoring_infeksi());
+        BtnTambahItem.setEnabled(akses.getpcra_icra_item_monitoring_infeksi());
         if(akses.getjml2()>=1){
             KodePPI.setEditable(false);
             BtnPPI.setEnabled(false);
@@ -2440,7 +2440,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
             ps=koneksi.prepareStatement(
-                "select pcra_icra_item_monitoring.kode_item,pcra_icra_item_monitoring.nama_item from pcra_icra_item_monitoring order by pcra_icra_item_monitoring.kode_item"
+                "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item from pcra_icra_item_monitoring_infeksi order by pcra_icra_item_monitoring_infeksi.kode_item"
             );
             try {
                 rs=ps.executeQuery();
@@ -2579,6 +2579,15 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
     @Override
     public void dispose() {
         executor.shutdownNow();
+        if(cariicra!=null){
+            cariicra.dispose();
+        }
+        if(itemmonitoring!=null){
+            itemmonitoring.dispose();
+        }
+        if(pegawai!=null){
+            pegawai.dispose();
+        }
         super.dispose();
     }
 }
