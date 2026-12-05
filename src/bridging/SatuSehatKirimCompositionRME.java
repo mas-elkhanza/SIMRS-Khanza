@@ -44,7 +44,7 @@ import org.springframework.http.MediaType;
  */
 public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private final DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
-            tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi;
+            tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,tabModePsikologiKlinis;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -3021,6 +3021,321 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
         tbTerapiOkupasi.setDefaultRenderer(Object.class, new WarnaTable());
 
+        tabModePsikologi=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
+                "Petugas","No.KTP Praktisi","Tanggal","Anamnesis","Dikirim Dari","Tujuan Pemeriksaan",
+                "Keterangan Anamnesis","ID Observation Anamnesis","Rupa","Bentuk Tubuh","Tindakan","Pakaian",
+                "Ekspresi","Berbicara","Penggunaan Kata","ID Observation Observasi","Ciri Menyolok","ID Observation Ciri Menyolok",
+                "Hasil Psikotes","ID Observation Hasil Psikotes","Kepribadian","ID Observation Kepribadian","Psikodinamika","ID Observation Psikodinamika",
+                "Kesimpulan Psikolog","ID Condition Kesimpulan","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbPsikologi.setModel(tabModePsikologi);
+        tbPsikologi.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPsikologi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 33; i++) {
+            TableColumn column = tbPsikologi.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(110);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(215);
+            }else if(i==14){
+                column.setPreferredWidth(180);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(180);
+            }else if(i==21){
+                column.setPreferredWidth(215);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(215);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(215);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbPsikologi.setDefaultRenderer(Object.class, new WarnaTable());
+
+        tabModePsikologiKlinis=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
+                "Petugas","No.KTP Praktisi","Tanggal","Anamnesis","Dikirim Dari","Tujuan Pemeriksaan",
+                "Keterangan Anamnesis","ID Observation Anamnesis","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit","ID Observation Riwayat Penyakit",
+                "Riwayat Keluhan","ID Observation Riwayat Keluhan","Permasalahan Saat Ini","Permasalahan Alasan","Permasalahan Ekspektasi","ID Observation Permasalahan",
+                "Riwayat Hidup Singkat","ID Observation Riwayat Hidup","Kondisi Psikologis Penampilan","Kondisi Psikologis Ekspresi Wajah","Kondisi Psikologis Suasana Hati","Kondisi Psikologis Tingkah Laku",
+                "Kondisi Psikologis Fungsi Umum","Kondisi Psikologis Fungsi Intelektual","Kondisi Psikologis Pengalaman","Kondisi Psikologis Lainnya","ID Observation Kondisi Psikologis","Kondisi Patologis Delusi",
+                "Kondisi Patologis Proses Pikiran","Kondisi Patologis Halusinasi","Kondisi Patologis Afek","Kondisi Patologis Insight","Kondisi Patologis Kesadaran","Kondisi Patologis Orientasi",
+                "Kondisi Patologis Atensi","Kondisi Patologis Kontrol Impuls","ID Observation Kondisi Patologis","Psikotes Tanggal Pelaksanaan","Psikotes Nama Tes","Psikotes Hasil",
+                "ID Observation Psikotes","Dinamika Psikologis","ID Observation Dinamika","Diagnosa Psikologis","ID Condition Diagnosa","Manifestasi Fungsi Psikologis",
+                "ID Observation Manifestasi","Rencana Intervensi","ID Careplan Rencana Intervensi","Tahapan Intervensi 1","Target Terapi 1","Tahapan Intervensi 2",
+                "Target Terapi 2","Tahapan Intervensi 3","Target Terapi 3","Tahapan Intervensi 4","Target Terapi 4","Tahapan Intervensi 5",
+                "Target Terapi 5","Tahapan Intervensi 6","Target Terapi 6","Tahapan Intervensi 7","Target Terapi 7","ID Observation Pelaksanaan",
+                "Evaluasi","ID Observation Evaluasi","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbPsikologiKlinis.setModel(tabModePsikologiKlinis);
+        tbPsikologiKlinis.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPsikologiKlinis.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 75; i++) {
+            TableColumn column = tbPsikologiKlinis.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(110);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(215);
+            }else if(i==14){
+                column.setPreferredWidth(180);
+            }else if(i==15){
+                column.setPreferredWidth(215);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(215);
+            }else if(i==20){
+                column.setPreferredWidth(110);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(180);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(180);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(180);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(180);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(180);
+            }else if(i==41){
+                column.setPreferredWidth(180);
+            }else if(i==42){
+                column.setPreferredWidth(180);
+            }else if(i==43){
+                column.setPreferredWidth(180);
+            }else if(i==44){
+                column.setPreferredWidth(215);
+            }else if(i==45){
+                column.setPreferredWidth(110);
+            }else if(i==46){
+                column.setPreferredWidth(180);
+            }else if(i==47){
+                column.setPreferredWidth(180);
+            }else if(i==48){
+                column.setPreferredWidth(215);
+            }else if(i==49){
+                column.setPreferredWidth(180);
+            }else if(i==50){
+                column.setPreferredWidth(215);
+            }else if(i==51){
+                column.setPreferredWidth(180);
+            }else if(i==52){
+                column.setPreferredWidth(215);
+            }else if(i==53){
+                column.setPreferredWidth(180);
+            }else if(i==54){
+                column.setPreferredWidth(215);
+            }else if(i==55){
+                column.setPreferredWidth(180);
+            }else if(i==56){
+                column.setPreferredWidth(215);
+            }else if(i==57){
+                column.setPreferredWidth(180);
+            }else if(i==58){
+                column.setPreferredWidth(180);
+            }else if(i==59){
+                column.setPreferredWidth(180);
+            }else if(i==60){
+                column.setPreferredWidth(180);
+            }else if(i==61){
+                column.setPreferredWidth(180);
+            }else if(i==62){
+                column.setPreferredWidth(180);
+            }else if(i==63){
+                column.setPreferredWidth(180);
+            }else if(i==64){
+                column.setPreferredWidth(180);
+            }else if(i==65){
+                column.setPreferredWidth(180);
+            }else if(i==66){
+                column.setPreferredWidth(180);
+            }else if(i==67){
+                column.setPreferredWidth(180);
+            }else if(i==68){
+                column.setPreferredWidth(180);
+            }else if(i==69){
+                column.setPreferredWidth(180);
+            }else if(i==70){
+                column.setPreferredWidth(180);
+            }else if(i==71){
+                column.setPreferredWidth(215);
+            }else if(i==72){
+                column.setPreferredWidth(180);
+            }else if(i==73){
+                column.setPreferredWidth(215);
+            }else if(i==74){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbPsikologiKlinis.setDefaultRenderer(Object.class, new WarnaTable());
+
         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
@@ -3201,6 +3516,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalTerapiOkupasi = new widget.InternalFrame();
         ScrollTerapiOkupasi = new widget.ScrollPane();
         tbTerapiOkupasi = new widget.Table();
+        internalPsikologi = new widget.InternalFrame();
+        ScrollPsikologi = new widget.ScrollPane();
+        tbPsikologi = new widget.Table();
+        internalPsikologiKlinis = new widget.InternalFrame();
+        ScrollPsikologiKlinis = new widget.ScrollPane();
+        tbPsikologiKlinis = new widget.Table();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -4028,6 +4349,38 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Penatalaksanaan Terapi Okupasi", internalTerapiOkupasi);
 
+        internalPsikologi.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalPsikologi.setName("internalPsikologi"); // NOI18N
+        internalPsikologi.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollPsikologi.setComponentPopupMenu(jPopupMenu1);
+        ScrollPsikologi.setName("ScrollPsikologi"); // NOI18N
+        ScrollPsikologi.setOpaque(true);
+
+        tbPsikologi.setComponentPopupMenu(jPopupMenu1);
+        tbPsikologi.setName("tbPsikologi"); // NOI18N
+        ScrollPsikologi.setViewportView(tbPsikologi);
+
+        internalPsikologi.add(ScrollPsikologi, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pengkajian Psikologi", internalPsikologi);
+
+        internalPsikologiKlinis.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalPsikologiKlinis.setName("internalPsikologiKlinis"); // NOI18N
+        internalPsikologiKlinis.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollPsikologiKlinis.setComponentPopupMenu(jPopupMenu1);
+        ScrollPsikologiKlinis.setName("ScrollPsikologiKlinis"); // NOI18N
+        ScrollPsikologiKlinis.setOpaque(true);
+
+        tbPsikologiKlinis.setComponentPopupMenu(jPopupMenu1);
+        tbPsikologiKlinis.setName("tbPsikologiKlinis"); // NOI18N
+        ScrollPsikologiKlinis.setViewportView(tbPsikologiKlinis);
+
+        internalPsikologiKlinis.add(ScrollPsikologiKlinis, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pengkajian Psikologi Klinis", internalPsikologiKlinis);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -4109,6 +4462,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 tabel=tbTerapiOkupasi;
                 judul="PENATALAKSANAAN TERAPI OKUPASI";
                 namaFile="DataSatuSehatCompositionRMEPenatalaksanaanTerapiOkupasi";
+                break;
+            case 12:
+                tabel=tbPsikologi;
+                judul="PENGKAJIAN PSIKOLOGI";
+                namaFile="DataSatuSehatCompositionRMEPengkajianPsikologi";
+                break;
+            case 13:
+                tabel=tbPsikologiKlinis;
+                judul="PENGKAJIAN PSIKOLOGI KLINIS";
+                namaFile="DataSatuSehatCompositionRMEPengkajianPsikologiKlinis";
                 break;
             default:
                 break;
@@ -4296,6 +4659,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimTerapiWicara();
         }else if(TabRawat.getSelectedIndex()==11){
             KirimTerapiOkupasi();
+        }else if(TabRawat.getSelectedIndex()==12){
+            KirimPsikologi();
+        }else if(TabRawat.getSelectedIndex()==13){
+            KirimPsikologiKlinis();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -4348,6 +4715,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 11:
                 for(i=0;i<tbTerapiOkupasi.getRowCount();i++){
                     tbTerapiOkupasi.setValueAt(true,i,0);
+                }   break;
+            case 12:
+                for(i=0;i<tbPsikologi.getRowCount();i++){
+                    tbPsikologi.setValueAt(true,i,0);
+                }   break;
+            case 13:
+                for(i=0;i<tbPsikologiKlinis.getRowCount();i++){
+                    tbPsikologiKlinis.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -4404,6 +4779,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbTerapiOkupasi.getRowCount();i++){
                     tbTerapiOkupasi.setValueAt(false,i,0);
                 }   break;
+            case 12:
+                for(i=0;i<tbPsikologi.getRowCount();i++){
+                    tbPsikologi.setValueAt(false,i,0);
+                }   break;
+            case 13:
+                for(i=0;i<tbPsikologiKlinis.getRowCount();i++){
+                    tbPsikologiKlinis.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -4455,6 +4838,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
             case 11:
                 runBackground(() ->tampilTerapiOkupasi());
+                break;
+            case 12:
+                runBackground(() ->tampilPsikologi());
+                break;
+            case 13:
+                runBackground(() ->tampilPsikologiKlinis());
                 break;
             default:
                 break;
@@ -4581,6 +4970,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateTerapiWicara();
         }else if(TabRawat.getSelectedIndex()==11){
             UpdateTerapiOkupasi();
+        }else if(TabRawat.getSelectedIndex()==12){
+            UpdatePsikologi();
+        }else if(TabRawat.getSelectedIndex()==13){
+            UpdatePsikologiKlinis();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -4838,6 +5231,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollAwalFisioterapi;
     private widget.ScrollPane ScrollTerapiWicara;
     private widget.ScrollPane ScrollTerapiOkupasi;
+    private widget.ScrollPane ScrollPsikologi;
+    private widget.ScrollPane ScrollPsikologiKlinis;
     private widget.ScrollPane ScrollAwalKeperawatanBayi;
     private widget.ScrollPane ScrollAwalKeperawatanGeriatri;
     private widget.ScrollPane ScrollAwalKeperawatanGigi;
@@ -4861,6 +5256,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalAwalFisioterapi;
     private widget.InternalFrame internalTerapiWicara;
     private widget.InternalFrame internalTerapiOkupasi;
+    private widget.InternalFrame internalPsikologi;
+    private widget.InternalFrame internalPsikologiKlinis;
     private widget.InternalFrame internalAwalKeperawatanBayi;
     private widget.InternalFrame internalAwalKeperawatanGeriatri;
     private widget.InternalFrame internalAwalKeperawatanGigi;
@@ -4885,6 +5282,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbAwalFisioterapi;
     private widget.Table tbTerapiWicara;
     private widget.Table tbTerapiOkupasi;
+    private widget.Table tbPsikologi;
+    private widget.Table tbPsikologiKlinis;
     private widget.Table tbAwalKeperawatanBayi;
     private widget.Table tbAwalKeperawatanGeriatri;
     private widget.Table tbAwalKeperawatanGigi;
@@ -6844,6 +7243,138 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Penatalaksanaan Terapi Okupasi : "+e);
         }
         LCount.setText(""+tabModeTerapiOkupasi.getRowCount());
+    }
+
+    private void tampilPsikologi() {
+        Valid.tabelKosong(tabModePsikologi);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,"+
+               "pegawai.no_ktp as ktppraktisi,penilaian_psikologi.tanggal,"+
+               "penilaian_psikologi.anamnesis,penilaian_psikologi.dikirim_dari,penilaian_psikologi.tujuan_pemeriksaan,penilaian_psikologi.ket_anamnesis,"+
+               "penilaian_psikologi.id_observation_anamnesis,penilaian_psikologi.rupa,penilaian_psikologi.bentuk_tubuh,penilaian_psikologi.tindakan,"+
+               "penilaian_psikologi.pakaian,penilaian_psikologi.ekspresi,penilaian_psikologi.berbicara,penilaian_psikologi.penggunaan_kata,"+
+               "penilaian_psikologi.id_observation_observasi,penilaian_psikologi.ciri_menyolok,penilaian_psikologi.id_observation_ciri_menyolok,penilaian_psikologi.hasil_psikotes,"+
+               "penilaian_psikologi.id_observation_hasil_psikotes,penilaian_psikologi.kepribadian,penilaian_psikologi.id_observation_kepribadian,penilaian_psikologi.psikodinamika,"+
+               "penilaian_psikologi.id_observation_psikodinamika,penilaian_psikologi.kesimpulan_psikolog,penilaian_psikologi.id_condition_kesimpulan,penilaian_psikologi.id_composition "+
+               "from reg_periksa inner join penilaian_psikologi on reg_periksa.no_rawat=penilaian_psikologi.no_rawat inner join pegawai on penilaian_psikologi.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_psikologi.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModePsikologi.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("anamnesis"),rs.getString("dikirim_dari"),rs.getString("tujuan_pemeriksaan"),rs.getString("ket_anamnesis"),
+                        rs.getString("id_observation_anamnesis"),rs.getString("rupa"),rs.getString("bentuk_tubuh"),rs.getString("tindakan"),
+                        rs.getString("pakaian"),rs.getString("ekspresi"),rs.getString("berbicara"),rs.getString("penggunaan_kata"),
+                        rs.getString("id_observation_observasi"),rs.getString("ciri_menyolok"),rs.getString("id_observation_ciri_menyolok"),rs.getString("hasil_psikotes"),
+                        rs.getString("id_observation_hasil_psikotes"),rs.getString("kepribadian"),rs.getString("id_observation_kepribadian"),rs.getString("psikodinamika"),
+                        rs.getString("id_observation_psikodinamika"),rs.getString("kesimpulan_psikolog"),rs.getString("id_condition_kesimpulan"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Psikologi : "+e);
+        }
+        LCount.setText(""+tabModePsikologi.getRowCount());
+    }
+
+    private void tampilPsikologiKlinis() {
+        Valid.tabelKosong(tabModePsikologiKlinis);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,"+
+               "pegawai.no_ktp as ktppraktisi,penilaian_psikologi_klinis.tanggal,"+
+               "penilaian_psikologi_klinis.anamnesis,penilaian_psikologi_klinis.dikirim_dari,penilaian_psikologi_klinis.tujuan_pemeriksaan,penilaian_psikologi_klinis.ket_anamnesis,"+
+               "penilaian_psikologi_klinis.id_observation_anamnesis,penilaian_psikologi_klinis.keluhan_utama,penilaian_psikologi_klinis.id_observation_keluhan_utama,penilaian_psikologi_klinis.riwayat_penyakit,"+
+               "penilaian_psikologi_klinis.id_observation_riwayat_penyakit,penilaian_psikologi_klinis.riwayat_keluhan,penilaian_psikologi_klinis.id_observation_riwayat_keluhan,penilaian_psikologi_klinis.permasalahan_saat_ini,"+
+               "penilaian_psikologi_klinis.permasalahan_alasan,penilaian_psikologi_klinis.permasalahan_ekspektasi,penilaian_psikologi_klinis.id_observation_permasalahan,penilaian_psikologi_klinis.riwayat_hidup_singkat,"+
+               "penilaian_psikologi_klinis.id_observation_riwayat_hidup,penilaian_psikologi_klinis.kondisi_psikologis_penampilan,penilaian_psikologi_klinis.kondisi_psikologis_ekspresi_wajah,penilaian_psikologi_klinis.kondisi_psikologis_suasana_hati,"+
+               "penilaian_psikologi_klinis.kondisi_psikologis_tingkah_laku,penilaian_psikologi_klinis.kondisi_psikologis_fungsi_umum,penilaian_psikologi_klinis.kondisi_psikologis_fungsi_intelektual,penilaian_psikologi_klinis.kondisi_psikologis_pengalaman,"+
+               "penilaian_psikologi_klinis.kondisi_psikologis_lainnya,penilaian_psikologi_klinis.id_observation_kondisi_psikologis,penilaian_psikologi_klinis.kondisi_patologis_delusi,penilaian_psikologi_klinis.kondisi_patologis_proses_pikiran,"+
+               "penilaian_psikologi_klinis.kondisi_patologis_halusinasi,penilaian_psikologi_klinis.kondisi_patologis_afek,penilaian_psikologi_klinis.kondisi_patologis_insight,penilaian_psikologi_klinis.kondisi_patologis_kesadaran,"+
+               "penilaian_psikologi_klinis.kondisi_patologis_orientasi,penilaian_psikologi_klinis.kondisi_patologis_atensi,penilaian_psikologi_klinis.kondisi_patologis_kontrol_impuls,penilaian_psikologi_klinis.id_observation_kondisi_patologis,"+
+               "penilaian_psikologi_klinis.psikotes_tanggal_pelaksanaan,penilaian_psikologi_klinis.psikotes_nama_tes,penilaian_psikologi_klinis.psikotes_hasil,penilaian_psikologi_klinis.id_observation_psikotes,"+
+               "penilaian_psikologi_klinis.dinamika_psikologis,penilaian_psikologi_klinis.id_observation_dinamika,penilaian_psikologi_klinis.diagnosa_psikologis,penilaian_psikologi_klinis.id_condition_diagnosa,"+
+               "penilaian_psikologi_klinis.manifestasi_fungsi_psikologis,penilaian_psikologi_klinis.id_observation_manifestasi,penilaian_psikologi_klinis.rencana_intervensi,penilaian_psikologi_klinis.id_careplan_rencana_intervensi,"+
+               "penilaian_psikologi_klinis.tahapan_intervensi1,penilaian_psikologi_klinis.target_terapi1,penilaian_psikologi_klinis.tahapan_intervensi2,penilaian_psikologi_klinis.target_terapi2,"+
+               "penilaian_psikologi_klinis.tahapan_intervensi3,penilaian_psikologi_klinis.target_terapi3,penilaian_psikologi_klinis.tahapan_intervensi4,penilaian_psikologi_klinis.target_terapi4,"+
+               "penilaian_psikologi_klinis.tahapan_intervensi5,penilaian_psikologi_klinis.target_terapi5,penilaian_psikologi_klinis.tahapan_intervensi6,penilaian_psikologi_klinis.target_terapi6,"+
+               "penilaian_psikologi_klinis.tahapan_intervensi7,penilaian_psikologi_klinis.target_terapi7,penilaian_psikologi_klinis.id_observation_pelaksanaan,penilaian_psikologi_klinis.evaluasi,"+
+               "penilaian_psikologi_klinis.id_observation_evaluasi,penilaian_psikologi_klinis.id_composition "+
+               "from reg_periksa inner join penilaian_psikologi_klinis on reg_periksa.no_rawat=penilaian_psikologi_klinis.no_rawat inner join pegawai on penilaian_psikologi_klinis.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_psikologi_klinis.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModePsikologiKlinis.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("anamnesis"),rs.getString("dikirim_dari"),rs.getString("tujuan_pemeriksaan"),rs.getString("ket_anamnesis"),
+                        rs.getString("id_observation_anamnesis"),rs.getString("keluhan_utama"),rs.getString("id_observation_keluhan_utama"),rs.getString("riwayat_penyakit"),
+                        rs.getString("id_observation_riwayat_penyakit"),rs.getString("riwayat_keluhan"),rs.getString("id_observation_riwayat_keluhan"),rs.getString("permasalahan_saat_ini"),
+                        rs.getString("permasalahan_alasan"),rs.getString("permasalahan_ekspektasi"),rs.getString("id_observation_permasalahan"),rs.getString("riwayat_hidup_singkat"),
+                        rs.getString("id_observation_riwayat_hidup"),rs.getString("kondisi_psikologis_penampilan"),rs.getString("kondisi_psikologis_ekspresi_wajah"),rs.getString("kondisi_psikologis_suasana_hati"),
+                        rs.getString("kondisi_psikologis_tingkah_laku"),rs.getString("kondisi_psikologis_fungsi_umum"),rs.getString("kondisi_psikologis_fungsi_intelektual"),rs.getString("kondisi_psikologis_pengalaman"),
+                        rs.getString("kondisi_psikologis_lainnya"),rs.getString("id_observation_kondisi_psikologis"),rs.getString("kondisi_patologis_delusi"),rs.getString("kondisi_patologis_proses_pikiran"),
+                        rs.getString("kondisi_patologis_halusinasi"),rs.getString("kondisi_patologis_afek"),rs.getString("kondisi_patologis_insight"),rs.getString("kondisi_patologis_kesadaran"),
+                        rs.getString("kondisi_patologis_orientasi"),rs.getString("kondisi_patologis_atensi"),rs.getString("kondisi_patologis_kontrol_impuls"),rs.getString("id_observation_kondisi_patologis"),
+                        rs.getString("psikotes_tanggal_pelaksanaan"),rs.getString("psikotes_nama_tes"),rs.getString("psikotes_hasil"),rs.getString("id_observation_psikotes"),
+                        rs.getString("dinamika_psikologis"),rs.getString("id_observation_dinamika"),rs.getString("diagnosa_psikologis"),rs.getString("id_condition_diagnosa"),
+                        rs.getString("manifestasi_fungsi_psikologis"),rs.getString("id_observation_manifestasi"),rs.getString("rencana_intervensi"),rs.getString("id_careplan_rencana_intervensi"),
+                        rs.getString("tahapan_intervensi1"),rs.getString("target_terapi1"),rs.getString("tahapan_intervensi2"),rs.getString("target_terapi2"),
+                        rs.getString("tahapan_intervensi3"),rs.getString("target_terapi3"),rs.getString("tahapan_intervensi4"),rs.getString("target_terapi4"),
+                        rs.getString("tahapan_intervensi5"),rs.getString("target_terapi5"),rs.getString("tahapan_intervensi6"),rs.getString("target_terapi6"),
+                        rs.getString("tahapan_intervensi7"),rs.getString("target_terapi7"),rs.getString("id_observation_pelaksanaan"),rs.getString("evaluasi"),
+                        rs.getString("id_observation_evaluasi"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Psikologi Klinis : "+e);
+        }
+        LCount.setText(""+tabModePsikologiKlinis.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -51143,6 +51674,3116 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Terapi Okupasi : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimPsikologi() {
+        for(i=0;i<tbPsikologi.getRowCount();i++){
+            if(tbPsikologi.getValueAt(i,0).toString().equals("true")&&(!tbPsikologi.getValueAt(i,4).toString().equals(""))&&(!tbPsikologi.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPsikologi.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPsikologi.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Anamnesis
+                    if(tbPsikologi.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Anamnesis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Anamnesis : "+tbPsikologi.getValueAt(i,9).toString()+", Dikirim Dari : "+tbPsikologi.getValueAt(i,10).toString()+", Tujuan Pemeriksaan : "+tbPsikologi.getValueAt(i,11).toString()+(tbPsikologi.getValueAt(i,12).toString().equals("")?"":", Keterangan : "+tbPsikologi.getValueAt(i,12).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_observation_anamnesis=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,13);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Anamnesis : "+e);
+                        }
+                    }
+
+                    //Observasi
+                    if(tbPsikologi.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Observasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Rupa / Wajah : "+tbPsikologi.getValueAt(i,14).toString()+", "+"Bentuk Tubuh : "+tbPsikologi.getValueAt(i,15).toString()+", "+"Tindakan : "+tbPsikologi.getValueAt(i,16).toString()+", "+"Pakaian / Aksesoris : "+tbPsikologi.getValueAt(i,17).toString()+", "+"Penyampaian / Ekspresi : "+tbPsikologi.getValueAt(i,18).toString()+", "+"Berbicara : "+tbPsikologi.getValueAt(i,19).toString()+", "+"Penggunaan Kata : "+tbPsikologi.getValueAt(i,20).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_observation_observasi=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,21);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Observasi : "+e);
+                        }
+                    }
+
+                    //Ciri yang Menyolok
+                    if(tbPsikologi.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Ciri yang Menyolok\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,22).toString().equals("")?"-":tbPsikologi.getValueAt(i,22).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_observation_ciri_menyolok=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Ciri yang Menyolok : "+e);
+                        }
+                    }
+
+                    //Hasil Psikotes
+                    if(tbPsikologi.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"93968-6\"," +
+                                                    "\"display\": \"Psychology Diagnostic Study Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Hasil Psikotes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,24).toString().equals("")?"-":tbPsikologi.getValueAt(i,24).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_observation_hasil_psikotes=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Psikotes : "+e);
+                        }
+                    }
+
+                    //Kepribadian
+                    if(tbPsikologi.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kepribadian dan Aspek-Aspeknya\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,26).toString().equals("")?"-":tbPsikologi.getValueAt(i,26).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_observation_kepribadian=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,27);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kepribadian : "+e);
+                        }
+                    }
+
+                    //Psikodinamika
+                    if(tbPsikologi.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Psikodinamika\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,28).toString().equals("")?"-":tbPsikologi.getValueAt(i,28).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_observation_psikodinamika=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,29);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Psikodinamika : "+e);
+                        }
+                    }
+
+                    //Kesimpulan Psikolog
+                    if((tbPsikologi.getValueAt(i,31).toString().equals("")||tbPsikologi.getValueAt(i,31).toString().equals("-"))&&(!tbPsikologi.getValueAt(i,30).toString().equals("")&&!tbPsikologi.getValueAt(i,30).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbPsikologi.getValueAt(i,30).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_condition_kesimpulan=?",2,new String[]{
+                                        response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologi.setValueAt(response.asText(), i,31);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan Psikolog : "+e);
+                        }
+                    }
+                    if((!tbPsikologi.getValueAt(i,30).toString().equals("")&&!tbPsikologi.getValueAt(i,30).toString().equals("-"))&&!tbPsikologi.getValueAt(i,31).toString().equals("")&&!tbPsikologi.getValueAt(i,31).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbPsikologi.getValueAt(i,31).toString()).append("\"},");
+                    }
+
+                    //Composition Pengkajian Psikologi
+                    if((!(!tbPsikologi.getValueAt(i,30).toString().equals("")&&!tbPsikologi.getValueAt(i,30).toString().equals("-"))||(!tbPsikologi.getValueAt(i,31).toString().equals("")&&!tbPsikologi.getValueAt(i,31).toString().equals("-")))&&!tbPsikologi.getValueAt(i,13).toString().equals("")&&!tbPsikologi.getValueAt(i,21).toString().equals("")&&!tbPsikologi.getValueAt(i,23).toString().equals("")&&!tbPsikologi.getValueAt(i,25).toString().equals("")&&!tbPsikologi.getValueAt(i,27).toString().equals("")&&!tbPsikologi.getValueAt(i,29).toString().equals("")&&tbPsikologi.getValueAt(i,32).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append(
+                                    "{" +
+                                        "\"title\": \"Diagnosa\"," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11450-4\"," +
+                                                    "\"display\": \"Problem list - Reported\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"entry\": [" +
+                                            masalahbuilder.toString() +
+                                        "]" +
+                                    "}"
+                                );
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"96180-5\"," +
+                                                    "\"display\": \"Psychology Evaluation Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Psikologi\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesis & Observasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,13).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,21).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,23).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Hasil Psikotes dan Kepribadian\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,27).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,29).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                    "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbPsikologi.getValueAt(i,1).toString()
+                                })==true){
+                                    tbPsikologi.setValueAt(response.asText(),i,32);
+                                    tbPsikologi.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pengkajian Psikologi : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdatePsikologi() {
+        for(i=0;i<tbPsikologi.getRowCount();i++){
+            if(tbPsikologi.getValueAt(i,0).toString().equals("true")&&(!tbPsikologi.getValueAt(i,4).toString().equals(""))&&(!tbPsikologi.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPsikologi.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPsikologi.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Anamnesis
+                    if(!tbPsikologi.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,13).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Anamnesis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Anamnesis : "+tbPsikologi.getValueAt(i,9).toString()+", Dikirim Dari : "+tbPsikologi.getValueAt(i,10).toString()+", Tujuan Pemeriksaan : "+tbPsikologi.getValueAt(i,11).toString()+(tbPsikologi.getValueAt(i,12).toString().equals("")?"":", Keterangan : "+tbPsikologi.getValueAt(i,12).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologi.getValueAt(i,13).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologi.getValueAt(i,13).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Anamnesis : "+e);
+                        }
+                    }
+
+                    //Observasi
+                    if(!tbPsikologi.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,21).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Observasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Rupa / Wajah : "+tbPsikologi.getValueAt(i,14).toString()+", "+"Bentuk Tubuh : "+tbPsikologi.getValueAt(i,15).toString()+", "+"Tindakan : "+tbPsikologi.getValueAt(i,16).toString()+", "+"Pakaian / Aksesoris : "+tbPsikologi.getValueAt(i,17).toString()+", "+"Penyampaian / Ekspresi : "+tbPsikologi.getValueAt(i,18).toString()+", "+"Berbicara : "+tbPsikologi.getValueAt(i,19).toString()+", "+"Penggunaan Kata : "+tbPsikologi.getValueAt(i,20).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologi.getValueAt(i,21).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologi.getValueAt(i,21).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Observasi : "+e);
+                        }
+                    }
+
+                    //Ciri yang Menyolok
+                    if(!tbPsikologi.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Ciri yang Menyolok\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,22).toString().equals("")?"-":tbPsikologi.getValueAt(i,22).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologi.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologi.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Ciri yang Menyolok : "+e);
+                        }
+                    }
+
+                    //Hasil Psikotes
+                    if(!tbPsikologi.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"93968-6\"," +
+                                                    "\"display\": \"Psychology Diagnostic Study Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Hasil Psikotes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,24).toString().equals("")?"-":tbPsikologi.getValueAt(i,24).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologi.getValueAt(i,25).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologi.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Psikotes : "+e);
+                        }
+                    }
+
+                    //Kepribadian
+                    if(!tbPsikologi.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,27).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kepribadian dan Aspek-Aspeknya\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,26).toString().equals("")?"-":tbPsikologi.getValueAt(i,26).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologi.getValueAt(i,27).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologi.getValueAt(i,27).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kepribadian : "+e);
+                        }
+                    }
+
+                    //Psikodinamika
+                    if(!tbPsikologi.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Psikodinamika\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologi.getValueAt(i,28).toString().equals("")?"-":tbPsikologi.getValueAt(i,28).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologi.getValueAt(i,29).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologi.getValueAt(i,29).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Psikodinamika : "+e);
+                        }
+                    }
+
+                    //Kesimpulan Psikolog
+                    if(!tbPsikologi.getValueAt(i,31).toString().equals("")&&!tbPsikologi.getValueAt(i,31).toString().equals("-")&&(!tbPsikologi.getValueAt(i,30).toString().equals("")&&!tbPsikologi.getValueAt(i,30).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,31).toString()+"\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbPsikologi.getValueAt(i,30).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbPsikologi.getValueAt(i,31).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbPsikologi.getValueAt(i,31).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan Psikolog : "+e);
+                        }
+                    }
+                    if((!tbPsikologi.getValueAt(i,30).toString().equals("")&&!tbPsikologi.getValueAt(i,30).toString().equals("-"))&&!tbPsikologi.getValueAt(i,31).toString().equals("")&&!tbPsikologi.getValueAt(i,31).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbPsikologi.getValueAt(i,31).toString()).append("\"},");
+                    }
+
+                    //Composition Pengkajian Psikologi
+                    if((!(!tbPsikologi.getValueAt(i,30).toString().equals("")&&!tbPsikologi.getValueAt(i,30).toString().equals("-"))||(!tbPsikologi.getValueAt(i,31).toString().equals("")&&!tbPsikologi.getValueAt(i,31).toString().equals("-")))&&!tbPsikologi.getValueAt(i,13).toString().equals("")&&!tbPsikologi.getValueAt(i,21).toString().equals("")&&!tbPsikologi.getValueAt(i,23).toString().equals("")&&!tbPsikologi.getValueAt(i,25).toString().equals("")&&!tbPsikologi.getValueAt(i,27).toString().equals("")&&!tbPsikologi.getValueAt(i,29).toString().equals("")&&!tbPsikologi.getValueAt(i,32).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append(
+                                    "{" +
+                                        "\"title\": \"Diagnosa\"," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11450-4\"," +
+                                                    "\"display\": \"Problem list - Reported\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"entry\": [" +
+                                            masalahbuilder.toString() +
+                                        "]" +
+                                    "}"
+                                );
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbPsikologi.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"96180-5\"," +
+                                                    "\"display\": \"Psychology Evaluation Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologi.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPsikologi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Psikologi\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesis & Observasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,13).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,21).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,23).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Hasil Psikotes dan Kepribadian\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,27).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologi.getValueAt(i,29).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                    "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbPsikologi.getValueAt(i,32).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbPsikologi.getValueAt(i,32).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbPsikologi.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pengkajian Psikologi : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimPsikologiKlinis() {
+        for(i=0;i<tbPsikologiKlinis.getRowCount();i++){
+            if(tbPsikologiKlinis.getValueAt(i,0).toString().equals("true")&&(!tbPsikologiKlinis.getValueAt(i,4).toString().equals(""))&&(!tbPsikologiKlinis.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPsikologiKlinis.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPsikologiKlinis.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //Anamnesis
+                    if(tbPsikologiKlinis.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Anamnesis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Anamnesis : "+tbPsikologiKlinis.getValueAt(i,9).toString()+", Dikirim Dari : "+tbPsikologiKlinis.getValueAt(i,10).toString()+", Tujuan Pemeriksaan : "+tbPsikologiKlinis.getValueAt(i,11).toString()+(tbPsikologiKlinis.getValueAt(i,12).toString().equals("")?"":", Keterangan : "+tbPsikologiKlinis.getValueAt(i,12).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_anamnesis=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,13);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Anamnesis : "+e);
+                        }
+                    }
+
+                    //Keluhan Utama
+                    if(tbPsikologiKlinis.getValueAt(i,15).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10154-3\"," +
+                                                    "\"display\": \"Chief complaint\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Keluhan Utama\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,14).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,14).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_keluhan_utama=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,15);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keluhan Utama : "+e);
+                        }
+                    }
+
+                    //Riwayat Penyakit
+                    if(tbPsikologiKlinis.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11348-0\"," +
+                                                    "\"display\": \"History of past illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Riwayat Penyakit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,16).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,16).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_riwayat_penyakit=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Penyakit : "+e);
+                        }
+                    }
+
+                    //Riwayat Keluhan
+                    if(tbPsikologiKlinis.getValueAt(i,19).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10164-2\"," +
+                                                    "\"display\": \"History of Present illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Riwayat Keluhan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,18).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,18).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_riwayat_keluhan=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,19);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Keluhan : "+e);
+                        }
+                    }
+
+                    //Permasalahan
+                    if(tbPsikologiKlinis.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29299-5\"," +
+                                                    "\"display\": \"Reason for visit Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Permasalahan Saat Ini\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Permasalahan Saat Ini : "+tbPsikologiKlinis.getValueAt(i,20).toString()+", "+"Alasan : "+tbPsikologiKlinis.getValueAt(i,21).toString()+", "+"Ekspektasi : "+tbPsikologiKlinis.getValueAt(i,22).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_permasalahan=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Permasalahan : "+e);
+                        }
+                    }
+
+                    //Riwayat Hidup Singkat
+                    if(tbPsikologiKlinis.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Riwayat Hidup Singkat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,24).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,24).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_riwayat_hidup=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Hidup Singkat : "+e);
+                        }
+                    }
+
+                    //Kondisi Psikologis
+                    if(tbPsikologiKlinis.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kondisi Psikologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Penampilan : "+tbPsikologiKlinis.getValueAt(i,26).toString()+", "+"Ekspresi Wajah : "+tbPsikologiKlinis.getValueAt(i,27).toString()+", "+"Suasana Hati : "+tbPsikologiKlinis.getValueAt(i,28).toString()+", "+"Tingkah Laku : "+tbPsikologiKlinis.getValueAt(i,29).toString()+", "+"Fungsi Umum : "+tbPsikologiKlinis.getValueAt(i,30).toString()+", "+"Fungsi Intelektual : "+tbPsikologiKlinis.getValueAt(i,31).toString()+", "+"Pengalaman : "+tbPsikologiKlinis.getValueAt(i,32).toString()+", "+"Lainnya : "+tbPsikologiKlinis.getValueAt(i,33).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_kondisi_psikologis=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,34);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kondisi Psikologis : "+e);
+                        }
+                    }
+
+                    //Kondisi Patologis
+                    if(tbPsikologiKlinis.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kondisi Patologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Delusi/Waham : "+tbPsikologiKlinis.getValueAt(i,35).toString()+", "+"Proses Pikiran : "+tbPsikologiKlinis.getValueAt(i,36).toString()+", "+"Halusinasi : "+tbPsikologiKlinis.getValueAt(i,37).toString()+", "+"Afek : "+tbPsikologiKlinis.getValueAt(i,38).toString()+", "+"Insight : "+tbPsikologiKlinis.getValueAt(i,39).toString()+", "+"Kesadaran : "+tbPsikologiKlinis.getValueAt(i,40).toString()+", "+"Orientasi Ruang/Waktu/Tempat : "+tbPsikologiKlinis.getValueAt(i,41).toString()+", "+"Atensi : "+tbPsikologiKlinis.getValueAt(i,42).toString()+", "+"Kontrol Impuls : "+tbPsikologiKlinis.getValueAt(i,43).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_kondisi_patologis=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,44);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kondisi Patologis : "+e);
+                        }
+                    }
+
+                    //Psikotes
+                    if(tbPsikologiKlinis.getValueAt(i,48).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"93968-6\"," +
+                                                    "\"display\": \"Psychology Diagnostic Study Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Psikotes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Tanggal Pelaksanaan : "+tbPsikologiKlinis.getValueAt(i,45).toString()+", "+"Nama Tes : "+tbPsikologiKlinis.getValueAt(i,46).toString()+", "+"Hasil : "+tbPsikologiKlinis.getValueAt(i,47).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_psikotes=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,48);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Psikotes : "+e);
+                        }
+                    }
+
+                    //Dinamika Psikologis
+                    if(tbPsikologiKlinis.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Dinamika Psikologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,49).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,49).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_dinamika=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,50);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dinamika Psikologis : "+e);
+                        }
+                    }
+
+                    //Manifestasi Fungsi Psikologis
+                    if(tbPsikologiKlinis.getValueAt(i,54).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Manifestasi Fungsi Psikologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,53).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,53).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_manifestasi=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,54);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Manifestasi Fungsi Psikologis : "+e);
+                        }
+                    }
+
+                    //Pelaksanaan Intervensi
+                    if(tbPsikologiKlinis.getValueAt(i,71).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"activity\"," +
+                                                        "\"display\": \"Activity\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"80770-1\"," +
+                                                    "\"display\": \"Psychology Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pelaksanaan Intervensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Sesi 1 Tahapan : "+tbPsikologiKlinis.getValueAt(i,57).toString()+", "+"Sesi 1 Target : "+tbPsikologiKlinis.getValueAt(i,58).toString()+", "+"Sesi 2 Tahapan : "+tbPsikologiKlinis.getValueAt(i,59).toString()+", "+"Sesi 2 Target : "+tbPsikologiKlinis.getValueAt(i,60).toString()+", "+"Sesi 3 Tahapan : "+tbPsikologiKlinis.getValueAt(i,61).toString()+", "+"Sesi 3 Target : "+tbPsikologiKlinis.getValueAt(i,62).toString()+", "+"Sesi 4 Tahapan : "+tbPsikologiKlinis.getValueAt(i,63).toString()+", "+"Sesi 4 Target : "+tbPsikologiKlinis.getValueAt(i,64).toString()+", "+"Sesi 5 Tahapan : "+tbPsikologiKlinis.getValueAt(i,65).toString()+", "+"Sesi 5 Target : "+tbPsikologiKlinis.getValueAt(i,66).toString()+", "+"Sesi 6 Tahapan : "+tbPsikologiKlinis.getValueAt(i,67).toString()+", "+"Sesi 6 Target : "+tbPsikologiKlinis.getValueAt(i,68).toString()+", "+"Sesi 7 Tahapan : "+tbPsikologiKlinis.getValueAt(i,69).toString()+", "+"Sesi 7 Target : "+tbPsikologiKlinis.getValueAt(i,70).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_pelaksanaan=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,71);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pelaksanaan Intervensi : "+e);
+                        }
+                    }
+
+                    //Evaluasi
+                    if(tbPsikologiKlinis.getValueAt(i,73).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Evaluasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,72).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,72).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_observation_evaluasi=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,73);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi : "+e);
+                        }
+                    }
+
+                    //Rencana Intervensi Psikologi Klinis
+                    if((tbPsikologiKlinis.getValueAt(i,56).toString().equals("")||tbPsikologiKlinis.getValueAt(i,56).toString().equals("-"))&&(!tbPsikologiKlinis.getValueAt(i,55).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,55).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Rencana Intervensi Psikologi Klinis\"," +
+                                        "\"description\": \""+tbPsikologiKlinis.getValueAt(i,55).toString().replace("\"", "'")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.kemkes.go.id\"," +
+                                                        "\"code\": \"TK000068\"," +
+                                                        "\"display\": \"Emergency care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tbPsikologiKlinis.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_careplan_rencana_intervensi=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,56);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Intervensi : "+e);
+                        }
+                    }
+
+                    //Diagnosa Psikologis
+                    if((tbPsikologiKlinis.getValueAt(i,52).toString().equals("")||tbPsikologiKlinis.getValueAt(i,52).toString().equals("-"))&&(!tbPsikologiKlinis.getValueAt(i,51).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,51).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbPsikologiKlinis.getValueAt(i,51).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_condition_diagnosa=?",2,new String[]{
+                                        response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(), i,52);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Psikologis : "+e);
+                        }
+                    }
+                    if((!tbPsikologiKlinis.getValueAt(i,51).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,51).toString().equals("-"))&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbPsikologiKlinis.getValueAt(i,52).toString()).append("\"},");
+                    }
+
+                    //Composition Pengkajian Psikologi Klinis
+                    if((!(!tbPsikologiKlinis.getValueAt(i,51).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,51).toString().equals("-"))||(!tbPsikologiKlinis.getValueAt(i,52).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("-")))&&!tbPsikologiKlinis.getValueAt(i,13).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,15).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,17).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,19).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,23).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,25).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,34).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,44).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,48).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,50).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,54).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,71).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,73).toString().equals("")&&(!(!tbPsikologiKlinis.getValueAt(i,55).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,55).toString().equals("-"))||(!tbPsikologiKlinis.getValueAt(i,56).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("-")))&&tbPsikologiKlinis.getValueAt(i,74).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if((!tbPsikologiKlinis.getValueAt(i,55).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,55).toString().equals("-"))&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/"+tbPsikologiKlinis.getValueAt(i,56).toString()+"\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append(
+                                    "{" +
+                                        "\"title\": \"Rencana Intervensi\"," +
+                                        "\"entry\": [" +
+                                            rencanabuilder.toString() +
+                                        "]" +
+                                    "}"
+                                );
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append(
+                                    "{" +
+                                        "\"title\": \"Diagnosa\"," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11450-4\"," +
+                                                    "\"display\": \"Problem list - Reported\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"entry\": [" +
+                                            masalahbuilder.toString() +
+                                        "]" +
+                                    "}"
+                                );
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"96180-5\"," +
+                                                    "\"display\": \"Psychology Evaluation Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Psikologi Klinis\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesis & Riwayat\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,13).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,15).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,19).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,25).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Psikologis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,34).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,48).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Dinamika & Manifestasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,50).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,54).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pelaksanaan & Evaluasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,71).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,73).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                    "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_psikologi_klinis","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbPsikologiKlinis.getValueAt(i,1).toString()
+                                })==true){
+                                    tbPsikologiKlinis.setValueAt(response.asText(),i,74);
+                                    tbPsikologiKlinis.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pengkajian Psikologi Klinis : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdatePsikologiKlinis() {
+        for(i=0;i<tbPsikologiKlinis.getRowCount();i++){
+            if(tbPsikologiKlinis.getValueAt(i,0).toString().equals("true")&&(!tbPsikologiKlinis.getValueAt(i,4).toString().equals(""))&&(!tbPsikologiKlinis.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPsikologiKlinis.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPsikologiKlinis.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //Anamnesis
+                    if(!tbPsikologiKlinis.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,13).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Anamnesis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Anamnesis : "+tbPsikologiKlinis.getValueAt(i,9).toString()+", Dikirim Dari : "+tbPsikologiKlinis.getValueAt(i,10).toString()+", Tujuan Pemeriksaan : "+tbPsikologiKlinis.getValueAt(i,11).toString()+(tbPsikologiKlinis.getValueAt(i,12).toString().equals("")?"":", Keterangan : "+tbPsikologiKlinis.getValueAt(i,12).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,13).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,13).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Anamnesis : "+e);
+                        }
+                    }
+
+                    //Keluhan Utama
+                    if(!tbPsikologiKlinis.getValueAt(i,15).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,15).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10154-3\"," +
+                                                    "\"display\": \"Chief complaint\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Keluhan Utama\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,14).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,14).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,15).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,15).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keluhan Utama : "+e);
+                        }
+                    }
+
+                    //Riwayat Penyakit
+                    if(!tbPsikologiKlinis.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11348-0\"," +
+                                                    "\"display\": \"History of past illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Riwayat Penyakit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,16).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,16).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Penyakit : "+e);
+                        }
+                    }
+
+                    //Riwayat Keluhan
+                    if(!tbPsikologiKlinis.getValueAt(i,19).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,19).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10164-2\"," +
+                                                    "\"display\": \"History of Present illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Riwayat Keluhan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,18).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,18).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,19).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,19).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Keluhan : "+e);
+                        }
+                    }
+
+                    //Permasalahan
+                    if(!tbPsikologiKlinis.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29299-5\"," +
+                                                    "\"display\": \"Reason for visit Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Permasalahan Saat Ini\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Permasalahan Saat Ini : "+tbPsikologiKlinis.getValueAt(i,20).toString()+", "+"Alasan : "+tbPsikologiKlinis.getValueAt(i,21).toString()+", "+"Ekspektasi : "+tbPsikologiKlinis.getValueAt(i,22).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Permasalahan : "+e);
+                        }
+                    }
+
+                    //Riwayat Hidup Singkat
+                    if(!tbPsikologiKlinis.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Riwayat Hidup Singkat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,24).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,24).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,25).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Hidup Singkat : "+e);
+                        }
+                    }
+
+                    //Kondisi Psikologis
+                    if(!tbPsikologiKlinis.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,34).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kondisi Psikologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Penampilan : "+tbPsikologiKlinis.getValueAt(i,26).toString()+", "+"Ekspresi Wajah : "+tbPsikologiKlinis.getValueAt(i,27).toString()+", "+"Suasana Hati : "+tbPsikologiKlinis.getValueAt(i,28).toString()+", "+"Tingkah Laku : "+tbPsikologiKlinis.getValueAt(i,29).toString()+", "+"Fungsi Umum : "+tbPsikologiKlinis.getValueAt(i,30).toString()+", "+"Fungsi Intelektual : "+tbPsikologiKlinis.getValueAt(i,31).toString()+", "+"Pengalaman : "+tbPsikologiKlinis.getValueAt(i,32).toString()+", "+"Lainnya : "+tbPsikologiKlinis.getValueAt(i,33).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,34).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,34).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kondisi Psikologis : "+e);
+                        }
+                    }
+
+                    //Kondisi Patologis
+                    if(!tbPsikologiKlinis.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,44).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kondisi Patologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Delusi/Waham : "+tbPsikologiKlinis.getValueAt(i,35).toString()+", "+"Proses Pikiran : "+tbPsikologiKlinis.getValueAt(i,36).toString()+", "+"Halusinasi : "+tbPsikologiKlinis.getValueAt(i,37).toString()+", "+"Afek : "+tbPsikologiKlinis.getValueAt(i,38).toString()+", "+"Insight : "+tbPsikologiKlinis.getValueAt(i,39).toString()+", "+"Kesadaran : "+tbPsikologiKlinis.getValueAt(i,40).toString()+", "+"Orientasi Ruang/Waktu/Tempat : "+tbPsikologiKlinis.getValueAt(i,41).toString()+", "+"Atensi : "+tbPsikologiKlinis.getValueAt(i,42).toString()+", "+"Kontrol Impuls : "+tbPsikologiKlinis.getValueAt(i,43).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,44).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,44).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kondisi Patologis : "+e);
+                        }
+                    }
+
+                    //Psikotes
+                    if(!tbPsikologiKlinis.getValueAt(i,48).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,48).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"93968-6\"," +
+                                                    "\"display\": \"Psychology Diagnostic Study Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Psikotes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Tanggal Pelaksanaan : "+tbPsikologiKlinis.getValueAt(i,45).toString()+", "+"Nama Tes : "+tbPsikologiKlinis.getValueAt(i,46).toString()+", "+"Hasil : "+tbPsikologiKlinis.getValueAt(i,47).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,48).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,48).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Psikotes : "+e);
+                        }
+                    }
+
+                    //Dinamika Psikologis
+                    if(!tbPsikologiKlinis.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,50).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Dinamika Psikologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,49).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,49).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,50).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,50).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dinamika Psikologis : "+e);
+                        }
+                    }
+
+                    //Manifestasi Fungsi Psikologis
+                    if(!tbPsikologiKlinis.getValueAt(i,54).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,54).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Manifestasi Fungsi Psikologis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,53).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,53).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,54).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,54).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Manifestasi Fungsi Psikologis : "+e);
+                        }
+                    }
+
+                    //Pelaksanaan Intervensi
+                    if(!tbPsikologiKlinis.getValueAt(i,71).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,71).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"activity\"," +
+                                                        "\"display\": \"Activity\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"80770-1\"," +
+                                                    "\"display\": \"Psychology Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pelaksanaan Intervensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Sesi 1 Tahapan : "+tbPsikologiKlinis.getValueAt(i,57).toString()+", "+"Sesi 1 Target : "+tbPsikologiKlinis.getValueAt(i,58).toString()+", "+"Sesi 2 Tahapan : "+tbPsikologiKlinis.getValueAt(i,59).toString()+", "+"Sesi 2 Target : "+tbPsikologiKlinis.getValueAt(i,60).toString()+", "+"Sesi 3 Tahapan : "+tbPsikologiKlinis.getValueAt(i,61).toString()+", "+"Sesi 3 Target : "+tbPsikologiKlinis.getValueAt(i,62).toString()+", "+"Sesi 4 Tahapan : "+tbPsikologiKlinis.getValueAt(i,63).toString()+", "+"Sesi 4 Target : "+tbPsikologiKlinis.getValueAt(i,64).toString()+", "+"Sesi 5 Tahapan : "+tbPsikologiKlinis.getValueAt(i,65).toString()+", "+"Sesi 5 Target : "+tbPsikologiKlinis.getValueAt(i,66).toString()+", "+"Sesi 6 Tahapan : "+tbPsikologiKlinis.getValueAt(i,67).toString()+", "+"Sesi 6 Target : "+tbPsikologiKlinis.getValueAt(i,68).toString()+", "+"Sesi 7 Tahapan : "+tbPsikologiKlinis.getValueAt(i,69).toString()+", "+"Sesi 7 Target : "+tbPsikologiKlinis.getValueAt(i,70).toString()+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,71).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,71).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pelaksanaan Intervensi : "+e);
+                        }
+                    }
+
+                    //Evaluasi
+                    if(!tbPsikologiKlinis.getValueAt(i,73).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,73).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Evaluasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbPsikologiKlinis.getValueAt(i,72).toString().equals("")?"-":tbPsikologiKlinis.getValueAt(i,72).toString())+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,73).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPsikologiKlinis.getValueAt(i,73).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi : "+e);
+                        }
+                    }
+
+                    //Rencana Intervensi Psikologi Klinis
+                    if(!tbPsikologiKlinis.getValueAt(i,56).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("-")&&(!tbPsikologiKlinis.getValueAt(i,55).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,55).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,56).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Rencana Intervensi Psikologi Klinis\"," +
+                                        "\"description\": \""+tbPsikologiKlinis.getValueAt(i,55).toString().replace("\"", "'")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.kemkes.go.id\"," +
+                                                        "\"code\": \"TK000068\"," +
+                                                        "\"display\": \"Emergency care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tbPsikologiKlinis.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan/"+tbPsikologiKlinis.getValueAt(i,56).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbPsikologiKlinis.getValueAt(i,56).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Intervensi : "+e);
+                        }
+                    }
+
+                    //Diagnosa Psikologis
+                    if(!tbPsikologiKlinis.getValueAt(i,52).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("-")&&(!tbPsikologiKlinis.getValueAt(i,51).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,51).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,52).toString()+"\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbPsikologiKlinis.getValueAt(i,51).toString().replace("\"", "'")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbPsikologiKlinis.getValueAt(i,52).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbPsikologiKlinis.getValueAt(i,52).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Psikologis : "+e);
+                        }
+                    }
+                    if((!tbPsikologiKlinis.getValueAt(i,51).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,51).toString().equals("-"))&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbPsikologiKlinis.getValueAt(i,52).toString()).append("\"},");
+                    }
+
+                    //Composition Pengkajian Psikologi Klinis
+                    if((!(!tbPsikologiKlinis.getValueAt(i,51).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,51).toString().equals("-"))||(!tbPsikologiKlinis.getValueAt(i,52).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,52).toString().equals("-")))&&!tbPsikologiKlinis.getValueAt(i,13).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,15).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,17).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,19).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,23).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,25).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,34).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,44).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,48).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,50).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,54).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,71).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,73).toString().equals("")&&(!(!tbPsikologiKlinis.getValueAt(i,55).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,55).toString().equals("-"))||(!tbPsikologiKlinis.getValueAt(i,56).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("-")))&&!tbPsikologiKlinis.getValueAt(i,74).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if((!tbPsikologiKlinis.getValueAt(i,55).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,55).toString().equals("-"))&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("")&&!tbPsikologiKlinis.getValueAt(i,56).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/"+tbPsikologiKlinis.getValueAt(i,56).toString()+"\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append(
+                                    "{" +
+                                        "\"title\": \"Rencana Intervensi\"," +
+                                        "\"entry\": [" +
+                                            rencanabuilder.toString() +
+                                        "]" +
+                                    "}"
+                                );
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append(
+                                    "{" +
+                                        "\"title\": \"Diagnosa\"," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11450-4\"," +
+                                                    "\"display\": \"Problem list - Reported\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"entry\": [" +
+                                            masalahbuilder.toString() +
+                                        "]" +
+                                    "}"
+                                );
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbPsikologiKlinis.getValueAt(i,74).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"96180-5\"," +
+                                                    "\"display\": \"Psychology Evaluation Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPsikologiKlinis.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPsikologiKlinis.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Psikologi Klinis\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesis & Riwayat\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,13).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,15).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,19).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,25).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Psikologis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,34).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,48).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Dinamika & Manifestasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,50).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,54).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pelaksanaan & Evaluasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,71).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPsikologiKlinis.getValueAt(i,73).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                    "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbPsikologiKlinis.getValueAt(i,74).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbPsikologiKlinis.getValueAt(i,74).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbPsikologiKlinis.setValueAt(false,i,0);
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pengkajian Psikologi Klinis : "+e);
                         }
                     }
                     masalahbuilder=null;

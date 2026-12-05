@@ -3599,15 +3599,14 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_psikologi_klinis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",53,new String[]{
-                TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),Informasi.getSelectedItem().toString(),
-                Dikirimdari.getSelectedItem().toString(),TujuanPemeriksaan.getSelectedItem().toString(),KetAlloAuto.getText(),KeluhanUtama.getText(),RiwayatPenyakit.getText(),RiwayatKeluhan.getText(),
-                PermasalahanSaatIni.getSelectedItem().toString(),AlasanPermasalahan.getText(),EkspektasiMasalah.getText(),RiwayatHidupSingkat.getText(),Penampilan.getText(),EkspresiWajah.getText(),
-                SuasanaHati.getText(),TingkahLaku.getText(),FungsiUmum.getText(),FungsiIntelektual.getText(),Pengalaman.getText(),Lainnya.getText(),Delusi.getText(),ProsesPikiran.getText(),
-                Halusinasi.getText(),Afek.getText(),Insight.getText(),Kesadaran.getText(),Orientasi.getText(),Atensi.getText(),KontrolImpuls.getText(),Valid.SetTgl(TanggalPelaksanaan.getSelectedItem()+""),
-                NamaTes.getText(),HasilTes.getText(),DinamikaPsikologis.getText(),DiagnosaPsikologis.getText(),ManifestasiFungsiPsikologis.getText(),RencanaIntervensi.getText(),TahapanIntevensi1.getText(),
-                TargetTerapi1.getText(),TahapanIntevensi2.getText(),TargetTerapi2.getText(),TahapanIntevensi3.getText(),TargetTerapi3.getText(),TahapanIntevensi4.getText(),TargetTerapi4.getText(),
-                TahapanIntevensi5.getText(),TargetTerapi5.getText(),TahapanIntevensi6.getText(),TargetTerapi6.getText(),TahapanIntevensi7.getText(),TargetTerapi7.getText(),Evaluasi.getText()
+        if(Sequel.menyimpantf("penilaian_psikologi_klinis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","No.Rawat",53,new String[]{
+                TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),Informasi.getSelectedItem().toString(),Dikirimdari.getSelectedItem().toString(),
+                TujuanPemeriksaan.getSelectedItem().toString(),KetAlloAuto.getText(),KeluhanUtama.getText(),RiwayatPenyakit.getText(),RiwayatKeluhan.getText(),PermasalahanSaatIni.getSelectedItem().toString(),AlasanPermasalahan.getText(),
+                EkspektasiMasalah.getText(),RiwayatHidupSingkat.getText(),Penampilan.getText(),EkspresiWajah.getText(),SuasanaHati.getText(),TingkahLaku.getText(),FungsiUmum.getText(),FungsiIntelektual.getText(),Pengalaman.getText(),Lainnya.getText(),
+                Delusi.getText(),ProsesPikiran.getText(),Halusinasi.getText(),Afek.getText(),Insight.getText(),Kesadaran.getText(),Orientasi.getText(),Atensi.getText(),KontrolImpuls.getText(),Valid.SetTgl(TanggalPelaksanaan.getSelectedItem()+""),
+                NamaTes.getText(),HasilTes.getText(),DinamikaPsikologis.getText(),DiagnosaPsikologis.getText(),ManifestasiFungsiPsikologis.getText(),RencanaIntervensi.getText(),TahapanIntevensi1.getText(),TargetTerapi1.getText(),TahapanIntevensi2.getText(),
+                TargetTerapi2.getText(),TahapanIntevensi3.getText(),TargetTerapi3.getText(),TahapanIntevensi4.getText(),TargetTerapi4.getText(),TahapanIntevensi5.getText(),TargetTerapi5.getText(),TahapanIntevensi6.getText(),TargetTerapi6.getText(),
+                TahapanIntevensi7.getText(),TargetTerapi7.getText(),Evaluasi.getText()
             })==true){
                 tabMode.addRow(new Object[]{
                     TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),Jk.getText(),KdPetugas.getText(),NmPetugas.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),

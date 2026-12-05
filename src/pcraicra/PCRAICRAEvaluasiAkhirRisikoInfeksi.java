@@ -2340,7 +2340,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
         LCount.setText(""+tabMode.getRowCount());
     }
 
-    public void emptTeks() {
+    private void emptTeks() {
         NoICRA.setText("");
         NamaProyek.setText("");
         LokasiProyek.setText("");

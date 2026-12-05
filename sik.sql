@@ -19502,6 +19502,7 @@ CREATE TABLE `pcra_icra_monitoring_konstruksi` (
 
 LOCK TABLES `pcra_icra_monitoring_konstruksi` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_monitoring_konstruksi` DISABLE KEYS */;
+INSERT INTO `pcra_icra_monitoring_konstruksi` VALUES ('MPC20261205001','PCRA20261126001','2026-12-05 13:16:02','Pembongkaran / Bobok','ok','Perlu Perbaikan','Lanjut dengan Perbaikan','tes','D0000004','ok');
 /*!40000 ALTER TABLE `pcra_icra_monitoring_konstruksi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19532,6 +19533,7 @@ CREATE TABLE `pcra_icra_monitoring_konstruksi_item` (
 
 LOCK TABLES `pcra_icra_monitoring_konstruksi_item` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_monitoring_konstruksi_item` DISABLE KEYS */;
+INSERT INTO `pcra_icra_monitoring_konstruksi_item` VALUES ('MPC20261205001','P01','Sesuai','ok','',''),('MPC20261205001','P02','Tidak Sesuai','tes','','');
 /*!40000 ALTER TABLE `pcra_icra_monitoring_konstruksi_item` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -27298,6 +27300,14 @@ CREATE TABLE `penilaian_psikologi` (
   `kepribadian` text NOT NULL,
   `psikodinamika` text NOT NULL,
   `kesimpulan_psikolog` text NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_observasi` varchar(40) DEFAULT '',
+  `id_observation_ciri_menyolok` varchar(40) DEFAULT '',
+  `id_observation_hasil_psikotes` varchar(40) DEFAULT '',
+  `id_observation_kepribadian` varchar(40) DEFAULT '',
+  `id_observation_psikodinamika` varchar(40) DEFAULT '',
+  `id_condition_kesimpulan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_psikologi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27375,6 +27385,22 @@ CREATE TABLE `penilaian_psikologi_klinis` (
   `tahapan_intervensi7` varchar(100) DEFAULT NULL,
   `target_terapi7` varchar(100) DEFAULT NULL,
   `evaluasi` varchar(1000) DEFAULT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_riwayat_penyakit` varchar(40) DEFAULT '',
+  `id_observation_riwayat_keluhan` varchar(40) DEFAULT '',
+  `id_observation_permasalahan` varchar(40) DEFAULT '',
+  `id_observation_riwayat_hidup` varchar(40) DEFAULT '',
+  `id_observation_kondisi_psikologis` varchar(40) DEFAULT '',
+  `id_observation_kondisi_patologis` varchar(40) DEFAULT '',
+  `id_observation_psikotes` varchar(40) DEFAULT '',
+  `id_observation_dinamika` varchar(40) DEFAULT '',
+  `id_condition_diagnosa` varchar(40) DEFAULT '',
+  `id_observation_manifestasi` varchar(40) DEFAULT '',
+  `id_careplan_rencana_intervensi` varchar(40) DEFAULT '',
+  `id_observation_pelaksanaan` varchar(40) DEFAULT '',
+  `id_observation_evaluasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_psikologi_klinis_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -46262,4 +46288,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-05 10:30:21
+-- Dump completed on 2026-12-05 13:24:15

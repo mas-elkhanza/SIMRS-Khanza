@@ -23305,7 +23305,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         isTutup();
         PCRAICRAMonitoringKonstruksi form=new PCRAICRAMonitoringKonstruksi(this,false);
-        form.emptTeks();
         form.isCek();
         form.setTampil();
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
