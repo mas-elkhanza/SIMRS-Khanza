@@ -367,7 +367,7 @@
                             </Property>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="1">
-                                <StringItem index="0" value="05-12-2026 12:16:34"/>
+                                <StringItem index="0" value="06-12-2026 08:22:46"/>
                               </StringArray>
                             </Property>
                             <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy HH:mm:ss"/>
@@ -719,7 +719,7 @@
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="3">
                                 <StringItem index="0" value="Lanjut"/>
-                                <StringItem index="1" value="Lanjut dengan Perbaikan"/>
+                                <StringItem index="1" value="Lanjut Dengan Perbaikan"/>
                                 <StringItem index="2" value="Hentikan Sementara"/>
                               </StringArray>
                             </Property>
@@ -808,14 +808,14 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="114" y="640" width="100" height="23"/>
+                              <AbsoluteConstraints x="84" y="640" width="100" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
                         <Component class="widget.Label" name="icLabel17">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
-                            <Property name="text" type="java.lang.String" value="Petugas MFK"/>
+                            <Property name="text" type="java.lang.String" value="Tim K3"/>
                             <Property name="name" type="java.lang.String" value="icLabel17" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -834,7 +834,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="217" y="640" width="200" height="23"/>
+                              <AbsoluteConstraints x="187" y="640" width="210" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -853,7 +853,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="419" y="640" width="28" height="23"/>
+                              <AbsoluteConstraints x="399" y="640" width="28" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -864,7 +864,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="440" y="640" width="190" height="23"/>
+                              <AbsoluteConstraints x="440" y="640" width="180" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -880,7 +880,7 @@
                           </Events>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="634" y="640" width="220" height="23"/>
+                              <AbsoluteConstraints x="624" y="640" width="230" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -1038,7 +1038,7 @@
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="0" y="640" width="110" height="23"/>
+                              <AbsoluteConstraints x="0" y="640" width="80" height="23"/>
                             </Constraint>
                           </Constraints>
                         </Component>
@@ -1326,7 +1326,7 @@
                         </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="1">
-                            <StringItem index="0" value="05-12-2026"/>
+                            <StringItem index="0" value="06-12-2026"/>
                           </StringArray>
                         </Property>
                         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
@@ -1353,7 +1353,7 @@
                         </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="1">
-                            <StringItem index="0" value="05-12-2026"/>
+                            <StringItem index="0" value="06-12-2026"/>
                           </StringArray>
                         </Property>
                         <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>

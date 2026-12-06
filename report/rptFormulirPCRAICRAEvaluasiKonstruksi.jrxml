@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptFormulirPCRAICRAEvaluasiKonstruksi" pageWidth="595" pageHeight="842" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="9ecf2440-148e-4e92-a0a9-ed6006380c1b">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="finger2" class="java.lang.String"/>
+	<parameter name="finger3" class="java.lang.String"/>
+	<parameter name="finger4" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[select pcra_icra_evaluasi_konstruksi.no_evaluasi,pcra_icra_evaluasi_konstruksi.no_pcra,pcra_icra_evaluasi_konstruksi.tanggal_evaluasi,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_kelas_risiko_pencegahan.nama_kelas,pcra_icra_evaluasi_konstruksi.keputusan,pcra_icra_evaluasi_konstruksi.catatan,pcra_icra_pengkajian_risiko_prakonstruksi.rekomendasi_setelah_pengerjaan,pcra_icra_evaluasi_konstruksi.pengawas_kontraktor,petugas.nama as nama_petugas,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,pcra_icra_item_evaluasi_konstruksi.kode_item,pcra_icra_item_evaluasi_konstruksi.nama_item,pcra_icra_evaluasi_konstruksi_item.hasil,pcra_icra_evaluasi_konstruksi_item.keterangan,pcra_icra_evaluasi_konstruksi_item.tindakan_koreksi,pcra_icra_evaluasi_konstruksi_item.pic from pcra_icra_evaluasi_konstruksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_evaluasi_konstruksi.no_pcra inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_prakonstruksi.kode_kelas_risiko inner join pegawai as petugas on petugas.nik=pcra_icra_evaluasi_konstruksi.nik_petugas inner join pegawai as k3rs on k3rs.nik=pcra_icra_evaluasi_konstruksi.nik_k3rs inner join pegawai as ppi on ppi.nik=pcra_icra_evaluasi_konstruksi.nik_ppi inner join pcra_icra_evaluasi_konstruksi_item on pcra_icra_evaluasi_konstruksi_item.no_evaluasi=pcra_icra_evaluasi_konstruksi.no_evaluasi inner join pcra_icra_item_evaluasi_konstruksi on pcra_icra_item_evaluasi_konstruksi.kode_item=pcra_icra_evaluasi_konstruksi_item.kode_item where pcra_icra_evaluasi_konstruksi.no_evaluasi='' order by pcra_icra_item_evaluasi_konstruksi.kode_item]]>
+	</queryString>
+	<field name="no_evaluasi" class="java.lang.String"/>
+	<field name="no_pcra" class="java.lang.String"/>
+	<field name="tanggal_evaluasi" class="java.sql.Timestamp"/>
+	<field name="no_proyek" class="java.lang.String"/>
+	<field name="nama_proyek" class="java.lang.String"/>
+	<field name="lokasi_proyek" class="java.lang.String"/>
+	<field name="pelaksana_proyek" class="java.lang.String"/>
+	<field name="mulai_proyek" class="java.sql.Date"/>
+	<field name="nama_kelas" class="java.lang.String"/>
+	<field name="keputusan" class="java.lang.String"/>
+	<field name="catatan" class="java.lang.String"/>
+	<field name="rekomendasi_setelah_pengerjaan" class="java.lang.String"/>
+	<field name="pengawas_kontraktor" class="java.lang.String"/>
+	<field name="nama_petugas" class="java.lang.String"/>
+	<field name="nama_k3rs" class="java.lang.String"/>
+	<field name="nama_ppi" class="java.lang.String"/>
+	<field name="kode_item" class="java.lang.String"/>
+	<field name="nama_item" class="java.lang.String"/>
+	<field name="hasil" class="java.lang.String"/>
+	<field name="keterangan" class="java.lang.String"/>
+	<field name="tindakan_koreksi" class="java.lang.String"/>
+	<field name="pic" class="java.lang.String"/>
+	<variable name="jml_sesuai" class="java.lang.Integer" resetType="Group" resetGroup="ev" calculation="Sum">
+		<variableExpression><![CDATA[$F{hasil}!=null && $F{hasil}.equals("Sesuai") ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="jml_tidak_sesuai" class="java.lang.Integer" resetType="Group" resetGroup="ev" calculation="Sum">
+		<variableExpression><![CDATA[$F{hasil}!=null && $F{hasil}.equals("Tidak Sesuai") ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="jml_tidak_berlaku" class="java.lang.Integer" resetType="Group" resetGroup="ev" calculation="Sum">
+		<variableExpression><![CDATA[$F{hasil}!=null && $F{hasil}.equals("Tidak Berlaku") ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<group name="ev">
+		<groupExpression><![CDATA[$F{no_evaluasi}]]></groupExpression>
+		<groupHeader>
+		<band height="180" splitType="Stretch">
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="557" height="18" uuid="e284566b-0a00-47dd-bac3-effa5d4485fa"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["FORMULIR EVALUASI AKHIR RISIKO PROYEK KONSTRUKSI"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="18" width="557" height="14" uuid="b94957ce-a533-4679-add1-5a198121c3df"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Verifikasi penutupan risiko PCRA setelah pekerjaan selesai (MFK)"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement mode="Opaque" backcolor="#E8E8E8" x="0" y="36" width="557" height="14" uuid="b95a06e7-9f2a-4a6a-8be0-384816f37a03"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["I. IDENTITAS PEKERJAAN"]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement positionType="Float" x="0" y="50" width="557" height="14" uuid="69c20c71-4f4a-451c-add2-996edf102fa2"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="6d1d1e5c-4110-4b82-a885-dbe78fc3b6cd"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No.Evaluasi"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="a95074fd-f84b-4e50-874e-de5b6d86a49b"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="083aec9c-c0a5-4100-a598-298a1b5879ec"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_evaluasi}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="64" width="557" height="14" uuid="4f3fb67d-7846-4f2d-98a1-122483579b64"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="0b514685-0556-4587-ab96-69ffa8de4960"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tanggal/Jam Evaluasi"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="c7e3e274-b0fc-4b28-9238-5c68f5f9db90"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="bdf9023d-874f-4971-85a0-cbd8ecd6e922"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm").format($F{tanggal_evaluasi})]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="78" width="557" height="14" uuid="21972a26-b580-4da8-8bb3-2573d3322e65"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="94352af8-a847-49e6-a6ce-2d3869140d98"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No.PCRA"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="a340c808-3a81-48d2-ad78-d70bdb9a06de"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="a0887b3f-fa98-42d8-9e3e-e63388e56995"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_pcra}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="92" width="557" height="14" uuid="0f2a2195-a288-434e-95e8-828f335c41b5"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="601f0d1e-234d-41bd-bc95-36e0b343a71d"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No.Proyek"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="23c93c71-a672-480f-8db1-3e67865f8ac2"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="7af5512c-c43a-4efc-ba2b-b92136206001"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no_proyek}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="106" width="557" height="14" uuid="0d7167a6-fe39-466b-945d-0738c0d53188"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="8b017858-6479-4d99-994c-45b8e2eb7ebf"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nama Pekerjaan"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="6ae3fb93-64a0-4b4f-a14b-aeb557b78dff"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="8b3bf142-3cac-4ccd-a14d-0db89e047aff"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_proyek}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="120" width="557" height="14" uuid="a3b0d824-29e1-4227-bde8-4fb0e4f60619"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="2bfd7810-58f9-4e7e-be6f-9d35ea7e2893"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Kelas Risiko ICRA"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="0b6b7286-7e03-41ef-97d2-9ab69ccfdb85"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="2ab8bffc-c18a-450a-b10e-0abc4f3154cf"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_kelas}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="134" width="557" height="14" uuid="4fa4807a-a134-412e-831f-122413714596"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="bbfc1138-4518-4b26-91d8-4502f5f7715e"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Lokasi/Unit"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="1603fb66-97ae-4997-ac77-3f357de6b621"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="cb567471-8628-45ab-878a-e794ca9ab19b"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lokasi_proyek}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="148" width="557" height="14" uuid="aa0a2daa-0836-4e84-a4de-aee487228898"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="8257de65-5306-441f-86aa-85afa94f2c0e"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mulai Proyek"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="f79c30c3-903c-42e0-ba6e-40eeb7df2569"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="550773c9-95dc-41c7-b8fa-1033b5ef7dce"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd-MM-yyyy").format($F{mulai_proyek})]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="162" width="557" height="14" uuid="6bc4d85a-4edf-4cbc-b0c5-7fb38037572d"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="130" height="14" uuid="15f0ab30-f6c9-40d7-ad04-a3fb1b574818"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Kontraktor"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="130" y="0" width="10" height="14" uuid="d3c6a385-5bb8-4222-90c5-c6ef9ed0f3c9"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="417" height="14" uuid="2250d51c-acc7-4cb4-8c18-8db17ec38f2d"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pelaksana_proyek}]]></textFieldExpression>
+			</textField>
+			</frame>
+		</band>
+		<band height="34" splitType="Stretch">
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement mode="Opaque" backcolor="#E8E8E8" x="0" y="0" width="557" height="16" uuid="7ac5636d-0b9b-4d13-91bd-83671e728209"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["II. CHECKLIST EVALUASI AKHIR"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="18" width="30" height="14" uuid="24cb0352-28af-402e-8525-4d348820311e"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Kode"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="30" y="18" width="200" height="14" uuid="c017c5e4-0f1b-4075-8d82-b89d38902d74"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Item Evaluasi"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="230" y="18" width="62" height="14" uuid="84abf022-0666-4da8-9076-b63f3690ba17"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hasil"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="292" y="18" width="130" height="14" uuid="10b5b0a7-5904-4a5e-9239-08afa8b92261"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Keterangan/Bukti"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="422" y="18" width="135" height="14" uuid="9048c3b2-5846-40fd-bf08-bc389acbbcee"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tindak Lanjut & PIC"]]></textFieldExpression>
+			</textField>
+		</band>
+		</groupHeader>
+		<groupFooter>
+		<band height="20" splitType="Prevent">
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement mode="Opaque" backcolor="#F4F4F4" x="0" y="0" width="557" height="16" uuid="72a42207-5b2e-40b6-b680-07fd6b5391ba"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rekap : Diperiksa "+$V{ev_COUNT}+" butir   |   Sesuai "+$V{jml_sesuai}+"   |   Tidak Sesuai "+$V{jml_tidak_sesuai}+"   |   Tidak Berlaku "+$V{jml_tidak_berlaku}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="68" splitType="Prevent">
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement mode="Opaque" backcolor="#E8E8E8" x="0" y="0" width="557" height="16" uuid="7cf15b70-6310-40cb-a39a-6d5ac0531307"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["III. KEPUTUSAN AREA"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="18" width="186" height="14" uuid="5cc7f91f-49d9-4d40-afde-65a9a5b59db2"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{keputusan}.equalsIgnoreCase("Layak Digunakan") ? "[ X ]" : "[    ]")+"  Layak Digunakan"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="186" y="18" width="186" height="14" uuid="0e9a6f57-195d-4b72-aaab-89af7566ab1b"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{keputusan}.equalsIgnoreCase("Layak Dengan Catatan") ? "[ X ]" : "[    ]")+"  Layak Dengan Catatan"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="372" y="18" width="186" height="14" uuid="b0745175-231d-494d-a527-3700b934348b"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{keputusan}.equalsIgnoreCase("Belum Layak Digunakan") ? "[ X ]" : "[    ]")+"  Belum Layak Digunakan"]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement positionType="Float" x="0" y="34" width="557" height="14" uuid="94ae34a2-c71f-43f7-a18d-6b8e1f206968"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="190" height="14" uuid="12d397dd-5232-45b1-bb7f-2de2acaf302d"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Catatan/Batasan Penggunaan"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="190" y="0" width="10" height="14" uuid="56f93eb8-2766-4e85-be93-1738a041d0c0"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="200" y="0" width="357" height="14" uuid="3e8e944c-df6b-413a-a659-6e49060b4127"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{catatan}]]></textFieldExpression>
+			</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="48" width="557" height="14" uuid="57fbf69e-f49c-4802-b76f-b1621537b059"/>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="190" height="14" uuid="ae28b5b4-d81f-40d2-8228-fb8e15d87724"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rekomendasi Setelah Pengerjaan"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="190" y="0" width="10" height="14" uuid="cde2bcb2-7cec-4b2a-ac3c-ec0f634cf497"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[":"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="200" y="0" width="357" height="14" uuid="b34c7dd5-2036-4bd1-966a-0053c5c77ee7"></reportElement>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rekomendasi_setelah_pengerjaan}]]></textFieldExpression>
+			</textField>
+			</frame>
+		</band>
+		<band height="128" splitType="Prevent">
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="4" width="557" height="14" uuid="02c7bcb8-7322-484e-bf5d-a409484470c8"></reportElement>
+				
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kotars}+", "+new java.text.SimpleDateFormat("dd-MM-yyyy").format($F{tanggal_evaluasi})]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="0" y="22" width="139" height="14" uuid="2418058e-9b61-4d65-9e91-3703fd2feb12"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["IPSRS"]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="36" y="38" width="66" height="66" uuid="377848b9-4d29-443e-b992-552205fe9f42"><printWhenExpression><![CDATA[$P{finger}!=null && !$P{finger}.trim().equals("")]]></printWhenExpression></reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="108" width="139" height="14" uuid="58c63294-3131-4cf1-a5e8-5b7f1d611e93"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["( "+($F{nama_petugas}!=null && !$F{nama_petugas}.trim().equals("") ? $F{nama_petugas} : "..................")+" )"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="139" y="22" width="139" height="14" uuid="19437f95-9487-459c-b686-be926321e0b3"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["K3RS"]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="175" y="38" width="66" height="66" uuid="a397d689-2423-46d9-9e43-318cfa263c25"><printWhenExpression><![CDATA[$P{finger2}!=null && !$P{finger2}.trim().equals("")]]></printWhenExpression></reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger2}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="139" y="108" width="139" height="14" uuid="e55bbbb7-83df-4405-a58b-7d2d1657c51e"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["( "+($F{nama_k3rs}!=null && !$F{nama_k3rs}.trim().equals("") ? $F{nama_k3rs} : "..................")+" )"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="278" y="22" width="139" height="14" uuid="a8acfe27-04d4-49ae-bd1e-3bdcd2a2c15e"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tim PPI"]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="314" y="38" width="66" height="66" uuid="0443ca8f-bd7f-4a24-9d4c-8fb267605bad"><printWhenExpression><![CDATA[$P{finger3}!=null && !$P{finger3}.trim().equals("")]]></printWhenExpression></reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger3}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="278" y="108" width="139" height="14" uuid="414fa655-ca7f-466e-8e25-dc3398e22d60"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["( "+($F{nama_ppi}!=null && !$F{nama_ppi}.trim().equals("") ? $F{nama_ppi} : "..................")+" )"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="417" y="22" width="139" height="14" uuid="56f4a1f8-34a1-43a6-a98f-2329e2e1ff34"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pengawas Kontraktor"]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="453" y="38" width="66" height="66" uuid="2147493a-e294-4310-8ae9-bef2a5d4e0a1"><printWhenExpression><![CDATA[$P{finger4}!=null && !$P{finger4}.trim().equals("")]]></printWhenExpression></reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger4}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="417" y="108" width="139" height="14" uuid="525a8804-b69e-4e02-8f80-b2114b3e4f29"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["( "+($F{pengawas_kontraktor}!=null && !$F{pengawas_kontraktor}.trim().equals("") ? $F{pengawas_kontraktor} : "..................")+" )"]]></textFieldExpression>
+			</textField>
+		</band>
+		</groupFooter>
+	</group>
+	<title>
+		<band height="54" splitType="Stretch">
+			<image scaleImage="FillFrame" onErrorType="Blank">
+				<reportElement x="0" y="2" width="48" height="45" uuid="74c64e51-f1ef-4f31-aa8a-4a3b07cd94e5"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="2" y="0" width="553" height="17" uuid="8d6aa6c5-6253-4b12-b3ac-5500910048d5"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="2" y="14" width="553" height="14" uuid="0b4b0dcb-6c4a-407b-b400-d468be5fa8ae"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="2" y="25" width="553" height="14" uuid="e0f6f98c-f7c2-45eb-b8c4-cd8953fc7776"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="2" y="35" width="553" height="14" uuid="58176709-89d9-4f23-9c12-87cb2c5f1c11"></reportElement>
+				
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["E-mail : "+$P{emailrs}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="50" width="557" height="1" uuid="dc9c189a-8d6c-4e21-acab-c33bb66a31ae"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Double"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<detail>
+		<band height="14" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="30" height="14" uuid="f81d11a5-8148-4b89-a4fd-621fef89aa1a"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kode_item}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="30" y="0" width="200" height="14" uuid="fce0f808-f060-4ca7-887f-561089877e9e"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_item}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="230" y="0" width="62" height="14" uuid="3aec7206-a51d-444f-bb80-6d19aa7f5601"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hasil}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="292" y="0" width="130" height="14" uuid="03c88b23-71c5-4d92-a26d-6a2ebe850921"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="422" y="0" width="135" height="14" uuid="af69f781-437f-476e-9b8a-3baecc6b6ff6"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{tindakan_koreksi}!=null && !$F{tindakan_koreksi}.trim().equals("") ? $F{tindakan_koreksi} : "")+($F{pic}!=null && !$F{pic}.trim().equals("") ? " (PIC: "+$F{pic}+")" : "")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

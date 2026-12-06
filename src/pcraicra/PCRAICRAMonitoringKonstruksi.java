@@ -526,7 +526,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         icLabel3.setBounds(223, 10, 60, 23);
 
         TanggalMonitoring.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalMonitoring.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-12-2026 12:16:34" }));
+        TanggalMonitoring.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-12-2026 18:27:35" }));
         TanggalMonitoring.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalMonitoring.setName("TanggalMonitoring"); // NOI18N
         TanggalMonitoring.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -716,7 +716,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         FormInput.add(icLabel14);
         icLabel14.setBounds(232, 590, 75, 23);
 
-        Keputusan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Lanjut", "Lanjut dengan Perbaikan", "Hentikan Sementara" }));
+        Keputusan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Lanjut", "Lanjut Dengan Perbaikan", "Hentikan Sementara" }));
         Keputusan.setName("Keputusan"); // NOI18N
         Keputusan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -762,10 +762,10 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KodePetugas);
-        KodePetugas.setBounds(114, 640, 100, 23);
+        KodePetugas.setBounds(84, 640, 100, 23);
 
         icLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel17.setText("Petugas MFK");
+        icLabel17.setText("Tim K3");
         icLabel17.setName("icLabel17"); // NOI18N
         FormInput.add(icLabel17);
         icLabel17.setBounds(40, 640, 112, 23);
@@ -774,7 +774,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         NamaPetugas.setHighlighter(null);
         NamaPetugas.setName("NamaPetugas"); // NOI18N
         FormInput.add(NamaPetugas);
-        NamaPetugas.setBounds(217, 640, 200, 23);
+        NamaPetugas.setBounds(187, 640, 210, 23);
 
         BtnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPetugas.setMnemonic('2');
@@ -791,12 +791,12 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPetugas);
-        BtnPetugas.setBounds(419, 640, 28, 23);
+        BtnPetugas.setBounds(399, 640, 28, 23);
 
         icLabel18.setText("Pengawas (Pelaksana/Kotraktor) :");
         icLabel18.setName("icLabel18"); // NOI18N
         FormInput.add(icLabel18);
-        icLabel18.setBounds(440, 640, 190, 23);
+        icLabel18.setBounds(440, 640, 180, 23);
 
         PengawasKontraktor.setHighlighter(null);
         PengawasKontraktor.setName("PengawasKontraktor"); // NOI18N
@@ -806,7 +806,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         });
         FormInput.add(PengawasKontraktor);
-        PengawasKontraktor.setBounds(634, 640, 220, 23);
+        PengawasKontraktor.setBounds(624, 640, 230, 23);
 
         KeteranganTahap.setHighlighter(null);
         KeteranganTahap.setName("KeteranganTahap"); // NOI18N
@@ -880,7 +880,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
         icLabel40.setText(":");
         icLabel40.setName("icLabel40"); // NOI18N
         FormInput.add(icLabel40);
-        icLabel40.setBounds(0, 640, 110, 23);
+        icLabel40.setBounds(0, 640, 80, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1451,9 +1451,9 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                             "\"No.Monitoring\";\"No.PCRA\";\"Nama Proyek\";\"Lokasi Proyek\";\"Kontraktor\";\"Tgl.Monitoring\";\"Tahap Pekerjaan\";\"Kesimpulan\";\"Keputusan\";\"Keterangan/Instruksi/Alasan\";\"Pengawas Kontraktor\";\"NIP Petugas\";\"Petugas MFK/IPSRS\";\"No.Proyek\";\"Keterangan Tahap\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
-                            for (int kol = 0; kol < tbObat.getColumnCount(); kol++) {
-                                htmlContent.append("\""+tbObat.getValueAt(i,kol).toString().replace("\"","\"\"")+"\""+(kol<tbObat.getColumnCount()-1?";":"\n"));
-                            }
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\"\n"
+                            );
                         }
                         f = new File("DataPCRAICRAMonitoringKonstruksi.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1931,7 +1931,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                     "pcra_icra_monitoring_konstruksi.keterangan_tahap from pcra_icra_monitoring_konstruksi "+
                     "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
                     "inner join pegawai on pegawai.nik=pcra_icra_monitoring_konstruksi.nik_petugas "+
-                    "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? between ? and ? and (pcra_icra_monitoring_konstruksi.no_monitoring like ? or "+
+                    "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? and (pcra_icra_monitoring_konstruksi.no_monitoring like ? or "+
                     "pcra_icra_monitoring_konstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_monitoring_konstruksi.tahap_pekerjaan like ? or "+
                     "pcra_icra_monitoring_konstruksi.kesimpulan like ? or pcra_icra_monitoring_konstruksi.keputusan like ?) order by pcra_icra_monitoring_konstruksi.tanggal_monitoring"
                 );
