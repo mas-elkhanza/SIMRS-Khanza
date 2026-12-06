@@ -4318,6 +4318,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='44' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -4426,17 +4434,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4950px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -4445,6 +4443,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='44' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -4553,17 +4559,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4950px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -4572,6 +4568,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='44' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -4680,17 +4684,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4950px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -4873,6 +4867,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='41' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -4975,17 +4977,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum2.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -4994,6 +4986,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='41' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -5096,17 +5096,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum2.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5115,6 +5105,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='41' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -5217,17 +5215,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum2.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5435,6 +5423,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='41' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -5537,17 +5533,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum3.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5556,6 +5542,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='41' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -5658,17 +5652,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum3.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");
@@ -5677,6 +5661,14 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='41' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
@@ -5779,17 +5771,7 @@ private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                 f = new File("DataPasienUmum3.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='4620px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DATA PASIEN UMUM<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
                                 LoadHTMLCetak.setText("");

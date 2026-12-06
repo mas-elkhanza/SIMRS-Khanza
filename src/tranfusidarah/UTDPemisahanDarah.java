@@ -1,4 +1,5 @@
 package tranfusidarah;
+import java.util.Objects;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -1105,6 +1106,14 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='12' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PEMISAHAN KOMPONEN DARAH<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pendonor</b></td>"+
@@ -1123,18 +1132,18 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,0),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,1),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,2),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,3),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,4),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,5),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,6),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,7),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,8),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,9),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,10),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,11),"")+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1149,17 +1158,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         f = new File("DataPemisahanKomponenDarah.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='1320px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PEMISAHAN KOMPONEN DARAH<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -1168,6 +1167,14 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='12' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PEMISAHAN KOMPONEN DARAH<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pendonor</b></td>"+
@@ -1186,18 +1193,18 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,0),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,1),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,2),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,3),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,4),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,5),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,6),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,7),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,8),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,9),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,10),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,11),"")+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1212,17 +1219,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         f = new File("DataPemisahanKomponenDarah.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='1320px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PEMISAHAN KOMPONEN DARAH<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -1231,6 +1228,14 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='12' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PEMISAHAN KOMPONEN DARAH<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pendonor</b></td>"+
@@ -1249,18 +1254,18 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPemisahan.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,0),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,1),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,2),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,3),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,4),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,5),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,6),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,7),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,8),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,9),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,10),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbPemisahan.getValueAt(i,11),"")+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1275,17 +1280,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         f = new File("DataPemisahanKomponenDarah.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='1320px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PEMISAHAN KOMPONEN DARAH<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -1298,7 +1293,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbPemisahan.getValueAt(i,0).toString()+"\";\""+tbPemisahan.getValueAt(i,1).toString()+"\";\""+tbPemisahan.getValueAt(i,2).toString()+"\";\""+tbPemisahan.getValueAt(i,3).toString()+"\";\""+tbPemisahan.getValueAt(i,4).toString()+"\";\""+tbPemisahan.getValueAt(i,5).toString()+"\";\""+tbPemisahan.getValueAt(i,6).toString()+"\";\""+tbPemisahan.getValueAt(i,7).toString()+"\";\""+tbPemisahan.getValueAt(i,8).toString()+"\";\""+tbPemisahan.getValueAt(i,9).toString()+"\";\""+tbPemisahan.getValueAt(i,10).toString()+"\";\""+tbPemisahan.getValueAt(i,11).toString()+"\"\n"
+                                "\""+Objects.toString(tbPemisahan.getValueAt(i,0),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,1),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,2),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,3),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,4),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,5),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,6),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,7),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,8),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,9),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,10),"")+"\";\""+Objects.toString(tbPemisahan.getValueAt(i,11),"")+"\"\n"
                             );
                         }
                         f = new File("DataPemisahanKomponenDarah.csv");
@@ -1314,18 +1309,18 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                         jml=tabMode.getRowCount();
                         for(i=0;i<jml;i++){  
                             Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString()+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','"+
-                                            tabMode.getValueAt(i,6).toString()+"','"+
-                                            tabMode.getValueAt(i,7).toString()+"','"+
-                                            tabMode.getValueAt(i,8).toString()+"','"+
-                                            tabMode.getValueAt(i,9).toString()+"','"+
-                                            tabMode.getValueAt(i,10).toString()+"','"+
-                                            tabMode.getValueAt(i,11).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pembelian"); 
+                                            Objects.toString(tabMode.getValueAt(i,0),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,1),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,2),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,3),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,4),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,5),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,6),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,7),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,8),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,9),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,10),"")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,11),"")+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pembelian"); 
                         }           
             
                         Map<String, Object> param = new HashMap<>();    

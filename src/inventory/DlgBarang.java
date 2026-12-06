@@ -39,6 +39,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -1556,6 +1557,14 @@ public class DlgBarang extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='31' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
@@ -1591,40 +1600,42 @@ public class DlgBarang extends javax.swing.JDialog {
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
-                                "</tr>");
+                            if(!tbObat.getValueAt(i,1).toString().equals("")){
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,1),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,2),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,3),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,4),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,5),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,6),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,7),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,8),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,9),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,10),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,11),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,12),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,13),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,14),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,15),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,16),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,17),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,18),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,19),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,20),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,21),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,22),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,23),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,24),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,25),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,26),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,27),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,28),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,29),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,30),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,31),"")+"</td>"+
+                                    "</tr>");
+                            }
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1638,17 +1649,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         f = new File("DataBarang.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='3520px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -1657,6 +1658,14 @@ public class DlgBarang extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='31' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
@@ -1692,40 +1701,42 @@ public class DlgBarang extends javax.swing.JDialog {
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
-                                "</tr>");
+                            if(!tbObat.getValueAt(i,1).toString().equals("")){
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,1),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,2),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,3),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,4),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,5),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,6),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,7),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,8),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,9),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,10),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,11),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,12),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,13),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,14),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,15),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,16),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,17),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,18),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,19),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,20),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,21),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,22),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,23),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,24),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,25),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,26),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,27),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,28),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,29),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,30),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,31),"")+"</td>"+
+                                    "</tr>");
+                            }
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1739,17 +1750,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         f = new File("DataBarang.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='3520px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -1758,6 +1759,14 @@ public class DlgBarang extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='31' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Barang</b></td>"+
@@ -1793,40 +1802,42 @@ public class DlgBarang extends javax.swing.JDialog {
                             "</tr>"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
-                                "</tr>");
+                            if(!tbObat.getValueAt(i,1).toString().equals("")){
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,1),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,2),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,3),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,4),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,5),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,6),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,7),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,8),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,9),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,10),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,11),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,12),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,13),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,14),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,15),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,16),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,17),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,18),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,19),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,20),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,21),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,22),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,23),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,24),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,25),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,26),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,27),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,28),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,29),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,30),"")+"</td>"+
+                                        "<td valign='top'>"+Objects.toString(tbObat.getValueAt(i,31),"")+"</td>"+
+                                    "</tr>");
+                            }
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1840,17 +1851,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         f = new File("DataBarang.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='3520px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA BARANG<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -1862,9 +1863,11 @@ public class DlgBarang extends javax.swing.JDialog {
                             "\"Kode Barang\";\"Nama Barang\";\"Kd.Sat Besar\";\"Nm.Satuan Besar\";\"Isi\";\"Kd.Sat Kecil\";\"Nm.Satuan Kecil\";\"Kps\";\"Kandungan\";\"Hrg.Dasar(Rp)\";\"Hrg.Beli(Rp)\";\"Ralan(Rp)\";\"Ranap K1(Rp)\";\"Ranap K2(Rp)\";\"Ranap K3(Rp)\";\"Kelas Utama/BPJS(Rp)\";\"Ranap VIP(Rp)\";\"Ranap VVIP(Rp)\";\"Beli Luar(Rp)\";\"Jual Bebas(Rp)\";\"Karyawan(Rp)\";\"Stok Min\";\"Kode Jenis\";\"Nama Jenis\";\"Kadaluwarsa\";\"Kode I.F.\";\"Industri Farmasi\";\"Kode Kategori\";\"Kategori\";\"Kode Golongan\";\"Golongan\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\";\""+tbObat.getValueAt(i,29).toString()+"\";\""+tbObat.getValueAt(i,30).toString()+"\";\""+tbObat.getValueAt(i,31).toString()+"\"\n"
-                            );
+                            if(!tbObat.getValueAt(i,1).toString().equals("")){
+                                htmlContent.append(
+                                    "\""+Objects.toString(tbObat.getValueAt(i,1),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,2),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,3),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,4),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,5),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,6),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,7),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,8),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,9),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,10),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,11),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,12),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,13),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,14),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,15),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,16),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,17),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,18),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,19),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,20),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,21),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,22),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,23),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,24),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,25),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,26),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,27),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,28),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,29),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,30),"")+"\";\""+Objects.toString(tbObat.getValueAt(i,31),"")+"\"\n"
+                                );
+                            }
                         }
                         f = new File("DataBarang.csv");
                         bw = new BufferedWriter(new FileWriter(f));

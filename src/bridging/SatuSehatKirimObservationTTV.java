@@ -1166,6 +1166,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV SUHU TUBUH<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1240,17 +1248,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVSuhu.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV SUHU TUBUH<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1313,6 +1311,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV RESPIRASI<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1387,17 +1393,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVRespirasi.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV RESPIRASI<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1460,6 +1456,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV NADI<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1535,17 +1539,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVNadi.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV NADI<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1608,6 +1602,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV SPO2<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1683,17 +1685,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVSpO2.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV SPO2<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1756,6 +1748,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV GCS<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1831,17 +1831,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVGcs.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV GCS<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1904,6 +1894,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV KESADARAN<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1979,17 +1977,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVKesadaran.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV KESADARAN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -2052,6 +2040,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV TENSI<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -2127,17 +2123,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVTensi.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV TENSI<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -2200,6 +2186,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV TINGGI BADAN<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -2275,17 +2269,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVTinggiBadan.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV TINGGI BADAN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -2348,6 +2332,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV BERAT BADAN<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -2423,17 +2415,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVBeratBadan.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV BERAT BADAN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -2496,6 +2478,14 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                 try{
                     htmlContent = new StringBuilder();
                     htmlContent.append(
+                        "<tr class='isi2'>"+
+                            "<td valign='top' colspan='15' align='center'>"+
+                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV LINGKAR PERUT<br><br></font>"+
+                            "</td>"+
+                        "</tr>"+
                         "<tr class='isi'>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -2571,17 +2561,7 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
                             f = new File("DataSatuSehatObservationTTVLingkarPerut.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV LINGKAR PERUT<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
