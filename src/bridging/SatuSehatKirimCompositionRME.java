@@ -3669,17 +3669,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbBayiBaruLahir.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalMedisIGD=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Anamnesis","Hubungan","ID Observation Anamnesis",
-                "Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Sekarang","ID Observation RPS","Riwayat Penyakit Dahulu","ID Observation RPD",
-                "Riwayat Penyakit Keluarga","ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi",
-                "Keadaan","Kesadaran","ID Observation Keadaan","GCS","ID Observation GCS","TD",
-                "ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
-                "ID Observation Suhu","SpO2","ID Observation SpO2","BB","ID Observation BB","TB",
-                "ID Observation TB","Kepala","Mata","Gigi & Mulut","Leher","Thoraks",
-                "Abdomen","Genital & Anus","Ekstremitas","ID Observation Fisik","Keterangan Fisik","ID Observation Keterangan Fisik",
-                "Status Lokalis","ID Observation Status Lokalis","EKG","ID Observation EKG","Radiologi","ID Observation Radiologi",
-                "Laborat","ID Observation Laborat","Diagnosis","ID Condition Diagnosis","Tatalaksana","ID Careplan Tatalaksana",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Anamnesis","Hubungan","ID Observation Anamnesis","Keluhan Utama","ID Observation Keluhan Utama",
+                "Riwayat Penyakit Sekarang","ID Observation RPS","Riwayat Penyakit Dahulu","ID Observation RPD","Riwayat Penyakit Keluarga","ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi",
+                "Keadaan","Kesadaran","ID Observation Keadaan","GCS","ID Observation GCS","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu","SpO2","ID Observation SpO2",
+                "BB","ID Observation BB","TB","ID Observation TB","Kepala","Mata","Gigi & Mulut","Leher","Thoraks","Abdomen","Genital & Anus","Ekstremitas","ID Observation Fisik","Keterangan Fisik","ID Observation Keterangan Fisik",
+                "Status Lokalis","ID Observation Status Lokalis","EKG","ID Observation EKG","Radiologi","ID Observation Radiologi","Laborat","ID Observation Laborat","Diagnosis","ID Condition Diagnosis","Tatalaksana","ID Careplan Tatalaksana",
                 "ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){

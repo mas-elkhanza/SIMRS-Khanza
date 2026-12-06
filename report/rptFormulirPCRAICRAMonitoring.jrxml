@@ -49,7 +49,7 @@
 					<font fontName="Tahoma" size="10" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["FORMULIR MONITORING ICRA (INFECTION CONTROL RISK ASSESSMENT)"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["FORMULIR MONITORING PENGENDALIAN INFEKSI/ICRA"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement mode="Opaque" backcolor="#E8E8E8" x="0" y="22" width="557" height="14" uuid="b255b0bf-f4c9-4cfd-b558-85cc51b4d85b"></reportElement>
@@ -301,7 +301,7 @@
 			</textField>
 			</frame>
 		</band>
-		<band height="34" splitType="Stretch">
+		<band height="30" splitType="Stretch">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement mode="Opaque" backcolor="#E8E8E8" x="0" y="0" width="557" height="16" uuid="03446c6d-b86e-456f-8800-3b7584fecfed"></reportElement>
 				
@@ -312,7 +312,8 @@
 				<textFieldExpression><![CDATA["I. CHECKLIST KEPATUHAN PENGENDALIAN"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="0" y="18" width="24" height="14" uuid="ef2d16d4-6887-4ee1-99b0-4dd05c62cf57"></reportElement>
+				<reportElement x="0" y="16" width="24" height="14" uuid="ef2d16d4-6887-4ee1-99b0-4dd05c62cf57"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8" isBold="true"/>
@@ -321,7 +322,8 @@
 				<textFieldExpression><![CDATA["No"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="24" y="18" width="300" height="14" uuid="3590d9b0-77be-4ea6-b964-dd015957420a"></reportElement>
+				<reportElement x="24" y="16" width="300" height="14" uuid="3590d9b0-77be-4ea6-b964-dd015957420a"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8" isBold="true"/>
@@ -330,7 +332,8 @@
 				<textFieldExpression><![CDATA["Item Monitoring"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="324" y="18" width="90" height="14" uuid="ecfd25f5-6576-4a2d-b789-4a14aa5328e6"></reportElement>
+				<reportElement x="324" y="16" width="90" height="14" uuid="ecfd25f5-6576-4a2d-b789-4a14aa5328e6"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8" isBold="true"/>
@@ -339,7 +342,8 @@
 				<textFieldExpression><![CDATA["Hasil"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="414" y="18" width="143" height="14" uuid="cd521aff-d51b-4910-9cfb-9451c1f81b17"></reportElement>
+				<reportElement x="414" y="16" width="143" height="14" uuid="cd521aff-d51b-4910-9cfb-9451c1f81b17"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8" isBold="true"/>
@@ -721,6 +725,7 @@
 		<band height="14" splitType="Stretch">
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="24" height="14" uuid="be70dd00-62fe-4601-9b7c-077d1e309583"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -730,6 +735,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToTallestObject" x="24" y="0" width="300" height="14" uuid="3708d3b6-c0e5-421d-9635-239fab76338f"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -739,6 +745,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToTallestObject" x="324" y="0" width="90" height="14" uuid="5b035f6d-24f2-45c5-b370-576b51c8333a"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
@@ -748,6 +755,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToTallestObject" x="414" y="0" width="143" height="14" uuid="a32212d6-efd5-4fb5-8493-7d3811545d4f"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>

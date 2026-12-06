@@ -54,7 +54,7 @@
 					<font fontName="Tahoma" size="10" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["FORMULIR PENGKAJIAN RISIKO PRA KONSTRUKSI (PCRA/ICRA)"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["FORMULIR PENGKAJIAN RISIKO PRA KONSTRUKSI/PCRA"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
 				<reportElement mode="Opaque" backcolor="#E8E8E8" x="0" y="22" width="557" height="14" uuid="cb720d17-b261-4e4c-92c2-597ee2847d78"></reportElement>
@@ -798,6 +798,7 @@
 		<band height="14" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="557" height="14" uuid="a86a4b86-51f5-42f7-a73c-8f74d4bfc444"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
