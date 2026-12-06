@@ -390,7 +390,7 @@ public final class DlgCariRuangAuditKepatuhan extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2) });
-                    iyembuilder.append("{\"KodeRuang\":\"").append(rs.getString(1)).append("\",\"NamaRuang\":\"").append(rs.getString(2).replaceAll("\"","")).append("\"},");
+                    iyembuilder.append("{\"KodeRuang\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaRuang\":\"").append(rs.getString(2).replaceAll("\"","")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

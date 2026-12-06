@@ -377,7 +377,7 @@ public final class DlgCariJabatan extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"KodeJabatan\":\"").append(rs.getString(1)).append("\",\"NamaJabatan\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"KodeJabatan\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaJabatan\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

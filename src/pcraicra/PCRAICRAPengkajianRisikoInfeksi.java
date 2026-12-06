@@ -3436,7 +3436,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeArea.addRow(new Object[]{false,rs.getString(1),rs.getString(2),""});
-                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"Nama\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -3544,7 +3544,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModePengendalian.addRow(new Object[]{false,rs.getString(1),rs.getString(2),"",""});
-                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"Nama\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

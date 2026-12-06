@@ -1298,7 +1298,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA MONITORING RISIKO PROYEK KONSTRUKSI<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA MONITORING RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -1367,7 +1367,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA MONITORING RISIKO PROYEK KONSTRUKSI<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA MONITORING RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -1436,7 +1436,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA MONITORING RISIKO PROYEK KONSTRUKSI<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA MONITORING RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -2157,7 +2157,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabModeItem.addRow(new Object[]{false,rs.getString(1),rs.getString(2),"Sesuai","","",""});
-                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"Nama\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(rs.getString(2).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

@@ -1164,7 +1164,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         ps.setString(1,kddari.getText());
                         rs=ps.executeQuery();
                         while(rs.next()){        
-                            iyembuilder.append("{\"KodeBarang\":\"").append(rs.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rs.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rs.getString("kode_sat")).append("\",\"NoBatch\":\"").append(rs.getString("no_batch")).append("\",\"NoFaktur\":\"").append(rs.getString("no_faktur")).append("\",\"Kadaluarsa\":\"").append(rs.getString("tgl_kadaluarsa")).append("\",\"Harga\":\"").append(rs.getDouble("dasar")+"").append("\",\"Stok\":\"").append(rs.getDouble("stok")+"").append("\"},");
+                            iyembuilder.append("{\"KodeBarang\":\"").append(String.valueOf(rs.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaBarang\":\"").append(rs.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(String.valueOf(rs.getString("kode_sat")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoBatch\":\"").append(String.valueOf(rs.getString("no_batch")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoFaktur\":\"").append(String.valueOf(rs.getString("no_faktur")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kadaluarsa\":\"").append(String.valueOf(rs.getString("tgl_kadaluarsa")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Harga\":\"").append(rs.getDouble("dasar")+"").append("\",\"Stok\":\"").append(rs.getDouble("stok")+"").append("\"},");
                         } 
                     } catch (Exception e) {
                         System.out.println("Note : "+e);
@@ -1184,7 +1184,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         ps.setString(1,kddari.getText());
                         rs=ps.executeQuery();
                         while(rs.next()){                
-                            iyembuilder.append("{\"KodeBarang\":\"").append(rs.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rs.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rs.getString("kode_sat")).append("\",\"NoBatch\":\"").append("").append("\",\"NoFaktur\":\"").append("").append("\",\"Kadaluarsa\":\"").append(rs.getString("tgl_kadaluarsa")).append("\",\"Harga\":\"").append(rs.getDouble("dasar")+"").append("\",\"Stok\":\"").append(rs.getDouble("stok")+"").append("\"},");
+                            iyembuilder.append("{\"KodeBarang\":\"").append(String.valueOf(rs.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaBarang\":\"").append(rs.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(String.valueOf(rs.getString("kode_sat")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoBatch\":\"").append("").append("\",\"NoFaktur\":\"").append("").append("\",\"Kadaluarsa\":\"").append(String.valueOf(rs.getString("tgl_kadaluarsa")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Harga\":\"").append(rs.getDouble("dasar")+"").append("\",\"Stok\":\"").append(rs.getDouble("stok")+"").append("\"},");
                         } 
                     } catch (Exception e) {
                         System.out.println("Note : "+e);

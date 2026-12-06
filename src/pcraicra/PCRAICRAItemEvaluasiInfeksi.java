@@ -367,7 +367,7 @@ public final class PCRAICRAItemEvaluasiInfeksi extends javax.swing.JDialog {
         }else if(NamaItem.getText().trim().equals("")){
             Valid.textKosong(NamaItem,"Item Evaluasi");
         }else{
-            if(Sequel.menyimpantf("pcra_icra_item_evaluasi","'"+KodeItem.getText()+"','"+NamaItem.getText()+"'","Kode")==true){
+            if(Sequel.menyimpantf("pcra_icra_item_evaluasi","?,?","Kode",2,new String[]{KodeItem.getText(),NamaItem.getText()})==true){
                 tabMode.addRow(new Object[]{
                     KodeItem.getText(),NamaItem.getText()
                 });

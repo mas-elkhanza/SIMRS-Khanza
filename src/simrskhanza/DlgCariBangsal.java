@@ -392,7 +392,7 @@ public final class DlgCariBangsal extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2) });
-                    iyembuilder.append("{\"KodeKamar\":\"").append(rs.getString(1)).append("\",\"NamaKamar\":\"").append(rs.getString(2).replaceAll("\"","")).append("\"},");
+                    iyembuilder.append("{\"KodeKamar\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaKamar\":\"").append(rs.getString(2).replaceAll("\"","")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

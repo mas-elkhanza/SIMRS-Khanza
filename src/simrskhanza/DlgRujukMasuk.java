@@ -2277,7 +2277,7 @@ private void TAlamatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                 rs=psperujuk.executeQuery();
                 while(rs.next()){                              
                     tabMode2.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"Perujuk\":\"").append(rs.getString(1)).append("\",\"Alamat\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"Perujuk\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Alamat\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

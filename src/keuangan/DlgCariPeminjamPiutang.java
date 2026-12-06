@@ -403,7 +403,7 @@ public final class DlgCariPeminjamPiutang extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6)});
-                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"Peminjam\":\"").append(rs.getString(2)).append("\",\"Alamat\":\"").append(rs.getString(3)).append("\",\"NoTelp\":\"").append(rs.getString(4)).append("\",\"KodeRekening\":\"").append(rs.getString(5)).append("\",\"NamaRekening\":\"").append(rs.getString(6)).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Peminjam\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Alamat\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoTelp\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeRekening\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaRekening\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);

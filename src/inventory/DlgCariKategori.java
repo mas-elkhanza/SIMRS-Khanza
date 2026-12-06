@@ -393,7 +393,7 @@ public final class DlgCariKategori extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"KodeKategori\":\"").append(rs.getString(1)).append("\",\"NamaKategori\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"KodeKategori\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaKategori\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

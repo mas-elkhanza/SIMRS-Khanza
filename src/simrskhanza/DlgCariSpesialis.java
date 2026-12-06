@@ -377,7 +377,7 @@ public final class DlgCariSpesialis extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"KodeSpesialis\":\"").append(rs.getString(1)).append("\",\"NamaSpesialis\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"KodeSpesialis\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaSpesialis\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

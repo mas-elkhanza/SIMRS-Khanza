@@ -395,7 +395,7 @@ public final class DlgCariJenis extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2),rs.getString(3)});
-                    iyembuilder.append("{\"KodeJenis\":\"").append(rs.getString(1)).append("\",\"NamaJenis\":\"").append(rs.getString(2)).append("\",\"Keterangan\":\"").append(rs.getString(3)).append("\"},");
+                    iyembuilder.append("{\"KodeJenis\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaJenis\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Keterangan\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

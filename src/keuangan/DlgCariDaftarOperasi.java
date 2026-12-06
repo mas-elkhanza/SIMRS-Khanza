@@ -437,7 +437,7 @@ public final class DlgCariDaftarOperasi extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString("kode_paket"),rs.getString("nm_perawatan"),rs.getString("kategori"),rs.getDouble("total")
                     });
-                    iyembuilder.append("{\"KodePaket\":\"").append(rs.getString("kode_paket")).append("\",\"NamaOperasi\":\"").append(rs.getString("nm_perawatan").replaceAll("\"","")).append("\",\"Kategori\":\"").append(rs.getString("kategori")).append("\",\"Total\":\"").append(rs.getDouble("total")).append("\",\"KodePJ\":\"").append(rs.getString("kd_pj")).append("\",\"Kelas\":\"").append(rs.getString("kelas")).append("\"},");
+                    iyembuilder.append("{\"KodePaket\":\"").append(String.valueOf(rs.getString("kode_paket")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaOperasi\":\"").append(rs.getString("nm_perawatan").replaceAll("\"","")).append("\",\"Kategori\":\"").append(String.valueOf(rs.getString("kategori")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Total\":\"").append(rs.getDouble("total")).append("\",\"KodePJ\":\"").append(String.valueOf(rs.getString("kd_pj")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kelas\":\"").append(String.valueOf(rs.getString("kelas")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

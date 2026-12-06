@@ -394,7 +394,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7)});
-                    iyembuilder.append("{\"KodeAkt\":\"").append(rs.getString(1)).append("\",\"NamaAkt\":\"").append(rs.getString(2)).append("\",\"KodeKelas\":\"").append(rs.getString(3)).append("\",\"NamaKelas\":\"").append(rs.getString(4)).append("\",\"KodeWaspada\":\"").append(rs.getString(5)).append("\",\"NamaWaspada\":\"").append(rs.getString(6)).append("\",\"PerluIzin\":\"").append(rs.getString(7)).append("\"},");
+                    iyembuilder.append("{\"KodeAkt\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaAkt\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeKelas\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaKelas\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeWaspada\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaWaspada\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PerluIzin\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

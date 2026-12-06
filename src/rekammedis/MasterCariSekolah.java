@@ -371,7 +371,7 @@ public final class MasterCariSekolah extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"KodeSekolah\":\"").append(rs.getString(1)).append("\",\"NamaSekolah\":\"").append(rs.getString(2)).append("\"},");
+                    iyembuilder.append("{\"KodeSekolah\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaSekolah\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

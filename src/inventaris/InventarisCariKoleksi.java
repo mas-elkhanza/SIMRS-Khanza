@@ -603,14 +603,14 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
                         rs.getString("nama_jenis"),rs.getString("asal_barang"),rs.getString("tgl_pengadaan"),Valid.SetAngka(rs.getDouble("harga")),
                         rs.getString("status_barang"),rs.getString("nama_ruang"),rs.getString("no_rak"),rs.getString("no_box")
                     });
-                    iyembuilder.append("{\"NoInventaris\":\"").append(rs.getString("no_inventaris")).append("\",\"KodeBarang\":\"").append(rs.getString("kode_barang")).
-                                append("\",\"NamaBarang\":\"").append(rs.getString("nama_barang")).append("\",\"Produsen\":\"").append(rs.getString("nama_produsen")).
-                                append("\",\"Merk\":\"").append(rs.getString("nama_merk")).append("\",\"ThnProduksi\":\"").append(rs.getString("thn_produksi").substring(0,4)).
-                                append("\",\"BarcodeSN\":\"").append(rs.getString("isbn")).append("\",\"Kategori\":\"").append(rs.getString("nama_kategori")).
-                                append("\",\"Jenis\":\"").append(rs.getString("nama_jenis")).append("\",\"AsalBarang\":\"").append(rs.getString("asal_barang")).
-                                append("\",\"TglPengadaan\":\"").append(rs.getString("tgl_pengadaan")).append("\",\"Harga\":\"").append(Valid.SetAngka(rs.getDouble("harga"))).
-                                append("\",\"SttsBarang\":\"").append(rs.getString("status_barang")).append("\",\"Ruang\":\"").append(rs.getString("nama_ruang")).
-                                append("\",\"NoRak\":\"").append(rs.getString("no_rak")).append("\",\"NoBox\":\"").append(rs.getString("no_box")).append("\"},");
+                    iyembuilder.append("{\"NoInventaris\":\"").append(String.valueOf(rs.getString("no_inventaris")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeBarang\":\"").append(String.valueOf(rs.getString("kode_barang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"NamaBarang\":\"").append(String.valueOf(rs.getString("nama_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Produsen\":\"").append(String.valueOf(rs.getString("nama_produsen")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"Merk\":\"").append(String.valueOf(rs.getString("nama_merk")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"ThnProduksi\":\"").append(rs.getString("thn_produksi").substring(0,4)).
+                                append("\",\"BarcodeSN\":\"").append(String.valueOf(rs.getString("isbn")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kategori\":\"").append(String.valueOf(rs.getString("nama_kategori")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"Jenis\":\"").append(String.valueOf(rs.getString("nama_jenis")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"AsalBarang\":\"").append(String.valueOf(rs.getString("asal_barang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"TglPengadaan\":\"").append(String.valueOf(rs.getString("tgl_pengadaan")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Harga\":\"").append(Valid.SetAngka(rs.getDouble("harga"))).
+                                append("\",\"SttsBarang\":\"").append(String.valueOf(rs.getString("status_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Ruang\":\"").append(String.valueOf(rs.getString("nama_ruang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"NoRak\":\"").append(String.valueOf(rs.getString("no_rak")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoBox\":\"").append(String.valueOf(rs.getString("no_box")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);

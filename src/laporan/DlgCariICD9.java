@@ -392,7 +392,7 @@ public final class DlgCariICD9 extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6)
                     });
-                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"DeskripsiPanjang\":\"").append(rs.getString(2)).append("\",\"DeskripsiPendek\":\"").append(rs.getString(3)).append("\",\"ValidCode\":\"").append(rs.getString(4)).append("\",\"ACCPDX\":\"").append(rs.getString(5)).append("\",\"IM\":\"").append(rs.getString(6)).append("\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"DeskripsiPanjang\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"DeskripsiPendek\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"ValidCode\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"ACCPDX\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"IM\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             }catch(Exception ex){
                 System.out.println(ex);

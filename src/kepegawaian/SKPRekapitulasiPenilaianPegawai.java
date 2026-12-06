@@ -1061,7 +1061,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    iyem=iyem+"{\"KodeKriteria\":\""+rs.getString(1)+"\",\"Kriteria\":\""+rs.getString(2)+"\",\"Kategori\":\""+rs.getString(3)+"\",\"Sasaran\":\""+rs.getString(4)+"\"},";
+                    iyem=iyem+"{\"KodeKriteria\":\""+String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")+"\",\"Kriteria\":\""+String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")+"\",\"Kategori\":\""+String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")+"\",\"Sasaran\":\""+String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")+"\"},";
                 } 
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
