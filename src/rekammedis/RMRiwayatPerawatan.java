@@ -6842,6 +6842,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+                LoadHTMLRiwayatPerawatan.setCaretPosition(0);
                 htmlContent=null;
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -39950,10 +39951,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private void isiHtml(final javax.swing.text.JTextComponent pane, final String html) {
         if (SwingUtilities.isEventDispatchThread()) {
             pane.setText(html);
+            LoadHTMLRiwayatPerawatan.setCaretPosition(0);
         } else {
             SwingUtilities.invokeLater(() -> {
                 if (isDisplayable()) {
                     pane.setText(html);
+                    LoadHTMLRiwayatPerawatan.setCaretPosition(0);
                 }
             });
         }

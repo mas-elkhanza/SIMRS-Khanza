@@ -1257,8 +1257,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                         append("No.Monitoring : ").append(Objects.toString(rs3.getString("no_monitoring"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs3.getString("tanggal_monitoring"),"")).
                                                         append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                             append("<tr>").
-                                                                append("<td width='33%' border='0' valign='top'>Tahap Pekerjaan : ").append(Objects.toString(rs3.getString("tahap_pekerjaan"),"")).append("</td>").
-                                                                append("<td colspan='2' border='0' valign='top'>Keterangan Tahap : ").append(Objects.toString(rs3.getString("keterangan_tahap"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Tahap Pekerjaan : ").append(Objects.toString(rs3.getString("tahap_pekerjaan"),"")).append("</td>").
+                                                                append("<td width='50%'  border='0' valign='top'>Keterangan Tahap : ").append(Objects.toString(rs3.getString("keterangan_tahap"),"")).append("</td>").
                                                             append("</tr>");
                                     ps4=koneksi.prepareStatement(
                                         "select pcra_icra_item_monitoring_konstruksi.nama_item,pcra_icra_monitoring_konstruksi_item.hasil,pcra_icra_monitoring_konstruksi_item.keterangan,pcra_icra_monitoring_konstruksi_item.tindakan_koreksi,pcra_icra_monitoring_konstruksi_item.pic "+
@@ -1269,7 +1269,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         rs4=ps4.executeQuery();
                                         if(rs4.next()){
                                             htmlContent.append("<tr>").
-                                                            append("<td colspan='3' valign='top'>").
+                                                            append("<td colspan='2' valign='top'>").
                                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                     append("<tr>").
                                                                         append("<td width='36%' bgcolor='#FFFAF8' align='center'>Item Monitoring</td>").
@@ -1302,13 +1302,15 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         }
                                     }
                                     htmlContent.append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Kesimpulan : ").append(Objects.toString(rs3.getString("kesimpulan"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>Keputusan : ").append(Objects.toString(rs3.getString("keputusan"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>Keterangan/Instruksi/Alasan : ").append(Objects.toString(rs3.getString("alasan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Kesimpulan : ").append(Objects.toString(rs3.getString("kesimpulan"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Keputusan : ").append(Objects.toString(rs3.getString("keputusan"),"")).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
-                                                    append("<td colspan='2' border='0' valign='top'>Tim K3 : ").append(Objects.toString(rs3.getString("nama"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs3.getString("pengawas_kontraktor"),"")).append("</td>").
+                                                    append("<td colspan='2' border='0' valign='top'>Keterangan/Instruksi/Alasan : ").append(Objects.toString(rs3.getString("alasan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr>").
+                                                    append("<td width='50%' border='0' valign='top'>Tim K3 : ").append(Objects.toString(rs3.getString("nama"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs3.getString("pengawas_kontraktor"),"")).append("</td>").
                                                 append("</tr>").
                                             append("</table>").
                                         append("</td>").
@@ -1364,7 +1366,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         rs4=ps4.executeQuery();
                                         if(rs4.next()){
                                             htmlContent.append("<tr>").
-                                                            append("<td colspan='3' valign='top'>").
+                                                            append("<td colspan='2' valign='top'>").
                                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                     append("<tr>").
                                                                         append("<td width='36%' bgcolor='#FFFAF8' align='center'>Item Evaluasi</td>").
@@ -1397,16 +1399,16 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         }
                                     }
                                     htmlContent.append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Keputusan Area : ").append(Objects.toString(rs3.getString("keputusan"),"")).append("</td>").
-                                                    append("<td colspan='2' border='0' valign='top'>Catatan/Tindak Lanjut : ").append(Objects.toString(rs3.getString("catatan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Keputusan Area : ").append(Objects.toString(rs3.getString("keputusan"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Catatan/Tindak Lanjut : ").append(Objects.toString(rs3.getString("catatan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs3.getString("nama_petugas"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>K3RS : ").append(Objects.toString(rs3.getString("nama_k3rs"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs3.getString("nama_ppi"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs3.getString("nama_petugas"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>K3RS : ").append(Objects.toString(rs3.getString("nama_k3rs"),"")).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
-                                                    append("<td colspan='3' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs3.getString("pengawas_kontraktor"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs3.getString("nama_ppi"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs3.getString("pengawas_kontraktor"),"")).append("</td>").
                                                 append("</tr>").
                                             append("</table>").
                                         append("</td>").
@@ -1461,16 +1463,18 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                                     append("No.ICRA : ").append(Objects.toString(rs3.getString("no_icra"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs3.getString("tanggal_pengkajian"),"")).
                                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                         append("<tr>").
-                                                                            append("<td width='33%' border='0' valign='top'>Ruang/Area Sekitar Lokasi : ").append(Objects.toString(rs3.getString("lokasi_sekitar"),"")).append("</td>").
-                                                                            append("<td colspan='2' border='0' valign='top'>Rute Dilalui : ").append(Objects.toString(rs3.getString("rute_pekerja"),"")).append("</td>").
+                                                                            append("<td width='50%' border='0' valign='top'>Ruang/Area Sekitar Lokasi : ").append(Objects.toString(rs3.getString("lokasi_sekitar"),"")).append("</td>").
+                                                                            append("<td width='50%' border='0' valign='top'>Rute Dilalui : ").append(Objects.toString(rs3.getString("rute_pekerja"),"")).append("</td>").
                                                                         append("</tr>").
                                                                         append("<tr>").
-                                                                            append("<td width='33%' border='0' valign='top'>Jam Dimulai : ").append(Objects.toString(rs3.getString("jam_mulai"),"")).append("</td>").
-                                                                            append("<td width='33%' border='0' valign='top'>Sampai Jam : ").append(Objects.toString(rs3.getString("jam_selesai"),"")).append("</td>").
-                                                                            append("<td width='33%' border='0' valign='top'>Waktu : ").append(Objects.toString(rs3.getString("waktu_kerja"),"")).append("</td>").
+                                                                            append("<td width='50%' border='0' valign='top'>Jam Dimulai : ").append(Objects.toString(rs3.getString("jam_mulai"),"")).append("</td>").
+                                                                            append("<td width='50%' border='0' valign='top'>Sampai Jam : ").append(Objects.toString(rs3.getString("jam_selesai"),"")).append("</td>").
                                                                         append("</tr>").
                                                                         append("<tr>").
-                                                                            append("<td width='33%' border='0' valign='top'>Area Tetap Beroperasi : ").append(Objects.toString(rs3.getString("area_tetap_beroperasi"),"")).append("</td>").
+                                                                            append("<td width='50%' border='0' valign='top'>Waktu : ").append(Objects.toString(rs3.getString("waktu_kerja"),"")).append("</td>").
+                                                                            append("<td width='50%' border='0' valign='top'>Area Tetap Beroperasi : ").append(Objects.toString(rs3.getString("area_tetap_beroperasi"),"")).append("</td>").
+                                                                        append("</tr>").
+                                                                        append("<tr>").
                                                                             append("<td colspan='2' border='0' valign='top'>Keterangan : ").append(Objects.toString(rs3.getString("keterangan_operasi"),"")).append("</td>").
                                                                         append("</tr>");
                                     // Kelompok pasien/area berisiko yang terdampak
@@ -1484,7 +1488,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         rs4=ps4.executeQuery();
                                         if(rs4.next()){
                                             htmlContent.append("<tr>").
-                                                            append("<td colspan='3' valign='top'>").
+                                                            append("<td colspan='2' valign='top'>").
                                                                 append("Kelompok Pasien/Area Berisiko Yang Terdampak :<br>");
                                             urut=1;
                                             do{
@@ -1505,13 +1509,15 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         }
                                     }
                                     htmlContent.append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Jenis Aktivitas/Klasifikasi : ").append(Objects.toString(rs3.getString("nama_aktivitas"),"")).append("</td>").
-                                                    append("<td colspan='2' border='0' valign='top'>Kelas Risiko : ").append(Objects.toString(rs3.getString("nama_kelas"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Jenis Aktivitas/Klasifikasi : ").append(Objects.toString(rs3.getString("nama_aktivitas"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Kelas Risiko : ").append(Objects.toString(rs3.getString("nama_kelas"),"")).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Kelas Kewaspadaan : ").append(Objects.toString(rs3.getString("nama_kewaspadaan"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>Perlu Izin : ").append(Objects.toString(rs3.getString("perlu_izin"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>Alasan Penetapan : ").append(Objects.toString(rs3.getString("alasan_kelas"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Kelas Kewaspadaan : ").append(Objects.toString(rs3.getString("nama_kewaspadaan"),"")).append("</td>").
+                                                    append("<td width='50%' border='0' valign='top'>Perlu Izin : ").append(Objects.toString(rs3.getString("perlu_izin"),"")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr>").
+                                                    append("<td colspan='2' border='0' valign='top'>Alasan Penetapan : ").append(Objects.toString(rs3.getString("alasan_kelas"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                 append("</tr>");
                                     // Rencana pengendalian
                                     ps4=koneksi.prepareStatement(
@@ -1523,7 +1529,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         rs4=ps4.executeQuery();
                                         if(rs4.next()){
                                             htmlContent.append("<tr>").
-                                                            append("<td colspan='3' valign='top'>").
+                                                            append("<td colspan='2' valign='top'>").
                                                                 append("Rencana Pengendalian :<br>");
                                             urut=1;
                                             do{
@@ -1544,16 +1550,18 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         }
                                     }
                                     htmlContent.append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Keputusan Pra-pekerjaan : ").append(Objects.toString(rs3.getString("keputusan"),"")).append("</td>").
-                                                    append("<td colspan='2' border='0' valign='top'>Persyaratan Harus Dipenuhi : ").append(Objects.toString(rs3.getString("persyaratan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                    append("<td width='55%' border='0' valign='top'>Keputusan Pra-pekerjaan : ").append(Objects.toString(rs3.getString("keputusan"),"")).append("</td>").
+                                                    append("<td width='55%' border='0' valign='top'>Persyaratan Harus Dipenuhi : ").append(Objects.toString(rs3.getString("persyaratan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Pemohon/Unit : ").append(Objects.toString(rs3.getString("nama_pemohon"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs3.getString("nama_ipsrs"),"")).append("</td>").
-                                                    append("<td width='33%' border='0' valign='top'>K3RS : ").append(Objects.toString(rs3.getString("nama_k3rs"),"")).append("</td>").
+                                                    append("<td width='55%' border='0' valign='top'>Pemohon/Unit : ").append(Objects.toString(rs3.getString("nama_pemohon"),"")).append("</td>").
+                                                    append("<td width='55%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs3.getString("nama_ipsrs"),"")).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
-                                                    append("<td width='33%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs3.getString("nama_ppi"),"")).append("</td>").
+                                                    append("<td width='55%' border='0' valign='top'>K3RS : ").append(Objects.toString(rs3.getString("nama_k3rs"),"")).append("</td>").
+                                                    append("<td width='55%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs3.getString("nama_ppi"),"")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr>").
                                                     append("<td colspan='2' border='0' valign='top'>Manajemen : ").append(Objects.toString(rs3.getString("nama_manajemen"),"")).append("</td>").
                                                 append("</tr>").
                                             append("</table>").
@@ -1575,7 +1583,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>");
                                             do{
                                                 htmlContent.append("<tr>").
-                                                                append("<td colspan='3' valign='top' bgcolor='#FFFAF8'>No.Monitoring : ").append(Objects.toString(rs4.getString("no_monitoring"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs4.getString("tanggal_monitoring"),"")).append("</td>").
+                                                                append("<td colspan='2' valign='top' bgcolor='#FFFAF8'>No.Monitoring : ").append(Objects.toString(rs4.getString("no_monitoring"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs4.getString("tanggal_monitoring"),"")).append("</td>").
                                                             append("</tr>");
                                                 ps5=koneksi.prepareStatement(
                                                     "select pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan from pcra_icra_monitoring_infeksi_item "+
@@ -1586,7 +1594,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                     rs5=ps5.executeQuery();
                                                     if(rs5.next()){
                                                         htmlContent.append("<tr>").
-                                                                        append("<td colspan='3' valign='top'>").
+                                                                        append("<td colspan='2' valign='top'>").
                                                                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                                 append("<tr>").
                                                                                     append("<td width='50%' bgcolor='#FFFAF8' align='center'>Item Monitoring</td>").
@@ -1615,26 +1623,26 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                     }
                                                 }
                                                 htmlContent.append("<tr>").
-                                                                append("<td width='33%' border='0' valign='top'>Lokasi Ukur : ").append(Objects.toString(rs4.getString("lokasi_pengukuran"),"")).append("</td>").
-                                                                append("<td width='33%' border='0' valign='top'>Partikel PM2.5 : ").append(Objects.toString(rs4.getString("partikel"),"")).append(" ug/m3</td>").
-                                                                append("<td width='33%' border='0' valign='top'>T.Diferensial : ").append(Objects.toString(rs4.getString("tekanan_diferensial"),"")).append(" Pa</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Lokasi Ukur : ").append(Objects.toString(rs4.getString("lokasi_pengukuran"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Partikel PM2.5 : ").append(Objects.toString(rs4.getString("partikel"),"")).append(" ug/m3</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td width='33%' border='0' valign='top'>Suhu : ").append(Objects.toString(rs4.getString("suhu"),"")).append(" C</td>").
-                                                                append("<td colspan='2' border='0' valign='top'>Kelembapan : ").append(Objects.toString(rs4.getString("kelembapan"),"")).append(" %</td>").
+                                                                append("<td width='50%' border='0' valign='top'>T.Diferensial : ").append(Objects.toString(rs4.getString("tekanan_diferensial"),"")).append(" Pa</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Suhu : ").append(Objects.toString(rs4.getString("suhu"),"")).append(" C</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Temuan : ").append(Objects.toString(rs4.getString("temuan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Kelembapan : ").append(Objects.toString(rs4.getString("kelembapan"),"")).append(" %</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Temuan : ").append(Objects.toString(rs4.getString("temuan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Tindak Lanjut : ").append(Objects.toString(rs4.getString("tindak_lanjut"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                                append("<td colspan='2' border='0' valign='top'>Tindak Lanjut : ").append(Objects.toString(rs4.getString("tindak_lanjut"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Kesimpulan : ").append(Objects.toString(rs4.getString("kesimpulan"),"")).append("</td>").
+                                                                append("<td colspan='2' border='0' valign='top'>Kesimpulan : ").append(Objects.toString(rs4.getString("kesimpulan"),"")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='2' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs4.getString("nama"),"")).append("</td>").
-                                                                append("<td width='33%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs4.getString("pengawas_pelaksana"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs4.getString("nama"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs4.getString("pengawas_pelaksana"),"")).append("</td>").
                                                             append("</tr>");
                                             }while(rs4.next());
                                             htmlContent.append("</table>").
@@ -1657,12 +1665,10 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                     }
                                     // Evaluasi ICRA
                                     ps4=koneksi.prepareStatement(
-                                        "select "+
-                                        "pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.jenis_sampel,pcra_icra_evaluasi_akhir.hasil_sampel,pcra_icra_evaluasi_akhir.temuan,pcra_icra_evaluasi_akhir.rekomendasi,pcra_icra_evaluasi_akhir.kesimpulan,pcra_icra_evaluasi_akhir.pengawas_pelaksana,pegawai_ppi.nama "+
-                                        "as nama_ppi,pegawai_ipsrs.nama as nama_ipsrs,pegawai_k3rs.nama as nama_k3rs from pcra_icra_evaluasi_akhir inner join pegawai as pegawai_ppi on "+
-                                        "pegawai_ppi.nik=pcra_icra_evaluasi_akhir.nik_ppi inner join pegawai as pegawai_ipsrs on pegawai_ipsrs.nik=pcra_icra_evaluasi_akhir.nik_ipsrs inner "+
-                                        "join pegawai as pegawai_k3rs on pegawai_k3rs.nik=pcra_icra_evaluasi_akhir.nik_k3rs where pcra_icra_evaluasi_akhir.no_icra=? order by "+
-                                        "pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.no_evaluasi"
+                                        "select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.jenis_sampel,pcra_icra_evaluasi_akhir.hasil_sampel,pcra_icra_evaluasi_akhir.temuan,"+
+                                        "pcra_icra_evaluasi_akhir.rekomendasi,pcra_icra_evaluasi_akhir.kesimpulan,pcra_icra_evaluasi_akhir.pengawas_pelaksana,pegawai_ppi.nama as nama_ppi,pegawai_ipsrs.nama as nama_ipsrs,pegawai_k3rs.nama as nama_k3rs "+
+                                        "from pcra_icra_evaluasi_akhir inner join pegawai as pegawai_ppi on pegawai_ppi.nik=pcra_icra_evaluasi_akhir.nik_ppi inner join pegawai as pegawai_ipsrs on pegawai_ipsrs.nik=pcra_icra_evaluasi_akhir.nik_ipsrs "+
+                                        "inner join pegawai as pegawai_k3rs on pegawai_k3rs.nik=pcra_icra_evaluasi_akhir.nik_k3rs where pcra_icra_evaluasi_akhir.no_icra=? order by pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.no_evaluasi"
                                     );
                                     try {
                                         ps4.setString(1,rs3.getString("no_icra"));
@@ -1674,7 +1680,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>");
                                             do{
                                                 htmlContent.append("<tr>").
-                                                                append("<td colspan='3' valign='top' bgcolor='#FFFAF8'>No.Evaluasi : ").append(Objects.toString(rs4.getString("no_evaluasi"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs4.getString("tanggal_evaluasi"),"")).append("</td>").
+                                                                append("<td colspan='2' valign='top' bgcolor='#FFFAF8'>No.Evaluasi : ").append(Objects.toString(rs4.getString("no_evaluasi"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs4.getString("tanggal_evaluasi"),"")).append("</td>").
                                                             append("</tr>");
                                                 ps5=koneksi.prepareStatement(
                                                     "select pcra_icra_item_evaluasi.nama_item,pcra_icra_evaluasi_akhir_item.hasil,pcra_icra_evaluasi_akhir_item.keterangan from "+
@@ -1686,7 +1692,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                     rs5=ps5.executeQuery();
                                                     if(rs5.next()){
                                                         htmlContent.append("<tr>").
-                                                                        append("<td colspan='3' valign='top'>").
+                                                                        append("<td colspan='2' valign='top'>").
                                                                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                                 append("<tr>").
                                                                                     append("<td width='50%' bgcolor='#FFFAF8' align='center'>Item Evaluasi</td>").
@@ -1715,25 +1721,25 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                     }
                                                 }
                                                 htmlContent.append("<tr>").
-                                                                append("<td width='33%' border='0' valign='top'>Jenis Sampel : ").append(Objects.toString(rs4.getString("jenis_sampel"),"")).append("</td>").
-                                                                append("<td colspan='2' border='0' valign='top'>Hasil : ").append(Objects.toString(rs4.getString("hasil_sampel"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Jenis Sampel : ").append(Objects.toString(rs4.getString("jenis_sampel"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Hasil : ").append(Objects.toString(rs4.getString("hasil_sampel"),"")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Temuan : ").append(Objects.toString(rs4.getString("temuan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                                append("<td colspan='2' border='0' valign='top'>Temuan : ").append(Objects.toString(rs4.getString("temuan"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Rekomendasi : ").append(Objects.toString(rs4.getString("rekomendasi"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                                                append("<td colspan='2' border='0' valign='top'>Rekomendasi : ").append(Objects.toString(rs4.getString("rekomendasi"),"").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Kesimpulan : ").append(Objects.toString(rs4.getString("kesimpulan"),"")).append("</td>").
+                                                                append("<td colspan='2' border='0' valign='top'>Kesimpulan : ").append(Objects.toString(rs4.getString("kesimpulan"),"")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td width='33%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs4.getString("nama_ppi"),"")).append("</td>").
-                                                                append("<td width='33%' border='0' valign='top'>K3RS : ").append(Objects.toString(rs4.getString("nama_k3rs"),"")).append("</td>").
-                                                                append("<td width='33%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs4.getString("nama_ipsrs"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Tim PPI : ").append(Objects.toString(rs4.getString("nama_ppi"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>K3RS : ").append(Objects.toString(rs4.getString("nama_k3rs"),"")).append("</td>").
                                                             append("</tr>").
                                                             append("<tr>").
-                                                                append("<td colspan='3' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs4.getString("pengawas_pelaksana"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>IPSRS : ").append(Objects.toString(rs4.getString("nama_ipsrs"),"")).append("</td>").
+                                                                append("<td width='50%' border='0' valign='top'>Pengawas (Pelaksana/Kontraktor) : ").append(Objects.toString(rs4.getString("pengawas_pelaksana"),"")).append("</td>").
                                                             append("</tr>");
                                             }while(rs4.next());
                                             htmlContent.append("</table>").
@@ -1775,9 +1781,6 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                 ps3.close();
                             }
                         }
-                        htmlContent.append("<tr class='isi'>").
-                                        append("<td colspan='3' align='right'>&nbsp;</td>").
-                                    append("</tr>");
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
