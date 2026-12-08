@@ -597,7 +597,6 @@ public class LabKeslingCariValidasiPengujianSampel extends javax.swing.JDialog {
 
         TabData.setBackground(new java.awt.Color(255, 255, 253));
         TabData.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
-        TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
         TabData.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -611,6 +610,7 @@ public class LabKeslingCariValidasiPengujianSampel extends javax.swing.JDialog {
         jPanel2.setPreferredSize(new java.awt.Dimension(816, 100));
         jPanel2.setLayout(new java.awt.BorderLayout(1, 1));
 
+        scrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         scrollPane1.setComponentPopupMenu(jPopupMenu1);
         scrollPane1.setName("scrollPane1"); // NOI18N
         scrollPane1.setOpaque(true);
@@ -639,6 +639,7 @@ public class LabKeslingCariValidasiPengujianSampel extends javax.swing.JDialog {
         jPanel2.add(scrollPane1, java.awt.BorderLayout.CENTER);
 
         PanelAccor.setBackground(new java.awt.Color(255, 255, 255));
+        PanelAccor.setBorder(null);
         PanelAccor.setName("PanelAccor"); // NOI18N
         PanelAccor.setPreferredSize(new java.awt.Dimension(445, 43));
         PanelAccor.setLayout(new java.awt.BorderLayout(1, 1));
@@ -688,6 +689,7 @@ public class LabKeslingCariValidasiPengujianSampel extends javax.swing.JDialog {
 
         TabData.addTab("Data Validasi", jPanel2);
 
+        scrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         scrollPane2.setComponentPopupMenu(jPopupMenu1);
         scrollPane2.setName("scrollPane2"); // NOI18N
         scrollPane2.setOpaque(true);

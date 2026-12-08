@@ -26586,6 +26586,30 @@ CREATE TABLE `penilaian_medis_ralan_psikiatrik` (
   `diagnosis` varchar(300) NOT NULL,
   `tata` varchar(1000) NOT NULL,
   `konsulrujuk` varchar(500) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_psikiatrik` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_ket_fisik` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_careplan_tata` varchar(40) DEFAULT '',
+  `id_observation_konsul_rujuk` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ralan_psikiatrik_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -46588,4 +46612,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-07 13:25:48
+-- Dump completed on 2026-12-08 20:09:19
