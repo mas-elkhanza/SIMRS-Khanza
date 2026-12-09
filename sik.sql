@@ -25960,7 +25960,7 @@ CREATE TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` (
   `id_observation_tindak_lanjut` varchar(40) DEFAULT '',
   `id_observation_pulang_lain` varchar(40) DEFAULT '',
   `id_observation_kondisi_pulang` varchar(40) DEFAULT '',
-  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
@@ -26356,7 +26356,7 @@ CREATE TABLE `penilaian_medis_ralan_mata` (
   `id_observation_permasalahan` varchar(40) DEFAULT '',
   `id_careplan_terapi` varchar(40) DEFAULT '',
   `id_observation_tindakan` varchar(40) DEFAULT '',
-  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`) USING BTREE,
   KEY `kd_dokter` (`kd_dokter`) USING BTREE,
@@ -26625,7 +26625,7 @@ CREATE TABLE `penilaian_medis_ralan_penyakit_dalam` (
   `id_observation_permasalahan` varchar(40) DEFAULT '',
   `id_careplan_terapi` varchar(40) DEFAULT '',
   `id_observation_tindakan` varchar(40) DEFAULT '',
-  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`) USING BTREE,
   KEY `kd_dokter` (`kd_dokter`) USING BTREE,
@@ -26874,7 +26874,7 @@ CREATE TABLE `penilaian_medis_ralan_tht` (
   `id_observation_terapi` varchar(40) DEFAULT '',
   `id_observation_tindakan` varchar(40) DEFAULT '',
   `id_careplan_tatalaksana` varchar(40) DEFAULT '',
-  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`) USING BTREE,
   KEY `kd_dokter` (`kd_dokter`) USING BTREE,
@@ -46727,4 +46727,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-09  7:04:04
+-- Dump completed on 2026-12-09  8:48:53

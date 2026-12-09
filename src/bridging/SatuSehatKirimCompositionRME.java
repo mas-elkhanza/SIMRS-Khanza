@@ -3845,7 +3845,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "Status Lokalisata","ID Observation Lokalis","Psikiatrik Kesan Umum","Psikiatrik Sikap Prilaku","Psikiatrik Kesadaran","Psikiatrik Orientasi","Psikiatrik Daya Ingat","Psikiatrik Persepsi","Psikiatrik Pikiran","Psikiatrik Insight","ID Observation Psikiatrik","Laborat","ID Observation Lab","Radiologi","ID Observation Radiologi",
                 "EKG","ID Observation EKG","Diagnosis","ID Condition Diagnosis","Permasalahan","ID Observation Permasalahan","Instruksi Medis","ID Observation Instruksi","Rencana Target","ID Careplan Rencana Target","Pulang Dipulangkan","Ket. Pulang Dipulangkan","Pulang Dirawat Di Ruang","Pulang Indikasi Ranap","Pulang Dirujuk Ke",
                 "Pulang Alasan Dirujuk","ID Observation Tindak Lanjut","Pulang Paksa","Ket. Pulang Paksa","Pulang Meninggal IGD","Pulang Penyebab Kematian","ID Observation Pulang Lain","Fisik Pulang Kesadaran","Fisik Pulang TD","Fisik Pulang Nadi","Fisik Pulang GCS","Fisik Pulang Suhu","Fisik Pulang RR","ID Observation Kondisi Pulang",
-                "Edukasi","ID Observation Edukasi","ID Composition"
+                "Edukasi","ID Communication Edukasi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -5069,7 +5069,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "Riwayat Penyakit Dahulu","ID Observation RPD","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu","BB","ID Observation BB",
                 "TB","ID Observation TB","Nyeri","ID Observation Nyeri","Status Nutrisi","ID Observation Status Nutrisi","Kondisi Umum","ID Observation Kondisi Umum","Status Lokalis","ID Observation Status Lokalis","Laborat","ID Observation Laborat","Radiologi","ID Observation Radiologi",
                 "Tes Pendengaran","ID Observation Tes Pendengaran","Penunjang","ID Observation Penunjang","Diagnosis","ID Condition Diagnosis","Diagnosis Banding","ID Condition Diagnosis Banding","Permasalahan","ID Observation Permasalahan","Terapi","ID Observation Terapi",
-                "Tindakan","ID Observation Tindakan","Tatalaksana","ID Careplan Tatalaksana","Edukasi","ID Observation Edukasi","ID Composition"
+                "Tindakan","ID Observation Tindakan","Tatalaksana","ID Careplan Tatalaksana","Edukasi","ID Communication Edukasi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -5447,7 +5447,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "Riwayat Penyakit Dahulu","ID Observation RPD","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi","Kondisi","Status","ID Observation Keadaan","Nyeri","ID Observation Nyeri","GCS","ID Observation GCS","TD","ID Observation TD",
                 "Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu","BB","ID Observation BB","Kepala","Keterangan Kepala","Thoraks","Keterangan Thoraks","Abdomen","Keterangan Abdomen","Ekstremitas","Keterangan Ekstremitas","ID Observation Fisik",
                 "Pemeriksaan Lainnya","ID Observation Pemeriksaan Lainnya","Laborat","Radiologi","Penunjang Lain","ID Observation Penunjang","Diagnosis","ID Condition Diagnosis","Diagnosis Sekunder","ID Condition Diagnosis Sekunder","Permasalahan","ID Observation Permasalahan",
-                "Terapi","ID Careplan Terapi","Tindakan","ID Observation Tindakan","Edukasi","ID Observation Edukasi","ID Composition"
+                "Terapi","ID Careplan Terapi","Tindakan","ID Observation Tindakan","Edukasi","ID Communication Edukasi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -5630,7 +5630,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "Visus SC Kanan","Visus SC Kiri","ID Observation Visus","CC Kanan","CC Kiri","ID Observation CC","Palpebra Kanan","Palpebra Kiri","ID Observation Palpebra","Konjungtiva Kanan","Konjungtiva Kiri","ID Observation Konjungtiva","Kornea Kanan","Kornea Kiri","ID Observation Kornea","COA Kanan","COA Kiri","ID Observation COA",
                 "Pupil Kanan","Pupil Kiri","ID Observation Pupil","Lensa Kanan","Lensa Kiri","ID Observation Lensa","Fundus Kanan","Fundus Kiri","ID Observation Fundus","Papil Kanan","Papil Kiri","ID Observation Papil","Retina Kanan","Retina Kiri","ID Observation Retina","Makula Kanan","Makula Kiri","ID Observation Makula",
                 "TIO Kanan","TIO Kiri","ID Observation TIO","MBO Kanan","MBO Kiri","ID Observation MBO","Laborat","Radiologi","Penunjang","ID Observation Penunjang","Tes","ID Observation Tes","Pemeriksaan","ID Observation Pemeriksaan","Diagnosis","ID Condition Diagnosis","Diagnosis Banding","ID Condition Diagnosis Banding",
-                "Permasalahan","ID Observation Permasalahan","Terapi","ID Careplan Terapi","Tindakan","ID Observation Tindakan","Edukasi","ID Observation Edukasi","ID Composition"
+                "Permasalahan","ID Observation Permasalahan","Terapi","ID Careplan Terapi","Tindakan","ID Observation Tindakan","Edukasi","ID Communication Edukasi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -10591,7 +10591,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "penilaian_medis_ralan_gawat_darurat_psikiatri.keterangan_pulang_paksa,penilaian_medis_ralan_gawat_darurat_psikiatri.pulang_meninggal_igd,penilaian_medis_ralan_gawat_darurat_psikiatri.pulang_penyebab_kematian,penilaian_medis_ralan_gawat_darurat_psikiatri.id_observation_pulang_lain,"+
                "penilaian_medis_ralan_gawat_darurat_psikiatri.fisik_pulang_kesadaran,penilaian_medis_ralan_gawat_darurat_psikiatri.fisik_pulang_td,penilaian_medis_ralan_gawat_darurat_psikiatri.fisik_pulang_nadi,penilaian_medis_ralan_gawat_darurat_psikiatri.fisik_pulang_gcs,"+
                "penilaian_medis_ralan_gawat_darurat_psikiatri.fisik_pulang_suhu,penilaian_medis_ralan_gawat_darurat_psikiatri.fisik_pulang_rr,penilaian_medis_ralan_gawat_darurat_psikiatri.id_observation_kondisi_pulang,penilaian_medis_ralan_gawat_darurat_psikiatri.edukasi,"+
-               "penilaian_medis_ralan_gawat_darurat_psikiatri.id_observation_edukasi,penilaian_medis_ralan_gawat_darurat_psikiatri.id_composition "+
+               "penilaian_medis_ralan_gawat_darurat_psikiatri.id_communication_edukasi,penilaian_medis_ralan_gawat_darurat_psikiatri.id_composition "+
                "from reg_periksa inner join penilaian_medis_ralan_gawat_darurat_psikiatri on reg_periksa.no_rawat=penilaian_medis_ralan_gawat_darurat_psikiatri.no_rawat inner join pegawai on penilaian_medis_ralan_gawat_darurat_psikiatri.kd_dokter=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_medis_ralan_gawat_darurat_psikiatri.tanggal between ? and ? "+
                (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
@@ -10637,7 +10637,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("keterangan_pulang_paksa"),rs.getString("pulang_meninggal_igd"),rs.getString("pulang_penyebab_kematian"),rs.getString("id_observation_pulang_lain"),
                         rs.getString("fisik_pulang_kesadaran"),rs.getString("fisik_pulang_td"),rs.getString("fisik_pulang_nadi"),rs.getString("fisik_pulang_gcs"),
                         rs.getString("fisik_pulang_suhu"),rs.getString("fisik_pulang_rr"),rs.getString("id_observation_kondisi_pulang"),rs.getString("edukasi"),
-                        rs.getString("id_observation_edukasi"),rs.getString("id_composition")
+                        rs.getString("id_communication_edukasi"),rs.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
@@ -11011,7 +11011,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "penilaian_medis_ralan_tht.id_observation_penunjang,penilaian_medis_ralan_tht.diagnosis,penilaian_medis_ralan_tht.id_condition_diagnosis,penilaian_medis_ralan_tht.diagnosisbanding,"+
                "penilaian_medis_ralan_tht.id_condition_diagnosis_banding,penilaian_medis_ralan_tht.permasalahan,penilaian_medis_ralan_tht.id_observation_permasalahan,penilaian_medis_ralan_tht.terapi,"+
                "penilaian_medis_ralan_tht.id_observation_terapi,penilaian_medis_ralan_tht.tindakan,penilaian_medis_ralan_tht.id_observation_tindakan,penilaian_medis_ralan_tht.tatalaksana,"+
-               "penilaian_medis_ralan_tht.id_careplan_tatalaksana,penilaian_medis_ralan_tht.edukasi,penilaian_medis_ralan_tht.id_observation_edukasi,penilaian_medis_ralan_tht.id_composition "+
+               "penilaian_medis_ralan_tht.id_careplan_tatalaksana,penilaian_medis_ralan_tht.edukasi,penilaian_medis_ralan_tht.id_communication_edukasi,penilaian_medis_ralan_tht.id_composition "+
                "from reg_periksa inner join penilaian_medis_ralan_tht on reg_periksa.no_rawat=penilaian_medis_ralan_tht.no_rawat inner join pegawai on penilaian_medis_ralan_tht.kd_dokter=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_medis_ralan_tht.tanggal between ? and ? "+
                (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
@@ -11044,7 +11044,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("id_observation_penunjang"),rs.getString("diagnosis"),rs.getString("id_condition_diagnosis"),rs.getString("diagnosisbanding"),
                         rs.getString("id_condition_diagnosis_banding"),rs.getString("permasalahan"),rs.getString("id_observation_permasalahan"),rs.getString("terapi"),
                         rs.getString("id_observation_terapi"),rs.getString("tindakan"),rs.getString("id_observation_tindakan"),rs.getString("tatalaksana"),
-                        rs.getString("id_careplan_tatalaksana"),rs.getString("edukasi"),rs.getString("id_observation_edukasi"),rs.getString("id_composition")
+                        rs.getString("id_careplan_tatalaksana"),rs.getString("edukasi"),rs.getString("id_communication_edukasi"),rs.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
@@ -11160,7 +11160,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "penilaian_medis_ralan_penyakit_dalam.id_observation_penunjang,penilaian_medis_ralan_penyakit_dalam.diagnosis,penilaian_medis_ralan_penyakit_dalam.id_condition_diagnosis,penilaian_medis_ralan_penyakit_dalam.diagnosis2,"+
                "penilaian_medis_ralan_penyakit_dalam.id_condition_diagnosis2,penilaian_medis_ralan_penyakit_dalam.permasalahan,penilaian_medis_ralan_penyakit_dalam.id_observation_permasalahan,penilaian_medis_ralan_penyakit_dalam.terapi,"+
                "penilaian_medis_ralan_penyakit_dalam.id_careplan_terapi,penilaian_medis_ralan_penyakit_dalam.tindakan,penilaian_medis_ralan_penyakit_dalam.id_observation_tindakan,penilaian_medis_ralan_penyakit_dalam.edukasi,"+
-               "penilaian_medis_ralan_penyakit_dalam.id_observation_edukasi,penilaian_medis_ralan_penyakit_dalam.id_composition "+
+               "penilaian_medis_ralan_penyakit_dalam.id_communication_edukasi,penilaian_medis_ralan_penyakit_dalam.id_composition "+
                "from reg_periksa inner join penilaian_medis_ralan_penyakit_dalam on reg_periksa.no_rawat=penilaian_medis_ralan_penyakit_dalam.no_rawat inner join pegawai on penilaian_medis_ralan_penyakit_dalam.kd_dokter=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_medis_ralan_penyakit_dalam.tanggal between ? and ? "+
                (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
@@ -11194,7 +11194,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("id_observation_penunjang"),rs.getString("diagnosis"),rs.getString("id_condition_diagnosis"),rs.getString("diagnosis2"),
                         rs.getString("id_condition_diagnosis2"),rs.getString("permasalahan"),rs.getString("id_observation_permasalahan"),rs.getString("terapi"),
                         rs.getString("id_careplan_terapi"),rs.getString("tindakan"),rs.getString("id_observation_tindakan"),rs.getString("edukasi"),
-                        rs.getString("id_observation_edukasi"),rs.getString("id_composition")
+                        rs.getString("id_communication_edukasi"),rs.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
@@ -11241,7 +11241,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "penilaian_medis_ralan_mata.id_observation_pemeriksaan,penilaian_medis_ralan_mata.diagnosis,penilaian_medis_ralan_mata.id_condition_diagnosis,penilaian_medis_ralan_mata.diagnosisbdg,"+
                "penilaian_medis_ralan_mata.id_condition_diagnosisbdg,penilaian_medis_ralan_mata.permasalahan,penilaian_medis_ralan_mata.id_observation_permasalahan,penilaian_medis_ralan_mata.terapi,"+
                "penilaian_medis_ralan_mata.id_careplan_terapi,penilaian_medis_ralan_mata.tindakan,penilaian_medis_ralan_mata.id_observation_tindakan,penilaian_medis_ralan_mata.edukasi,"+
-               "penilaian_medis_ralan_mata.id_observation_edukasi,penilaian_medis_ralan_mata.id_composition "+
+               "penilaian_medis_ralan_mata.id_communication_edukasi,penilaian_medis_ralan_mata.id_composition "+
                "from reg_periksa inner join penilaian_medis_ralan_mata on reg_periksa.no_rawat=penilaian_medis_ralan_mata.no_rawat inner join pegawai on penilaian_medis_ralan_mata.kd_dokter=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_medis_ralan_mata.tanggal between ? and ? "+
                (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
@@ -11283,7 +11283,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("id_observation_pemeriksaan"),rs.getString("diagnosis"),rs.getString("id_condition_diagnosis"),rs.getString("diagnosisbdg"),
                         rs.getString("id_condition_diagnosisbdg"),rs.getString("permasalahan"),rs.getString("id_observation_permasalahan"),rs.getString("terapi"),
                         rs.getString("id_careplan_terapi"),rs.getString("tindakan"),rs.getString("id_observation_tindakan"),rs.getString("edukasi"),
-                        rs.getString("id_observation_edukasi"),rs.getString("id_composition")
+                        rs.getString("id_communication_edukasi"),rs.getString("id_composition")
                     });
                 }
             } catch (Exception e) {
@@ -66994,53 +66994,49 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"social-history\"," +
-                                                        "\"display\": \"Social History\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"311401005\"," +
-                                                    "\"display\": \"Patient education\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisIGDPsikiatri.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisIGDPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisIGDPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString())+"\"" +
+                                        "\"sent\": \""+tbMedisIGDPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString())+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("URL : "+link+"/Communication");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("penilaian_medis_ralan_gawat_darurat_psikiatri","no_rawat=?","id_observation_edukasi=?",2,new String[]{
+                                if(Sequel.mengedittf("penilaian_medis_ralan_gawat_darurat_psikiatri","no_rawat=?","id_communication_edukasi=?",2,new String[]{
                                         response.asText(),tbMedisIGDPsikiatri.getValueAt(i,1).toString()
                                     })==true){
                                     tbMedisIGDPsikiatri.setValueAt(response.asText(), i,113);
@@ -67286,7 +67282,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,99).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,104).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,111).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -69097,49 +69093,45 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
+                                        "\"resourceType\": \"Communication\"," +
                                         "\"id\": \""+tbMedisIGDPsikiatri.getValueAt(i,113).toString()+"\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"social-history\"," +
-                                                        "\"display\": \"Social History\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"311401005\"," +
-                                                    "\"display\": \"Patient education\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisIGDPsikiatri.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisIGDPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisIGDPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString())+"\"" +
+                                        "\"sent\": \""+tbMedisIGDPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+(tbMedisIGDPsikiatri.getValueAt(i,112).toString().equals("")?"-":tbMedisIGDPsikiatri.getValueAt(i,112).toString())+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString()+"");
+                            System.out.println("URL : "+link+"/Communication/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Edukasi : "+e);
@@ -69366,7 +69358,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,99).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,104).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,111).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisIGDPsikiatri.getValueAt(i,113).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -86216,53 +86208,49 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"social-history\"," +
-                                                        "\"display\": \"Social History\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"311401005\"," +
-                                                    "\"display\": \"Patient education\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisRalanTHT.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisRalanTHT.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisRalanTHT.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbMedisRalanTHT.getValueAt(i,62).toString().equals("")?"-":tbMedisRalanTHT.getValueAt(i,62).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"sent\": \""+tbMedisRalanTHT.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbMedisRalanTHT.getValueAt(i,62).toString().equals("")?"-":tbMedisRalanTHT.getValueAt(i,62).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("URL : "+link+"/Communication");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("penilaian_medis_ralan_tht","no_rawat=?","id_observation_edukasi=?",2,new String[]{
+                                if(Sequel.mengedittf("penilaian_medis_ralan_tht","no_rawat=?","id_communication_edukasi=?",2,new String[]{
                                         response.asText(),tbMedisRalanTHT.getValueAt(i,1).toString()
                                     })==true){
                                     tbMedisRalanTHT.setValueAt(response.asText(), i,63);
@@ -86565,7 +86553,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "{" +
                                                 "\"title\": \"Edukasi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbMedisRalanTHT.getValueAt(i,63).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisRalanTHT.getValueAt(i,63).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -87984,49 +87972,45 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
+                                        "\"resourceType\": \"Communication\"," +
                                         "\"id\": \""+tbMedisRalanTHT.getValueAt(i,63).toString()+"\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"social-history\"," +
-                                                        "\"display\": \"Social History\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"311401005\"," +
-                                                    "\"display\": \"Patient education\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisRalanTHT.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisRalanTHT.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisRalanTHT.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbMedisRalanTHT.getValueAt(i,62).toString().equals("")?"-":tbMedisRalanTHT.getValueAt(i,62).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"sent\": \""+tbMedisRalanTHT.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbMedisRalanTHT.getValueAt(i,62).toString().equals("")?"-":tbMedisRalanTHT.getValueAt(i,62).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbMedisRalanTHT.getValueAt(i,63).toString()+"");
+                            System.out.println("URL : "+link+"/Communication/"+tbMedisRalanTHT.getValueAt(i,63).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbMedisRalanTHT.getValueAt(i,63).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication/"+tbMedisRalanTHT.getValueAt(i,63).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Edukasi : "+e);
@@ -88302,7 +88286,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "{" +
                                                 "\"title\": \"Edukasi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbMedisRalanTHT.getValueAt(i,63).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisRalanTHT.getValueAt(i,63).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -92843,53 +92827,49 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"exam\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"18776-5\"," +
-                                                    "\"display\": \"Plan of Care Note\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisRalanPenyakitDalam.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbMedisRalanPenyakitDalam.getValueAt(i,64).toString().equals("")?"-":tbMedisRalanPenyakitDalam.getValueAt(i,64).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"sent\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbMedisRalanPenyakitDalam.getValueAt(i,64).toString().equals("")?"-":tbMedisRalanPenyakitDalam.getValueAt(i,64).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("URL : "+link+"/Communication");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("penilaian_medis_ralan_penyakit_dalam","no_rawat=?","id_observation_edukasi=?",2,new String[]{
+                                if(Sequel.mengedittf("penilaian_medis_ralan_penyakit_dalam","no_rawat=?","id_communication_edukasi=?",2,new String[]{
                                         response.asText(),tbMedisRalanPenyakitDalam.getValueAt(i,1).toString()
                                     })==true){
                                     tbMedisRalanPenyakitDalam.setValueAt(response.asText(), i,65);
@@ -93181,7 +93161,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "\"entry\": [" +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,59).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,63).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -94371,49 +94351,45 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
+                                        "\"resourceType\": \"Communication\"," +
                                         "\"id\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString()+"\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"exam\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"18776-5\"," +
-                                                    "\"display\": \"Plan of Care Note\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisRalanPenyakitDalam.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbMedisRalanPenyakitDalam.getValueAt(i,64).toString().equals("")?"-":tbMedisRalanPenyakitDalam.getValueAt(i,64).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"sent\": \""+tbMedisRalanPenyakitDalam.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbMedisRalanPenyakitDalam.getValueAt(i,64).toString().equals("")?"-":tbMedisRalanPenyakitDalam.getValueAt(i,64).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString()+"");
+                            System.out.println("URL : "+link+"/Communication/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Edukasi : "+e);
@@ -94678,7 +94654,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "\"entry\": [" +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,59).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,63).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisRalanPenyakitDalam.getValueAt(i,65).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -96843,53 +96819,49 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"exam\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"18776-5\"," +
-                                                    "\"display\": \"Plan of Care Note\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisRalanMata.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisRalanMata.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisRalanMata.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbMedisRalanMata.getValueAt(i,96).toString().equals("")?"-":tbMedisRalanMata.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"sent\": \""+tbMedisRalanMata.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbMedisRalanMata.getValueAt(i,96).toString().equals("")?"-":tbMedisRalanMata.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("URL : "+link+"/Communication");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("penilaian_medis_ralan_mata","no_rawat=?","id_observation_edukasi=?",2,new String[]{
+                                if(Sequel.mengedittf("penilaian_medis_ralan_mata","no_rawat=?","id_communication_edukasi=?",2,new String[]{
                                         response.asText(),tbMedisRalanMata.getValueAt(i,1).toString()
                                     })==true){
                                     tbMedisRalanMata.setValueAt(response.asText(), i,97);
@@ -97194,7 +97166,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "\"entry\": [" +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanMata.getValueAt(i,91).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanMata.getValueAt(i,95).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbMedisRalanMata.getValueAt(i,97).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisRalanMata.getValueAt(i,97).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -99112,49 +99084,45 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Observation\"," +
+                                        "\"resourceType\": \"Communication\"," +
                                         "\"id\": \""+tbMedisRalanMata.getValueAt(i,97).toString()+"\"," +
-                                        "\"status\": \"final\"," +
+                                        "\"status\": \"completed\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
-                                                        "\"code\": \"exam\"," +
-                                                        "\"display\": \"exam\"" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"code\": {" +
-                                            "\"coding\": [" +
-                                                "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"18776-5\"," +
-                                                    "\"display\": \"Plan of Care Note\"" +
-                                                "}" +
-                                            "]," +
-                                            "\"text\": \"Edukasi\"" +
-                                        "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
-                                        "\"performer\": [" +
-                                            "{" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
-                                            "}" +
-                                        "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbMedisRalanMata.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbMedisRalanMata.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbMedisRalanMata.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+((tbMedisRalanMata.getValueAt(i,96).toString().equals("")?"-":tbMedisRalanMata.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"sent\": \""+tbMedisRalanMata.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbMedisRalanMata.getValueAt(i,96).toString().equals("")?"-":tbMedisRalanMata.getValueAt(i,96).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbMedisRalanMata.getValueAt(i,97).toString()+"");
+                            System.out.println("URL : "+link+"/Communication/"+tbMedisRalanMata.getValueAt(i,97).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbMedisRalanMata.getValueAt(i,97).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Communication/"+tbMedisRalanMata.getValueAt(i,97).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Edukasi : "+e);
@@ -99432,7 +99400,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "\"entry\": [" +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanMata.getValueAt(i,91).toString()+"\"}," +
                                                     "{\"reference\": \"Observation/"+tbMedisRalanMata.getValueAt(i,95).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbMedisRalanMata.getValueAt(i,97).toString()+"\"}" +
+                                                    "{\"reference\": \"Communication/"+tbMedisRalanMata.getValueAt(i,97).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
