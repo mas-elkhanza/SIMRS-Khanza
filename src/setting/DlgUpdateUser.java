@@ -235,7 +235,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             penilaian_grace_scor=false,penilaian_bishop_scor=false,profil_ringkas_rawat_jalan=false,hasil_usg_testis=false,hasil_usg_kepala=false,hasil_usg_mammae=false,hasil_spirometri=false,
             surat_pernyataan_bersedia_dirujuk=false,surat_kesediaan_menunggu_igd=false,penilaian_awal_medis_gigi_mulut=false,laporan_meso=false,pcra_icra_kelas_kewaspadaan=false,pcra_icra_matriks_kelas_kewaspadaan=false,
             pcra_icra_pengkajian_risiko_infeksi=false,pcra_icra_item_monitoring_infeksi=false,pcra_icra_monitoring_infeksi=false,pcra_icra_item_evaluasi=false,pcra_icra_evaluasi_akhir=false,pcra_icra_item_monitoring_konstruksi=false,
-            pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false;
+            pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -912,7 +912,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         penilaian_grace_scor=false;penilaian_bishop_scor=false;profil_ringkas_rawat_jalan=false;hasil_usg_testis=false;hasil_usg_kepala=false;hasil_usg_mammae=false;hasil_spirometri=false;
         surat_pernyataan_bersedia_dirujuk=false;surat_kesediaan_menunggu_igd=false;penilaian_awal_medis_gigi_mulut=false;laporan_meso=false;pcra_icra_kelas_kewaspadaan=false;pcra_icra_matriks_kelas_kewaspadaan=false;
         pcra_icra_pengkajian_risiko_infeksi=false;pcra_icra_item_monitoring_infeksi=false;pcra_icra_monitoring_infeksi=false;pcra_icra_item_evaluasi=false;pcra_icra_evaluasi_akhir=false;pcra_icra_item_monitoring_konstruksi=false;
-        pcra_icra_monitoring_konstruksi=false;pcra_icra_item_evaluasi_konstruksi=false;pcra_icra_evaluasi_konstruksi=false;pcra_icra_rekap_status_proyek=false;pcra_icra_jadwal_monitoring_konstruksi=false;pcra_icra_jadwal_monitoring_infeksi=false;pcra_icra_pengingat_monitoring_konstruksi=false;pcra_icra_pengingat_monitoring_infeksi=false;
+        pcra_icra_monitoring_konstruksi=false;pcra_icra_item_evaluasi_konstruksi=false;pcra_icra_evaluasi_konstruksi=false;pcra_icra_rekap_status_proyek=false;pcra_icra_jadwal_monitoring_konstruksi=false;pcra_icra_jadwal_monitoring_infeksi=false;pcra_icra_pengingat_monitoring_konstruksi=false;pcra_icra_pengingat_monitoring_infeksi=false;pcra_icra_analisis_temuan_konstruksi=false;pcra_icra_analisis_temuan_infeksi=false;
         try{    
             jml=0;
             for(i=0;i<tbUser.getRowCount();i++){
@@ -1187,7 +1187,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.hasil_persalinan_tolac,user.laporan_reaksi_transfusi,user.penilaian_grace_scor,user.penilaian_bishop_scor,user.profil_ringkas_rawat_jalan,user.hasil_usg_testis,"+
                 "user.hasil_usg_kepala,user.hasil_usg_mammae,user.hasil_spirometri,user.surat_pernyataan_bersedia_dirujuk,user.surat_kesediaan_menunggu_igd,user.penilaian_awal_medis_gigi_mulut,"+
                 "user.laporan_meso,user.pcra_icra_kelas_kewaspadaan,user.pcra_icra_matriks_kelas_kewaspadaan,user.pcra_icra_pengkajian_risiko_infeksi,user.pcra_icra_item_monitoring_infeksi,"+
-                "user.pcra_icra_monitoring_infeksi,user.pcra_icra_item_evaluasi,user.pcra_icra_evaluasi_akhir,user.pcra_icra_item_monitoring_konstruksi,user.pcra_icra_monitoring_konstruksi,user.pcra_icra_item_evaluasi_konstruksi,user.pcra_icra_evaluasi_konstruksi,user.pcra_icra_rekap_status_proyek,user.pcra_icra_jadwal_monitoring_konstruksi,user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.pcra_icra_monitoring_infeksi,user.pcra_icra_item_evaluasi,user.pcra_icra_evaluasi_akhir,user.pcra_icra_item_monitoring_konstruksi,user.pcra_icra_monitoring_konstruksi,user.pcra_icra_item_evaluasi_konstruksi,user.pcra_icra_evaluasi_konstruksi,user.pcra_icra_rekap_status_proyek,user.pcra_icra_jadwal_monitoring_konstruksi,user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,user.pcra_icra_analisis_temuan_infeksi from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();
@@ -1331,7 +1331,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     satu_sehat_tanda_tangan_elektronik=rs.getBoolean("satu_sehat_tanda_tangan_elektronik");satu_sehat_kirim_composition=rs.getBoolean("satu_sehat_kirim_composition");ringkasan_hutang_vendor_inventaris=rs.getBoolean("ringkasan_hutang_vendor_inventaris");ringkasan_beban_hutang_lain=rs.getBoolean("ringkasan_beban_hutang_lain");set_resep_per_cara_bayar=rs.getBoolean("set_resep_per_cara_bayar");skrining_tolac=rs.getBoolean("skrining_tolac");admisi_skoring_tolac=rs.getBoolean("admisi_skoring_tolac");monitoring_tolac=rs.getBoolean("monitoring_tolac");hasil_persalinan_tolac=rs.getBoolean("hasil_persalinan_tolac");
                     laporan_reaksi_transfusi=rs.getBoolean("laporan_reaksi_transfusi");penilaian_grace_scor=rs.getBoolean("penilaian_grace_scor");penilaian_bishop_scor=rs.getBoolean("penilaian_bishop_scor");profil_ringkas_rawat_jalan=rs.getBoolean("profil_ringkas_rawat_jalan");hasil_usg_testis=rs.getBoolean("hasil_usg_testis");hasil_usg_kepala=rs.getBoolean("hasil_usg_kepala");hasil_usg_mammae=rs.getBoolean("hasil_usg_mammae");hasil_spirometri=rs.getBoolean("hasil_spirometri");surat_pernyataan_bersedia_dirujuk=rs.getBoolean("surat_pernyataan_bersedia_dirujuk");surat_kesediaan_menunggu_igd=rs.getBoolean("surat_kesediaan_menunggu_igd");
                     penilaian_awal_medis_gigi_mulut=rs.getBoolean("penilaian_awal_medis_gigi_mulut");laporan_meso=rs.getBoolean("laporan_meso");pcra_icra_kelas_kewaspadaan=rs.getBoolean("pcra_icra_kelas_kewaspadaan");pcra_icra_matriks_kelas_kewaspadaan=rs.getBoolean("pcra_icra_matriks_kelas_kewaspadaan");pcra_icra_pengkajian_risiko_infeksi=rs.getBoolean("pcra_icra_pengkajian_risiko_infeksi");pcra_icra_item_monitoring_infeksi=rs.getBoolean("pcra_icra_item_monitoring_infeksi");pcra_icra_monitoring_infeksi=rs.getBoolean("pcra_icra_monitoring_infeksi");pcra_icra_item_evaluasi=rs.getBoolean("pcra_icra_item_evaluasi");pcra_icra_evaluasi_akhir=rs.getBoolean("pcra_icra_evaluasi_akhir");
-                    pcra_icra_item_monitoring_konstruksi=rs.getBoolean("pcra_icra_item_monitoring_konstruksi");pcra_icra_monitoring_konstruksi=rs.getBoolean("pcra_icra_monitoring_konstruksi");pcra_icra_item_evaluasi_konstruksi=rs.getBoolean("pcra_icra_item_evaluasi_konstruksi");pcra_icra_evaluasi_konstruksi=rs.getBoolean("pcra_icra_evaluasi_konstruksi");pcra_icra_rekap_status_proyek=rs.getBoolean("pcra_icra_rekap_status_proyek");pcra_icra_jadwal_monitoring_konstruksi=rs.getBoolean("pcra_icra_jadwal_monitoring_konstruksi");pcra_icra_jadwal_monitoring_infeksi=rs.getBoolean("pcra_icra_jadwal_monitoring_infeksi");pcra_icra_pengingat_monitoring_konstruksi=rs.getBoolean("pcra_icra_pengingat_monitoring_konstruksi");pcra_icra_pengingat_monitoring_infeksi=rs.getBoolean("pcra_icra_pengingat_monitoring_infeksi");
+                    pcra_icra_item_monitoring_konstruksi=rs.getBoolean("pcra_icra_item_monitoring_konstruksi");pcra_icra_monitoring_konstruksi=rs.getBoolean("pcra_icra_monitoring_konstruksi");pcra_icra_item_evaluasi_konstruksi=rs.getBoolean("pcra_icra_item_evaluasi_konstruksi");pcra_icra_evaluasi_konstruksi=rs.getBoolean("pcra_icra_evaluasi_konstruksi");pcra_icra_rekap_status_proyek=rs.getBoolean("pcra_icra_rekap_status_proyek");pcra_icra_jadwal_monitoring_konstruksi=rs.getBoolean("pcra_icra_jadwal_monitoring_konstruksi");pcra_icra_jadwal_monitoring_infeksi=rs.getBoolean("pcra_icra_jadwal_monitoring_infeksi");pcra_icra_pengingat_monitoring_konstruksi=rs.getBoolean("pcra_icra_pengingat_monitoring_konstruksi");pcra_icra_pengingat_monitoring_infeksi=rs.getBoolean("pcra_icra_pengingat_monitoring_infeksi");pcra_icra_analisis_temuan_konstruksi=rs.getBoolean("pcra_icra_analisis_temuan_konstruksi");pcra_icra_analisis_temuan_infeksi=rs.getBoolean("pcra_icra_analisis_temuan_infeksi");
                     setTampil();setTampil2();
                 }       
                 LCount.setText(""+tabMode.getRowCount());
@@ -6080,6 +6080,14 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         if("[R]Pengingat Monitoring ICRA".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[R]Pengingat Monitoring ICRA",pcra_icra_pengingat_monitoring_infeksi});
+        }
+
+        if("[R]Analisis Temuan PCRA".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[R]Analisis Temuan PCRA",pcra_icra_analisis_temuan_konstruksi});
+        }
+
+        if("[R]Analisis Temuan ICRA".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[R]Analisis Temuan ICRA",pcra_icra_analisis_temuan_infeksi});
         }
                 
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -11091,6 +11099,14 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
             if("[R]Pengingat Monitoring ICRA".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","pcra_icra_pengingat_monitoring_infeksi='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[R]Analisis Temuan PCRA".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","pcra_icra_analisis_temuan_konstruksi='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[R]Analisis Temuan ICRA".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","pcra_icra_analisis_temuan_infeksi='"+tbUser.getValueAt(i,2).toString()+"'");
             }
                     
             if("[S]Suplier Toko".equals(tbUser.getValueAt(i,1).toString())){
