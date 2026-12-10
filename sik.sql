@@ -15721,6 +15721,17 @@ CREATE TABLE `layanan_kedokteran_fisik_rehabilitasi` (
   `suspek_penyakit_kerja` enum('Tidak','Ya') DEFAULT NULL,
   `keterangan_suspek_penyakit_kerja` varchar(70) DEFAULT NULL,
   `status_program` enum('Belum Selesai','Sudah Selesai') NOT NULL,
+  `id_observation_pendamping` varchar(40) DEFAULT '',
+  `id_observation_anamnesa` varchar(40) DEFAULT '',
+  `id_observation_pemeriksaan_fisik` varchar(40) DEFAULT '',
+  `id_condition_diagnosa_medis` varchar(40) DEFAULT '',
+  `id_condition_diagnosa_fungsi` varchar(40) DEFAULT '',
+  `id_careplan_tatalaksana` varchar(40) DEFAULT '',
+  `id_communication_anjuran` varchar(40) DEFAULT '',
+  `id_observation_evaluasi` varchar(40) DEFAULT '',
+  `id_observation_suspek_penyakit_kerja` varchar(40) DEFAULT '',
+  `id_observation_status_program` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `layanan_kedokteran_fisik_rehabilitasi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -15734,7 +15745,7 @@ CREATE TABLE `layanan_kedokteran_fisik_rehabilitasi` (
 
 LOCK TABLES `layanan_kedokteran_fisik_rehabilitasi` WRITE;
 /*!40000 ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi` DISABLE KEYS */;
-INSERT INTO `layanan_kedokteran_fisik_rehabilitasi` VALUES ('2026/02/23/000001','2026-02-25 15:38:45','D0000004','Tidak','','21212','1212','21212','1212','1. \n2. \n3. \n4.','','1212','Tidak','21212','Belum Selesai'),('2026/02/25/000003','2026-02-25 15:39:43','D0000004','Tidak','','1','1','1','1','1','1','1','Tidak','1','Belum Selesai'),('2026/03/12/000003','2026-03-12 15:27:08','D0000004','Tidak','','1212','1. 212\n2. 21212\n3. 21212\n','wqwq','wqwqw','qwqw','wqw','qwqw','Tidak','','Belum Selesai'),('2026/06/06/000001','2026-06-06 11:22:53','D0000003','Tidak','','1212','21212','21212','1212','1212','212','212','Tidak','212','Belum Selesai'),('2026/09/10/000001','2026-09-10 09:16:07','D0000004','Tidak','','sasas','sasas','sasas','sasas','sassasas','sasas','sasas','Tidak','','Belum Selesai'),('2026/09/19/000001','2026-09-19 09:58:20','D0000004','Tidak','','1212','1212','','wqwqw','wqwqqwwqwqw','qwqw','qwqw','Tidak','wqwq','Belum Selesai'),('2026/11/18/000001','2026-11-18 11:28:43','D0000004','Tidak','tes','tes','tes','tes','tes','tes','tes','tes','Tidak','-','Belum Selesai');
+INSERT INTO `layanan_kedokteran_fisik_rehabilitasi` VALUES ('2026/02/23/000001','2026-02-25 15:38:45','D0000004','Tidak','','21212','1212','21212','1212','1. \n2. \n3. \n4.','','1212','Tidak','21212','Belum Selesai','','','','','','','','','','',''),('2026/02/25/000003','2026-02-25 15:39:43','D0000004','Tidak','','1','1','1','1','1','1','1','Tidak','1','Belum Selesai','','','','','','','','','','',''),('2026/03/12/000003','2026-03-12 15:27:08','D0000004','Tidak','','1212','1. 212\n2. 21212\n3. 21212\n','wqwq','wqwqw','qwqw','wqw','qwqw','Tidak','','Belum Selesai','','','','','','','','','','',''),('2026/06/06/000001','2026-06-06 11:22:53','D0000003','Tidak','','1212','21212','21212','1212','1212','212','212','Tidak','212','Belum Selesai','','','','','','','','','','',''),('2026/09/10/000001','2026-09-10 09:16:07','D0000004','Tidak','','sasas','sasas','sasas','sasas','sassasas','sasas','sasas','Tidak','','Belum Selesai','','','','','','','','','','',''),('2026/09/19/000001','2026-09-19 09:58:20','D0000004','Tidak','','1212','1212','','wqwqw','wqwqqwwqwqw','qwqw','qwqw','Tidak','wqwq','Belum Selesai','','','','','','','','','','',''),('2026/11/18/000001','2026-11-18 11:28:43','D0000004','Tidak','tes','tes','tes','tes','tes','tes','tes','tes','Tidak','-','Belum Selesai','','','','','','','','','','','');
 /*!40000 ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -27037,6 +27048,29 @@ CREATE TABLE `penilaian_medis_ralan_rehab_medik` (
   `terapi_akupuntur` date NOT NULL,
   `terapi_lainnya` date NOT NULL,
   `edukasi` varchar(500) DEFAULT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_kesadaran` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_lainnya` varchar(40) DEFAULT '',
+  `id_observation_resiko_jatuh` varchar(40) DEFAULT '',
+  `id_observation_resiko_nutrisional` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_fungsional` varchar(40) DEFAULT '',
+  `id_condition_diagnosa_medis` varchar(40) DEFAULT '',
+  `id_condition_diagnosa_fungsi` varchar(40) DEFAULT '',
+  `id_observation_penunjang_lain` varchar(40) DEFAULT '',
+  `id_careplan_terapi` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`) USING BTREE,
   KEY `kd_dokter` (`kd_dokter`) USING BTREE,
   CONSTRAINT `penilaian_medis_ralan_rehab_medik_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -47004,4 +47038,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-10 20:35:42
+-- Dump completed on 2026-12-10 22:01:34

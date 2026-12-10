@@ -71,19 +71,19 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
             if(i==0){
                 column.setPreferredWidth(50);
             }else if(i==1){
-                column.setPreferredWidth(350);
+                column.setPreferredWidth(360);
             }else if(i==2){
-                column.setPreferredWidth(45);
+                column.setPreferredWidth(41);
             }else if(i==3){
-                column.setPreferredWidth(45);
+                column.setPreferredWidth(41);
             }else if(i==4){
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(71);
             }else if(i==5){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(76);
             }else if(i==6){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(86);
             }else if(i==7){
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(65);
             }
         }
         tbItemMonitoring.setDefaultRenderer(Object.class, new WarnaTable());
@@ -100,19 +100,19 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         for (i = 0; i < 7; i++) {
             TableColumn column = tbRincianMonitoring.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(115);
+                column.setPreferredWidth(105);
             }else if(i==1){
-                column.setPreferredWidth(125);
-            }else if(i==2){
                 column.setPreferredWidth(115);
+            }else if(i==2){
+                column.setPreferredWidth(105);
             }else if(i==3){
-                column.setPreferredWidth(170);
+                column.setPreferredWidth(220);
             }else if(i==4){
-                column.setPreferredWidth(170);
+                column.setPreferredWidth(200);
             }else if(i==5){
-                column.setPreferredWidth(170);
+                column.setPreferredWidth(200);
             }else if(i==6){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(120);
             }
         }
         tbRincianMonitoring.setDefaultRenderer(Object.class, new WarnaTable());
@@ -129,21 +129,21 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         for (i = 0; i < 8; i++) {
             TableColumn column = tbItemEvaluasi.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(50);
             }else if(i==1){
-                column.setPreferredWidth(330);
+                column.setPreferredWidth(360);
             }else if(i==2){
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(41);
             }else if(i==3){
-                column.setPreferredWidth(60);
+                column.setPreferredWidth(41);
             }else if(i==4){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(71);
             }else if(i==5){
-                column.setPreferredWidth(85);
+                column.setPreferredWidth(76);
             }else if(i==6){
-                column.setPreferredWidth(95);
+                column.setPreferredWidth(86);
             }else if(i==7){
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(65);
             }
         }
         tbItemEvaluasi.setDefaultRenderer(Object.class, new WarnaTable());
@@ -160,19 +160,19 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         for (i = 0; i < 7; i++) {
             TableColumn column = tbRincianEvaluasi.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(115);
+                column.setPreferredWidth(105);
             }else if(i==1){
-                column.setPreferredWidth(125);
-            }else if(i==2){
                 column.setPreferredWidth(115);
+            }else if(i==2){
+                column.setPreferredWidth(105);
             }else if(i==3){
-                column.setPreferredWidth(170);
+                column.setPreferredWidth(220);
             }else if(i==4){
-                column.setPreferredWidth(170);
+                column.setPreferredWidth(200);
             }else if(i==5){
-                column.setPreferredWidth(170);
+                column.setPreferredWidth(200);
             }else if(i==6){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(120);
             }
         }
         tbRincianEvaluasi.setDefaultRenderer(Object.class, new WarnaTable());
@@ -189,27 +189,27 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         for (i = 0; i < 11; i++) {
             TableColumn column = tbPerKelas.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(140);
+                column.setPreferredWidth(150);
             }else if(i==1){
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(61);
             }else if(i==2){
-                column.setPreferredWidth(95);
+                column.setPreferredWidth(81);
             }else if(i==3){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(65);
             }else if(i==4){
-                column.setPreferredWidth(125);
+                column.setPreferredWidth(107);
             }else if(i==5){
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(89);
             }else if(i==6){
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(106);
             }else if(i==7){
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(95);
             }else if(i==8){
-                column.setPreferredWidth(135);
+                column.setPreferredWidth(113);
             }else if(i==9){
-                column.setPreferredWidth(135);
+                column.setPreferredWidth(117);
             }else if(i==10){
-                column.setPreferredWidth(145);
+                column.setPreferredWidth(123);
             }
         }
         tbPerKelas.setDefaultRenderer(Object.class, new WarnaTable());
@@ -228,19 +228,19 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
             if(i==0){
                 column.setPreferredWidth(180);
             }else if(i==1){
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(60);
             }else if(i==2){
-                column.setPreferredWidth(95);
-            }else if(i==3){
                 column.setPreferredWidth(80);
+            }else if(i==3){
+                column.setPreferredWidth(63);
             }else if(i==4){
-                column.setPreferredWidth(125);
+                column.setPreferredWidth(107);
             }else if(i==5){
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(89);
             }else if(i==6){
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(107);
             }else if(i==7){
-                column.setPreferredWidth(110);
+                column.setPreferredWidth(96);
             }
         }
         tbPerTahap.setDefaultRenderer(Object.class, new WarnaTable());
