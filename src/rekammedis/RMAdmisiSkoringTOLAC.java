@@ -2390,6 +2390,9 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
             timerJam.stop();
         }
         executor.shutdownNow();
+        if(dokter!=null){
+            dokter.dispose();
+        }
         super.dispose();
     }
     

@@ -14,6 +14,8 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -39,6 +41,11 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0,sisahari=0;
+    private int j=0,jml=0;
+    private int[] interval;
+    private String[] kode,nama,kelas,mulai,terakhir;
+    private String kodedata="",tanggaljatuhtempo="";
+    private LocalDate jatuhtempo;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -563,17 +570,14 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
     public void tampil(){
         Valid.tabelKosong(tabMode);
         try{
+            jml=0;
             ps=koneksi.prepareStatement(
-                "select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_kelas_risiko_pencegahan.nama_kelas,pcra_icra_jadwal_monitoring_konstruksi.interval_hari,monitoring_pcra_terakhir.tanggal_monitoring_terakhir,"+
-                "date_add(ifnull(date(monitoring_pcra_terakhir.tanggal_monitoring_terakhir),pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek),interval pcra_icra_jadwal_monitoring_konstruksi.interval_hari day) as tanggal_jatuh_tempo,"+
-                "datediff(date_add(ifnull(date(monitoring_pcra_terakhir.tanggal_monitoring_terakhir),pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek),interval pcra_icra_jadwal_monitoring_konstruksi.interval_hari day),current_date()) as sisa_hari "+
-                "from pcra_icra_pengkajian_risiko_prakonstruksi inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_prakonstruksi.kode_kelas_risiko "+
+                "select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_kelas_risiko_pencegahan.nama_kelas,"+
+                "pcra_icra_jadwal_monitoring_konstruksi.interval_hari from pcra_icra_pengkajian_risiko_prakonstruksi "+
+                "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_prakonstruksi.kode_kelas_risiko "+
                 "inner join pcra_icra_jadwal_monitoring_konstruksi on pcra_icra_jadwal_monitoring_konstruksi.kode_kelas=pcra_icra_pengkajian_risiko_prakonstruksi.kode_kelas_risiko "+
-                "left join (select pcra_icra_monitoring_konstruksi.no_pcra,max(pcra_icra_monitoring_konstruksi.tanggal_monitoring) as tanggal_monitoring_terakhir from pcra_icra_monitoring_konstruksi "+
-                "group by pcra_icra_monitoring_konstruksi.no_pcra) as monitoring_pcra_terakhir on monitoring_pcra_terakhir.no_pcra=pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra "+
                 "where pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra not in (select pcra_icra_evaluasi_konstruksi.no_pcra from pcra_icra_evaluasi_konstruksi) "+
-                (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?) ")+
-                "order by tanggal_jatuh_tempo,pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra"
+                (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?)")
             );
             try {
                 if(!TCari.getText().trim().equals("")){
@@ -582,12 +586,25 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
                     ps.setString(3,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
-                while(rs.next()){
-                    sisahari=rs.getInt("sisa_hari");
-                    tabMode.addRow(new Object[]{
-                        rs.getString("no_pcra"),rs.getString("nama_proyek"),rs.getString("nama_kelas"),rs.getString("interval_hari"),Objects.toString(rs.getString("tanggal_monitoring_terakhir"),"Belum Ada"),
-                        rs.getString("tanggal_jatuh_tempo"),(sisahari<0?"Terlambat "+(sisahari*-1)+" hari":sisahari==0?"Jatuh tempo hari ini":sisahari==1?"Jatuh tempo besok":sisahari+" hari lagi")
-                    });
+                if(rs.last()){
+                    jml=rs.getRow();
+                    kode=new String[jml];
+                    nama=new String[jml];
+                    kelas=new String[jml];
+                    mulai=new String[jml];
+                    terakhir=new String[jml];
+                    interval=new int[jml];
+                    rs.first();
+                    i=0;
+                    do{
+                        kode[i]=rs.getString("no_pcra");
+                        nama[i]=rs.getString("nama_proyek");
+                        kelas[i]=rs.getString("nama_kelas");
+                        mulai[i]=rs.getString("mulai_proyek");
+                        terakhir[i]="";
+                        interval[i]=rs.getInt("interval_hari");
+                        i++;
+                    }while(rs.next());
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -599,9 +616,65 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
                     ps.close();
                 }
             }
+            if(jml>0){
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring from pcra_icra_monitoring_konstruksi "+
+                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
+                    "where pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra not in (select pcra_icra_evaluasi_konstruksi.no_pcra from pcra_icra_evaluasi_konstruksi) "+
+                    (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?)")
+                );
+                try {
+                    if(!TCari.getText().trim().equals("")){
+                        ps.setString(1,"%"+TCari.getText().trim()+"%");
+                        ps.setString(2,"%"+TCari.getText().trim()+"%");
+                        ps.setString(3,"%"+TCari.getText().trim()+"%");
+                    }
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("no_pcra");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                if(rs.getString("tanggal_monitoring").compareTo(terakhir[i])>0){
+                                    terakhir[i]=rs.getString("tanggal_monitoring");
+                                }
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            }
+            for(i=0;i<jml;i++){
+                jatuhtempo=LocalDate.parse((terakhir[i].equals("")?mulai[i]:terakhir[i]).substring(0,10)).plusDays(interval[i]);
+                tanggaljatuhtempo=jatuhtempo.toString();
+                sisahari=(int)ChronoUnit.DAYS.between(LocalDate.now(),jatuhtempo);
+                for(j=0;j<tabMode.getRowCount();j++){
+                    if((tabMode.getValueAt(j,5).toString().compareTo(tanggaljatuhtempo)>0)||(tabMode.getValueAt(j,5).toString().equals(tanggaljatuhtempo)&&(tabMode.getValueAt(j,0).toString().compareTo(kode[i])>0))){
+                        break;
+                    }
+                }
+                tabMode.insertRow(j,new Object[]{
+                    kode[i],nama[i],kelas[i],interval[i]+"",(terakhir[i].equals("")?"Belum Ada":terakhir[i]),
+                    tanggaljatuhtempo,(sisahari<0?"Terlambat "+(sisahari*-1)+" hari":sisahari==0?"Jatuh tempo hari ini":sisahari==1?"Jatuh tempo besok":sisahari+" hari lagi")
+                });
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        kode=null;
+        nama=null;
+        kelas=null;
+        mulai=null;
+        terakhir=null;
+        interval=null;
         LCount.setText(""+tabMode.getRowCount());
     }
 

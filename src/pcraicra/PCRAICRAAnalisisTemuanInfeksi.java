@@ -36,10 +36,15 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
     private final DefaultTableModel tabMode,tabMode2,tabMode3,tabMode4,tabMode5;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
-    private PreparedStatement ps;
-    private ResultSet rs;
+    private PreparedStatement ps,ps2;
+    private ResultSet rs,rs2;
     private int i=0,totalicra=0,totalmonitoring=0,totalpatuh=0,totalperluperbaikan=0,totalpekerjaandihentikan=0,totalitemtidaksesuai=0,
                 totallayakdibukakembali=0,totallayakdengancatatan=0,totalbelumlayak=0;
+    private int j=0,jml=0,jmlproyek=0;
+    private String[] kode,nama,nomorproyek;
+    private int[][] jumlah;
+    private boolean[][] proyekada;
+    private String kodedata="",nomordata="";
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -1207,30 +1212,30 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         Valid.tabelKosong(tabMode2);
         try{
+            jml=0;
             ps=koneksi.prepareStatement(
-                "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item,sum(pcra_icra_monitoring_infeksi_item.hasil<>'Tidak Berlaku') as jumlah_dinilai,"+
-                "sum(pcra_icra_monitoring_infeksi_item.hasil='Sesuai') as jumlah_sesuai,sum(pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai') as jumlah_tidak_sesuai,sum(pcra_icra_monitoring_infeksi_item.hasil='Tidak Berlaku') as jumlah_tidak_berlaku,"+
-                "ifnull(round(sum(pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai')*100/nullif(sum(pcra_icra_monitoring_infeksi_item.hasil<>'Tidak Berlaku'),0),1),0) as persen_tidak_sesuai,"+
-                "count(distinct if(pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai',pcra_icra_monitoring_infeksi.no_icra,null)) as jumlah_proyek "+
-                "from pcra_icra_monitoring_infeksi_item inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
-                "inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item "+
-                "where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ? "+
-                (TCari.getText().trim().equals("")?"":"and (pcra_icra_item_monitoring_infeksi.kode_item like ? or pcra_icra_item_monitoring_infeksi.nama_item like ?) ")+
-                "group by pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item order by jumlah_tidak_sesuai desc,pcra_icra_item_monitoring_infeksi.kode_item"
+                "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item from pcra_icra_item_monitoring_infeksi "+
+                (TCari.getText().trim().equals("")?"":"where pcra_icra_item_monitoring_infeksi.kode_item like ? or pcra_icra_item_monitoring_infeksi.nama_item like ? ")+
+                "order by pcra_icra_item_monitoring_infeksi.kode_item"
             );
             try {
-                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        rs.getString("kode_item"),rs.getString("nama_item"),rs.getString("jumlah_dinilai"),rs.getString("jumlah_sesuai"),rs.getString("jumlah_tidak_sesuai"),
-                        rs.getString("jumlah_tidak_berlaku"),rs.getString("persen_tidak_sesuai"),rs.getString("jumlah_proyek")
-                    });
+                if(rs.last()){
+                    jml=rs.getRow();
+                    kode=new String[jml];
+                    nama=new String[jml];
+                    jumlah=new int[jml][4];
+                    rs.first();
+                    i=0;
+                    do{
+                        kode[i]=rs.getString("kode_item");
+                        nama[i]=rs.getString("nama_item");
+                        i++;
+                    }while(rs.next());
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -1242,40 +1247,186 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     ps.close();
                 }
             }
+            if(jml>0){
+                jmlproyek=0;
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra from pcra_icra_pengkajian_risiko_infeksi "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.no_icra in (select pcra_icra_monitoring_infeksi.no_icra from pcra_icra_monitoring_infeksi where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?)"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    if(rs.last()){
+                        jmlproyek=rs.getRow();
+                        nomorproyek=new String[jmlproyek];
+                        rs.first();
+                        j=0;
+                        do{
+                            nomorproyek[j]=rs.getString("no_icra");
+                            j++;
+                        }while(rs.next());
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                proyekada=new boolean[jml][jmlproyek];
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_monitoring_infeksi_item.kode_item from pcra_icra_monitoring_infeksi_item "+
+                    "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
+                    "where pcra_icra_monitoring_infeksi_item.hasil='Sesuai' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("kode_item");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                jumlah[i][0]++;
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_monitoring_infeksi_item.kode_item,pcra_icra_monitoring_infeksi.no_icra from pcra_icra_monitoring_infeksi_item "+
+                    "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
+                    "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("kode_item");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                jumlah[i][1]++;
+                                nomordata=rs.getString("no_icra");
+                                for(j=0;j<jmlproyek;j++){
+                                    if(nomorproyek[j].equals(nomordata)){
+                                        if(proyekada[i][j]==false){
+                                            proyekada[i][j]=true;
+                                            jumlah[i][3]++;
+                                        }
+                                        break;
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_monitoring_infeksi_item.kode_item from pcra_icra_monitoring_infeksi_item "+
+                    "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
+                    "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Berlaku' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("kode_item");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                jumlah[i][2]++;
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                for(i=0;i<jml;i++){
+                    if((jumlah[i][0]+jumlah[i][1]+jumlah[i][2])>0){
+                        for(j=0;j<tabMode.getRowCount();j++){
+                            if(Integer.parseInt(tabMode.getValueAt(j,4).toString())<jumlah[i][1]){
+                                break;
+                            }
+                        }
+                        tabMode.insertRow(j,new Object[]{
+                            kode[i],nama[i],(jumlah[i][0]+jumlah[i][1])+"",jumlah[i][0]+"",jumlah[i][1]+"",jumlah[i][2]+"",
+                            ((jumlah[i][0]+jumlah[i][1])==0?"0.0":(Math.round(jumlah[i][1]*1000.0/(jumlah[i][0]+jumlah[i][1]))/10.0)+""),jumlah[i][3]+""
+                        });
+                    }
+                }
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        kode=null;
+        nama=null;
+        jumlah=null;
+        nomorproyek=null;
+        proyekada=null;
         LCount.setText(""+tabMode.getRowCount());
     }
 
     private void tampilRincian(){
         Valid.tabelKosong(tabMode2);
         try{
-            ps=koneksi.prepareStatement(
-                "select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_monitoring_infeksi_item.keterangan,pcra_icra_monitoring_infeksi.tindak_lanjut "+
+            ps2=koneksi.prepareStatement(
+                "select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
+                "pcra_icra_monitoring_infeksi_item.keterangan,pcra_icra_monitoring_infeksi.tindak_lanjut "+
                 "from pcra_icra_monitoring_infeksi_item inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
-                "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi "+
+                "on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
                 "where pcra_icra_monitoring_infeksi_item.kode_item=? and pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ? "+
                 "order by pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.no_monitoring"
             );
             try {
-                ps.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                rs=ps.executeQuery();
-                while(rs.next()){
+                ps2.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
+                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
                     tabMode2.addRow(new Object[]{
-                        rs.getString("no_monitoring"),rs.getString("tanggal_monitoring"),rs.getString("no_icra"),rs.getString("nama_proyek"),rs.getString("keterangan"),rs.getString("tindak_lanjut")
+                        rs2.getString("no_monitoring"),rs2.getString("tanggal_monitoring"),rs2.getString("no_icra"),rs2.getString("nama_proyek"),rs2.getString("keterangan"),rs2.getString("tindak_lanjut")
                     });
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-                if(rs!=null){
-                    rs.close();
+                if(rs2!=null){
+                    rs2.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(ps2!=null){
+                    ps2.close();
                 }
             }
         }catch(Exception e){
@@ -1287,30 +1438,30 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode3);
         Valid.tabelKosong(tabMode4);
         try{
+            jml=0;
             ps=koneksi.prepareStatement(
-                "select pcra_icra_item_evaluasi.kode_item,pcra_icra_item_evaluasi.nama_item,sum(pcra_icra_evaluasi_akhir_item.hasil<>'Tidak Berlaku') as jumlah_dinilai,"+
-                "sum(pcra_icra_evaluasi_akhir_item.hasil='Sesuai') as jumlah_sesuai,sum(pcra_icra_evaluasi_akhir_item.hasil='Tidak Sesuai') as jumlah_tidak_sesuai,sum(pcra_icra_evaluasi_akhir_item.hasil='Tidak Berlaku') as jumlah_tidak_berlaku,"+
-                "ifnull(round(sum(pcra_icra_evaluasi_akhir_item.hasil='Tidak Sesuai')*100/nullif(sum(pcra_icra_evaluasi_akhir_item.hasil<>'Tidak Berlaku'),0),1),0) as persen_tidak_sesuai,"+
-                "count(distinct if(pcra_icra_evaluasi_akhir_item.hasil='Tidak Sesuai',pcra_icra_evaluasi_akhir.no_icra,null)) as jumlah_proyek "+
-                "from pcra_icra_evaluasi_akhir_item inner join pcra_icra_evaluasi_akhir on pcra_icra_evaluasi_akhir.no_evaluasi=pcra_icra_evaluasi_akhir_item.no_evaluasi "+
-                "inner join pcra_icra_item_evaluasi on pcra_icra_item_evaluasi.kode_item=pcra_icra_evaluasi_akhir_item.kode_item "+
-                "where pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ? "+
-                (TCari.getText().trim().equals("")?"":"and (pcra_icra_item_evaluasi.kode_item like ? or pcra_icra_item_evaluasi.nama_item like ?) ")+
-                "group by pcra_icra_item_evaluasi.kode_item,pcra_icra_item_evaluasi.nama_item order by jumlah_tidak_sesuai desc,pcra_icra_item_evaluasi.kode_item"
+                "select pcra_icra_item_evaluasi.kode_item,pcra_icra_item_evaluasi.nama_item from pcra_icra_item_evaluasi "+
+                (TCari.getText().trim().equals("")?"":"where pcra_icra_item_evaluasi.kode_item like ? or pcra_icra_item_evaluasi.nama_item like ? ")+
+                "order by pcra_icra_item_evaluasi.kode_item"
             );
             try {
-                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode3.addRow(new Object[]{
-                        rs.getString("kode_item"),rs.getString("nama_item"),rs.getString("jumlah_dinilai"),rs.getString("jumlah_sesuai"),rs.getString("jumlah_tidak_sesuai"),
-                        rs.getString("jumlah_tidak_berlaku"),rs.getString("persen_tidak_sesuai"),rs.getString("jumlah_proyek")
-                    });
+                if(rs.last()){
+                    jml=rs.getRow();
+                    kode=new String[jml];
+                    nama=new String[jml];
+                    jumlah=new int[jml][4];
+                    rs.first();
+                    i=0;
+                    do{
+                        kode[i]=rs.getString("kode_item");
+                        nama[i]=rs.getString("nama_item");
+                        i++;
+                    }while(rs.next());
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -1322,40 +1473,186 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     ps.close();
                 }
             }
+            if(jml>0){
+                jmlproyek=0;
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra from pcra_icra_pengkajian_risiko_infeksi "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.no_icra in (select pcra_icra_evaluasi_akhir.no_icra from pcra_icra_evaluasi_akhir where pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?)"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    if(rs.last()){
+                        jmlproyek=rs.getRow();
+                        nomorproyek=new String[jmlproyek];
+                        rs.first();
+                        j=0;
+                        do{
+                            nomorproyek[j]=rs.getString("no_icra");
+                            j++;
+                        }while(rs.next());
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                proyekada=new boolean[jml][jmlproyek];
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_evaluasi_akhir_item.kode_item from pcra_icra_evaluasi_akhir_item "+
+                    "inner join pcra_icra_evaluasi_akhir on pcra_icra_evaluasi_akhir.no_evaluasi=pcra_icra_evaluasi_akhir_item.no_evaluasi "+
+                    "where pcra_icra_evaluasi_akhir_item.hasil='Sesuai' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("kode_item");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                jumlah[i][0]++;
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_evaluasi_akhir_item.kode_item,pcra_icra_evaluasi_akhir.no_icra from pcra_icra_evaluasi_akhir_item "+
+                    "inner join pcra_icra_evaluasi_akhir on pcra_icra_evaluasi_akhir.no_evaluasi=pcra_icra_evaluasi_akhir_item.no_evaluasi "+
+                    "where pcra_icra_evaluasi_akhir_item.hasil='Tidak Sesuai' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("kode_item");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                jumlah[i][1]++;
+                                nomordata=rs.getString("no_icra");
+                                for(j=0;j<jmlproyek;j++){
+                                    if(nomorproyek[j].equals(nomordata)){
+                                        if(proyekada[i][j]==false){
+                                            proyekada[i][j]=true;
+                                            jumlah[i][3]++;
+                                        }
+                                        break;
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_evaluasi_akhir_item.kode_item from pcra_icra_evaluasi_akhir_item "+
+                    "inner join pcra_icra_evaluasi_akhir on pcra_icra_evaluasi_akhir.no_evaluasi=pcra_icra_evaluasi_akhir_item.no_evaluasi "+
+                    "where pcra_icra_evaluasi_akhir_item.hasil='Tidak Berlaku' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    while(rs.next()){
+                        kodedata=rs.getString("kode_item");
+                        for(i=0;i<jml;i++){
+                            if(kode[i].equals(kodedata)){
+                                jumlah[i][2]++;
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                for(i=0;i<jml;i++){
+                    if((jumlah[i][0]+jumlah[i][1]+jumlah[i][2])>0){
+                        for(j=0;j<tabMode3.getRowCount();j++){
+                            if(Integer.parseInt(tabMode3.getValueAt(j,4).toString())<jumlah[i][1]){
+                                break;
+                            }
+                        }
+                        tabMode3.insertRow(j,new Object[]{
+                            kode[i],nama[i],(jumlah[i][0]+jumlah[i][1])+"",jumlah[i][0]+"",jumlah[i][1]+"",jumlah[i][2]+"",
+                            ((jumlah[i][0]+jumlah[i][1])==0?"0.0":(Math.round(jumlah[i][1]*1000.0/(jumlah[i][0]+jumlah[i][1]))/10.0)+""),jumlah[i][3]+""
+                        });
+                    }
+                }
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        kode=null;
+        nama=null;
+        jumlah=null;
+        nomorproyek=null;
+        proyekada=null;
         LCount.setText(""+tabMode3.getRowCount());
     }
 
     private void tampilRincian2(){
         Valid.tabelKosong(tabMode4);
         try{
-            ps=koneksi.prepareStatement(
-                "select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_evaluasi_akhir_item.keterangan,pcra_icra_evaluasi_akhir.rekomendasi "+
+            ps2=koneksi.prepareStatement(
+                "select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_evaluasi_akhir_item.keterangan,"+
+                "pcra_icra_evaluasi_akhir.rekomendasi "+
                 "from pcra_icra_evaluasi_akhir_item inner join pcra_icra_evaluasi_akhir on pcra_icra_evaluasi_akhir.no_evaluasi=pcra_icra_evaluasi_akhir_item.no_evaluasi "+
-                "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_evaluasi_akhir.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_evaluasi_akhir.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi "+
+                "on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
                 "where pcra_icra_evaluasi_akhir_item.kode_item=? and pcra_icra_evaluasi_akhir_item.hasil='Tidak Sesuai' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ? "+
                 "order by pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.no_evaluasi"
             );
             try {
-                ps.setString(1,tbItemEvaluasi.getValueAt(tbItemEvaluasi.getSelectedRow(),0).toString());
-                ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                rs=ps.executeQuery();
-                while(rs.next()){
+                ps2.setString(1,tbItemEvaluasi.getValueAt(tbItemEvaluasi.getSelectedRow(),0).toString());
+                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
                     tabMode4.addRow(new Object[]{
-                        rs.getString("no_evaluasi"),rs.getString("tanggal_evaluasi"),rs.getString("no_icra"),rs.getString("nama_proyek"),rs.getString("keterangan"),rs.getString("rekomendasi")
+                        rs2.getString("no_evaluasi"),rs2.getString("tanggal_evaluasi"),rs2.getString("no_icra"),rs2.getString("nama_proyek"),rs2.getString("keterangan"),rs2.getString("rekomendasi")
                     });
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-                if(rs!=null){
-                    rs.close();
+                if(rs2!=null){
+                    rs2.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(ps2!=null){
+                    ps2.close();
                 }
             }
         }catch(Exception e){
@@ -1366,70 +1663,30 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
     private void tampil3(){
         Valid.tabelKosong(tabMode5);
         try{
+            jml=0;
             ps=koneksi.prepareStatement(
-                "select pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,ifnull(rekap_monitoring.jumlah_icra,0) as jumlah_icra,ifnull(rekap_monitoring.jumlah_monitoring,0) as jumlah_monitoring,"+
-                "ifnull(rekap_monitoring.jumlah_patuh,0) as jumlah_patuh,ifnull(rekap_monitoring.jumlah_perlu_perbaikan,0) as jumlah_perlu_perbaikan,ifnull(rekap_monitoring.jumlah_pekerjaan_dihentikan,0) as jumlah_pekerjaan_dihentikan,"+
-                "ifnull(rekap_item_tidak_sesuai.jumlah_item_tidak_sesuai,0) as jumlah_item_tidak_sesuai,ifnull(rekap_evaluasi.jumlah_layak_dibuka_kembali,0) as jumlah_layak_dibuka_kembali,"+
-                "ifnull(rekap_evaluasi.jumlah_layak_dengan_catatan,0) as jumlah_layak_dengan_catatan,ifnull(rekap_evaluasi.jumlah_belum_layak,0) as jumlah_belum_layak "+
-                "from pcra_icra_kelas_kewaspadaan "+
-                "left join (select pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,count(distinct pcra_icra_monitoring_infeksi.no_icra) as jumlah_icra,count(pcra_icra_monitoring_infeksi.no_monitoring) as jumlah_monitoring,"+
-                "sum(pcra_icra_monitoring_infeksi.kesimpulan='Patuh') as jumlah_patuh,sum(pcra_icra_monitoring_infeksi.kesimpulan='Perlu Perbaikan') as jumlah_perlu_perbaikan,"+
-                "sum(pcra_icra_monitoring_infeksi.kesimpulan='Pekerjaan Dihentikan') as jumlah_pekerjaan_dihentikan "+
-                "from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
-                "where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ? group by pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan) as rekap_monitoring "+
-                "on rekap_monitoring.kode_kewaspadaan=pcra_icra_kelas_kewaspadaan.kode_kewaspadaan "+
-                "left join (select pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,count(pcra_icra_monitoring_infeksi_item.kode_item) as jumlah_item_tidak_sesuai from pcra_icra_monitoring_infeksi_item "+
-                "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
-                "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
-                "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ? "+
-                "group by pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan) as rekap_item_tidak_sesuai on rekap_item_tidak_sesuai.kode_kewaspadaan=pcra_icra_kelas_kewaspadaan.kode_kewaspadaan "+
-                "left join (select pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan,sum(pcra_icra_evaluasi_akhir.kesimpulan='Layak Dibuka Kembali') as jumlah_layak_dibuka_kembali,"+
-                "sum(pcra_icra_evaluasi_akhir.kesimpulan='Layak Dengan Catatan') as jumlah_layak_dengan_catatan,sum(pcra_icra_evaluasi_akhir.kesimpulan='Belum Layak') as jumlah_belum_layak "+
-                "from pcra_icra_evaluasi_akhir inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_evaluasi_akhir.no_icra "+
-                "where pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ? group by pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan) as rekap_evaluasi "+
-                "on rekap_evaluasi.kode_kewaspadaan=pcra_icra_kelas_kewaspadaan.kode_kewaspadaan "+
+                "select pcra_icra_kelas_kewaspadaan.kode_kewaspadaan,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan from pcra_icra_kelas_kewaspadaan "+
                 (TCari.getText().trim().equals("")?"":"where pcra_icra_kelas_kewaspadaan.nama_kewaspadaan like ? ")+
                 "order by pcra_icra_kelas_kewaspadaan.kode_kewaspadaan"
             );
             try {
-                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                ps.setString(3,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(4,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                ps.setString(5,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(6,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 if(!TCari.getText().trim().equals("")){
-                    ps.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
-                i=0;
-                totalicra=0;
-                totalmonitoring=0;
-                totalpatuh=0;
-                totalperluperbaikan=0;
-                totalpekerjaandihentikan=0;
-                totalitemtidaksesuai=0;
-                totallayakdibukakembali=0;
-                totallayakdengancatatan=0;
-                totalbelumlayak=0;
-                while(rs.next()){
-                    tabMode5.addRow(new Object[]{
-                        rs.getString("nama_kewaspadaan"),rs.getString("jumlah_icra"),rs.getString("jumlah_monitoring"),rs.getString("jumlah_patuh"),rs.getString("jumlah_perlu_perbaikan"),rs.getString("jumlah_pekerjaan_dihentikan"),rs.getString("jumlah_item_tidak_sesuai"),rs.getString("jumlah_layak_dibuka_kembali"),rs.getString("jumlah_layak_dengan_catatan"),rs.getString("jumlah_belum_layak")
-                    });
-                    totalicra=totalicra+rs.getInt("jumlah_icra");
-                    totalmonitoring=totalmonitoring+rs.getInt("jumlah_monitoring");
-                    totalpatuh=totalpatuh+rs.getInt("jumlah_patuh");
-                    totalperluperbaikan=totalperluperbaikan+rs.getInt("jumlah_perlu_perbaikan");
-                    totalpekerjaandihentikan=totalpekerjaandihentikan+rs.getInt("jumlah_pekerjaan_dihentikan");
-                    totalitemtidaksesuai=totalitemtidaksesuai+rs.getInt("jumlah_item_tidak_sesuai");
-                    totallayakdibukakembali=totallayakdibukakembali+rs.getInt("jumlah_layak_dibuka_kembali");
-                    totallayakdengancatatan=totallayakdengancatatan+rs.getInt("jumlah_layak_dengan_catatan");
-                    totalbelumlayak=totalbelumlayak+rs.getInt("jumlah_belum_layak");
-                    i++;
+                if(rs.last()){
+                    jml=rs.getRow();
+                    kode=new String[jml];
+                    nama=new String[jml];
+                    jumlah=new int[jml][9];
+                    rs.first();
+                    i=0;
+                    do{
+                        kode[i]=rs.getString("kode_kewaspadaan");
+                        nama[i]=rs.getString("nama_kewaspadaan");
+                        i++;
+                    }while(rs.next());
                 }
-                tabMode5.addRow(new Object[]{
-                    "Total :",totalicra+"",totalmonitoring+"",totalpatuh+"",totalperluperbaikan+"",totalpekerjaandihentikan+"",totalitemtidaksesuai+"",totallayakdibukakembali+"",totallayakdengancatatan+"",totalbelumlayak+""
-                });
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
@@ -1440,10 +1697,168 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     ps.close();
                 }
             }
+            if(jml>0){
+                jmlproyek=0;
+                ps=koneksi.prepareStatement(
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra from pcra_icra_pengkajian_risiko_infeksi "+
+                    "where pcra_icra_pengkajian_risiko_infeksi.no_icra in (select pcra_icra_monitoring_infeksi.no_icra from pcra_icra_monitoring_infeksi where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?)"
+                );
+                try {
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    rs=ps.executeQuery();
+                    if(rs.last()){
+                        jmlproyek=rs.getRow();
+                        nomorproyek=new String[jmlproyek];
+                        rs.first();
+                        j=0;
+                        do{
+                            nomorproyek[j]=rs.getString("no_icra");
+                            j++;
+                        }while(rs.next());
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+                proyekada=new boolean[jml][jmlproyek];
+                for(i=0;i<jml;i++){
+                    ps=koneksi.prepareStatement(
+                        "select pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi.kesimpulan from pcra_icra_monitoring_infeksi "+
+                        "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
+                        "where pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan=? and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
+                    );
+                    try {
+                        ps.setString(1,kode[i]);
+                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        rs=ps.executeQuery();
+                        while(rs.next()){
+                            nomordata=rs.getString("no_icra");
+                            for(j=0;j<jmlproyek;j++){
+                                if(nomorproyek[j].equals(nomordata)){
+                                    if(proyekada[i][j]==false){
+                                        proyekada[i][j]=true;
+                                        jumlah[i][0]++;
+                                    }
+                                    break;
+                                }
+                            }
+                            jumlah[i][1]++;
+                            if(rs.getString("kesimpulan").equals("Patuh")){
+                                jumlah[i][2]++;
+                            }else if(rs.getString("kesimpulan").equals("Perlu Perbaikan")){
+                                jumlah[i][3]++;
+                            }else if(rs.getString("kesimpulan").equals("Pekerjaan Dihentikan")){
+                                jumlah[i][4]++;
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                    ps=koneksi.prepareStatement(
+                        "select pcra_icra_monitoring_infeksi_item.kode_item from pcra_icra_monitoring_infeksi_item "+
+                        "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
+                        "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
+                        "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai' and pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan=? and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
+                    );
+                    try {
+                        ps.setString(1,kode[i]);
+                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        rs=ps.executeQuery();
+                        while(rs.next()){
+                            jumlah[i][5]++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                    ps=koneksi.prepareStatement(
+                        "select pcra_icra_evaluasi_akhir.kesimpulan from pcra_icra_evaluasi_akhir "+
+                        "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_evaluasi_akhir.no_icra "+
+                        "where pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan=? and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
+                    );
+                    try {
+                        ps.setString(1,kode[i]);
+                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        rs=ps.executeQuery();
+                        while(rs.next()){
+                            if(rs.getString("kesimpulan").equals("Layak Dibuka Kembali")){
+                                jumlah[i][6]++;
+                            }else if(rs.getString("kesimpulan").equals("Layak Dengan Catatan")){
+                                jumlah[i][7]++;
+                            }else if(rs.getString("kesimpulan").equals("Belum Layak")){
+                                jumlah[i][8]++;
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                }
+            }
+            totalicra=0;
+            totalmonitoring=0;
+            totalpatuh=0;
+            totalperluperbaikan=0;
+            totalpekerjaandihentikan=0;
+            totalitemtidaksesuai=0;
+            totallayakdibukakembali=0;
+            totallayakdengancatatan=0;
+            totalbelumlayak=0;
+            for(i=0;i<jml;i++){
+                tabMode5.addRow(new Object[]{
+                    nama[i],jumlah[i][0]+"",jumlah[i][1]+"",jumlah[i][2]+"",jumlah[i][3]+"",jumlah[i][4]+"",jumlah[i][5]+"",jumlah[i][6]+"",jumlah[i][7]+"",jumlah[i][8]+""
+                });
+                totalicra=totalicra+jumlah[i][0];
+                totalmonitoring=totalmonitoring+jumlah[i][1];
+                totalpatuh=totalpatuh+jumlah[i][2];
+                totalperluperbaikan=totalperluperbaikan+jumlah[i][3];
+                totalpekerjaandihentikan=totalpekerjaandihentikan+jumlah[i][4];
+                totalitemtidaksesuai=totalitemtidaksesuai+jumlah[i][5];
+                totallayakdibukakembali=totallayakdibukakembali+jumlah[i][6];
+                totallayakdengancatatan=totallayakdengancatatan+jumlah[i][7];
+                totalbelumlayak=totalbelumlayak+jumlah[i][8];
+            }
+            tabMode5.addRow(new Object[]{
+                "Total :",totalicra+"",totalmonitoring+"",totalpatuh+"",totalperluperbaikan+"",totalpekerjaandihentikan+"",totalitemtidaksesuai+"",totallayakdibukakembali+"",totallayakdengancatatan+"",totalbelumlayak+""
+            });
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        LCount.setText(""+i);
+        kode=null;
+        nama=null;
+        jumlah=null;
+        nomorproyek=null;
+        proyekada=null;
+        LCount.setText(""+jml);
     }
 
     private void tampilSesuaiTab(){

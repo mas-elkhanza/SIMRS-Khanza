@@ -24356,6 +24356,20 @@ CREATE TABLE `penilaian_awal_medis_gigi_mulut` (
   `diagnosa` varchar(500) NOT NULL,
   `masalah_keperawatan` varchar(300) NOT NULL,
   `terapi` varchar(500) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_gigi_mulut` varchar(40) DEFAULT '',
+  `id_observation_lain_lain` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_condition_diagnosa` varchar(40) DEFAULT '',
+  `id_observation_masalah` varchar(40) DEFAULT '',
+  `id_careplan_terapi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_awal_medis_gigi_mulut_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -24369,7 +24383,7 @@ CREATE TABLE `penilaian_awal_medis_gigi_mulut` (
 
 LOCK TABLES `penilaian_awal_medis_gigi_mulut` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_medis_gigi_mulut` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_medis_gigi_mulut` VALUES ('2026/11/18/000001','2026-11-19 07:05:18','D0000004','Autoanamnesis','1','2','3','5','6','7','4','Cross Bite','Tidak Ada','Tidak Ada','Tidak Ada','1','Tidak Ada','2','Tidak Ada','4','5\n','6','7','8','9');
+INSERT INTO `penilaian_awal_medis_gigi_mulut` VALUES ('2026/11/18/000001','2026-11-19 07:05:18','D0000004','Autoanamnesis','1','2','3','5','6','7','4','Cross Bite','Tidak Ada','Tidak Ada','Tidak Ada','1','Tidak Ada','2','Tidak Ada','4','5\n','6','7','8','9','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_medis_gigi_mulut` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24385,6 +24399,7 @@ CREATE TABLE `penilaian_awal_medis_gigi_odontogram` (
   `no_gigi` varchar(2) NOT NULL,
   `kondisi` varchar(100) NOT NULL,
   `keterangan` varchar(100) NOT NULL,
+  `id_observation_odontogram` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`no_gigi`),
   CONSTRAINT `penilaian_awal_medis_gigi_odontogram_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_medis_gigi_mulut` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -24396,7 +24411,7 @@ CREATE TABLE `penilaian_awal_medis_gigi_odontogram` (
 
 LOCK TABLES `penilaian_awal_medis_gigi_odontogram` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_medis_gigi_odontogram` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_medis_gigi_odontogram` VALUES ('2026/11/18/000001','11','sou - Gigi Sehat (Normal)','tes'),('2026/11/18/000001','12','car - Karies','ok'),('2026/11/18/000001','13','cfr - Fraktur Mahkota','yes'),('2026/11/18/000001','83','meb - Jembatan Logam','yes');
+INSERT INTO `penilaian_awal_medis_gigi_odontogram` VALUES ('2026/11/18/000001','11','sou - Gigi Sehat (Normal)','tes',''),('2026/11/18/000001','12','car - Karies','ok',''),('2026/11/18/000001','13','cfr - Fraktur Mahkota','yes',''),('2026/11/18/000001','83','meb - Jembatan Logam','yes','');
 /*!40000 ALTER TABLE `penilaian_awal_medis_gigi_odontogram` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -26194,6 +26209,34 @@ CREATE TABLE `penilaian_medis_ralan_jantung` (
   `terapi` varchar(500) NOT NULL,
   `tindakan` varchar(500) NOT NULL,
   `edukasi` varchar(500) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_status_nutrisi` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_lainnya` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_observation_ekg` varchar(40) DEFAULT '',
+  `id_observation_penunjang_lain` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_condition_diagnosis2` varchar(40) DEFAULT '',
+  `id_observation_permasalahan` varchar(40) DEFAULT '',
+  `id_careplan_terapi` varchar(40) DEFAULT '',
+  `id_observation_tindakan` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ralan_jantung_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27144,6 +27187,37 @@ CREATE TABLE `penilaian_medis_ralan_urologi` (
   `terapi` varchar(500) NOT NULL,
   `tindakan` varchar(500) NOT NULL,
   `edukasi` varchar(500) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_riwayat_kebiasaan` varchar(40) DEFAULT '',
+  `id_observation_riwayat_operasi_urologi` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_status_nutrisi` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_urologi` varchar(40) DEFAULT '',
+  `id_observation_lainnya` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_observation_radiologi` varchar(40) DEFAULT '',
+  `id_observation_penunjang_lain` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_condition_diagnosis2` varchar(40) DEFAULT '',
+  `id_observation_permasalahan` varchar(40) DEFAULT '',
+  `id_careplan_terapi` varchar(40) DEFAULT '',
+  `id_observation_tindakan` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ralan_urologi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -46930,4 +47004,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-10 14:36:49
+-- Dump completed on 2026-12-10 20:35:42

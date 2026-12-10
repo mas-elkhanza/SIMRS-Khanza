@@ -3777,6 +3777,9 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
     @Override
     public void dispose() {
         executor.shutdownNow();
+        if(petugas!=null){
+            petugas.dispose();
+        }
         super.dispose();
     }
 }

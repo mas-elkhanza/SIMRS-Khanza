@@ -1061,15 +1061,60 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             );
             
             boolean adafilter=!(nmpoli.getText().trim().equals("")&&nmdokter.getText().trim().equals("")&&nmpenjab.getText().trim().equals("")&&nmkabupaten.getText().trim().equals("")&&nmkecamatan.getText().trim().equals("")&&nmkelurahan.getText().trim().equals(""));
+            String[] kodepenyakit=new String[0],namapenyakit=new String[0];
+            int jmlpenyakit=0;
             ps=koneksi.prepareStatement(
-                "select diagnosa_pasien.kd_penyakit,SUBSTRING(penyakit.nm_penyakit,1,80) as nm_penyakit,reg_periksa.sttsumur,reg_periksa.umurdaftar,pasien.jk,diagnosa_pasien.status_penyakit,"+
-                "count(diagnosa_pasien.no_rawat) as jumlah from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit "+
+                "select penyakit.kd_penyakit,SUBSTRING(penyakit.nm_penyakit,1,80) as nm_penyakit from penyakit where penyakit.kd_penyakit in ("+
+                "select diagnosa_pasien.kd_penyakit from diagnosa_pasien "+
                 "inner join reg_periksa on reg_periksa.no_rawat=diagnosa_pasien.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                 "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
                 "where diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas=1 and reg_periksa.tgl_registrasi between ? and ? and left(diagnosa_pasien.kd_penyakit,1) not in ('V','W','X','Y') "+
                 (adafilter?"and poliklinik.nm_poli like ? and dokter.nm_dokter like ? and penjab.png_jawab like ? and kabupaten.nm_kab like ? and kecamatan.nm_kec like ? and kelurahan.nm_kel like ? ":"")+
-                "group by diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit,reg_periksa.sttsumur,reg_periksa.umurdaftar,pasien.jk,diagnosa_pasien.status_penyakit order by diagnosa_pasien.kd_penyakit"
+                ")"
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                if(adafilter){
+                    ps.setString(3,"%"+nmpoli.getText().trim()+"%");
+                    ps.setString(4,"%"+nmdokter.getText().trim()+"%");
+                    ps.setString(5,"%"+nmpenjab.getText().trim()+"%");
+                    ps.setString(6,"%"+nmkabupaten.getText().trim()+"%");
+                    ps.setString(7,"%"+nmkecamatan.getText().trim()+"%");
+                    ps.setString(8,"%"+nmkelurahan.getText().trim()+"%");
+                }
+                rs=ps.executeQuery();
+                if(rs.last()){
+                    jmlpenyakit=rs.getRow();
+                    kodepenyakit=new String[jmlpenyakit];
+                    namapenyakit=new String[jmlpenyakit];
+                    rs.first();
+                    i=0;
+                    do{
+                        kodepenyakit[i]=rs.getString("kd_penyakit");
+                        namapenyakit[i]=rs.getString("nm_penyakit");
+                        i++;
+                    }while(rs.next());
+                }
+            } catch (Exception e) {
+                System.out.println("Notif Penyakit : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            ps=koneksi.prepareStatement(
+                "select diagnosa_pasien.kd_penyakit,reg_periksa.sttsumur,reg_periksa.umurdaftar,pasien.jk,diagnosa_pasien.status_penyakit from diagnosa_pasien "+
+                "inner join reg_periksa on reg_periksa.no_rawat=diagnosa_pasien.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                "inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
+                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+                "where diagnosa_pasien.status='Ralan' and diagnosa_pasien.prioritas=1 and reg_periksa.tgl_registrasi between ? and ? and left(diagnosa_pasien.kd_penyakit,1) not in ('V','W','X','Y') "+
+                (adafilter?"and poliklinik.nm_poli like ? and dokter.nm_dokter like ? and penjab.png_jawab like ? and kabupaten.nm_kab like ? and kecamatan.nm_kec like ? and kelurahan.nm_kel like ? ":"")+
+                "order by diagnosa_pasien.kd_penyakit"
             );
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
@@ -1086,13 +1131,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 boolean ada=rs.next();
                 while(ada){
                     String kd=rs.getString("kd_penyakit");
-                    String nm=rs.getString("nm_penyakit");
+                    String nm="";
+                    for(i=0;i<jmlpenyakit;i++){
+                        if(kodepenyakit[i].equals(kd)){
+                            nm=namapenyakit[i];
+                            break;
+                        }
+                    }
                     int[] d=new int[52];
                     int total1=0,total2=0;
                     while(ada&&kd.equals(rs.getString("kd_penyakit"))){
                         int jk=rs.getString("jk").equals("L")?0:rs.getString("jk").equals("P")?1:-1;
                         if(jk>=0){
-                            d[50+jk]+=rs.getInt("jumlah");
+                            d[50+jk]++;
                             if(rs.getString("status_penyakit").equals("Baru")){
                                 int umur=rs.getInt("umurdaftar");
                                 int kelompok=-1;
@@ -1104,7 +1155,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     kelompok=umur<=4?7:umur>=85?24:8+((umur-5)/5);
                                 }
                                 if(kelompok>=0){
-                                    d[(kelompok*2)+jk]+=rs.getInt("jumlah");
+                                    d[(kelompok*2)+jk]++;
                                 }
                             }
                         }
@@ -1154,6 +1205,8 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "</html>");
             htmlContent=null;
             kelompokUmurRL=null;
+            kodepenyakit=null;
+            namapenyakit=null;
         } catch (Exception e) {
             System.out.println("Notif 3 : "+e);
         } 

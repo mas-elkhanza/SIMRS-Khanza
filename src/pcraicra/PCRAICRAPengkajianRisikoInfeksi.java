@@ -3285,8 +3285,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             try {
                 Valid.tabelKosong(tabModePengendalianData);
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_tindakan_pengendalian.kode_pengendalian,pcra_icra_tindakan_pengendalian.nama_pengendalian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_tindakan_pengendalian "+
-                    "inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
+                    "select pcra_icra_tindakan_pengendalian.kode_pengendalian,pcra_icra_tindakan_pengendalian.nama_pengendalian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana,"+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_tindakan_pengendalian "+
+                    "inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian "+
+                    "where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
                 );
                 try {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
@@ -3486,6 +3488,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             pilih=null;
             kode=null;
             nama=null;
+            ket=null;
 
             myObj = new FileReader("./cache/pcrapengkajianarea.iyem");
             root = mapper.readTree(myObj);
@@ -3596,6 +3599,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             pilih=null;
             kode=null;
             nama=null;
+            rencana=null;
+            pic=null;
 
             myObj = new FileReader("./cache/pcrapengkajianpengendalian.iyem");
             root = mapper.readTree(myObj);

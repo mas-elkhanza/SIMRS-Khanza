@@ -2544,7 +2544,7 @@ public final class RMPenilaianAwalMedisRalanGigi extends javax.swing.JDialog {
     }
   
     private void simpan() {
-        if(Sequel.menyimpantf2("penilaian_awal_medis_gigi_mulut","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",25,new String[]{
+        if(Sequel.menyimpantf2("penilaian_awal_medis_gigi_mulut","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''",25,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),
                 Hubungan.getText(),KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPO.getText(),Alergi.getText(),RiwayatKeluarga.getText(),Occlusi.getSelectedItem().toString(),
                 TorusPalatinus.getSelectedItem().toString(),TorusMandibularis.getSelectedItem().toString(),Supernumerary.getSelectedItem().toString(),KetSupernumerary.getText(),
@@ -2564,7 +2564,7 @@ public final class RMPenilaianAwalMedisRalanGigi extends javax.swing.JDialog {
                 LCount.setText(""+tabMode.getRowCount());
                 Valid.tabelKosong(tabModeGigiDetail);
                 for(i=0;i<tabModeGigi.getRowCount();i++){
-                    if(Sequel.menyimpantf2("penilaian_awal_medis_gigi_odontogram","?,?,?,?",4,new String[]{
+                    if(Sequel.menyimpantf2("penilaian_awal_medis_gigi_odontogram","?,?,?,?,''",4,new String[]{
                             TNoRw.getText(),tabModeGigi.getValueAt(i,0).toString(),tabModeGigi.getValueAt(i,1).toString(),tabModeGigi.getValueAt(i,2).toString()
                         })==true){
                         tabModeGigiDetail.addRow(new Object[]{
@@ -2616,7 +2616,7 @@ public final class RMPenilaianAwalMedisRalanGigi extends javax.swing.JDialog {
                 Sequel.meghapus("penilaian_awal_medis_gigi_odontogram","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 Valid.tabelKosong(tabModeGigiDetail);
                 for(i=0;i<tabModeGigi.getRowCount();i++){
-                    if(Sequel.menyimpantf2("penilaian_awal_medis_gigi_odontogram","?,?,?,?",4,new String[]{
+                    if(Sequel.menyimpantf2("penilaian_awal_medis_gigi_odontogram","?,?,?,?,''",4,new String[]{
                             TNoRw.getText(),tabModeGigi.getValueAt(i,0).toString(),tabModeGigi.getValueAt(i,1).toString(),tabModeGigi.getValueAt(i,2).toString()
                         })==true){
                         tabModeGigiDetail.addRow(new Object[]{

@@ -2140,8 +2140,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         if(rs2!=null){
                             rs2.close();
                         }
-                        if(pskomponen!=null){
-                            pskomponen.close();
+                        if(pscekkomponen!=null){
+                            pscekkomponen.close();
                         }
                     }
                     if(aktifkan.equals("medis")){

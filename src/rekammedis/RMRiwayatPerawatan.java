@@ -39623,6 +39623,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 );
                                 w++;
                             }
+                            rs3.close();
                             htmlContent.append(
                                        "</table>").append(
                                     "</td>").append(

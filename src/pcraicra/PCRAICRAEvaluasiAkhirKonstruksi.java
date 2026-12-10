@@ -1676,12 +1676,17 @@ public final class PCRAICRAEvaluasiAkhirKonstruksi extends javax.swing.JDialog {
             param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),14).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),13).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(0,10));
             param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()+"\nPengawas Kontraktor "+tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(0,10));
             Valid.MyReportqry("rptFormulirPCRAICRAEvaluasiKonstruksi.jasper","report","::[ Formulir Evaluasi Akhir Risiko Pra Konstruksi/PCRA ]::",
-                "select pcra_icra_evaluasi_konstruksi.no_evaluasi,pcra_icra_evaluasi_konstruksi.no_pcra,pcra_icra_evaluasi_konstruksi.tanggal_evaluasi,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,"+
+                "select pcra_icra_evaluasi_konstruksi.no_evaluasi,pcra_icra_evaluasi_konstruksi.no_pcra,pcra_icra_evaluasi_konstruksi.tanggal_evaluasi,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,"+
                 "pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_kelas_risiko_pencegahan.nama_kelas,pcra_icra_evaluasi_konstruksi.keputusan,pcra_icra_evaluasi_konstruksi.catatan,pcra_icra_pengkajian_risiko_prakonstruksi.rekomendasi_setelah_pengerjaan,pcra_icra_evaluasi_konstruksi.pengawas_kontraktor,petugas.nama as nama_petugas,k3rs.nama as nama_k3rs,"+
-                "ppi.nama as nama_ppi,pcra_icra_item_evaluasi_konstruksi.kode_item,pcra_icra_item_evaluasi_konstruksi.nama_item,pcra_icra_evaluasi_konstruksi_item.hasil,pcra_icra_evaluasi_konstruksi_item.keterangan,pcra_icra_evaluasi_konstruksi_item.tindakan_koreksi,pcra_icra_evaluasi_konstruksi_item.pic from pcra_icra_evaluasi_konstruksi "+
-                "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_evaluasi_konstruksi.no_pcra inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_prakonstruksi.kode_kelas_risiko "+
-                "inner join pegawai as petugas on petugas.nik=pcra_icra_evaluasi_konstruksi.nik_petugas inner join pegawai as k3rs on k3rs.nik=pcra_icra_evaluasi_konstruksi.nik_k3rs inner join pegawai as ppi on ppi.nik=pcra_icra_evaluasi_konstruksi.nik_ppi "+
-                "inner join pcra_icra_evaluasi_konstruksi_item on pcra_icra_evaluasi_konstruksi_item.no_evaluasi=pcra_icra_evaluasi_konstruksi.no_evaluasi inner join pcra_icra_item_evaluasi_konstruksi on pcra_icra_item_evaluasi_konstruksi.kode_item=pcra_icra_evaluasi_konstruksi_item.kode_item "+
+                "ppi.nama as nama_ppi,pcra_icra_item_evaluasi_konstruksi.kode_item,pcra_icra_item_evaluasi_konstruksi.nama_item,pcra_icra_evaluasi_konstruksi_item.hasil,pcra_icra_evaluasi_konstruksi_item.keterangan,"+
+                "pcra_icra_evaluasi_konstruksi_item.tindakan_koreksi,pcra_icra_evaluasi_konstruksi_item.pic from pcra_icra_evaluasi_konstruksi "+
+                "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_evaluasi_konstruksi.no_pcra inner join pcra_icra_kelas_risiko_pencegahan "+
+                "on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_prakonstruksi.kode_kelas_risiko "+
+                "inner join pegawai as petugas on petugas.nik=pcra_icra_evaluasi_konstruksi.nik_petugas inner join pegawai as k3rs on k3rs.nik=pcra_icra_evaluasi_konstruksi.nik_k3rs inner join pegawai as ppi "+
+                "on ppi.nik=pcra_icra_evaluasi_konstruksi.nik_ppi "+
+                "inner join pcra_icra_evaluasi_konstruksi_item on pcra_icra_evaluasi_konstruksi_item.no_evaluasi=pcra_icra_evaluasi_konstruksi.no_evaluasi inner join pcra_icra_item_evaluasi_konstruksi "+
+                "on pcra_icra_item_evaluasi_konstruksi.kode_item=pcra_icra_evaluasi_konstruksi_item.kode_item "+
                 "where pcra_icra_evaluasi_konstruksi.no_evaluasi='"+noevaluasi+"' order by pcra_icra_item_evaluasi_konstruksi.kode_item",param
             );
         }
@@ -2264,8 +2269,10 @@ public final class PCRAICRAEvaluasiAkhirKonstruksi extends javax.swing.JDialog {
             try {
                 Valid.tabelKosong(tabModeItemData);
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_item_evaluasi_konstruksi.kode_item,pcra_icra_item_evaluasi_konstruksi.nama_item,pcra_icra_evaluasi_konstruksi_item.hasil,pcra_icra_evaluasi_konstruksi_item.keterangan,pcra_icra_evaluasi_konstruksi_item.tindakan_koreksi,pcra_icra_evaluasi_konstruksi_item.pic "+
-                    "from pcra_icra_evaluasi_konstruksi_item inner join pcra_icra_item_evaluasi_konstruksi on pcra_icra_item_evaluasi_konstruksi.kode_item=pcra_icra_evaluasi_konstruksi_item.kode_item where pcra_icra_evaluasi_konstruksi_item.no_evaluasi=? order by pcra_icra_item_evaluasi_konstruksi.kode_item"
+                    "select pcra_icra_item_evaluasi_konstruksi.kode_item,pcra_icra_item_evaluasi_konstruksi.nama_item,pcra_icra_evaluasi_konstruksi_item.hasil,pcra_icra_evaluasi_konstruksi_item.keterangan,"+
+                    "pcra_icra_evaluasi_konstruksi_item.tindakan_koreksi,pcra_icra_evaluasi_konstruksi_item.pic "+
+                    "from pcra_icra_evaluasi_konstruksi_item inner join pcra_icra_item_evaluasi_konstruksi on pcra_icra_item_evaluasi_konstruksi.kode_item=pcra_icra_evaluasi_konstruksi_item.kode_item "+
+                    "where pcra_icra_evaluasi_konstruksi_item.no_evaluasi=? order by pcra_icra_item_evaluasi_konstruksi.kode_item"
                 );
                 try {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());

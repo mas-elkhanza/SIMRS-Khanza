@@ -1933,6 +1933,9 @@ public final class RMDataMonitoringTOLAC extends javax.swing.JDialog {
             timerJam.stop();
         }
         executor.shutdownNow();
+        if(petugas!=null){
+            petugas.dispose();
+        }
         super.dispose();
     }
     

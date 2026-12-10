@@ -39,30 +39,6 @@ public class SatuSehatCekNIK {
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }  
-        
-        try {
-            dataPropinsi = new FileReader("./cache/propinsi.iyem");
-        } catch (Exception e) {
-            System.out.println("Notif : "+e);
-        } 
-        
-        try {
-            dataKabupaten = new FileReader("./cache/kabupaten.iyem");
-        } catch (Exception e) {
-            System.out.println("Notif : "+e);
-        } 
-        
-        try {
-            dataKecamatan= new FileReader("./cache/kecamatan.iyem");
-        } catch (Exception e) {
-            System.out.println("Notif : "+e);
-        } 
-        
-        try {
-            dataKelurahan= new FileReader("./cache/kelurahan.iyem");
-        } catch (Exception e) {
-            System.out.println("Notif : "+e);
-        } 
     }
     
     public void tampil(String cari) {
@@ -126,25 +102,33 @@ public class SatuSehatCekNIK {
                 }catch(Exception e){
                     System.out.println("Notifikasi : "+e);
                 }
+                dataKelurahan=new FileReader("./cache/kelurahan.iyem");
                 response = mapper.readTree(dataKelurahan).path("kelurahan");
+                dataKelurahan.close();
                 for(JsonNode listkelurahan:response){
                     if(listkelurahan.path("id").asText().toLowerCase().equals(village)&&listkelurahan.path("id_kecamatan").asText().equals(district)){
                         villagename=listkelurahan.path("nama").asText();
                     }
                 }
+                dataKecamatan=new FileReader("./cache/kecamatan.iyem");
                 response = mapper.readTree(dataKecamatan).path("kecamatan");
+                dataKecamatan.close();
                 for(JsonNode listkcamatan:response){
                     if(listkcamatan.path("id").asText().toLowerCase().equals(district)&&listkcamatan.path("id_kabupaten").asText().equals(city)){
                         districtname=listkcamatan.path("nama").asText();
                     }
                 }
+                dataKabupaten=new FileReader("./cache/kabupaten.iyem");
                 response = mapper.readTree(dataKabupaten).path("kabupaten");
+                dataKabupaten.close();
                 for(JsonNode listkabupaten:response){
                     if(listkabupaten.path("id").asText().toLowerCase().equals(city)&&listkabupaten.path("id_propinsi").asText().equals(province)){
                         cityname=listkabupaten.path("nama").asText();
                     }
                 }
+                dataPropinsi=new FileReader("./cache/propinsi.iyem");
                 response = mapper.readTree(dataPropinsi).path("propinsi");
+                dataPropinsi.close();
                 for(JsonNode listpropinsi:response){
                     if(listpropinsi.path("id").asText().toLowerCase().equals(province)){
                         provincename=listpropinsi.path("nama").asText();
@@ -211,25 +195,33 @@ public class SatuSehatCekNIK {
                 }catch(Exception e){
                     System.out.println("Notifikasi : "+e);
                 }
+                dataKelurahan=new FileReader("./cache/kelurahan.iyem");
                 response = mapper.readTree(dataKelurahan).path("kelurahan");
+                dataKelurahan.close();
                 for(JsonNode listkelurahan:response){
                     if(listkelurahan.path("id").asText().toLowerCase().equals(village)&&listkelurahan.path("id_kecamatan").asText().equals(district)){
                         villagename=listkelurahan.path("nama").asText();
                     }
                 }
+                dataKecamatan=new FileReader("./cache/kecamatan.iyem");
                 response = mapper.readTree(dataKecamatan).path("kecamatan");
+                dataKecamatan.close();
                 for(JsonNode listkcamatan:response){
                     if(listkcamatan.path("id").asText().toLowerCase().equals(district)&&listkcamatan.path("id_kabupaten").asText().equals(city)){
                         districtname=listkcamatan.path("nama").asText();
                     }
                 }
+                dataKabupaten=new FileReader("./cache/kabupaten.iyem");
                 response = mapper.readTree(dataKabupaten).path("kabupaten");
+                dataKabupaten.close();
                 for(JsonNode listkabupaten:response){
                     if(listkabupaten.path("id").asText().toLowerCase().equals(city)&&listkabupaten.path("id_propinsi").asText().equals(province)){
                         cityname=listkabupaten.path("nama").asText();
                     }
                 }
+                dataPropinsi=new FileReader("./cache/propinsi.iyem");
                 response = mapper.readTree(dataPropinsi).path("propinsi");
+                dataPropinsi.close();
                 for(JsonNode listpropinsi:response){
                     if(listpropinsi.path("id").asText().toLowerCase().equals(province)){
                         provincename=listpropinsi.path("nama").asText();

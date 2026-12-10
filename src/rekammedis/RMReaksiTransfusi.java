@@ -1671,17 +1671,21 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,dokter.nm_dokter,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,"+
+                    "dokter.nm_dokter,"+
                     "laporan_reaksi_transfusi.tanggal,laporan_reaksi_transfusi.diagnosis_klinis,laporan_reaksi_transfusi.indikasi_transfusi,laporan_reaksi_transfusi.komponen_darah,laporan_reaksi_transfusi.komponen_lainnya,laporan_reaksi_transfusi.volume_cc,"+
-                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
+                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa "+
+                    "on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on laporan_reaksi_transfusi.nip=petugas.nip inner join dokter on laporan_reaksi_transfusi.kd_dokter=dokter.kd_dokter "+
                     "where laporan_reaksi_transfusi.tanggal between ? and ? order by laporan_reaksi_transfusi.tanggal"
                 );
             }else{
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,dokter.nm_dokter,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,"+
+                    "dokter.nm_dokter,"+
                     "laporan_reaksi_transfusi.tanggal,laporan_reaksi_transfusi.diagnosis_klinis,laporan_reaksi_transfusi.indikasi_transfusi,laporan_reaksi_transfusi.komponen_darah,laporan_reaksi_transfusi.komponen_lainnya,laporan_reaksi_transfusi.volume_cc,"+
-                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
+                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa "+
+                    "on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on laporan_reaksi_transfusi.nip=petugas.nip inner join dokter on laporan_reaksi_transfusi.kd_dokter=dokter.kd_dokter "+
                     "where laporan_reaksi_transfusi.tanggal between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or petugas.nama like ? or laporan_reaksi_transfusi.kd_dokter like ? or "+
                     "dokter.nm_dokter like ? or laporan_reaksi_transfusi.diagnosis_klinis like ? or laporan_reaksi_transfusi.jenis_reaksi like ?) order by laporan_reaksi_transfusi.tanggal"
@@ -2000,6 +2004,12 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
             timerJam.stop();
         }
         executor.shutdownNow();
+        if(dokter!=null){
+            dokter.dispose();
+        }
+        if(petugas!=null){
+            petugas.dispose();
+        }
         super.dispose();
     }
     
