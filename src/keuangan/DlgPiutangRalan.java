@@ -441,7 +441,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat).append(Emb).append(Tsl</td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat+Emb+Tsl</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Paket Tindakan</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").append(
@@ -522,7 +522,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat).append(Emb).append(Tsl</td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat+Emb+Tsl</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Paket Tindakan</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").append(
@@ -603,7 +603,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat).append(Emb).append(Tsl</td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat+Emb+Tsl</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Paket Tindakan</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").append(

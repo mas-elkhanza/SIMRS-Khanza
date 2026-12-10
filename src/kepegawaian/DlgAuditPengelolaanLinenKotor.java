@@ -858,46 +858,43 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='12' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='12' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -919,46 +916,43 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='12' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='12' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -980,46 +974,43 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='12' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='12' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PENGELOLAAN LINEN KOTOR<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1045,9 +1036,7 @@ public final class DlgAuditPengelolaanLinenKotor extends javax.swing.JDialog {
                             "\"Tanggal Audit\";\"ID Ruang\";\"Ruang/Unit\";\"1.Petugas Ruangan Segera Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Setelah Pasien Pulang\";\"2.Petugas Laundry Mengambil Linen Kotor Untuk Dimasukkan Ke Dalam Bak Linen Kotor Dengan Cara Yang Benar\";\"3.Petugas Ruangan menempatkan Linen Kotor Sesuai Dengan Wadah Yang Ditentukan\";\"4.Petugas Memasukkan Linen Kotor Ke Dalam Bak Linen Kotor Dengan Benar\";\"5.Fasilitas Bak Penampung Linen Kotor Tersedia Dengan Baik Di Ruangan\";\"6.Plastik Untuk Linen Kotor Tersedia Dengan Baik Di Ruangan\";\"7.Petugas Linen Laundry Mengambil Linen Kotor Sesuai Jadwal\";\"8.Sudah Tersedia Trolli Khusus Untuk Linen Infeksius Dan Non Infeksius\";\"Ttl.Nilai(%)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\"\n");
                         }
                         f = new File("DataAuditPengelolaanLinenKotor.csv");
                         bw = new BufferedWriter(new FileWriter(f));

@@ -404,65 +404,61 @@ public final class DlgPiutangRanap extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Pulang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Nota</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tindakan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obt+Emb+Tsl</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Retur Obat</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Resep Pulang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Radiologi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Potongan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tambahan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kamar+Service</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Harian</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Ekses</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah Dibayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Diskon Bayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tidak Terbayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sisa</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Kamar</td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Pulang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Nota</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tindakan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Obt+Emb+Tsl</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Retur Obat</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Resep Pulang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Radiologi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Potongan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tambahan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Kamar+Service</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Harian</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Ekses</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah Dibayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Diskon Bayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tidak Terbayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sisa</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Kamar</td>").
+                                append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,4)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,5)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,6)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,7)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,8)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,9)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,10)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,11)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,12)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,13)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,14)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,15)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,16)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,17)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,18)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,19)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,20)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,21)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,22)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,23)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,24)+"</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,8)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,9)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,10)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,11)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,12)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,13)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,14)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,15)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,16)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,17)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,18)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,19)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,20)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,21)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,22)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,23)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
+                                    append("</tr>");
                             }
 
                             f = new File("PiutangRanap.html");
@@ -493,65 +489,61 @@ public final class DlgPiutangRanap extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Pulang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Nota</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tindakan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obt+Emb+Tsl</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Retur Obat</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Resep Pulang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Radiologi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Potongan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tambahan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kamar+Service</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Harian</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Ekses</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah Dibayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Diskon Bayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tidak Terbayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sisa</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Kamar</td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Pulang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Nota</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tindakan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Obt+Emb+Tsl</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Retur Obat</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Resep Pulang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Radiologi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Potongan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tambahan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Kamar+Service</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Harian</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Ekses</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah Dibayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Diskon Bayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tidak Terbayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sisa</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Kamar</td>").
+                                append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,4)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,5)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,6)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,7)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,8)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,9)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,10)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,11)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,12)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,13)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,14)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,15)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,16)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,17)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,18)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,19)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,20)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,21)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,22)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,23)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,24)+"</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,8)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,9)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,10)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,11)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,12)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,13)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,14)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,15)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,16)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,17)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,18)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,19)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,20)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,21)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,22)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,23)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
+                                    append("</tr>");
                             }
 
                             f = new File("PiutangRanap.wps");
@@ -582,65 +574,61 @@ public final class DlgPiutangRanap extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Pulang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Nota</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tindakan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obt+Emb+Tsl</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Retur Obat</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Resep Pulang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Radiologi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Potongan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tambahan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kamar+Service</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Harian</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Ekses</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah Dibayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Diskon Bayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tidak Terbayar</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sisa</td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Kamar</td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Pulang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Nota</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tindakan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Obt+Emb+Tsl</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Retur Obat</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Resep Pulang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Radiologi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Potongan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tambahan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Kamar+Service</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Harian</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Ekses</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah Dibayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Diskon Bayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Tidak Terbayar</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sisa</td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Kamar</td>").
+                                append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,4)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,5)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,6)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,7)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,8)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,9)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,10)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,11)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,12)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,13)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,14)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,15)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,16)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,17)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,18)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,19)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,20)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,21)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,22)+"</td>"+
-                                        "<td valign='top' align='right'>"+tabMode.getValueAt(i,23)+"</td>"+
-                                        "<td valign='top'>"+tabMode.getValueAt(i,24)+"</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,6)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,7)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,8)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,9)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,10)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,11)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,12)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,13)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,14)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,15)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,16)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,17)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,18)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,19)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,20)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,21)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,22)).append("</td>").
+                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,23)).append("</td>").
+                                        append("<td valign='top'>").append(tabMode.getValueAt(i,24)).append("</td>").
+                                    append("</tr>");
                             }
 
                             f = new File("PiutangRanap.xls");
@@ -675,9 +663,7 @@ public final class DlgPiutangRanap extends javax.swing.JDialog {
                                 "\"Tgl.Pulang\";\"No.Nota\";\"No.RM\";\"Nama Pasien\";\"Jenis Bayar\";\"Perujuk\";\"Registrasi\";\"Tindakan\";\"Obt+Emb+Tsl\";\"Retur Obat\";\"Resep Pulang\";\"Laborat\";\"Radiologi\";\"Potongan\";\"Tambahan\";\"Kamar+Service\";\"Operasi\";\"Harian\";\"Total\";\"Ekses\";\"Sudah Dibayar\";\"Diskon Bayar\";\"Tidak Terbayar\";\"Sisa\";\"Nama Kamar\"\n"
                             );
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tabMode.getValueAt(i,0)+"\";\""+tabMode.getValueAt(i,1)+"\";\""+tabMode.getValueAt(i,2)+"\";\""+tabMode.getValueAt(i,3)+"\";\""+tabMode.getValueAt(i,4)+"\";\""+tabMode.getValueAt(i,5)+"\";\""+tabMode.getValueAt(i,6)+"\";\""+tabMode.getValueAt(i,7)+"\";\""+tabMode.getValueAt(i,8)+"\";\""+tabMode.getValueAt(i,9)+"\";\""+tabMode.getValueAt(i,10)+"\";\""+tabMode.getValueAt(i,11)+"\";\""+tabMode.getValueAt(i,12)+"\";\""+tabMode.getValueAt(i,13)+"\";\""+tabMode.getValueAt(i,14)+"\";\""+tabMode.getValueAt(i,15)+"\";\""+tabMode.getValueAt(i,16)+"\";\""+tabMode.getValueAt(i,17)+"\";\""+tabMode.getValueAt(i,18)+"\";\""+tabMode.getValueAt(i,19)+"\";\""+tabMode.getValueAt(i,20)+"\";\""+tabMode.getValueAt(i,21)+"\";\""+tabMode.getValueAt(i,22)+"\";\""+tabMode.getValueAt(i,23)+"\";\""+tabMode.getValueAt(i,24)+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(tabMode.getValueAt(i,3)).append("\";\"").append(tabMode.getValueAt(i,4)).append("\";\"").append(tabMode.getValueAt(i,5)).append("\";\"").append(tabMode.getValueAt(i,6)).append("\";\"").append(tabMode.getValueAt(i,7)).append("\";\"").append(tabMode.getValueAt(i,8)).append("\";\"").append(tabMode.getValueAt(i,9)).append("\";\"").append(tabMode.getValueAt(i,10)).append("\";\"").append(tabMode.getValueAt(i,11)).append("\";\"").append(tabMode.getValueAt(i,12)).append("\";\"").append(tabMode.getValueAt(i,13)).append("\";\"").append(tabMode.getValueAt(i,14)).append("\";\"").append(tabMode.getValueAt(i,15)).append("\";\"").append(tabMode.getValueAt(i,16)).append("\";\"").append(tabMode.getValueAt(i,17)).append("\";\"").append(tabMode.getValueAt(i,18)).append("\";\"").append(tabMode.getValueAt(i,19)).append("\";\"").append(tabMode.getValueAt(i,20)).append("\";\"").append(tabMode.getValueAt(i,21)).append("\";\"").append(tabMode.getValueAt(i,22)).append("\";\"").append(tabMode.getValueAt(i,23)).append("\";\"").append(tabMode.getValueAt(i,24)).append("\"\n");
                             }
 
                             f = new File("PiutangRanap.csv");

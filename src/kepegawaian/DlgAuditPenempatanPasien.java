@@ -881,48 +881,45 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='13' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT PENEMPATAN PASIEN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Melakukan Kebersihan Tangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas Melepaskan Segera APD</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='13' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PENEMPATAN PASIEN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Melakukan Kebersihan Tangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas Melepaskan Segera APD</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -944,48 +941,45 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='13' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT PENEMPATAN PASIEN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Melakukan Kebersihan Tangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas Melepaskan Segera APD</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='13' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PENEMPATAN PASIEN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Melakukan Kebersihan Tangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas Melepaskan Segera APD</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1007,48 +1001,45 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='13' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT PENEMPATAN PASIEN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Melakukan Kebersihan Tangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas Melepaskan Segera APD</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='13' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT PENEMPATAN PASIEN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas Melakukan Kebersihan Tangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas Melepaskan Segera APD</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1074,9 +1065,7 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
                             "\"Tanggal Audit\";\"ID Ruang\";\"Ruang/Unit\";\"1.Petugas Melakukan Kebersihan Tangan\";\"2.Petugas Menggunakan APD Sesuai Dengan Pola Transmisi Infeksi Pasien\";\"3.Petugas Menempatkan Pasien Sesuai Dengan Pola Transmisi Infeksi Penyakit Pasien (Kontak, Udara, Droplet)\";\"4.Petugas Menempatkan Pasien Dengan Sesuai Kecurigaan Penularan Udara Di Ruang Isolasi Dengan Ventilasi Negatif (-)\";\"5.Petugas Memberi Informasi Kepada Penunggu Pasien Pintu Ruang Isolasi Harus Selalu Tertutup\";\"6.Petugas Konsultasi Terlebih Dahulu Dengan Komite PPI Untuk Menentukan Pasien Yang Dapat Disatukan Dalam 1 Ruangan\";\"7.Petugas Memberikan Edukasi Berdasarkan Jenis Transmisinya (Kontak, Droplet, Udara) Untuk Semua Ruangan\";\"8.Petugas Melepaskan Segera APD\";\"9.Petugas Melakukan Kebersihan Tangan Setelah Kontak Pasien\";\"Ttl.Nilai(%)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\"\n");
                         }
                         f = new File("DataAuditPenempatanPasien.csv");
                         bw = new BufferedWriter(new FileWriter(f));

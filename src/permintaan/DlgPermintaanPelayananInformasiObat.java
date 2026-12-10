@@ -1206,26 +1206,24 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
                         "or pelayanan_informasi_obat.status_penanya like ?)")+" order by pelayanan_informasi_obat.tanggal");
                     try {
                         htmlContent = new StringBuilder();
-                        htmlContent.append(                             
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Penanya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp Penanya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ket.Jenis Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Uraian Pertanyaan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanya</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Penanya</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp Penanya</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ket.Jenis Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Uraian Pertanyaan</b></td>").
+                            append("</tr>");
                         if(!TCari.getText().equals("")){
                             ps.setString(1,"%"+TCari.getText().trim()+"%");
                             ps.setString(2,"%"+TCari.getText().trim()+"%");
@@ -1238,25 +1236,24 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
                         }
                         rs=ps.executeQuery();
                         while(rs.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                   "<td valign='top'>"+rs.getString("no_permintaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("umurdaftar")+" "+rs.getString("sttsumur")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_tlp")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("png_jawab")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("metode")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("penanya")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("status_penanya")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_telp_penanya")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("jenis_pertanyaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("keterangan_jenis_pertanyaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("uraian_pertanyaan")+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                   append("<td valign='top'>").append(rs.getString("no_permintaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("umurdaftar")).append(" ").append(rs.getString("sttsumur")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_tlp")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("png_jawab")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("metode")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("penanya")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("status_penanya")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_telp_penanya")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("jenis_pertanyaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("keterangan_jenis_pertanyaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("uraian_pertanyaan")).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1384,33 +1381,31 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
                         "or pelayanan_informasi_obat.status_penanya like ?)")+" order by pelayanan_informasi_obat.tanggal");
                     try {
                         htmlContent = new StringBuilder();
-                        htmlContent.append(                             
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Penanya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp Penanya</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ket.Jenis Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Uraian Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jawaban Pertanyaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Referensi Jawaban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penyampaian Jawaban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode Jawaban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Jawaban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Apoteker</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanya</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Penanya</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Telp Penanya</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ket.Jenis Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Uraian Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jawaban Pertanyaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Referensi Jawaban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penyampaian Jawaban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Metode Jawaban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Jawaban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Apoteker</b></td>").
+                            append("</tr>");
                         ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
                         ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                         if(!TCari.getText().equals("")){
@@ -1425,32 +1420,31 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
                         }
                         rs=ps.executeQuery();
                         while(rs.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                   "<td valign='top'>"+rs.getString("no_permintaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("umurdaftar")+" "+rs.getString("sttsumur")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_tlp")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("png_jawab")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("metode")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("penanya")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("status_penanya")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("no_telp_penanya")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("jenis_pertanyaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("keterangan_jenis_pertanyaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("uraian_pertanyaan")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("jawaban")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("referensi")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("penyampaian_jawaban")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("metode")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("tanggal_jawab")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                   "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                   append("<td valign='top'>").append(rs.getString("no_permintaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("umurdaftar")).append(" ").append(rs.getString("sttsumur")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_tlp")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("png_jawab")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("metode")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("penanya")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("status_penanya")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("no_telp_penanya")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("jenis_pertanyaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("keterangan_jenis_pertanyaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("uraian_pertanyaan")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("jawaban")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("referensi")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("penyampaian_jawaban")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("metode")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("tanggal_jawab")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                   append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+

@@ -1041,34 +1041,31 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='6' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='6' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,5).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,5).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1090,34 +1087,31 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='6' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='6' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,5).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,5).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1139,34 +1133,31 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='6' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='6' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA TINDAKAN OTOMATIS DOKTER RALAN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Bayar</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,5).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Table1.getValueAt(i,5).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1192,9 +1183,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                             "\"Kode Dokter\";\"Nama Dokter\";\"Kode Tindakan\";\"Nama Tindakan\";\"Kode Bayar\";\"Nama Bayar\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+Table1.getValueAt(i,0).toString()+"\";\""+Table1.getValueAt(i,1).toString()+"\";\""+Table1.getValueAt(i,2).toString()+"\";\""+Table1.getValueAt(i,3).toString()+"\";\""+Table1.getValueAt(i,4).toString()+"\";\""+Table1.getValueAt(i,5).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(Table1.getValueAt(i,0).toString()).append("\";\"").append(Table1.getValueAt(i,1).toString()).append("\";\"").append(Table1.getValueAt(i,2).toString()).append("\";\"").append(Table1.getValueAt(i,3).toString()).append("\";\"").append(Table1.getValueAt(i,4).toString()).append("\";\"").append(Table1.getValueAt(i,5).toString()).append("\"\n");
                         }
                         f = new File("DataTindakanOtomatisDokterRalan.csv");
                         bw = new BufferedWriter(new FileWriter(f));

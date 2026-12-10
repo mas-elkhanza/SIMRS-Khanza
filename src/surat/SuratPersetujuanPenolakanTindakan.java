@@ -1570,101 +1570,97 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("indikasi_tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tata_cara")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tujuan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("risiko")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("komplikasi")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("prognosis")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("alternatif_dan_risikonya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("lain_lain")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("biaya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_diwakilkan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal_lahir_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("umur_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alamat_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_hp")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("indikasi_tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tata_cara")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tujuan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("risiko")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("komplikasi")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("prognosis")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("alternatif_dan_risikonya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("lain_lain")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("biaya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("kd_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal_lahir_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("umur_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alamat_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_hp")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("hubungan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("saksi_keluarga")).append("</td>"). 
+                                        append("</tr>");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.html");            
                                 bw = new BufferedWriter(new FileWriter(f));            
@@ -1684,101 +1680,97 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                             break;
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("indikasi_tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tata_cara")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tujuan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("risiko")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("komplikasi")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("prognosis")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("alternatif_dan_risikonya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("lain_lain")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("biaya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_diwakilkan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal_lahir_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("umur_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alamat_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_hp")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("indikasi_tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tata_cara")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tujuan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("risiko")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("komplikasi")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("prognosis")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("alternatif_dan_risikonya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("lain_lain")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("biaya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("kd_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal_lahir_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("umur_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alamat_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_hp")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("hubungan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("saksi_keluarga")).append("</td>"). 
+                                        append("</tr>");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.wps");            
                                 bw = new BufferedWriter(new FileWriter(f));            
@@ -1798,101 +1790,97 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                             break;
                         case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("indikasi_tindakan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tata_cara")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("tujuan")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("risiko")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("komplikasi")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("prognosis")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("alternatif_dan_risikonya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("lain_lain")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("biaya")+"</td>"+
-                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
-                                            "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_diwakilkan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tanggal_lahir_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("umur_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alamat_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_hp")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("indikasi_tindakan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tata_cara")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("tujuan")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("risiko")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("komplikasi")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("prognosis")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("alternatif_dan_risikonya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("lain_lain")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("biaya")).append("</td>").
+                                            append("<td valign='top' align='center'><input type=checkbox ").append(rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")).append("></td>").
+                                            append("<td valign='top'>").append(rs.getString("kd_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_dokter")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tanggal_lahir_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("umur_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alamat_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_hp")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("hubungan_penerima_informasi")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pernyataan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("saksi_keluarga")).append("</td>"). 
+                                        append("</tr>");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.xls");
                                 bw = new BufferedWriter(new FileWriter(f));            
@@ -1916,9 +1904,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                     "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Diagnosa\";\"Ya/Tidak\";\"Tindakan Kedokteran\";\"Ya/Tidak\";\"Indikasi Tindakan\";\"Ya/Tidak\";\"Tata Cara\";\"Ya/Tidak\";\"Tujuan\";\"Ya/Tidak\";\"Risiko\";\"Ya/Tidak\";\"Komplikasi\";\"Ya/Tidak\";\"Prognosis\";\"Ya/Tidak\";\"Alternatif & Resikonya\";\"Ya/Tidak\";\"Lain-lain\";\"Ya/Tidak\";\"Biaya\";\"Ya/Tidak\";\"Kode Dokter\";\"Nama Dokter\";\"Nip\";\"Saksi II Perawat\";\"Penerima Informasi\";\"Alasan Jika Diwakilkan\";\"J.K. P.I\";\"Tgl.Lahir P.I.\";\"Umur P.I.\";\"Alamat Penerima Informasi\";\"No.H.P. P.I\";\"Hubungan Dengan Pasien\";\"Pernyataan\";\"Saksi I Keluarga\"\n"
                                 ); 
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "\""+rs.getString("no_pernyataan")+"\";\""+rs.getString("no_rawat")+"\";\" "+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+rs.getString("tanggal")+"\";\""+rs.getString("diagnosa")+"\";\""+rs.getString("diagnosa_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tindakan")+"\";\""+rs.getString("tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("indikasi_tindakan")+"\";\""+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tata_cara")+"\";\""+rs.getString("tata_cara_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tujuan")+"\";\""+rs.getString("tujuan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("risiko")+"\";\""+rs.getString("risiko_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("komplikasi")+"\";\""+rs.getString("komplikasi_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("prognosis")+"\";\""+rs.getString("prognosis_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("alternatif_dan_risikonya")+"\";\""+rs.getString("alternatif_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("lain_lain")+"\";\""+rs.getString("lain_lain_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("biaya")+"\";\""+rs.getString("biaya_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("nip")+"\";\""+rs.getString("nama")+"\";\""+rs.getString("penerima_informasi")+"\";\""+rs.getString("alasan_diwakilkan_penerima_informasi")+"\";\""+rs.getString("jk_penerima_informasi")+"\";\""+rs.getString("tanggal_lahir_penerima_informasi")+"\";\""+rs.getString("umur_penerima_informasi")+"\";\""+rs.getString("alamat_penerima_informasi")+"\";\""+rs.getString("no_hp")+"\";\""+rs.getString("hubungan_penerima_informasi")+"\";\""+rs.getString("pernyataan")+"\";\""+rs.getString("saksi_keluarga")+"\"\n"
-                                    );
+                                    htmlContent.append("\"").append(rs.getString("no_pernyataan")).append("\";\"").append(rs.getString("no_rawat")).append("\";\" ").append(rs.getString("no_rkm_medis")).append("\";\"").append(rs.getString("nm_pasien")).append("\";\"").append(rs.getString("tgl_lahir")).append("\";\"").append(rs.getString("jk")).append("\";\"").append(rs.getString("tanggal")).append("\";\"").append(rs.getString("diagnosa")).append("\";\"").append(rs.getString("diagnosa_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("tindakan")).append("\";\"").append(rs.getString("tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("indikasi_tindakan")).append("\";\"").append(rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("tata_cara")).append("\";\"").append(rs.getString("tata_cara_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("tujuan")).append("\";\"").append(rs.getString("tujuan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("risiko")).append("\";\"").append(rs.getString("risiko_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("komplikasi")).append("\";\"").append(rs.getString("komplikasi_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("prognosis")).append("\";\"").append(rs.getString("prognosis_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("alternatif_dan_risikonya")).append("\";\"").append(rs.getString("alternatif_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("lain_lain")).append("\";\"").append(rs.getString("lain_lain_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("biaya")).append("\";\"").append(rs.getString("biaya_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")).append("\";\"").append(rs.getString("kd_dokter")).append("\";\"").append(rs.getString("nm_dokter")).append("\";\"").append(rs.getString("nip")).append("\";\"").append(rs.getString("nama")).append("\";\"").append(rs.getString("penerima_informasi")).append("\";\"").append(rs.getString("alasan_diwakilkan_penerima_informasi")).append("\";\"").append(rs.getString("jk_penerima_informasi")).append("\";\"").append(rs.getString("tanggal_lahir_penerima_informasi")).append("\";\"").append(rs.getString("umur_penerima_informasi")).append("\";\"").append(rs.getString("alamat_penerima_informasi")).append("\";\"").append(rs.getString("no_hp")).append("\";\"").append(rs.getString("hubungan_penerima_informasi")).append("\";\"").append(rs.getString("pernyataan")).append("\";\"").append(rs.getString("saksi_keluarga")).append("\"\n");
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.csv");            
                                 bw = new BufferedWriter(new FileWriter(f));            

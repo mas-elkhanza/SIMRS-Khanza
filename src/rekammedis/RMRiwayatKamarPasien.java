@@ -441,15 +441,13 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>Tgl.Reg</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='8%'>No.Rawat</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='4%'>No.R.M</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAF8' align='center' width='69%'>Riwayat Kamar</td>"+
-                "</tr>"
-            );     
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>Tgl.Reg</td>").
+                    append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='8%'>No.Rawat</td>").
+                    append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='4%'>No.R.M</td>").
+                    append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'>Nama Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='69%'>Riwayat Kamar</td>").
+                append("</tr>");     
             ps=koneksi.prepareStatement(
                 "select reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.status_lanjut='Ranap' and "+
@@ -465,14 +463,13 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rawat")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_pasien")+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
-                            "<td valign='top' align='center'>"+
-                                "<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0'>");
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("no_rawat")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append(" / ").append(rs.getString("jk")).append(" / ").append(rs.getString("umur")).append("</td>").
+                            append("<td valign='top' align='center'>").
+                                append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0'>");
                     ps2=koneksi.prepareStatement(
                                 "select kamar_inap.kd_kamar,bangsal.nm_bangsal,kamar_inap.tgl_masuk, kamar_inap.tgl_keluar, "+
                                 "kamar_inap.stts_pulang,kamar_inap.lama,kamar_inap.jam_masuk,kamar_inap.jam_keluar,"+
@@ -483,30 +480,28 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         ps2.setString(1,rs.getString("no_rawat"));
                         rs2=ps2.executeQuery();
                         if(rs2.next()){                                    
-                            htmlContent.append(  
-                              "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr align='center'>"+
-                                  "<td valign='top' width='4%' bgcolor='#FFFAF8'>No.</td>"+
-                                  "<td valign='top' width='15%' bgcolor='#FFFAF8'>Tanggal Masuk</td>"+
-                                  "<td valign='top' width='15%' bgcolor='#FFFAF8'>Tanggal Keluar</td>"+
-                                  "<td valign='top' width='10%' bgcolor='#FFFAF8'>Lama Inap</td>"+
-                                  "<td valign='top' width='36%' bgcolor='#FFFAF8'>Kamar</td>"+
-                                  "<td valign='top' width='10%' bgcolor='#FFFAF8'>Status</td>"+
-                                  "<td valign='top' width='10%' bgcolor='#FFFAF8'>Biaya</td>"+
-                                "</tr>");
+                            htmlContent.append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                append("<tr align='center'>").
+                                  append("<td valign='top' width='4%' bgcolor='#FFFAF8'>No.</td>").
+                                  append("<td valign='top' width='15%' bgcolor='#FFFAF8'>Tanggal Masuk</td>").
+                                  append("<td valign='top' width='15%' bgcolor='#FFFAF8'>Tanggal Keluar</td>").
+                                  append("<td valign='top' width='10%' bgcolor='#FFFAF8'>Lama Inap</td>").
+                                  append("<td valign='top' width='36%' bgcolor='#FFFAF8'>Kamar</td>").
+                                  append("<td valign='top' width='10%' bgcolor='#FFFAF8'>Status</td>").
+                                  append("<td valign='top' width='10%' bgcolor='#FFFAF8'>Biaya</td>").
+                                append("</tr>");
                             rs2.beforeFirst();
                             w=1;
                             while(rs2.next()){
-                                htmlContent.append(
-                                     "<tr>"+
-                                        "<td valign='top' align='center'>"+w+"</td>"+
-                                        "<td valign='top'>"+rs2.getString("tgl_masuk")+" "+rs2.getString("jam_masuk")+"</td>"+
-                                        "<td valign='top'>"+rs2.getString("tgl_keluar")+" "+rs2.getString("jam_keluar")+"</td>"+
-                                        "<td valign='top'>"+rs2.getString("lama")+"</td>"+
-                                        "<td valign='top'>"+rs2.getString("kd_kamar")+", "+rs2.getString("nm_bangsal")+"</td>"+
-                                        "<td valign='top'>"+rs2.getString("stts_pulang")+"</td>"+
-                                        "<td valign='top' align='right'>"+Valid.SetAngka(rs2.getDouble("ttl_biaya"))+"</td>"+
-                                     "</tr>"); 
+                                htmlContent.append("<tr>").
+                                        append("<td valign='top' align='center'>").append(w).append("</td>").
+                                        append("<td valign='top'>").append(rs2.getString("tgl_masuk")).append(" ").append(rs2.getString("jam_masuk")).append("</td>").
+                                        append("<td valign='top'>").append(rs2.getString("tgl_keluar")).append(" ").append(rs2.getString("jam_keluar")).append("</td>").
+                                        append("<td valign='top'>").append(rs2.getString("lama")).append("</td>").
+                                        append("<td valign='top'>").append(rs2.getString("kd_kamar")).append(", ").append(rs2.getString("nm_bangsal")).append("</td>").
+                                        append("<td valign='top'>").append(rs2.getString("stts_pulang")).append("</td>").
+                                        append("<td valign='top' align='right'>").append(Valid.SetAngka(rs2.getDouble("ttl_biaya"))).append("</td>").
+                                     append("</tr>"); 
                                 w++;
                             }
                             htmlContent.append(
@@ -522,11 +517,9 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                                "</table>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table>").
+                            append("</td>").
+                        append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

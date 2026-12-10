@@ -683,12 +683,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         htmlContent = new StringBuilder();
-        htmlContent.append(                             
-            "<tr class='isi'>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50%' colspan='9'>Data Surat Pemesanan Barang Non Medis dan Penunjang ( Lab & RO )</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='35%' colspan='7'>Data Penerimaan Barang Non Medis dan Penunjang ( Lab & RO )</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Keterangan</td>"+
-            "</tr>");
+        htmlContent.append("<tr class='isi'>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50%' colspan='9'>Data Surat Pemesanan Barang Non Medis dan Penunjang ( Lab & RO )</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='35%' colspan='7'>Data Penerimaan Barang Non Medis dan Penunjang ( Lab & RO )</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Keterangan</td>").
+            append("</tr>");
         LoadHTML.setText(
             "<html>"+
               "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -769,12 +768,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50%' colspan='9'>Data Surat Pemesanan Barang Non Medis dan Penunjang ( Lab & RO )</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='35%' colspan='7'>Data Penerimaan Barang Non Medis dan Penunjang ( Lab & RO )</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Keterangan</td>"+
-                "</tr>");
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50%' colspan='9'>Data Surat Pemesanan Barang Non Medis dan Penunjang ( Lab & RO )</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='35%' colspan='7'>Data Penerimaan Barang Non Medis dan Penunjang ( Lab & RO )</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Keterangan</td>").
+                append("</tr>");
             
             carifaktur="";carisuplier="";caripegawai="";carikeyword="";
             if(!NoFaktur.getText().trim().equals("")){
@@ -818,54 +816,53 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         if(rspenerimaan.next()){
                            indextotal=0;i=0;
                            jmlharikirim=jmlharikirim+rspenerimaan.getInt("lama");
-                           htmlContent.append(                             
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>No.Pemesanan</td>"+
-                                    "<td valign='middle' colspan='7'>: "+rs.getString("no_pemesanan")+"</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>No.Faktur</td>"+
-                                    "<td valign='middle' colspan='4'>: "+rspenerimaan.getString("no_faktur")+"</td>"+
-                                    "<td valign='middle' align='center'>Tgl.Faktur : "+rspenerimaan.getString("tgl_faktur")+"</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>Tgl.Pemesanan</td>"+
-                                    "<td valign='middle' colspan='7'>: "+rs.getString("tanggal")+"</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>Tgl.Penerimaan</td>"+
-                                    "<td valign='middle' colspan='4'>: "+rspenerimaan.getString("tanggal")+"</td>"+
-                                    "<td valign='middle' align='center'>Lama : "+rspenerimaan.getString("lama")+" Hari</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>Suplier</td>"+
-                                    "<td valign='middle' colspan='7'>: "+rs.getString("nama_suplier")+"</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>Jatuh Tempo</td>"+
-                                    "<td valign='middle' colspan='4'>: "+rspenerimaan.getString("tgl_tempo")+"</td>"+
-                                    "<td valign='middle' align='center'>Status : "+rspenerimaan.getString("status")+"</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>Petugas</td>"+
-                                    "<td valign='middle' colspan='7'>: "+rs.getString("nip")+" "+rs.getString("nama")+"</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>Penerima</td>"+
-                                    "<td valign='middle' colspan='4'>: "+rspenerimaan.getString("nip")+" "+rspenerimaan.getString("nama")+"</td>"+
-                                    "<td valign='middle' align='center'></td>"+
-                                "</tr>"+                          
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='5%'>Kode Barang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='14%'>Nama Barang</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='3%'>Satuan</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='1%'>Jml</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='5%'>Harga(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='6%'>SubTotal(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='4%'>Disk(%)</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='5%'>Disk(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='7%'>Total(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='3%'>Satuan</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='2%'>Jml</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='5%'>Harga(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='7%'>SubTotal(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='4%'>Disk(%)</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='6%'>Disk(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8FF' align='center' width='8%'>Total(Rp)</td>"+
-                                    "<td valign='middle' bgcolor='#FFF8F8' align='center' width='15%'>Index Ketepatan</td>"+
-                                "</tr>");
+                           htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>No.Pemesanan</td>").
+                                    append("<td valign='middle' colspan='7'>: ").append(rs.getString("no_pemesanan")).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>No.Faktur</td>").
+                                    append("<td valign='middle' colspan='4'>: ").append(rspenerimaan.getString("no_faktur")).append("</td>").
+                                    append("<td valign='middle' align='center'>Tgl.Faktur : ").append(rspenerimaan.getString("tgl_faktur")).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>Tgl.Pemesanan</td>").
+                                    append("<td valign='middle' colspan='7'>: ").append(rs.getString("tanggal")).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>Tgl.Penerimaan</td>").
+                                    append("<td valign='middle' colspan='4'>: ").append(rspenerimaan.getString("tanggal")).append("</td>").
+                                    append("<td valign='middle' align='center'>Lama : ").append(rspenerimaan.getString("lama")).append(" Hari</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>Suplier</td>").
+                                    append("<td valign='middle' colspan='7'>: ").append(rs.getString("nama_suplier")).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>Jatuh Tempo</td>").
+                                    append("<td valign='middle' colspan='4'>: ").append(rspenerimaan.getString("tgl_tempo")).append("</td>").
+                                    append("<td valign='middle' align='center'>Status : ").append(rspenerimaan.getString("status")).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='left' colspan='2'>Petugas</td>").
+                                    append("<td valign='middle' colspan='7'>: ").append(rs.getString("nip")).append(" ").append(rs.getString("nama")).append("</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='left' colspan='3'>Penerima</td>").
+                                    append("<td valign='middle' colspan='4'>: ").append(rspenerimaan.getString("nip")).append(" ").append(rspenerimaan.getString("nama")).append("</td>").
+                                    append("<td valign='middle' align='center'></td>").
+                                append("</tr>").                          
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='5%'>Kode Barang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='14%'>Nama Barang</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='3%'>Satuan</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='1%'>Jml</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='5%'>Harga(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='6%'>SubTotal(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='4%'>Disk(%)</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='5%'>Disk(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='7%'>Total(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='3%'>Satuan</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='2%'>Jml</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='5%'>Harga(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='7%'>SubTotal(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='4%'>Disk(%)</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='6%'>Disk(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8FF' align='center' width='8%'>Total(Rp)</td>").
+                                    append("<td valign='middle' bgcolor='#FFF8F8' align='center' width='15%'>Index Ketepatan</td>").
+                                append("</tr>");
                             pssub=koneksi.prepareStatement(
                                     "select detail_surat_pemesanan_non_medis.kode_brng,ipsrsbarang.nama_brng,kodesatuan.satuan,detail_surat_pemesanan_non_medis.jumlah,detail_surat_pemesanan_non_medis.h_pesan, "+
                                     "detail_surat_pemesanan_non_medis.subtotal,detail_surat_pemesanan_non_medis.dis,detail_surat_pemesanan_non_medis.besardis,detail_surat_pemesanan_non_medis.total "+
@@ -921,26 +918,25 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     }
                                     indextotal=indextotal+index;
                                     jmlindextotal=jmlindextotal+index;
-                                    htmlContent.append(
-                                            "<tr class='isi'>"+
-                                                "<td align='center'>"+rssub.getString("kode_brng")+"</td>"+
-                                                "<td align='left'>"+rssub.getString("nama_brng")+"</td>"+
-                                                "<td align='center'>"+rssub.getString("satuan")+"</td>"+
-                                                "<td align='center'>"+rssub.getString("jumlah")+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(rssub.getDouble("h_pesan"))+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(rssub.getDouble("subtotal"))+"</td>"+
-                                                "<td align='center'>"+Valid.SetAngka(rssub.getDouble("dis"))+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(rssub.getDouble("besardis"))+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(rssub.getDouble("total"))+"</td>"+
-                                                "<td align='center'>"+satuan+"</td>"+
-                                                "<td align='center'>"+jumlah+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(h_pesan)+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(subtotal)+"</td>"+
-                                                "<td align='center'>"+Valid.SetAngka(dis)+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(besardis)+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(total)+"</td>"+
-                                                "<td align='center'>"+index+" ("+status+")</td>"+
-                                            "</tr>");  
+                                    htmlContent.append("<tr class='isi'>").
+                                                append("<td align='center'>").append(rssub.getString("kode_brng")).append("</td>").
+                                                append("<td align='left'>").append(rssub.getString("nama_brng")).append("</td>").
+                                                append("<td align='center'>").append(rssub.getString("satuan")).append("</td>").
+                                                append("<td align='center'>").append(rssub.getString("jumlah")).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(rssub.getDouble("h_pesan"))).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(rssub.getDouble("subtotal"))).append("</td>").
+                                                append("<td align='center'>").append(Valid.SetAngka(rssub.getDouble("dis"))).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(rssub.getDouble("besardis"))).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(rssub.getDouble("total"))).append("</td>").
+                                                append("<td align='center'>").append(satuan).append("</td>").
+                                                append("<td align='center'>").append(jumlah).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(h_pesan)).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(subtotal)).append("</td>").
+                                                append("<td align='center'>").append(Valid.SetAngka(dis)).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(besardis)).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(total)).append("</td>").
+                                                append("<td align='center'>").append(index).append(" (").append(status).append(")</td>").
+                                            append("</tr>");  
                                     i++;
                                     jmli++;
                                 }
@@ -989,57 +985,56 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             i++;
                             jmli++;
                             
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td align='right' colspan='4'>Sisipan :</td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right'></td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right' colspan='2'>"+Valid.SetAngka(sisipantotal1)+"</td>"+
-                                    "<td align='right' colspan='2'>"+Valid.SetAngka(sisipanpotongan)+"</td>"+
-                                    "<td align='right'>"+Valid.SetAngka(sisipantotal2)+"</td>"+
-                                    "<td align='center'>"+index+" ("+status+")</td>"+
-                                "</tr>"+ 
-                                "<tr class='isi'>"+
-                                    "<td align='right' colspan='4'>Total : </td>"+
-                                    "<td align='right' colspan='2'>"+Valid.SetAngka(rs.getDouble("subtotal"))+"</td>"+
-                                    "<td align='right' colspan='2'>"+Valid.SetAngka(rs.getDouble("potongan"))+"</td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rs.getDouble("total"))+"</td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right' colspan='2'>"+Valid.SetAngka(rspenerimaan.getDouble("total1"))+"</td>"+
-                                    "<td align='right' colspan='2'>"+Valid.SetAngka(rspenerimaan.getDouble("potongan"))+"</td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rspenerimaan.getDouble("total2"))+"</td>"+
-                                    "<td align='center'>"+indextotal+"</td>"+
-                                "</tr>"+ 
-                                "<tr class='isi'>"+
-                                    "<td align='right' colspan='4'>PPN : </td>"+
-                                    "<td align='right' colspan='4'></td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rs.getDouble("ppn"))+"</td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right' colspan='4'></td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rspenerimaan.getDouble("ppn"))+"</td>"+
-                                    "<td align='center' valign='middle' bgcolor='#FFF8F8' rowspan='3'>"+(Math.round(((indextotal/(i*2))*100)))+" %</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td align='right' colspan='4'>Meterai : </td>"+
-                                    "<td align='right' colspan='4'></td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rs.getDouble("meterai"))+"</td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right' colspan='4'></td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rspenerimaan.getDouble("meterai"))+"</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td align='right' colspan='4'>Total Tagihan : </td>"+
-                                    "<td align='right' colspan='4'></td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rs.getDouble("tagihan"))+"</td>"+
-                                    "<td align='right' colspan='2'></td>"+
-                                    "<td align='right' colspan='4'></td>"+
-                                    "<td align='right'>"+Valid.SetAngka(rspenerimaan.getDouble("tagihan"))+"</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td bgcolor='#FFFCFB' colspan='18'></td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td align='right' colspan='4'>Sisipan :</td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right'></td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right' colspan='2'>").append(Valid.SetAngka(sisipantotal1)).append("</td>").
+                                    append("<td align='right' colspan='2'>").append(Valid.SetAngka(sisipanpotongan)).append("</td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(sisipantotal2)).append("</td>").
+                                    append("<td align='center'>").append(index).append(" (").append(status).append(")</td>").
+                                append("</tr>"). 
+                                append("<tr class='isi'>").
+                                    append("<td align='right' colspan='4'>Total : </td>").
+                                    append("<td align='right' colspan='2'>").append(Valid.SetAngka(rs.getDouble("subtotal"))).append("</td>").
+                                    append("<td align='right' colspan='2'>").append(Valid.SetAngka(rs.getDouble("potongan"))).append("</td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rs.getDouble("total"))).append("</td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right' colspan='2'>").append(Valid.SetAngka(rspenerimaan.getDouble("total1"))).append("</td>").
+                                    append("<td align='right' colspan='2'>").append(Valid.SetAngka(rspenerimaan.getDouble("potongan"))).append("</td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rspenerimaan.getDouble("total2"))).append("</td>").
+                                    append("<td align='center'>").append(indextotal).append("</td>").
+                                append("</tr>"). 
+                                append("<tr class='isi'>").
+                                    append("<td align='right' colspan='4'>PPN : </td>").
+                                    append("<td align='right' colspan='4'></td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rs.getDouble("ppn"))).append("</td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right' colspan='4'></td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rspenerimaan.getDouble("ppn"))).append("</td>").
+                                    append("<td align='center' valign='middle' bgcolor='#FFF8F8' rowspan='3'>").append((Math.round(((indextotal/(i*2))*100)))).append(" %</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td align='right' colspan='4'>Meterai : </td>").
+                                    append("<td align='right' colspan='4'></td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rs.getDouble("meterai"))).append("</td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right' colspan='4'></td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rspenerimaan.getDouble("meterai"))).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td align='right' colspan='4'>Total Tagihan : </td>").
+                                    append("<td align='right' colspan='4'></td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rs.getDouble("tagihan"))).append("</td>").
+                                    append("<td align='right' colspan='2'></td>").
+                                    append("<td align='right' colspan='4'></td>").
+                                    append("<td align='right'>").append(Valid.SetAngka(rspenerimaan.getDouble("tagihan"))).append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td bgcolor='#FFFCFB' colspan='18'></td>").
+                                append("</tr>");
                             jmltotaltagihan=jmltotaltagihan+rspenerimaan.getDouble("tagihan");
                             jmlfaktur++;
                         }
@@ -1065,15 +1060,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 }
             }
             
-            htmlContent.append(
-                    "<tr class='isi'>"+
-                        "<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='4'>Jml.Total Tagihan : "+Valid.SetAngka(jmltotaltagihan)+"</td>"+
-                        "<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='2'>Jumlah Faktur : "+jmlfaktur+"</td>"+
-                        "<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='4'>Jml.Total Sisipan : "+Valid.SetAngka(jmlsisipan)+"</td>"+
-                        "<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='3'>Faktur Sisipan : "+faktursisipan+"</td>"+
-                        "<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='2'>Kirim Rata-rata : "+(Math.round(jmlharikirim/jmlfaktur))+" Hari</td>"+
-                        "<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='2'>Ketepatan Kirim : "+(Math.round(((jmlindextotal/(jmli*2))*100)))+" %</td>"+
-                    "</tr>");
+            htmlContent.append("<tr class='isi'>").
+                        append("<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='4'>Jml.Total Tagihan : ").append(Valid.SetAngka(jmltotaltagihan)).append("</td>").
+                        append("<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='2'>Jumlah Faktur : ").append(jmlfaktur).append("</td>").
+                        append("<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='4'>Jml.Total Sisipan : ").append(Valid.SetAngka(jmlsisipan)).append("</td>").
+                        append("<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='3'>Faktur Sisipan : ").append(faktursisipan).append("</td>").
+                        append("<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='2'>Kirim Rata-rata : ").append((Math.round(jmlharikirim/jmlfaktur))).append(" Hari</td>").
+                        append("<td align='center' valign='middle' bgcolor='#FFFAFA' colspan='2'>Ketepatan Kirim : ").append((Math.round(((jmlindextotal/(jmli*2))*100)))).append(" %</td>").
+                    append("</tr>");
             
             if(internalFrame1.getWidth()>1370){
                 LoadHTML.setText(

@@ -917,52 +917,49 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='15' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='15' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,14).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,14).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -984,52 +981,49 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='15' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='15' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,14).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,14).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1051,52 +1045,49 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='15' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='15' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA RESEP PULANG<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Email</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode DPJP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter DPJP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Program PRB</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Saran</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbProgramPRB.getValueAt(i,14).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbProgramPRB.getValueAt(i,14).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1122,9 +1113,7 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
                             "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Alamat\";\"Email\";\"No.Kartu\";\"No.SEP\";\"No.SRB\";\"Tgl.PRB\";\"Kode DPJP\";\"Dokter DPJP\";\"Kode PRB\";\"Program PRB\";\"Keterangan\";\"Saran\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbProgramPRB.getValueAt(i,0).toString()+"\";\""+tbProgramPRB.getValueAt(i,1).toString()+"\";\""+tbProgramPRB.getValueAt(i,2).toString()+"\";\""+tbProgramPRB.getValueAt(i,3).toString()+"\";\""+tbProgramPRB.getValueAt(i,4).toString()+"\";\""+tbProgramPRB.getValueAt(i,5).toString()+"\";\""+tbProgramPRB.getValueAt(i,6).toString()+"\";\""+tbProgramPRB.getValueAt(i,7).toString()+"\";\""+tbProgramPRB.getValueAt(i,8).toString()+"\";\""+tbProgramPRB.getValueAt(i,9).toString()+"\";\""+tbProgramPRB.getValueAt(i,10).toString()+"\";\""+tbProgramPRB.getValueAt(i,11).toString()+"\";\""+tbProgramPRB.getValueAt(i,12).toString()+"\";\""+tbProgramPRB.getValueAt(i,13).toString()+"\";\""+tbProgramPRB.getValueAt(i,14).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbProgramPRB.getValueAt(i,0).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,1).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,2).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,3).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,4).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,5).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,6).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,7).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,8).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,9).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,10).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,11).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,12).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,13).toString()).append("\";\"").append(tbProgramPRB.getValueAt(i,14).toString()).append("\"\n");
                         }
                         f = new File("DataResepPulang.csv");
                         bw = new BufferedWriter(new FileWriter(f));

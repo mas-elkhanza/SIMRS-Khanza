@@ -887,10 +887,8 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                 } 
             }
             
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' align='left' colspan='7'>Total</td>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' align='left' colspan='7'>Total</td>");
             for(x=0;x<y;x++){
                 htmlContent.append("<td valign='middle' align='center'>").append(jumlah[x]).append("</td>");
             } 

@@ -823,15 +823,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         htmlContent = new StringBuilder();
-        htmlContent.append(
-            "<tr class='head'>"+
-                "<td valign='top' bgcolor='#FFFAFA' align='center' width='95px'>No.Pengkajian</td>"+
-                "<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Dinilai</td>"+
-                "<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Menilai</td>"+
-                "<td valign='top' bgcolor='#FFFAFA' align='center' width='105px'>Tanggal</td>"+
-                "<td valign='top' bgcolor='#FFFAFA' align='center' width='300px'>Keterangan</td>"+
-                "<td valign='top' bgcolor='#FFFAFA' align='center' width='100px'>Status</td>"+
-            "</tr>");
+        htmlContent.append("<tr class='head'>").
+                append("<td valign='top' bgcolor='#FFFAFA' align='center' width='95px'>No.Pengkajian</td>").
+                append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Dinilai</td>").
+                append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Menilai</td>").
+                append("<td valign='top' bgcolor='#FFFAFA' align='center' width='105px'>Tanggal</td>").
+                append("<td valign='top' bgcolor='#FFFAFA' align='center' width='300px'>Keterangan</td>").
+                append("<td valign='top' bgcolor='#FFFAFA' align='center' width='100px'>Status</td>").
+            append("</tr>");
         LoadHTML2.setText(
                     "<html>"+
                       "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -947,15 +946,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void tampil() {
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(
-                "<tr class='head'>"+
-                    "<td valign='top' bgcolor='#FFFAFA' align='center' width='95px'>No.Pengkajian</td>"+
-                    "<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Dinilai</td>"+
-                    "<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Menilai</td>"+
-                    "<td valign='top' bgcolor='#FFFAFA' align='center' width='105px'>Tanggal</td>"+
-                    "<td valign='top' bgcolor='#FFFAFA' align='center' width='300px'>Keterangan</td>"+
-                    "<td valign='top' bgcolor='#FFFAFA' align='center' width='100px'>Status</td>"+
-                "</tr>");
+            htmlContent.append("<tr class='head'>").
+                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='95px'>No.Pengkajian</td>").
+                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Dinilai</td>").
+                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Menilai</td>").
+                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='105px'>Tanggal</td>").
+                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='300px'>Keterangan</td>").
+                    append("<td valign='top' bgcolor='#FFFAFA' align='center' width='100px'>Status</td>").
+                append("</tr>");
             ps=koneksi.prepareStatement(
                     "select skp_penilaian.nomor_penilaian,skp_penilaian.nik_dinilai,dinilai.nama as dinilai,skp_penilaian.nik_penilai,penilai.nama as penilai,skp_penilaian.tanggal,skp_penilaian.keterangan,"+
                     "skp_penilaian.status from skp_penilaian inner join pegawai as dinilai on skp_penilaian.nik_dinilai=dinilai.nik inner join pegawai as penilai on skp_penilaian.nik_penilai=penilai.nik "+
@@ -967,26 +965,24 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center' rowspan='2'>"+rs.getString("nomor_penilaian")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("nik_dinilai")+" "+rs.getString("dinilai")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("nik_penilai")+" "+rs.getString("penilai")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("tanggal")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("keterangan")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("status")+"</td>"+
-                        "</tr>"+
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center' colspan='5'>"+
-                               "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                   "<tr class='isi'>"+
-                                        "<td valign='top' bgcolor='#FFFAFA' align='center' width='8%'>Kode</td>"+
-                                        "<td valign='top' bgcolor='#FFFAFA' align='center' width='37%'>Kriteria</td>"+
-                                        "<td valign='top' bgcolor='#FFFAFA' align='center' width='4%'>Skala</td>"+
-                                        "<td valign='top' bgcolor='#FFFAFA' align='center' width='26%'>Kategori</td>"+
-                                        "<td valign='top' bgcolor='#FFFAFA' align='center' width='25%'>Sasaran</td>"+
-                                   "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center' rowspan='2'>").append(rs.getString("nomor_penilaian")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("nik_dinilai")).append(" ").append(rs.getString("dinilai")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("nik_penilai")).append(" ").append(rs.getString("penilai")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("tanggal")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("keterangan")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("status")).append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='top' align='center' colspan='5'>").
+                               append("<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                   append("<tr class='isi'>").
+                                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='8%'>Kode</td>").
+                                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='37%'>Kriteria</td>").
+                                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='4%'>Skala</td>").
+                                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='26%'>Kategori</td>").
+                                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='25%'>Sasaran</td>").
+                                   append("</tr>");
                     ps2=koneksi.prepareStatement(
                             "select skp_detail_penilaian.kode_kriteria,skp_kriteria_penilaian.nama_kriteria,skp_detail_penilaian.skala_penilaian,skp_kategori_penilaian.nama_kategori,"+
                             "skp_kategori_penilaian.sasaran from skp_detail_penilaian inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
@@ -997,22 +993,20 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     try {
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top' align='center'>"+rs2.getString("kode_kriteria")+"</td>"+
-                                    "<td valign='top'>"+rs2.getString("nama_kriteria")+"</td>"+
-                                    "<td valign='top' align='center'>"+rs2.getString("skala_penilaian")+"</td>"+
-                                    "<td valign='top'>"+rs2.getString("nama_kategori")+"</td>"+
-                                    "<td valign='top'>"+
-                                        rs2.getString("sasaran").replaceAll("1","1. Mengidentifikasi Pasien Dengan Benar").
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top' align='center'>").append(rs2.getString("kode_kriteria")).append("</td>").
+                                    append("<td valign='top'>").append(rs2.getString("nama_kriteria")).append("</td>").
+                                    append("<td valign='top' align='center'>").append(rs2.getString("skala_penilaian")).append("</td>").
+                                    append("<td valign='top'>").append(rs2.getString("nama_kategori")).append("</td>").
+                                    append("<td valign='top'>").
+                                        append(rs2.getString("sasaran").replaceAll("1","1. Mengidentifikasi Pasien Dengan Benar").
                                         replaceAll("2","2. Meningkatkan Komunikasi Yang Efektif").
                                         replaceAll("3","3. Meningkatkan Keamanan Obat-obatan Yang Harus Diwaspadai").
                                         replaceAll("4","4. Memastikan Lokasi Pembedahan Yang Benar, Prosedur Yang Benar, Pembedahan Pada Pasien Yang Benar").
                                         replaceAll("5","5. Mengurangi Risiko Infeksi Akibat Perawatan Kesehatan").
-                                        replaceAll("6","6. Mengurangi Risiko Cidera Pasien Akibat Terjatuh")+
-                                    "</td>"+
-                               "</tr>"
-                            );
+                                        replaceAll("6","6. Mengurangi Risiko Cidera Pasien Akibat Terjatuh")).
+                                    append("</td>").
+                               append("</tr>");
                         }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
@@ -1024,11 +1018,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                               "</table>"+
-                            "</td>"+
-                        "</tr>"
-                    );  
+                    htmlContent.append("</table>").
+                            append("</td>").
+                        append("</tr>");  
 
                 }
                 LTotal.setText(rs.getRow()+"");

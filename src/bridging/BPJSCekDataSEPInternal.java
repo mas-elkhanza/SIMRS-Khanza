@@ -367,72 +367,69 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='25' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>CEK DATA SEP INTERNAL<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode P.R.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Poli Rujukan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli Asal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP Referensi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPK Pelayanan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Surat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Internal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Asal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Tujuan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penunjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penunjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa PPK</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Prosedur</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Opsi Konsul</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FUser</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FDate</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='25' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>CEK DATA SEP INTERNAL<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode P.R.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Poli Rujukan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli Asal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP Referensi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPK Pelayanan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Surat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Internal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Asal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Tujuan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penunjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penunjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa PPK</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Prosedur</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Opsi Konsul</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FUser</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FDate</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,24).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,24).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -454,72 +451,69 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='25' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>CEK DATA SEP INTERNAL<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode P.R.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Poli Rujukan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli Asal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP Referensi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPK Pelayanan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Surat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Internal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Asal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Tujuan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penunjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penunjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa PPK</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Prosedur</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Opsi Konsul</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FUser</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FDate</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='25' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>CEK DATA SEP INTERNAL<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode P.R.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Poli Rujukan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli Asal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP Referensi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPK Pelayanan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Surat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Internal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Asal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Tujuan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penunjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penunjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa PPK</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Prosedur</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Opsi Konsul</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FUser</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FDate</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,24).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,24).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -541,72 +535,69 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='25' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>CEK DATA SEP INTERNAL<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode P.R.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Poli Rujukan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli Asal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP Referensi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPK Pelayanan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Surat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Internal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Asal</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Tujuan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penunjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penunjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa PPK</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Prosedur</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Opsi Konsul</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag SEP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FUser</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FDate</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='25' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>CEK DATA SEP INTERNAL<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode P.R.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Poli Rujukan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poli Asal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.SEP Referensi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>PPK Pelayanan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Surat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Internal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Asal</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Poli Tujuan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penunjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penunjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa PPK</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag Prosedur</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Opsi Konsul</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Flag SEP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FUser</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>FDate</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,24).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,24).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -632,9 +623,7 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
                             "\"No\";\"Kode P.R.\";\"Nama Poli Rujukan\";\"Poli Asal\";\"Tgl.Rujuk\";\"No.SEP\";\"No.SEP Referensi\";\"PPK Pelayanan\";\"No.Kartu\";\"Tanggal SEP\";\"No.Surat\";\"Flag Internal\";\"Kode Poli Asal\";\"Kode Poli Tujuan\";\"Kode Penunjang\";\"Nama Penunjang\";\"Diagnosa PPK\";\"Kode Dokter\";\"Nama Dokter\";\"Flag Prosedur\";\"Opsi Konsul\";\"Flag SEP\";\"FUser\";\"FDate\";\"Nama Diagnosa\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+tbKamar.getValueAt(i,3).toString()+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,6).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+tbKamar.getValueAt(i,8).toString()+"\";\""+tbKamar.getValueAt(i,9).toString()+"\";\""+tbKamar.getValueAt(i,10).toString()+"\";\""+tbKamar.getValueAt(i,11).toString()+"\";\""+tbKamar.getValueAt(i,12).toString()+"\";\""+tbKamar.getValueAt(i,13).toString()+"\";\""+tbKamar.getValueAt(i,14).toString()+"\";\""+tbKamar.getValueAt(i,15).toString()+"\";\""+tbKamar.getValueAt(i,16).toString()+"\";\""+tbKamar.getValueAt(i,17).toString()+"\";\""+tbKamar.getValueAt(i,18).toString()+"\";\""+tbKamar.getValueAt(i,19).toString()+"\";\""+tbKamar.getValueAt(i,20).toString()+"\";\""+tbKamar.getValueAt(i,21).toString()+"\";\""+tbKamar.getValueAt(i,22).toString()+"\";\""+tbKamar.getValueAt(i,23).toString()+"\";\""+tbKamar.getValueAt(i,24).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(tbKamar.getValueAt(i,3).toString()).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,6).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\";\"").append(tbKamar.getValueAt(i,8).toString()).append("\";\"").append(tbKamar.getValueAt(i,9).toString()).append("\";\"").append(tbKamar.getValueAt(i,10).toString()).append("\";\"").append(tbKamar.getValueAt(i,11).toString()).append("\";\"").append(tbKamar.getValueAt(i,12).toString()).append("\";\"").append(tbKamar.getValueAt(i,13).toString()).append("\";\"").append(tbKamar.getValueAt(i,14).toString()).append("\";\"").append(tbKamar.getValueAt(i,15).toString()).append("\";\"").append(tbKamar.getValueAt(i,16).toString()).append("\";\"").append(tbKamar.getValueAt(i,17).toString()).append("\";\"").append(tbKamar.getValueAt(i,18).toString()).append("\";\"").append(tbKamar.getValueAt(i,19).toString()).append("\";\"").append(tbKamar.getValueAt(i,20).toString()).append("\";\"").append(tbKamar.getValueAt(i,21).toString()).append("\";\"").append(tbKamar.getValueAt(i,22).toString()).append("\";\"").append(tbKamar.getValueAt(i,23).toString()).append("\";\"").append(tbKamar.getValueAt(i,24).toString()).append("\"\n");
                         }
                         f = new File("CekDataSEPInternal.csv");
                         bw = new BufferedWriter(new FileWriter(f));

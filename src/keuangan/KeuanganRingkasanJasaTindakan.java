@@ -729,16 +729,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         StringBuilder htmlContent = new StringBuilder();
-        htmlContent.append(
-            "<tr class='isi'>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='44%'>Unit/Bagian</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Sarana</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Medis</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Menejemen</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Paket Obat/BHP</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Total</td>"+
-            "</tr>"
-        );
+        htmlContent.append("<tr class='isi'>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='44%'>Unit/Bagian</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Sarana</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Medis</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Menejemen</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Paket Obat/BHP</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Total</td>").
+            append("</tr>");
         LoadHTML.setText(
             "<html>"+
               "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+

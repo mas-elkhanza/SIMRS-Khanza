@@ -359,44 +359,42 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         htmlContent = new StringBuilder();
-        htmlContent.append(   
-            "<tr class='isi'>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>No.Rawat</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'>No.RM</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Nama Pasien</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='120px'>Poliklinik</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Dokter</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tgl.Reg</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Jam Reg</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Siap Berkas</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Berkas di Poli</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Ditangani Poli</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Resep Dikirim</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Resep Divalidasi</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>Tutup Billing</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. S.B.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. B.P.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. D.P.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dk.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dv.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. T.B.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. B.P.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. D.P.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dk.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dv.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. T.B.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. D.P.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dk.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dv.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. T.B.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dk.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dv.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. T.B.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. R.Dv.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. T.B.</td>"+
-                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dv. s.d. T.B.</td>"+
-            "</tr>"
-        ); 
+        htmlContent.append("<tr class='isi'>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'>No.Rawat</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'>No.RM</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Nama Pasien</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='120px'>Poliklinik</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Dokter</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tgl.Reg</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Jam Reg</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Siap Berkas</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Berkas di Poli</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Ditangani Poli</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Resep Dikirim</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Resep Divalidasi</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>Tutup Billing</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. S.B.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. B.P.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. D.P.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dk.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dv.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. T.B.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. B.P.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. D.P.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dk.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dv.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. T.B.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. D.P.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dk.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dv.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. T.B.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dk.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dv.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. T.B.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. R.Dv.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. T.B.</td>").
+                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dv. s.d. T.B.</td>").
+            append("</tr>"); 
         LoadHTML.setText(
                 "<html>"+
                   "<table width='2400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -490,44 +488,42 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(   
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'>No.Rawat</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'>No.RM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='120px'>Poliklinik</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Dokter</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tgl.Reg</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Jam Reg</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Siap Berkas</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Berkas di Poli</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Ditangani Poli</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Resep Dikirim</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Resep Divalidasi</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tutup Billing</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. S.B.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. B.P.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. D.P.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dk.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dv.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. T.B.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. B.P.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. D.P.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dk.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dv.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. T.B.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. D.P.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dk.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dv.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. T.B.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dk.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dv.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. T.B.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. R.Dv.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. T.B.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dv. s.d. T.B.</td>"+
-                "</tr>"
-            );            
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'>No.Rawat</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'>No.RM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Nama Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='120px'>Poliklinik</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='145px'>Dokter</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tgl.Reg</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Jam Reg</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Siap Berkas</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Berkas di Poli</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Ditangani Poli</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Resep Dikirim</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'>Resep Divalidasi</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Tutup Billing</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. S.B.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. B.P.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. D.P.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dk.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. R.Dv.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>J.R. s.d. T.B.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. B.P.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. D.P.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dk.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. R.Dv.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>S.B. s.d. T.B.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. D.P.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dk.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. R.Dv.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>B.P. s.d. T.B.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dk.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. R.Dv.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>D.P. s.d. T.B.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. R.Dv.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dk. s.d. T.B.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'>R.Dv. s.d. T.B.</td>").
+                append("</tr>");            
             ps=koneksi.prepareStatement("select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,poliklinik.nm_poli,dokter.nm_dokter,date_format(reg_periksa.tgl_registrasi,'%d/%m/%Y') as tgl_registrasi,reg_periksa.jam_reg,"+
                     "date_format(mutasi_berkas.dikirim,'%H:%i:%s')as dikirim,date_format(mutasi_berkas.diterima,'%H:%i:%s')as diterima,date_format(nota_jalan.jam,'%H:%i:%s')as jambilling,"+
                     "round((TIME_TO_SEC(date_format(mutasi_berkas.dikirim,'%H:%i:%s'))-TIME_TO_SEC(reg_periksa.jam_reg))/60,2) as JRsdSB,"+
@@ -595,74 +591,70 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     RDvsdTB=Sequel.cariIsiAngka("select ifnull(round((TIME_TO_SEC('"+rs.getString("jambilling")+"')-TIME_TO_SEC('"+resepdivalidasi+"'))/60,2),'')");
                     ttlRDvsdTB=ttlRDvsdTB+RDvsdTB;
                     
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rawat")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_pasien")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_poli")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_dokter")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("jam_reg")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("dikirim")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("diterima")+"</td>"+
-                            "<td valign='middle' align='center'>"+dilayanipoli+"</td>"+
-                            "<td valign='middle' align='center'>"+resepdikirim+"</td>"+
-                            "<td valign='middle' align='center'>"+resepdivalidasi+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("jambilling")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("JRsdSB")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("JRsdBP")+"</td>"+
-                            "<td valign='middle' align='center'>"+JRsdDP+"</td>"+
-                            "<td valign='middle' align='center'>"+JRsdRDk+"</td>"+
-                            "<td valign='middle' align='center'>"+JRsdRDv+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("JRsdTB")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("SBsdBP")+"</td>"+
-                            "<td valign='middle' align='center'>"+SBsdDP+"</td>"+
-                            "<td valign='middle' align='center'>"+SBsdRDk+"</td>"+
-                            "<td valign='middle' align='center'>"+SBsdRDv+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("SBsdTB")+"</td>"+
-                            "<td valign='middle' align='center'>"+BPsdDP+"</td>"+
-                            "<td valign='middle' align='center'>"+BPsdRDk+"</td>"+
-                            "<td valign='middle' align='center'>"+BPsdRDv+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("BPsdTB")+"</td>"+     
-                            "<td valign='middle' align='center'>"+DPsdRDk+"</td>"+   
-                            "<td valign='middle' align='center'>"+DPsdRDv+"</td>"+   
-                            "<td valign='middle' align='center'>"+DPsdTB+"</td>"+ 
-                            "<td valign='middle' align='center'>"+RDksdRDv+"</td>"+ 
-                            "<td valign='middle' align='center'>"+RDksdTB+"</td>"+ 
-                            "<td valign='middle' align='center'>"+RDvsdTB+"</td>"+ 
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("no_rawat")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_poli")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_dokter")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("jam_reg")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("dikirim")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("diterima")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(dilayanipoli).append("</td>").
+                            append("<td valign='middle' align='center'>").append(resepdikirim).append("</td>").
+                            append("<td valign='middle' align='center'>").append(resepdivalidasi).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("jambilling")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("JRsdSB")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("JRsdBP")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(JRsdDP).append("</td>").
+                            append("<td valign='middle' align='center'>").append(JRsdRDk).append("</td>").
+                            append("<td valign='middle' align='center'>").append(JRsdRDv).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("JRsdTB")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("SBsdBP")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(SBsdDP).append("</td>").
+                            append("<td valign='middle' align='center'>").append(SBsdRDk).append("</td>").
+                            append("<td valign='middle' align='center'>").append(SBsdRDv).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("SBsdTB")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(BPsdDP).append("</td>").
+                            append("<td valign='middle' align='center'>").append(BPsdRDk).append("</td>").
+                            append("<td valign='middle' align='center'>").append(BPsdRDv).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("BPsdTB")).append("</td>").     
+                            append("<td valign='middle' align='center'>").append(DPsdRDk).append("</td>").   
+                            append("<td valign='middle' align='center'>").append(DPsdRDv).append("</td>").   
+                            append("<td valign='middle' align='center'>").append(DPsdTB).append("</td>"). 
+                            append("<td valign='middle' align='center'>").append(RDksdRDv).append("</td>"). 
+                            append("<td valign='middle' align='center'>").append(RDksdTB).append("</td>"). 
+                            append("<td valign='middle' align='center'>").append(RDvsdTB).append("</td>"). 
+                        append("</tr>");
                     i++;
                 }
                 if(i>1){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle'></td>"+
-                            "<td valign='middle' align='left' colspan='12'>Rata-rata Pelayanan Pasien : </td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlJRsdSB/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlJRsdBP/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlJRsdDP/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlJRsdRDk/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlJRsdRDv/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlJRsdTB/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlSBsdBP/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlSBsdDP/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlSBsdRDk/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlSBsdRDv/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlSBsdTB/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlBPsdDP/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlBPsdRDk/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlBPsdRDv/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlBPsdTB/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlDPsdRDk/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlDPsdRDv/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlDPsdTB/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlRDksdRDv/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlRDksdTB/(i-1))+"</td>"+
-                            "<td valign='middle' align='center'>"+Valid.SetAngka6(ttlRDvsdTB/(i-1))+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle'></td>").
+                            append("<td valign='middle' align='left' colspan='12'>Rata-rata Pelayanan Pasien : </td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlJRsdSB/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlJRsdBP/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlJRsdDP/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlJRsdRDk/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlJRsdRDv/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlJRsdTB/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlSBsdBP/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlSBsdDP/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlSBsdRDk/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlSBsdRDv/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlSBsdTB/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlBPsdDP/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlBPsdRDk/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlBPsdRDv/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlBPsdTB/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlDPsdRDk/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlDPsdRDv/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlDPsdTB/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlRDksdRDv/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlRDksdTB/(i-1))).append("</td>").
+                            append("<td valign='middle' align='center'>").append(Valid.SetAngka6(ttlRDvsdTB/(i-1))).append("</td>").
+                        append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

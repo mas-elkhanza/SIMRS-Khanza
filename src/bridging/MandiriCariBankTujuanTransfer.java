@@ -374,7 +374,7 @@ public final class MandiriCariBankTujuanTransfer extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2)});
-                    iyembuilder.append("{\"KodeBank\":\""+rs.getString(1)+"\",\"NamaBank\":\""+rs.getString(2)+"\"},");
+                    iyembuilder.append("{\"KodeBank\":\"").append(rs.getString(1)).append("\",\"NamaBank\":\"").append(rs.getString(2)).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

@@ -963,31 +963,29 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%' rowspan='2'>NIK</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>No.RM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='21%' rowspan='2'>Nama</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>J.K.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>Tgl.Lahir</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54%' colspan='12'>Kunjungan Usia Produktif/Lansia</td>"+
-                "</tr>"+                            
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Feb</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Mar</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Apr</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Mei</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jun</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jul</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Agus</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sep</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Okt</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nov</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Des</td>"+
-                "</tr>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%' rowspan='2'>NIK</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>No.RM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='21%' rowspan='2'>Nama</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>J.K.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>Tgl.Lahir</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='54%' colspan='12'>Kunjungan Usia Produktif/Lansia</td>").
+                append("</tr>").                            
+                append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Feb</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Mar</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Apr</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Mei</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jun</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jul</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Agus</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sep</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Okt</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nov</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Des</td>").
+                append("</tr>");
             LoadHTML.setText(
                     "<html>"+
                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -1103,31 +1101,29 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%' rowspan='2'>NIK</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>No.RM</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='21%' rowspan='2'>Nama</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>J.K.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>Tgl.Lahir</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='54%' colspan='12'>Kunjungan Usia Lansia</td>"+
-                "</tr>"+                          
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Feb</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Mar</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Apr</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Mei</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jun</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jul</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Agus</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sep</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Okt</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nov</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Des</td>"+
-                "</tr>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%' rowspan='2'>NIK</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='2'>No.RM</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='21%' rowspan='2'>Nama</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>J.K.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%' rowspan='2'>Tgl.Lahir</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='54%' colspan='12'>Kunjungan Usia Lansia</td>").
+                append("</tr>").                          
+                append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Feb</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Mar</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Apr</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Mei</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jun</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Jul</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Agus</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Sep</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Okt</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Nov</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Des</td>").
+                append("</tr>");
             querydokter="";
             if(!nmdokter.getText().equals("")){
                 querydokter=" and reg_periksa.kd_dokter='"+kddokter.getText()+"' ";
@@ -1217,28 +1213,26 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     if(Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from reg_periksa where left(reg_periksa.tgl_registrasi,7)='"+ThnCari.getSelectedItem()+"-12' and reg_periksa.no_rkm_medis='"+rs.getString("no_rkm_medis")+"' "+querydokter+querypoli+querycarabayar)>0){
                         des="Ya";
                     }
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+i+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_ktp")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_pasien")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("jk")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tgl_lahir")+"</td>"+
-                            "<td valign='middle' align='center'>"+jan+"</td>"+
-                            "<td valign='middle' align='center'>"+feb+"</td>"+
-                            "<td valign='middle' align='center'>"+mar+"</td>"+
-                            "<td valign='middle' align='center'>"+apr+"</td>"+
-                            "<td valign='middle' align='center'>"+mei+"</td>"+
-                            "<td valign='middle' align='center'>"+jun+"</td>"+
-                            "<td valign='middle' align='center'>"+jul+"</td>"+
-                            "<td valign='middle' align='center'>"+agu+"</td>"+
-                            "<td valign='middle' align='center'>"+sep+"</td>"+
-                            "<td valign='middle' align='center'>"+okt+"</td>"+
-                            "<td valign='middle' align='center'>"+nov+"</td>"+
-                            "<td valign='middle' align='center'>"+des+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(i).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("no_ktp")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("jk")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("tgl_lahir")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jan).append("</td>").
+                            append("<td valign='middle' align='center'>").append(feb).append("</td>").
+                            append("<td valign='middle' align='center'>").append(mar).append("</td>").
+                            append("<td valign='middle' align='center'>").append(apr).append("</td>").
+                            append("<td valign='middle' align='center'>").append(mei).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jun).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jul).append("</td>").
+                            append("<td valign='middle' align='center'>").append(agu).append("</td>").
+                            append("<td valign='middle' align='center'>").append(sep).append("</td>").
+                            append("<td valign='middle' align='center'>").append(okt).append("</td>").
+                            append("<td valign='middle' align='center'>").append(nov).append("</td>").
+                            append("<td valign='middle' align='center'>").append(des).append("</td>").
+                        append("</tr>");
                     i++;
                 }
             } catch (Exception e) {

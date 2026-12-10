@@ -919,28 +919,26 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Registrasi</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>NRP/NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='180px'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Golongan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Pangkat</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Kesatuan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Diagnosa</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Dokter</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Poliklinik</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='90px'>Tgl & Jam SOAP</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='150px'>Dilakukan</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Subjek</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Objek</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Asesmen</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Plan</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Instruksi</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Evaluasi</td>"+
-                "</tr>"
-            );     
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Registrasi</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>NRP/NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='180px'>Nama Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Golongan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Pangkat</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Kesatuan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Diagnosa</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Dokter</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Poliklinik</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='90px'>Tgl & Jam SOAP</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='150px'>Dilakukan</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Subjek</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Objek</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Asesmen</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Plan</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Instruksi</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Evaluasi</td>").
+                append("</tr>");     
             if(Pangkat.getText().trim().equals("")&&Satuan.getText().trim().equals("")&&Golongan.getText().trim().equals("")&&
                     Jabatan.getText().trim().equals("")&&Poli.getText().trim().equals("")&&Dokter.getText().trim().equals("")
                        &&TCari.getText().trim().equals("")){
@@ -1005,39 +1003,37 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nrp")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("nm_pasien")+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nama_golongan")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nama_pangkat")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nama_satuan")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nama_jabatan")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nm_dokter")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nm_poli")+"</td>"+
-                            "<td valign='top' align='center'>"+Sequel.cariIsi("select penyakit.nm_penyakit from penyakit inner join diagnosa_pasien on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat=?",rs.getString("no_rawat"))+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("tgl_perawatan")+"<br>"+rs.getString("jam_rawat")+"</td>"+
-                            "<td valign='top' align='center'>"+rs.getString("nip")+"<br>"+rs.getString("nama")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("keluhan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+
-                            (rs.getString("alergi").equals("")?"":"<br>Alergi : "+rs.getString("alergi"))+
-                            (rs.getString("suhu_tubuh").equals("")?"":"<br>Suhu(C) : "+rs.getString("suhu_tubuh"))+
-                            (rs.getString("tensi").equals("")?"":"<br>Tensi : "+rs.getString("tensi"))+
-                            (rs.getString("nadi").equals("")?"":"<br>Nadi(/menit) : "+rs.getString("nadi"))+
-                            (rs.getString("respirasi").equals("")?"":"<br>Respirasi(/menit) : "+rs.getString("respirasi"))+
-                            (rs.getString("tinggi").equals("")?"":"<br>Tinggi(Cm) : "+rs.getString("tinggi"))+
-                            (rs.getString("berat").equals("")?"":"<br>Berat(Kg) : "+rs.getString("berat"))+
-                            (rs.getString("spo2").equals("")?"":"<br>SpO2(%) : "+rs.getString("spo2"))+
-                            (rs.getString("gcs").equals("")?"":"<br>GCS(E,V,M) : "+rs.getString("gcs"))+
-                            (rs.getString("kesadaran").equals("")?"":"<br>Kesadaran : "+rs.getString("kesadaran"))+
-                            "</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "<td valign='top' align='left'>"+rs.getString("evaluasi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                        "</tr>"
-                     );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='top' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nrp")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("nm_pasien")).append(" / ").append(rs.getString("jk")).append(" / ").append(rs.getString("umur")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nama_golongan")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nama_pangkat")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nama_satuan")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nama_jabatan")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nm_dokter")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nm_poli")).append("</td>").
+                            append("<td valign='top' align='center'>").append(Sequel.cariIsi("select penyakit.nm_penyakit from penyakit inner join diagnosa_pasien on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat=?",rs.getString("no_rawat"))).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("tgl_perawatan")).append("<br>").append(rs.getString("jam_rawat")).append("</td>").
+                            append("<td valign='top' align='center'>").append(rs.getString("nip")).append("<br>").append(rs.getString("nama")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("keluhan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).
+                            append((rs.getString("alergi").equals("")?"":"<br>Alergi : "+rs.getString("alergi"))).
+                            append((rs.getString("suhu_tubuh").equals("")?"":"<br>Suhu(C) : "+rs.getString("suhu_tubuh"))).
+                            append((rs.getString("tensi").equals("")?"":"<br>Tensi : "+rs.getString("tensi"))).
+                            append((rs.getString("nadi").equals("")?"":"<br>Nadi(/menit) : "+rs.getString("nadi"))).
+                            append((rs.getString("respirasi").equals("")?"":"<br>Respirasi(/menit) : "+rs.getString("respirasi"))).
+                            append((rs.getString("tinggi").equals("")?"":"<br>Tinggi(Cm) : "+rs.getString("tinggi"))).
+                            append((rs.getString("berat").equals("")?"":"<br>Berat(Kg) : "+rs.getString("berat"))).
+                            append((rs.getString("spo2").equals("")?"":"<br>SpO2(%) : "+rs.getString("spo2"))).
+                            append((rs.getString("gcs").equals("")?"":"<br>GCS(E,V,M) : "+rs.getString("gcs"))).
+                            append((rs.getString("kesadaran").equals("")?"":"<br>Kesadaran : "+rs.getString("kesadaran"))).
+                            append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("<td valign='top' align='left'>").append(rs.getString("evaluasi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                        append("</tr>");
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
