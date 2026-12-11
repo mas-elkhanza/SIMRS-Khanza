@@ -46,7 +46,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private final DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -8278,6 +8278,130 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
         tbHemodialisa.setDefaultRenderer(Object.class, new WarnaTable());
 
+        tabModePemeriksaanRalan=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Suhu (C)","ID Observation Suhu","Tensi","ID Observation Tensi","Nadi","ID Observation Nadi","Respirasi","ID Observation Respirasi","Tinggi Badan",
+                "ID Observation Tinggi Badan","Berat Badan","ID Observation Berat Badan","SpO2","ID Observation SpO2","GCS","ID Observation GCS","Kesadaran","ID Observation Kesadaran","Keluhan (Subjek)","Pemeriksaan (Objek)","Penilaian (Assesment)","ID Clinical Impression",
+                "Alergi","ID Allergy Intolerance","Lingkar Perut","ID Observation Lingkar Perut","Tindak Lanjut (Plan)","ID Careplan Tindak Lanjut","Instruksi","ID Communication Instruksi","Evaluasi","ID Observation Evaluasi","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbPemeriksaanRalan.setModel(tabModePemeriksaanRalan);
+        tbPemeriksaanRalan.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPemeriksaanRalan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 42; i++) {
+            TableColumn column = tbPemeriksaanRalan.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(180);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(180);
+            }else if(i==36){
+                column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(180);
+            }else if(i==38){
+                column.setPreferredWidth(215);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(215);
+            }else if(i==41){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbPemeriksaanRalan.setDefaultRenderer(Object.class, new WarnaTable());
+
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
         try {
@@ -8546,6 +8670,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalHemodialisa = new widget.InternalFrame();
         ScrollHemodialisa = new widget.ScrollPane();
         tbHemodialisa = new widget.Table();
+        internalPemeriksaanRalan = new widget.InternalFrame();
+        ScrollPemeriksaanRalan = new widget.ScrollPane();
+        tbPemeriksaanRalan = new widget.Table();
         PanelAccorMedisRalanGigi = new widget.PanelBiasa();
         ChkAccorMedisRalanGigi = new widget.CekBox();
         ScrollHTMLMedisRalanGigi = new widget.ScrollPane();
@@ -9871,6 +9998,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Hemodialisa", internalHemodialisa);
 
+        internalPemeriksaanRalan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalPemeriksaanRalan.setName("internalPemeriksaanRalan"); // NOI18N
+        internalPemeriksaanRalan.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollPemeriksaanRalan.setComponentPopupMenu(jPopupMenu1);
+        ScrollPemeriksaanRalan.setName("ScrollPemeriksaanRalan"); // NOI18N
+        ScrollPemeriksaanRalan.setOpaque(true);
+
+        tbPemeriksaanRalan.setComponentPopupMenu(jPopupMenu1);
+        tbPemeriksaanRalan.setName("tbPemeriksaanRalan"); // NOI18N
+        ScrollPemeriksaanRalan.setViewportView(tbPemeriksaanRalan);
+
+        internalPemeriksaanRalan.add(ScrollPemeriksaanRalan, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pemeriksaan Rawat Jalan", internalPemeriksaanRalan);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -10092,6 +10235,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 tabel=tbHemodialisa;
                 judul="HEMODIALISA";
                 namaFile="DataSatuSehatCompositionRMEHemodialisa";
+                break;
+            case 40:
+                tabel=tbPemeriksaanRalan;
+                judul="PEMERIKSAAN RAWAT JALAN";
+                namaFile="DataSatuSehatCompositionRMEPemeriksaanRawatJalan";
                 break;
             default:
                 break;
@@ -10335,6 +10483,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimUjiFungsiKFR();
         }else if(TabRawat.getSelectedIndex()==39){
             KirimHemodialisa();
+        }else if(TabRawat.getSelectedIndex()==40){
+            KirimPemeriksaanRalan();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -10499,6 +10649,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 39:
                 for(i=0;i<tbHemodialisa.getRowCount();i++){
                     tbHemodialisa.setValueAt(true,i,0);
+                }   break;
+            case 40:
+                for(i=0;i<tbPemeriksaanRalan.getRowCount();i++){
+                    tbPemeriksaanRalan.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -10667,6 +10821,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbHemodialisa.getRowCount();i++){
                     tbHemodialisa.setValueAt(false,i,0);
                 }   break;
+            case 40:
+                for(i=0;i<tbPemeriksaanRalan.getRowCount();i++){
+                    tbPemeriksaanRalan.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -10803,6 +10961,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
             case 39:
                 runBackground(() ->tampilHemodialisa());
+                break;
+            case 40:
+                runBackground(() ->tampilPemeriksaanRalan());
                 break;
             default:
                 break;
@@ -10985,6 +11146,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateUjiFungsiKFR();
         }else if(TabRawat.getSelectedIndex()==39){
             UpdateHemodialisa();
+        }else if(TabRawat.getSelectedIndex()==40){
+            UpdatePemeriksaanRalan();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -11284,6 +11447,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollLayananProgramKFR;
     private widget.ScrollPane ScrollUjiFungsiKFR;
     private widget.ScrollPane ScrollHemodialisa;
+    private widget.ScrollPane ScrollPemeriksaanRalan;
     private widget.ScrollPane ScrollHTMLMedisRalanGigi;
     private widget.PanelBiasa PanelAccorMedisRalanGigi;
     private widget.CekBox ChkAccorMedisRalanGigi;
@@ -11330,6 +11494,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalLayananProgramKFR;
     private widget.InternalFrame internalUjiFungsiKFR;
     private widget.InternalFrame internalHemodialisa;
+    private widget.InternalFrame internalPemeriksaanRalan;
     private widget.InternalFrame internalPsikologi;
     private widget.InternalFrame internalPsikologiKlinis;
     private widget.InternalFrame internalTerapiOkupasi;
@@ -11382,6 +11547,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbLayananProgramKFR;
     private widget.Table tbUjiFungsiKFR;
     private widget.Table tbHemodialisa;
+    private widget.Table tbPemeriksaanRalan;
     private widget.Table tbPsikologi;
     private widget.Table tbPsikologiKlinis;
     private widget.Table tbTerapiOkupasi;
@@ -15294,6 +15460,92 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Hemodialisa : "+e);
         }
         LCount.setText(""+tabModeHemodialisa.getRowCount());
+    }
+
+    private void tampilPemeriksaanRalan() {
+        Valid.tabelKosong(tabModePemeriksaanRalan);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(pemeriksaan_ralan.tgl_perawatan,' ',pemeriksaan_ralan.jam_rawat) as tanggal,"+
+               "pemeriksaan_ralan.suhu_tubuh,ifnull(satu_sehat_observationttvsuhu.id_observation,'') as id_observation_suhu,pemeriksaan_ralan.tensi,"+
+               "ifnull(satu_sehat_observationttvtensi.id_observation,'') as id_observation_td,pemeriksaan_ralan.nadi,ifnull(satu_sehat_observationttvnadi.id_observation,'') as id_observation_nadi,"+
+               "pemeriksaan_ralan.respirasi,ifnull(satu_sehat_observationttvrespirasi.id_observation,'') as id_observation_rr,pemeriksaan_ralan.tinggi,"+
+               "ifnull(satu_sehat_observationttvtb.id_observation,'') as id_observation_tb,pemeriksaan_ralan.berat,ifnull(satu_sehat_observationttvbb.id_observation,'') as id_observation_bb,pemeriksaan_ralan.spo2,"+
+               "ifnull(satu_sehat_observationttvspo2.id_observation,'') as id_observation_spo2,pemeriksaan_ralan.gcs,ifnull(satu_sehat_observationttvgcs.id_observation,'') as id_observation_gcs,"+
+               "pemeriksaan_ralan.kesadaran,ifnull(satu_sehat_observationttvkesadaran.id_observation,'') as id_observation_kesadaran,pemeriksaan_ralan.keluhan,pemeriksaan_ralan.pemeriksaan,"+
+               "pemeriksaan_ralan.penilaian,ifnull(satu_sehat_clinicalimpression.id_clinicalimpression,'') as id_clinicalimpression,pemeriksaan_ralan.alergi,"+
+               "ifnull(satu_sehat_allergy_intolerance.id_allergy_intolerance,'') as id_allergy_intolerance,pemeriksaan_ralan.lingkar_perut,"+
+               "ifnull(satu_sehat_observationttvlp.id_observation,'') as id_observation_lingkar_perut,pemeriksaan_ralan.rtl,ifnull(satu_sehat_careplan.id_careplan,'') as id_careplan_rtl,pemeriksaan_ralan.instruksi,"+
+               "pemeriksaan_ralan.id_communication_instruksi,pemeriksaan_ralan.evaluasi,pemeriksaan_ralan.id_observation_evaluasi,pemeriksaan_ralan.id_composition "+
+               "from reg_periksa inner join pemeriksaan_ralan on reg_periksa.no_rawat=pemeriksaan_ralan.no_rawat inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
+               "left join satu_sehat_observationttvsuhu on satu_sehat_observationttvsuhu.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvsuhu.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvsuhu.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvsuhu.status='Ralan' "+
+               "left join satu_sehat_observationttvtensi on satu_sehat_observationttvtensi.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvtensi.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvtensi.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvtensi.status='Ralan' "+
+               "left join satu_sehat_observationttvnadi on satu_sehat_observationttvnadi.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvnadi.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvnadi.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvnadi.status='Ralan' "+
+               "left join satu_sehat_observationttvrespirasi on satu_sehat_observationttvrespirasi.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvrespirasi.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvrespirasi.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvrespirasi.status='Ralan' "+
+               "left join satu_sehat_observationttvtb on satu_sehat_observationttvtb.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvtb.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvtb.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvtb.status='Ralan' "+
+               "left join satu_sehat_observationttvbb on satu_sehat_observationttvbb.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvbb.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvbb.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvbb.status='Ralan' "+
+               "left join satu_sehat_observationttvspo2 on satu_sehat_observationttvspo2.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvspo2.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvspo2.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvspo2.status='Ralan' "+
+               "left join satu_sehat_observationttvgcs on satu_sehat_observationttvgcs.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvgcs.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvgcs.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvgcs.status='Ralan' "+
+               "left join satu_sehat_observationttvkesadaran on satu_sehat_observationttvkesadaran.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvkesadaran.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvkesadaran.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvkesadaran.status='Ralan' "+
+               "left join satu_sehat_clinicalimpression on satu_sehat_clinicalimpression.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_clinicalimpression.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_clinicalimpression.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_clinicalimpression.status='Ralan' "+
+               "left join satu_sehat_allergy_intolerance on satu_sehat_allergy_intolerance.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_allergy_intolerance.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_allergy_intolerance.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_allergy_intolerance.status='Ralan' "+
+               "left join satu_sehat_observationttvlp on satu_sehat_observationttvlp.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvlp.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_observationttvlp.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_observationttvlp.status='Ralan' "+
+               "left join satu_sehat_careplan on satu_sehat_careplan.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_careplan.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
+               "and satu_sehat_careplan.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_careplan.status='Ralan' "+
+               "where pemeriksaan_ralan.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModePemeriksaanRalan.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("suhu_tubuh"),rs.getString("id_observation_suhu"),rs.getString("tensi"),rs.getString("id_observation_td"),
+                        rs.getString("nadi"),rs.getString("id_observation_nadi"),rs.getString("respirasi"),rs.getString("id_observation_rr"),rs.getString("tinggi"),rs.getString("id_observation_tb"),
+                        rs.getString("berat"),rs.getString("id_observation_bb"),rs.getString("spo2"),rs.getString("id_observation_spo2"),rs.getString("gcs"),rs.getString("id_observation_gcs"),
+                        rs.getString("kesadaran"),rs.getString("id_observation_kesadaran"),rs.getString("keluhan"),rs.getString("pemeriksaan"),rs.getString("penilaian"),
+                        rs.getString("id_clinicalimpression"),rs.getString("alergi"),rs.getString("id_allergy_intolerance"),rs.getString("lingkar_perut"),rs.getString("id_observation_lingkar_perut"),
+                        rs.getString("rtl"),rs.getString("id_careplan_rtl"),rs.getString("instruksi"),rs.getString("id_communication_instruksi"),rs.getString("evaluasi"),
+                        rs.getString("id_observation_evaluasi"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pemeriksaan Rawat Jalan : "+e);
+        }
+        LCount.setText(""+tabModePemeriksaanRalan.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -143698,6 +143950,526 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
                     masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimPemeriksaanRalan() {
+        for(i=0;i<tbPemeriksaanRalan.getRowCount();i++){
+            if(tbPemeriksaanRalan.getValueAt(i,0).toString().equals("true")&&(!tbPemeriksaanRalan.getValueAt(i,4).toString().equals(""))&&(!tbPemeriksaanRalan.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPemeriksaanRalan.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPemeriksaanRalan.getValueAt(i,4).toString());
+
+                    //Instruksi
+                    if(tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"sent\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbPemeriksaanRalan.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Communication");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ralan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_communication_instruksi=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanRalan.getValueAt(i,1).toString(),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(11,19)
+                                    })==true){
+                                    tbPemeriksaanRalan.setValueAt(response.asText(), i,38);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Instruksi : "+e);
+                        }
+                    }
+
+                    //Evaluasi
+                    if(tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"18776-5\"," +
+                                                    "\"display\": \"Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Evaluasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanRalan.getValueAt(i,39).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ralan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_evaluasi=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanRalan.getValueAt(i,1).toString(),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(11,19)
+                                    })==true){
+                                    tbPemeriksaanRalan.setValueAt(response.asText(), i,40);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi : "+e);
+                        }
+                    }
+
+                    //Composition Pemeriksaan Rawat Jalan
+                    if((tbPemeriksaanRalan.getValueAt(i,9).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,10).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,11).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,12).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,13).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,14).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,15).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,16).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,17).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,18).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,19).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,20).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,21).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,22).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,23).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,24).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,25).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,26).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,29).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,30).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,31).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,32).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,33).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,34).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,35).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,36).toString().equals(""))&&!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")&&!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")&&tbPemeriksaanRalan.getValueAt(i,41).toString().equals("")){
+                        try{
+                            StringBuilder entrybuilder = new StringBuilder();
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbPemeriksaanRalan.getValueAt(i,10).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,10).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,12).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,14).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,16).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,18).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,20).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,22).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,22).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,34).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,34).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,24).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,24).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,26).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,26).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Pemeriksaan\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,32).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"AllergyIntolerance/").append(tbPemeriksaanRalan.getValueAt(i,32).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Alergi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,30).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"ClinicalImpression/").append(tbPemeriksaanRalan.getValueAt(i,30).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Penilaian Klinis\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,36).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tbPemeriksaanRalan.getValueAt(i,36).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Communication/").append(tbPemeriksaanRalan.getValueAt(i,38).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,40).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Instruksi dan Evaluasi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            iyembuilder.setLength(iyembuilder.length()-1);
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34108-1\"," +
+                                                    "\"display\": \"Outpatient Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pemeriksaan Rawat Jalan\"," +
+                                        "\"section\": [" +
+                                            iyembuilder.toString() +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ralan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbPemeriksaanRalan.getValueAt(i,1).toString(),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(11,19)
+                                })==true){
+                                    tbPemeriksaanRalan.setValueAt(response.asText(),i,41);
+                                    tbPemeriksaanRalan.setValueAt(false,i,0);
+                                }
+                            }
+                            entrybuilder=null;
+                            iyembuilder=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pemeriksaan Rawat Jalan : "+e);
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdatePemeriksaanRalan() {
+        for(i=0;i<tbPemeriksaanRalan.getRowCount();i++){
+            if(tbPemeriksaanRalan.getValueAt(i,0).toString().equals("true")&&(!tbPemeriksaanRalan.getValueAt(i,4).toString().equals(""))&&(!tbPemeriksaanRalan.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPemeriksaanRalan.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPemeriksaanRalan.getValueAt(i,4).toString());
+
+                    //Instruksi
+                    if(!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"id\": \""+tbPemeriksaanRalan.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"completed\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"sent\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+((tbPemeriksaanRalan.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Communication/"+tbPemeriksaanRalan.getValueAt(i,38).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Communication/"+tbPemeriksaanRalan.getValueAt(i,38).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Instruksi : "+e);
+                        }
+                    }
+
+                    //Evaluasi
+                    if(!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanRalan.getValueAt(i,40).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"18776-5\"," +
+                                                    "\"display\": \"Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Evaluasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanRalan.getValueAt(i,39).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,39).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanRalan.getValueAt(i,40).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanRalan.getValueAt(i,40).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi : "+e);
+                        }
+                    }
+
+                    //Composition Pemeriksaan Rawat Jalan
+                    if((tbPemeriksaanRalan.getValueAt(i,9).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,10).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,11).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,12).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,13).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,14).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,15).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,16).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,17).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,18).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,19).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,20).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,21).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,22).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,23).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,24).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,25).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,26).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,29).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,30).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,31).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,32).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,33).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,34).toString().equals(""))&&(tbPemeriksaanRalan.getValueAt(i,35).toString().equals("")||!tbPemeriksaanRalan.getValueAt(i,36).toString().equals(""))&&!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")&&!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")&&!tbPemeriksaanRalan.getValueAt(i,41).toString().equals("")){
+                        try{
+                            StringBuilder entrybuilder = new StringBuilder();
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbPemeriksaanRalan.getValueAt(i,10).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,10).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,12).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,14).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,16).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,18).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,20).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,22).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,22).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,34).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,34).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,24).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,24).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,26).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,26).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Pemeriksaan\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,32).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"AllergyIntolerance/").append(tbPemeriksaanRalan.getValueAt(i,32).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Alergi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,30).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"ClinicalImpression/").append(tbPemeriksaanRalan.getValueAt(i,30).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Penilaian Klinis\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,36).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tbPemeriksaanRalan.getValueAt(i,36).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Communication/").append(tbPemeriksaanRalan.getValueAt(i,38).toString()).append("\"},");
+                            }
+                            if(!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,40).toString()).append("\"},");
+                            }
+                            if(entrybuilder.length()>0){
+                                entrybuilder.setLength(entrybuilder.length()-1);
+                                iyembuilder.append("{\"title\": \"Instruksi dan Evaluasi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                                entrybuilder.setLength(0);
+                            }
+                            iyembuilder.setLength(iyembuilder.length()-1);
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbPemeriksaanRalan.getValueAt(i,41).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34108-1\"," +
+                                                    "\"display\": \"Outpatient Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pemeriksaan Rawat Jalan\"," +
+                                        "\"section\": [" +
+                                            iyembuilder.toString() +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbPemeriksaanRalan.getValueAt(i,41).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbPemeriksaanRalan.getValueAt(i,41).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbPemeriksaanRalan.setValueAt(false,i,0);
+                            entrybuilder=null;
+                            iyembuilder=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pemeriksaan Rawat Jalan : "+e);
+                        }
+                    }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }

@@ -47,9 +47,6 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
     private int[][] jumlah;
     private String[][] tanggalterakhir,nomorterakhir,statusterakhir;
     private String kodedata="";
-    private String[] nomorcek,tanggalcek,kodecek,hasilcek;
-    private int k=0,l=0,jmlcek=0;
-    private String statuscek="",cekulang="";
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -1552,43 +1549,6 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                         append("<td valign='top' width='79%'>").append(Objects.toString(rs2.getString("tanggal_pengkajian"),"")).append("</td>").
                                     append("</tr>");
                         // Monitoring PCRA
-                        jmlcek=0;
-                        ps3=koneksi.prepareStatement(
-                            "select pcra_icra_monitoring_konstruksi_item.no_monitoring,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_monitoring_konstruksi_item.hasil "+
-                            "from pcra_icra_monitoring_konstruksi_item "+
-                            "inner join pcra_icra_monitoring_konstruksi on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
-                            "where pcra_icra_monitoring_konstruksi.no_pcra=? and pcra_icra_monitoring_konstruksi_item.hasil<>'Tidak Berlaku' order by pcra_icra_monitoring_konstruksi.tanggal_monitoring,"+
-                            "pcra_icra_monitoring_konstruksi.no_monitoring"
-                        );
-                        try {
-                            ps3.setString(1,rs2.getString("no_pcra"));
-                            rs3=ps3.executeQuery();
-                            if(rs3.last()){
-                                jmlcek=rs3.getRow();
-                                nomorcek=new String[jmlcek];
-                                tanggalcek=new String[jmlcek];
-                                kodecek=new String[jmlcek];
-                                hasilcek=new String[jmlcek];
-                                rs3.first();
-                                k=0;
-                                do{
-                                    nomorcek[k]=rs3.getString("no_monitoring");
-                                    tanggalcek[k]=rs3.getString("tanggal_monitoring");
-                                    kodecek[k]=rs3.getString("kode_item");
-                                    hasilcek[k]=rs3.getString("hasil");
-                                    k++;
-                                }while(rs3.next());
-                            }
-                        } catch (Exception e) {
-                            System.out.println("Notif : "+e);
-                        } finally{
-                            if(rs3!=null){
-                                rs3.close();
-                            }
-                            if(ps3!=null){
-                                ps3.close();
-                            }
-                        }
                         ps3=koneksi.prepareStatement(
                             "select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi.tahap_pekerjaan,pcra_icra_monitoring_konstruksi.keterangan_tahap,"+
                             "pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan,pcra_icra_monitoring_konstruksi.alasan,pcra_icra_monitoring_konstruksi.pengawas_kontraktor,pegawai.nama "+
@@ -1614,7 +1574,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                                 append("<td width='50%'  border='0' valign='top'>Keterangan Tahap : ").append(Objects.toString(rs3.getString("keterangan_tahap"),"")).append("</td>").
                                                             append("</tr>");
                                     ps4=koneksi.prepareStatement(
-                                        "select pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item,pcra_icra_monitoring_konstruksi_item.hasil,pcra_icra_monitoring_konstruksi_item.keterangan,"+
+                                        "select pcra_icra_item_monitoring_konstruksi.nama_item,pcra_icra_monitoring_konstruksi_item.hasil,pcra_icra_monitoring_konstruksi_item.keterangan,"+
                                         "pcra_icra_monitoring_konstruksi_item.tindakan_koreksi,pcra_icra_monitoring_konstruksi_item.pic "+
                                         "from pcra_icra_monitoring_konstruksi_item inner join pcra_icra_item_monitoring_konstruksi on pcra_icra_item_monitoring_konstruksi.kode_item=pcra_icra_monitoring_konstruksi_item.kode_item "+
                                         "where pcra_icra_monitoring_konstruksi_item.no_monitoring=?"
@@ -1627,42 +1587,19 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                             append("<td colspan='2' valign='top' border='0'>").
                                                                 append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                     append("<tr>").
-                                                                        append("<td width='28%' bgcolor='#FFFAF8' align='center'>Item Monitoring</td>").
-                                                                        append("<td width='9%' bgcolor='#FFFAF8' align='center'>Hasil</td>").
-                                                                        append("<td width='16%' bgcolor='#FFFAF8' align='center'>Keterangan</td>").
-                                                                        append("<td width='16%' bgcolor='#FFFAF8' align='center'>Tindakan Koreksi</td>").
-                                                                        append("<td width='11%' bgcolor='#FFFAF8' align='center'>PIC</td>").
-                                                                        append("<td width='20%' bgcolor='#FFFAF8' align='center'>Status Tindak Lanjut</td>").
+                                                                        append("<td width='36%' bgcolor='#FFFAF8' align='center'>Item Monitoring</td>").
+                                                                        append("<td width='10%' bgcolor='#FFFAF8' align='center'>Hasil</td>").
+                                                                        append("<td width='20%' bgcolor='#FFFAF8' align='center'>Keterangan</td>").
+                                                                        append("<td width='20%' bgcolor='#FFFAF8' align='center'>Tindakan Koreksi</td>").
+                                                                        append("<td width='14%' bgcolor='#FFFAF8' align='center'>PIC</td>").
                                                                     append("</tr>");
                                             do{
-                                                statuscek="";
-                                                cekulang="";
-                                                if(Objects.toString(rs4.getString("hasil"),"").equals("Tidak Sesuai")){
-                                                    statuscek="Belum Dicek Ulang";
-                                                    for(k=0;k<jmlcek;k++){
-                                                        if(nomorcek[k].equals(rs3.getString("no_monitoring"))&&kodecek[k].equals(rs4.getString("kode_item"))){
-                                                            for(l=k+1;l<jmlcek;l++){
-                                                                if(kodecek[l].equals(kodecek[k])){
-                                                                    if(hasilcek[l].equals("Sesuai")){
-                                                                        statuscek="Selesai";
-                                                                    }else{
-                                                                        statuscek="Berulang";
-                                                                    }
-                                                                    cekulang=", dicek ulang "+nomorcek[l]+" ("+tanggalcek[l]+")";
-                                                                    break;
-                                                                }
-                                                            }
-                                                            break;
-                                                        }
-                                                    }
-                                                }
                                                 htmlContent.append("<tr>").
                                                                 append("<td valign='top'>").append(Objects.toString(rs4.getString("nama_item"),"")).append("</td>").
                                                                 append("<td valign='top'>").append(Objects.toString(rs4.getString("hasil"),"")).append("</td>").
                                                                 append("<td valign='top'>").append(Objects.toString(rs4.getString("keterangan"),"")).append("</td>").
                                                                 append("<td valign='top'>").append(Objects.toString(rs4.getString("tindakan_koreksi"),"")).append("</td>").
                                                                 append("<td valign='top'>").append(Objects.toString(rs4.getString("pic"),"")).append("</td>").
-                                                                append("<td valign='top'>").append(statuscek).append(cekulang).append("</td>").
                                                             append("</tr>");
                                             }while(rs4.next());
                                             htmlContent.append("</table>").
@@ -1708,10 +1645,6 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                 ps3.close();
                             }
                         }
-                        nomorcek=null;
-                        tanggalcek=null;
-                        kodecek=null;
-                        hasilcek=null;
                         // Evaluasi PCRA
                         ps3=koneksi.prepareStatement(
                             "select pcra_icra_evaluasi_konstruksi.no_evaluasi,pcra_icra_evaluasi_konstruksi.tanggal_evaluasi,pcra_icra_evaluasi_konstruksi.keputusan,pcra_icra_evaluasi_konstruksi.catatan,"+
@@ -2030,42 +1963,6 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                             append("<td valign='top' width='79%'>").append(Objects.toString(rs3.getString("nama_manajemen"),"")).append("</td>").
                                         append("</tr>");
                             // Monitoring ICRA
-                            jmlcek=0;
-                            ps4=koneksi.prepareStatement(
-                                "select pcra_icra_monitoring_infeksi_item.no_monitoring,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi_item.kode_item,pcra_icra_monitoring_infeksi_item.hasil "+
-                                "from pcra_icra_monitoring_infeksi_item "+
-                                "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
-                                "where pcra_icra_monitoring_infeksi.no_icra=? and pcra_icra_monitoring_infeksi_item.hasil<>'Tidak Berlaku' order by pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.no_monitoring"
-                            );
-                            try {
-                                ps4.setString(1,rs3.getString("no_icra"));
-                                rs4=ps4.executeQuery();
-                                if(rs4.last()){
-                                    jmlcek=rs4.getRow();
-                                    nomorcek=new String[jmlcek];
-                                    tanggalcek=new String[jmlcek];
-                                    kodecek=new String[jmlcek];
-                                    hasilcek=new String[jmlcek];
-                                    rs4.first();
-                                    k=0;
-                                    do{
-                                        nomorcek[k]=rs4.getString("no_monitoring");
-                                        tanggalcek[k]=rs4.getString("tanggal_monitoring");
-                                        kodecek[k]=rs4.getString("kode_item");
-                                        hasilcek[k]=rs4.getString("hasil");
-                                        k++;
-                                    }while(rs4.next());
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif : "+e);
-                            } finally{
-                                if(rs4!=null){
-                                    rs4.close();
-                                }
-                                if(ps4!=null){
-                                    ps4.close();
-                                }
-                            }
                             ps4=koneksi.prepareStatement(
                                 "select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,"+
                                 "pcra_icra_monitoring_infeksi.tekanan_diferensial,pcra_icra_monitoring_infeksi.suhu,"+
@@ -2088,7 +1985,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                             append("No.Monitoring : ").append(Objects.toString(rs4.getString("no_monitoring"),"")).append("&nbsp;&nbsp;&nbsp;&nbsp;Tanggal : ").append(Objects.toString(rs4.getString("tanggal_monitoring"),"")).
                                                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>");
                                         ps5=koneksi.prepareStatement(
-                                            "select pcra_icra_monitoring_infeksi_item.kode_item,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan,"+
+                                            "select pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan,"+
                                             "pcra_icra_monitoring_infeksi_item.tindakan_koreksi,pcra_icra_monitoring_infeksi_item.pic from pcra_icra_monitoring_infeksi_item "+
                                             "inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item where pcra_icra_monitoring_infeksi_item.no_monitoring=?"
                                         );
@@ -2100,42 +1997,19 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                                 append("<td colspan='2' valign='top' border='0'>").
                                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                                         append("<tr>").
-                                                                            append("<td width='28%' bgcolor='#FFFAF8' align='center'>Item Monitoring</td>").
-                                                                            append("<td width='9%' bgcolor='#FFFAF8' align='center'>Hasil</td>").
-                                                                            append("<td width='16%' bgcolor='#FFFAF8' align='center'>Keterangan</td>").
-                                                                            append("<td width='16%' bgcolor='#FFFAF8' align='center'>Tindakan Koreksi</td>").
-                                                                            append("<td width='11%' bgcolor='#FFFAF8' align='center'>PIC</td>").
-                                                                            append("<td width='20%' bgcolor='#FFFAF8' align='center'>Status Tindak Lanjut</td>").
+                                                                            append("<td width='36%' bgcolor='#FFFAF8' align='center'>Item Monitoring</td>").
+                                                                            append("<td width='10%' bgcolor='#FFFAF8' align='center'>Hasil</td>").
+                                                                            append("<td width='20%' bgcolor='#FFFAF8' align='center'>Keterangan</td>").
+                                                                            append("<td width='20%' bgcolor='#FFFAF8' align='center'>Tindakan Koreksi</td>").
+                                                                            append("<td width='14%' bgcolor='#FFFAF8' align='center'>PIC</td>").
                                                                         append("</tr>");
                                                 do{
-                                                    statuscek="";
-                                                    cekulang="";
-                                                    if(Objects.toString(rs5.getString("hasil"),"").equals("Tidak Sesuai")){
-                                                        statuscek="Belum Dicek Ulang";
-                                                        for(k=0;k<jmlcek;k++){
-                                                            if(nomorcek[k].equals(rs4.getString("no_monitoring"))&&kodecek[k].equals(rs5.getString("kode_item"))){
-                                                                for(l=k+1;l<jmlcek;l++){
-                                                                    if(kodecek[l].equals(kodecek[k])){
-                                                                        if(hasilcek[l].equals("Sesuai")){
-                                                                            statuscek="Selesai";
-                                                                        }else{
-                                                                            statuscek="Berulang";
-                                                                        }
-                                                                        cekulang=", dicek ulang "+nomorcek[l]+" ("+tanggalcek[l]+")";
-                                                                        break;
-                                                                    }
-                                                                }
-                                                                break;
-                                                            }
-                                                        }
-                                                    }
                                                     htmlContent.append("<tr>").
                                                                     append("<td valign='top'>").append(Objects.toString(rs5.getString("nama_item"),"")).append("</td>").
                                                                     append("<td valign='top'>").append(Objects.toString(rs5.getString("hasil"),"")).append("</td>").
                                                                     append("<td valign='top'>").append(Objects.toString(rs5.getString("keterangan"),"")).append("</td>").
                                                                     append("<td valign='top'>").append(Objects.toString(rs5.getString("tindakan_koreksi"),"")).append("</td>").
                                                                     append("<td valign='top'>").append(Objects.toString(rs5.getString("pic"),"")).append("</td>").
-                                                                    append("<td valign='top'>").append(statuscek).append(cekulang).append("</td>").
                                                                 append("</tr>");
                                                 }while(rs5.next());
                                                 htmlContent.append("</table>").
@@ -2190,10 +2064,6 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                     ps4.close();
                                 }
                             }
-                            nomorcek=null;
-                            tanggalcek=null;
-                            kodecek=null;
-                            hasilcek=null;
                             // Evaluasi ICRA
                             ps4=koneksi.prepareStatement(
                                 "select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.jenis_sampel,pcra_icra_evaluasi_akhir.hasil_sampel,pcra_icra_evaluasi_akhir.temuan,"+

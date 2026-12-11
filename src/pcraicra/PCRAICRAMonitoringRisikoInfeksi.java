@@ -24,6 +24,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -2334,7 +2335,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                     rs=ps.executeQuery();
                     while(rs.next()){
                         tabModeItemData.addRow(new Object[]{
-                            rs.getString("kode_item"),rs.getString("nama_item"),rs.getString("hasil"),rs.getString("keterangan"),rs.getString("tindakan_koreksi"),rs.getString("pic")
+                            rs.getString("kode_item"),rs.getString("nama_item"),rs.getString("hasil"),Objects.toString(rs.getString("keterangan"),""),
+                            Objects.toString(rs.getString("tindakan_koreksi"),""),Objects.toString(rs.getString("pic"),"")
                         });
                     }
                 } catch (Exception e) {

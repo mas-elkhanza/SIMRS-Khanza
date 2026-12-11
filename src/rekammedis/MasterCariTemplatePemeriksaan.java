@@ -1073,7 +1073,7 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
             if(tbDokter.getSelectedRow()>-1){
                 Sequel.AutoComitFalse();
                 sukses=true;
-                if(Sequel.menyimpantf2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",21,new String[]{
+                if(Sequel.menyimpantf2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''","Data",21,new String[]{
                         noperawatan,tanggaldilakukan,jamdilakukan,"","","","","","","","","Compos Mentis",Subjek.getText(),Objek.getText(),"","",Plan.getText(),Asesmen.getText(),Instruksi.getText(),Evaluasi.getText(),kodedokter}
                     )==true){
                     for(i=0;i<tbDiagnosa.getRowCount();i++){ 
