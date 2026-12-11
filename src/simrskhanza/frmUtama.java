@@ -878,6 +878,7 @@ import pcraicra.PCRAICRAPengingatMonitoringKonstruksi;
 import pcraicra.PCRAICRAPengingatMonitoringInfeksi;
 import pcraicra.PCRAICRAAnalisisTemuanKonstruksi;
 import pcraicra.PCRAICRAAnalisisTemuanInfeksi;
+import pcraicra.PCRAICRARekapKinerjaKontraktor;
 import pcraicra.PCRAICRAPengkajianRisikoInfeksi;
 import pcraicra.PCRAICRAPengkajianRisikoPraKonstruksi;
 import pcraicra.PCRAICRAPersyaratanHarusDipenuhi;
@@ -23414,6 +23415,17 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnPCRAICRARekapKinerjaKontraktorActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        PCRAICRARekapKinerjaKontraktor form=new PCRAICRARekapKinerjaKontraktor(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnPCRAICRAEvaluasiKonstruksiActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         isTutup();
@@ -24830,7 +24842,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnChecklistKriteriaKeluarIsolasi,btnBridgingTTESatuSehat,btnBridgingCompositionRMESatuSehat,btnRingkasanHutangVendorAsetInventaris,btnRingkasanBebanHutangLain,btnSetResepPerCaraBayar,
             btnSkriningTOLAC,btnAdmisiSkoringTOLAC,btnMonitoringTOLAC,btnHasilPersalinanTOLAC,btnLaporanReaksiTranfusi,btnPenilaianGRACEScore,btnPenilaianBISHOPScore,btnProfilRingkasRawatJalan,
             btnHasilUSGTestis,btnHasilUSGKepala,btnHasilUSGMammae,btnHasilPemeriksaanSpirometri,btnSuratPernyataanBersediaDirujuk,btnSuratPernyataanBersediaMenungguDiIGD,btnPenilaianAwalMedisRalanGigi,
-            btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,btnPCRAICRAAnalisisTemuanInfeksi;
+            btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor;
     
     public void isWall(){
         try{            
@@ -30831,6 +30843,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
             if(akses.getpcra_icra_analisis_temuan_infeksi()==true){
                 Panelmenu.add(btnPCRAICRAAnalisisTemuanInfeksi);
+                jmlmenu++;
+            }
+
+            if(akses.getpcra_icra_rekap_kinerja_kontraktor()==true){
+                Panelmenu.add(btnPCRAICRARekapKinerjaKontraktor);
                 jmlmenu++;
             }
         }else if(cmbMenu.getSelectedIndex()==18){  
@@ -37044,6 +37061,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
 
         if(akses.getpcra_icra_analisis_temuan_infeksi()==true){
             Panelmenu.add(btnPCRAICRAAnalisisTemuanInfeksi);
+            jmlmenu++;
+        }
+
+        if(akses.getpcra_icra_rekap_kinerja_kontraktor()==true){
+            Panelmenu.add(btnPCRAICRARekapKinerjaKontraktor);
             jmlmenu++;
         }
 
@@ -45588,6 +45610,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }
         }
+
+        if(akses.getpcra_icra_rekap_kinerja_kontraktor()==true){
+            if(btnPCRAICRARekapKinerjaKontraktor.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPCRAICRARekapKinerjaKontraktor);
+                jmlmenu++;
+            }
+        }
         
         if(btnPenelitianPerpustakaan.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
             Panelmenu.add(btnPenelitianPerpustakaan);
@@ -52436,6 +52465,14 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnPCRAICRAAnalisisTemuanInfeksi.setName("btnPCRAICRAAnalisisTemuanInfeksi");
         btnPCRAICRAAnalisisTemuanInfeksi.setPreferredSize(new java.awt.Dimension(200, 90));
         btnPCRAICRAAnalisisTemuanInfeksi.addActionListener(this::btnPCRAICRAAnalisisTemuanInfeksiActionPerformed);
+
+        btnPCRAICRARekapKinerjaKontraktor = new widget.ButtonBig();
+        btnPCRAICRARekapKinerjaKontraktor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kinerja_kontraktor.png")));
+        btnPCRAICRARekapKinerjaKontraktor.setText("Rekap Kinerja Kontraktor PCRA/ICRA");
+        btnPCRAICRARekapKinerjaKontraktor.setIconTextGap(0);
+        btnPCRAICRARekapKinerjaKontraktor.setName("btnPCRAICRARekapKinerjaKontraktor");
+        btnPCRAICRARekapKinerjaKontraktor.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPCRAICRARekapKinerjaKontraktor.addActionListener(this::btnPCRAICRARekapKinerjaKontraktorActionPerformed);
 
         btnPCRAICRAEvaluasiKonstruksi = new widget.ButtonBig();
         btnPCRAICRAEvaluasiKonstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/evaluasi_konstruksi.png")));
