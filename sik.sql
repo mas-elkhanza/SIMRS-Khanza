@@ -22500,6 +22500,67 @@ CREATE TABLE `penilaian_awal_keperawatan_kebidanan_ranap` (
   `nip1` varchar(20) NOT NULL,
   `nip2` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
+  `id_observation_informasi` varchar(40) DEFAULT '',
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_keluhan` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_psk` varchar(40) DEFAULT '',
+  `id_observation_rp` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_komplikasi` varchar(40) DEFAULT '',
+  `id_observation_menstruasi` varchar(40) DEFAULT '',
+  `id_observation_perkawinan` varchar(40) DEFAULT '',
+  `id_observation_gpa` varchar(40) DEFAULT '',
+  `id_observation_hpht` varchar(40) DEFAULT '',
+  `id_observation_usia_kehamilan` varchar(40) DEFAULT '',
+  `id_observation_tp` varchar(40) DEFAULT '',
+  `id_observation_imunisasi` varchar(40) DEFAULT '',
+  `id_observation_anc` varchar(40) DEFAULT '',
+  `id_observation_kb` varchar(40) DEFAULT '',
+  `id_observation_ginekologi` varchar(40) DEFAULT '',
+  `id_observation_kebiasaan` varchar(40) DEFAULT '',
+  `id_observation_mental` varchar(40) DEFAULT '',
+  `id_observation_keadaan_umum` varchar(40) DEFAULT '',
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo2` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_lila` varchar(40) DEFAULT '',
+  `id_observation_tfu` varchar(40) DEFAULT '',
+  `id_observation_obstetri` varchar(40) DEFAULT '',
+  `id_observation_djj` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_observation_kepala_wajah` varchar(40) DEFAULT '',
+  `id_observation_mata` varchar(40) DEFAULT '',
+  `id_observation_hidung` varchar(40) DEFAULT '',
+  `id_observation_telinga` varchar(40) DEFAULT '',
+  `id_observation_mulut` varchar(40) DEFAULT '',
+  `id_observation_leher` varchar(40) DEFAULT '',
+  `id_observation_dada` varchar(40) DEFAULT '',
+  `id_observation_perut` varchar(40) DEFAULT '',
+  `id_observation_genitalia` varchar(40) DEFAULT '',
+  `id_observation_ekstrimitas_umum` varchar(40) DEFAULT '',
+  `id_observation_fungsi` varchar(40) DEFAULT '',
+  `id_observation_ekstrimitas` varchar(40) DEFAULT '',
+  `id_observation_koordinasi` varchar(40) DEFAULT '',
+  `id_observation_kondisi_psiko` varchar(40) DEFAULT '',
+  `id_observation_perilaku` varchar(40) DEFAULT '',
+  `id_observation_gangguan_jiwa` varchar(40) DEFAULT '',
+  `id_observation_hubungan` varchar(40) DEFAULT '',
+  `id_observation_tinggal_dengan` varchar(40) DEFAULT '',
+  `id_observation_kepercayaan` varchar(40) DEFAULT '',
+  `id_observation_pendidikan_pj` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_jatuh` varchar(40) DEFAULT '',
+  `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  `id_condition_masalah` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip1` (`nip1`),
   KEY `nip2` (`nip2`),
@@ -22517,7 +22578,7 @@ CREATE TABLE `penilaian_awal_keperawatan_kebidanan_ranap` (
 
 LOCK TABLES `penilaian_awal_keperawatan_kebidanan_ranap` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_kebidanan_ranap` VALUES ('2026/04/07/000001','2026-06-01 08:09:57','Autoanamnesis','Jalan Tanpa Bantuan','Poli','1212','121212','21212','1212','212122','Tidak','','','','','','Teratur','Tidak Ada Masalah','Menikah','','','-','','-','','-','','','','','2026-06-01','','2026-06-01','Tidak Pernah','','','Teratur','Tidak Ada','Tidak Ada','Belum Pernah','','Tidak Ada','','','','Tidak Ada','-','','Tidak','','Tidak','','Tidak','','Baik','','','','','','','','','','','','','','','','','','','Teratur','','','','','Luas','Dilakukan','','Dilakukan','','Dilakukan','','Normocephale','Normal','Conjungtiva Merah Muda','Normal','Bersih','Bersih','Normal','Mamae Simetris','Luka Bekas Operasi','Bersih','Normal','Mandiri','TAK','','Tirah Baring','Walker','TAK','','TAK','','Tidak Ada Kesulitan','','Tidak Ada Kesulitan','','Tidak (Tidak Perlu Co DPJP)','Tidak Ada Masalah','Tidak Ada Masalah','','Tidak','Harmonis','Sendiri','','Tidak Ada','','-','Pasien','','Tidak Ada Nyeri','Proses Penyakit','','Seperti Tertusuk','','','Tidak','0','','Istirahat','','Tidak','','Tidak',0,'Tidak',0,'Tidak Ada/Kursi Roda/Perawat/Tirah Baring',0,'Tidak',0,'Normal/Tirah Baring/Imobilisasi',0,'Sadar Akan Kemampuan Diri Sendiri',0,0,'Tidak ada penurunan berat badan',0,'Tidak',0,0,'Tidak','','Tidak','','wqwqw\n\nwq\nw\nqw\nq\nwqw','qwqwqww\n\nwq\nw\nqw\nq\nwq\nw','120000134','120000134','D0000004');
+INSERT INTO `penilaian_awal_keperawatan_kebidanan_ranap` VALUES ('2026/04/07/000001','2026-06-01 08:09:57','Autoanamnesis','Jalan Tanpa Bantuan','Poli','1212','121212','21212','1212','212122','Tidak','','','','','','Teratur','Tidak Ada Masalah','Menikah','','','-','','-','','-','','','','','2026-06-01','','2026-06-01','Tidak Pernah','','','Teratur','Tidak Ada','Tidak Ada','Belum Pernah','','Tidak Ada','','','','Tidak Ada','-','','Tidak','','Tidak','','Tidak','','Baik','','','','','','','','','','','','','','','','','','','Teratur','','','','','Luas','Dilakukan','','Dilakukan','','Dilakukan','','Normocephale','Normal','Conjungtiva Merah Muda','Normal','Bersih','Bersih','Normal','Mamae Simetris','Luka Bekas Operasi','Bersih','Normal','Mandiri','TAK','','Tirah Baring','Walker','TAK','','TAK','','Tidak Ada Kesulitan','','Tidak Ada Kesulitan','','Tidak (Tidak Perlu Co DPJP)','Tidak Ada Masalah','Tidak Ada Masalah','','Tidak','Harmonis','Sendiri','','Tidak Ada','','-','Pasien','','Tidak Ada Nyeri','Proses Penyakit','','Seperti Tertusuk','','','Tidak','0','','Istirahat','','Tidak','','Tidak',0,'Tidak',0,'Tidak Ada/Kursi Roda/Perawat/Tirah Baring',0,'Tidak',0,'Normal/Tirah Baring/Imobilisasi',0,'Sadar Akan Kemampuan Diri Sendiri',0,0,'Tidak ada penurunan berat badan',0,'Tidak',0,0,'Tidak','','Tidak','','wqwqw\n\nwq\nw\nqw\nq\nwqw','qwqwqww\n\nwq\nw\nqw\nq\nwq\nw','120000134','120000134','D0000004','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -47124,4 +47185,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11 21:42:14
+-- Dump completed on 2026-12-11 22:33:51

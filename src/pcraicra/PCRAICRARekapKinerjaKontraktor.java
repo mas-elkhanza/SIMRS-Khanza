@@ -46,7 +46,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
     private int totalproyek=0,totalmonitoringpcra=0,totalsesuai=0,totaltidakaman=0,totalmonitoringicra=0,totalpatuh=0,totalpenghentian=0,totalitemtidaksesuai=0,
                 totalberulang=0,totalbelumdicekulang=0,totallayak=0,totallayakdengancatatan=0,totalbelumlayak=0,totalterlambat=0;
     private String nomorsebelum="",kodesebelum="",hasilsebelum="",evaluasi="",tanggallayak="",nomorsebelum2="",kodesebelum2="",hasilsebelum2="",evaluasi2="",tanggallayak2="",
-                   kontraktorpilih="";
+                   kontraktorpilih="",tanggalawal="",tanggalakhir="",katakunci="",kontraktor="",hasil="",hasil2="",kesimpulan="",kesimpulan2="",nomorproyek2="";
     private LocalDate tanggalsekarang,tanggalselesai,tanggalpembanding,tanggalselesai2,tanggalpembanding2;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -238,7 +238,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
 
         internalFrame2.add(Scroll, java.awt.BorderLayout.CENTER);
 
-        Scroll2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), " Rincian Proyek ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        Scroll2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), " Rincian Proyek : ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         Scroll2.setName("Scroll2"); // NOI18N
         Scroll2.setPreferredSize(new java.awt.Dimension(480, 230));
 
@@ -765,22 +765,26 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
         totalbelumlayak=0;
         totalterlambat=0;
         tanggalsekarang=LocalDate.now();
+        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
+        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
+        katakunci=TCari.getText().trim();
         try{
             ps=koneksi.prepareStatement(
-                "select pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek from pcra_icra_pengkajian_risiko_prakonstruksi where pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+(TCari.getText().trim().equals("")?"":
-                "and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+"group by pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek "+
-                "order by pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek"
+                "select pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek from pcra_icra_pengkajian_risiko_prakonstruksi where pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+(katakunci.equals("")?"":
+                "and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+
+                "group by pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek"
             );
             try {
-                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps.setString(5,"%"+TCari.getText().trim()+"%");
+                ps.setString(1,tanggalawal);
+                ps.setString(2,tanggalakhir);
+                if(!katakunci.equals("")){
+                    ps.setString(3,"%"+katakunci+"%");
+                    ps.setString(4,"%"+katakunci+"%");
+                    ps.setString(5,"%"+katakunci+"%");
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
+                    kontraktor=Objects.toString(rs.getString("pelaksana_proyek"),"");
                     proyek=0;
                     monitoringpcra=0;
                     sesuai=0;
@@ -799,17 +803,17 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                     ps2=koneksi.prepareStatement(
                         "select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai from pcra_icra_pengkajian_risiko_prakonstruksi "+
                         "where pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek=? and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+
-                        (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
+                        (katakunci.equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")
                     );
                     try {
-                        ps2.setString(1,rs.getString("pelaksana_proyek"));
-                        ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                        if(!TCari.getText().trim().equals("")){
-                            ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(6,"%"+TCari.getText().trim()+"%");
+                        ps2.setString(1,kontraktor);
+                        ps2.setString(2,tanggalawal);
+                        ps2.setString(3,tanggalakhir);
+                        if(!katakunci.equals("")){
+                            ps2.setString(4,"%"+katakunci+"%");
+                            ps2.setString(5,"%"+katakunci+"%");
+                            ps2.setString(6,"%"+katakunci+"%");
                         }
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
@@ -871,24 +875,25 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                         "select pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan from pcra_icra_monitoring_konstruksi "+
                         "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
                         "where pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek=? and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+
-                        (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or "+
+                        (katakunci.equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or "+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")
                     );
                     try {
-                        ps2.setString(1,rs.getString("pelaksana_proyek"));
-                        ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                        if(!TCari.getText().trim().equals("")){
-                            ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(6,"%"+TCari.getText().trim()+"%");
+                        ps2.setString(1,kontraktor);
+                        ps2.setString(2,tanggalawal);
+                        ps2.setString(3,tanggalakhir);
+                        if(!katakunci.equals("")){
+                            ps2.setString(4,"%"+katakunci+"%");
+                            ps2.setString(5,"%"+katakunci+"%");
+                            ps2.setString(6,"%"+katakunci+"%");
                         }
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
                             monitoringpcra++;
-                            if(rs2.getString("kesimpulan").equals("Sesuai")){
+                            kesimpulan=rs2.getString("kesimpulan");
+                            if(kesimpulan.equals("Sesuai")){
                                 sesuai++;
-                            }else if(rs2.getString("kesimpulan").equals("Tidak Aman")){
+                            }else if(kesimpulan.equals("Tidak Aman")){
                                 tidakaman++;
                             }
                             if(rs2.getString("keputusan").equals("Hentikan Sementara")){
@@ -909,24 +914,25 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                     ps2=koneksi.prepareStatement(
                         "select pcra_icra_monitoring_infeksi.kesimpulan from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                         "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra where pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek=? "+
-                        "and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+(TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or "+
+                        "and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+(katakunci.equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or "+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")
                     );
                     try {
-                        ps2.setString(1,rs.getString("pelaksana_proyek"));
-                        ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                        if(!TCari.getText().trim().equals("")){
-                            ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(6,"%"+TCari.getText().trim()+"%");
+                        ps2.setString(1,kontraktor);
+                        ps2.setString(2,tanggalawal);
+                        ps2.setString(3,tanggalakhir);
+                        if(!katakunci.equals("")){
+                            ps2.setString(4,"%"+katakunci+"%");
+                            ps2.setString(5,"%"+katakunci+"%");
+                            ps2.setString(6,"%"+katakunci+"%");
                         }
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
                             monitoringicra++;
-                            if(rs2.getString("kesimpulan").equals("Patuh")){
+                            kesimpulan=rs2.getString("kesimpulan");
+                            if(kesimpulan.equals("Patuh")){
                                 patuh++;
-                            }else if(rs2.getString("kesimpulan").equals("Pekerjaan Dihentikan")){
+                            }else if(kesimpulan.equals("Pekerjaan Dihentikan")){
                                 penghentian++;
                             }
                         }
@@ -946,38 +952,41 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                         "inner join pcra_icra_monitoring_konstruksi on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
                         "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
                         "where pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek=? and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+
-                        (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
+                        (katakunci.equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+"and pcra_icra_monitoring_konstruksi_item.hasil<>'Tidak Berlaku' "+
                         "order by pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_monitoring_konstruksi.tanggal_monitoring,"+
                         "pcra_icra_monitoring_konstruksi.no_monitoring"
                     );
                     try {
-                        ps2.setString(1,rs.getString("pelaksana_proyek"));
-                        ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                        if(!TCari.getText().trim().equals("")){
-                            ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(6,"%"+TCari.getText().trim()+"%");
+                        ps2.setString(1,kontraktor);
+                        ps2.setString(2,tanggalawal);
+                        ps2.setString(3,tanggalakhir);
+                        if(!katakunci.equals("")){
+                            ps2.setString(4,"%"+katakunci+"%");
+                            ps2.setString(5,"%"+katakunci+"%");
+                            ps2.setString(6,"%"+katakunci+"%");
                         }
                         rs2=ps2.executeQuery();
                         nomorsebelum="";
                         kodesebelum="";
                         hasilsebelum="";
                         while(rs2.next()){
-                            if(rs2.getString("hasil").equals("Tidak Sesuai")){
+                            hasil=rs2.getString("hasil");
+                            if(hasil.equals("Tidak Sesuai")){
                                 itemtidaksesuai++;
                             }
                             if(rs2.getString("no_pcra").equals(nomorsebelum)&&rs2.getString("kode_item").equals(kodesebelum)){
-                                if(hasilsebelum.equals("Tidak Sesuai")&&rs2.getString("hasil").equals("Tidak Sesuai")){
+                                if(hasilsebelum.equals("Tidak Sesuai")&&hasil.equals("Tidak Sesuai")){
                                     berulang++;
                                 }
-                            }else if(hasilsebelum.equals("Tidak Sesuai")){
-                                belumdicekulang++;
+                            }else{
+                                if(hasilsebelum.equals("Tidak Sesuai")){
+                                    belumdicekulang++;
+                                }
+                                nomorsebelum=rs2.getString("no_pcra");
+                                kodesebelum=rs2.getString("kode_item");
                             }
-                            nomorsebelum=rs2.getString("no_pcra");
-                            kodesebelum=rs2.getString("kode_item");
-                            hasilsebelum=rs2.getString("hasil");
+                            hasilsebelum=hasil;
                         }
                         if(hasilsebelum.equals("Tidak Sesuai")){
                             belumdicekulang++;
@@ -999,38 +1008,41 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                         "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                         "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
                         "where pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek=? and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+
-                        (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
+                        (katakunci.equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+"and pcra_icra_monitoring_infeksi_item.hasil<>'Tidak Berlaku' "+
                         "order by pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi_item.kode_item,pcra_icra_monitoring_infeksi.tanggal_monitoring,"+
                         "pcra_icra_monitoring_infeksi.no_monitoring"
                     );
                     try {
-                        ps2.setString(1,rs.getString("pelaksana_proyek"));
-                        ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                        if(!TCari.getText().trim().equals("")){
-                            ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps2.setString(6,"%"+TCari.getText().trim()+"%");
+                        ps2.setString(1,kontraktor);
+                        ps2.setString(2,tanggalawal);
+                        ps2.setString(3,tanggalakhir);
+                        if(!katakunci.equals("")){
+                            ps2.setString(4,"%"+katakunci+"%");
+                            ps2.setString(5,"%"+katakunci+"%");
+                            ps2.setString(6,"%"+katakunci+"%");
                         }
                         rs2=ps2.executeQuery();
                         nomorsebelum="";
                         kodesebelum="";
                         hasilsebelum="";
                         while(rs2.next()){
-                            if(rs2.getString("hasil").equals("Tidak Sesuai")){
+                            hasil=rs2.getString("hasil");
+                            if(hasil.equals("Tidak Sesuai")){
                                 itemtidaksesuai++;
                             }
                             if(rs2.getString("no_icra").equals(nomorsebelum)&&rs2.getString("kode_item").equals(kodesebelum)){
-                                if(hasilsebelum.equals("Tidak Sesuai")&&rs2.getString("hasil").equals("Tidak Sesuai")){
+                                if(hasilsebelum.equals("Tidak Sesuai")&&hasil.equals("Tidak Sesuai")){
                                     berulang++;
                                 }
-                            }else if(hasilsebelum.equals("Tidak Sesuai")){
-                                belumdicekulang++;
+                            }else{
+                                if(hasilsebelum.equals("Tidak Sesuai")){
+                                    belumdicekulang++;
+                                }
+                                nomorsebelum=rs2.getString("no_icra");
+                                kodesebelum=rs2.getString("kode_item");
                             }
-                            nomorsebelum=rs2.getString("no_icra");
-                            kodesebelum=rs2.getString("kode_item");
-                            hasilsebelum=rs2.getString("hasil");
+                            hasilsebelum=hasil;
                         }
                         if(hasilsebelum.equals("Tidak Sesuai")){
                             belumdicekulang++;
@@ -1047,7 +1059,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                     }
 
                     tabMode.addRow(new Object[]{
-                        rs.getString("pelaksana_proyek").toUpperCase(),proyek+"",monitoringpcra+"",
+                        kontraktor.toUpperCase(),proyek+"",monitoringpcra+"",
                         (monitoringpcra==0?"0.0":(Math.round(sesuai*1000.0/monitoringpcra)/10.0)+""),tidakaman+"",monitoringicra+"",
                         (monitoringicra==0?"0.0":(Math.round(patuh*1000.0/monitoringicra)/10.0)+""),penghentian+"",itemtidaksesuai+"",berulang+"",belumdicekulang+"",
                         layak+"",layakdengancatatan+"",belumlayak+"",terlambat+""
@@ -1100,21 +1112,22 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                     ps4=koneksi.prepareStatement(
                         "select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai from pcra_icra_pengkajian_risiko_prakonstruksi where pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek=? "+
-                        "and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+(TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or "+
+                        "and pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian between ? and ? "+(katakunci.equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or "+
                         "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+
                         "order by pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra"
                     );
                     try {
                         ps4.setString(1,kontraktorpilih);
-                        ps4.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps4.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
-                        if(!TCari.getText().trim().equals("")){
-                            ps4.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps4.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps4.setString(6,"%"+TCari.getText().trim()+"%");
+                        ps4.setString(2,tanggalawal);
+                        ps4.setString(3,tanggalakhir);
+                        if(!katakunci.equals("")){
+                            ps4.setString(4,"%"+katakunci+"%");
+                            ps4.setString(5,"%"+katakunci+"%");
+                            ps4.setString(6,"%"+katakunci+"%");
                         }
                         rs4=ps4.executeQuery();
                         while(rs4.next()){
+                            nomorproyek2=rs4.getString("no_pcra");
                             monitoringpcra2=0;
                             sesuai2=0;
                             monitoringicra2=0;
@@ -1130,7 +1143,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                                 "select pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan from pcra_icra_monitoring_konstruksi where pcra_icra_monitoring_konstruksi.no_pcra=?"
                             );
                             try {
-                                ps5.setString(1,rs4.getString("no_pcra"));
+                                ps5.setString(1,nomorproyek2);
                                 rs5=ps5.executeQuery();
                                 while(rs5.next()){
                                     monitoringpcra2++;
@@ -1156,13 +1169,14 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                                 "select pcra_icra_monitoring_infeksi.kesimpulan from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra where pcra_icra_pengkajian_risiko_infeksi.no_pcra=?"
                             );
                             try {
-                                ps5.setString(1,rs4.getString("no_pcra"));
+                                ps5.setString(1,nomorproyek2);
                                 rs5=ps5.executeQuery();
                                 while(rs5.next()){
                                     monitoringicra2++;
-                                    if(rs5.getString("kesimpulan").equals("Patuh")){
+                                    kesimpulan2=rs5.getString("kesimpulan");
+                                    if(kesimpulan2.equals("Patuh")){
                                         patuh2++;
-                                    }else if(rs5.getString("kesimpulan").equals("Pekerjaan Dihentikan")){
+                                    }else if(kesimpulan2.equals("Pekerjaan Dihentikan")){
                                         penghentian2++;
                                     }
                                 }
@@ -1184,23 +1198,26 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                                 "order by pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi.no_monitoring"
                             );
                             try {
-                                ps5.setString(1,rs4.getString("no_pcra"));
+                                ps5.setString(1,nomorproyek2);
                                 rs5=ps5.executeQuery();
                                 kodesebelum2="";
                                 hasilsebelum2="";
                                 while(rs5.next()){
-                                    if(rs5.getString("hasil").equals("Tidak Sesuai")){
+                                    hasil2=rs5.getString("hasil");
+                                    if(hasil2.equals("Tidak Sesuai")){
                                         itemtidaksesuai2++;
                                     }
                                     if(rs5.getString("kode_item").equals(kodesebelum2)){
-                                        if(hasilsebelum2.equals("Tidak Sesuai")&&rs5.getString("hasil").equals("Tidak Sesuai")){
+                                        if(hasilsebelum2.equals("Tidak Sesuai")&&hasil2.equals("Tidak Sesuai")){
                                             berulang2++;
                                         }
-                                    }else if(hasilsebelum2.equals("Tidak Sesuai")){
-                                        belumdicekulang2++;
+                                    }else{
+                                        if(hasilsebelum2.equals("Tidak Sesuai")){
+                                            belumdicekulang2++;
+                                        }
+                                        kodesebelum2=rs5.getString("kode_item");
                                     }
-                                    kodesebelum2=rs5.getString("kode_item");
-                                    hasilsebelum2=rs5.getString("hasil");
+                                    hasilsebelum2=hasil2;
                                 }
                                 if(hasilsebelum2.equals("Tidak Sesuai")){
                                     belumdicekulang2++;
@@ -1225,25 +1242,28 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                                 "pcra_icra_monitoring_infeksi.no_monitoring"
                             );
                             try {
-                                ps5.setString(1,rs4.getString("no_pcra"));
+                                ps5.setString(1,nomorproyek2);
                                 rs5=ps5.executeQuery();
                                 nomorsebelum2="";
                                 kodesebelum2="";
                                 hasilsebelum2="";
                                 while(rs5.next()){
-                                    if(rs5.getString("hasil").equals("Tidak Sesuai")){
+                                    hasil2=rs5.getString("hasil");
+                                    if(hasil2.equals("Tidak Sesuai")){
                                         itemtidaksesuai2++;
                                     }
                                     if(rs5.getString("no_icra").equals(nomorsebelum2)&&rs5.getString("kode_item").equals(kodesebelum2)){
-                                        if(hasilsebelum2.equals("Tidak Sesuai")&&rs5.getString("hasil").equals("Tidak Sesuai")){
+                                        if(hasilsebelum2.equals("Tidak Sesuai")&&hasil2.equals("Tidak Sesuai")){
                                             berulang2++;
                                         }
-                                    }else if(hasilsebelum2.equals("Tidak Sesuai")){
-                                        belumdicekulang2++;
+                                    }else{
+                                        if(hasilsebelum2.equals("Tidak Sesuai")){
+                                            belumdicekulang2++;
+                                        }
+                                        nomorsebelum2=rs5.getString("no_icra");
+                                        kodesebelum2=rs5.getString("kode_item");
                                     }
-                                    nomorsebelum2=rs5.getString("no_icra");
-                                    kodesebelum2=rs5.getString("kode_item");
-                                    hasilsebelum2=rs5.getString("hasil");
+                                    hasilsebelum2=hasil2;
                                 }
                                 if(hasilsebelum2.equals("Tidak Sesuai")){
                                     belumdicekulang2++;
@@ -1264,7 +1284,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                                 "where pcra_icra_evaluasi_konstruksi.no_pcra=? order by pcra_icra_evaluasi_konstruksi.tanggal_evaluasi,pcra_icra_evaluasi_konstruksi.no_evaluasi"
                             );
                             try {
-                                ps5.setString(1,rs4.getString("no_pcra"));
+                                ps5.setString(1,nomorproyek2);
                                 rs5=ps5.executeQuery();
                                 while(rs5.next()){
                                     evaluasi2=rs5.getString("keputusan");
@@ -1295,7 +1315,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                             }
 
                             tabMode2.addRow(new Object[]{
-                                rs4.getString("no_pcra"),rs4.getString("nama_proyek"),rs4.getString("mulai_proyek"),rs4.getString("perkiraan_selesai"),monitoringpcra2+"",(monitoringpcra2==0?"0.0":(Math.round(sesuai2*1000.0/monitoringpcra2)/10.0)+""),
+                                nomorproyek2,rs4.getString("nama_proyek"),rs4.getString("mulai_proyek"),rs4.getString("perkiraan_selesai"),monitoringpcra2+"",(monitoringpcra2==0?"0.0":(Math.round(sesuai2*1000.0/monitoringpcra2)/10.0)+""),
                                 monitoringicra2+"",(monitoringicra2==0?"0.0":(Math.round(patuh2*1000.0/monitoringicra2)/10.0)+""),penghentian2+"",itemtidaksesuai2+"",berulang2+"",belumdicekulang2+"",(evaluasi2.equals("")?"-":evaluasi2),
                                 (tanggallayak2.equals("")?"-":tanggallayak2)+(haritelat==0?"":(tanggallayak2.equals("")?" (lewat ":" (terlambat ")+haritelat+" hari)")
                             });
