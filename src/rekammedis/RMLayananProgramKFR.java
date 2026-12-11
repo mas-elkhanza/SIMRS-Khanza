@@ -1761,7 +1761,7 @@ public final class RMLayananProgramKFR extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("layanan_program_kfr","?,?,?,?,?","Data",5,new String[]{
+        if(Sequel.menyimpantf("layanan_program_kfr","?,?,?,?,?,'','',''","Data",5,new String[]{
             NoPermintaan.getText(),TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             KdPetugas.getText(),Program.getText()
         })==true){

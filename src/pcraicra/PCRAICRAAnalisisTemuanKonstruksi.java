@@ -44,6 +44,9 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
     private int[][] jumlah;
     private boolean[][] proyekada;
     private String kodedata="",nomordata="";
+    private String[] proyekcek,nomorcek,tanggalcek,hasilcek;
+    private int k=0,jmlcek=0;
+    private String statuscek="",cekulang="";
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -89,7 +92,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         tbItemMonitoring.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabMode2=new DefaultTableModel(null,new Object[]{
-                "No.Monitoring","Tanggal","No.PCRA","Nama Proyek","Keterangan","Tindakan Koreksi","PIC"
+                "No.Monitoring","Tanggal","No.PCRA","Nama Proyek","Keterangan","Tindakan Koreksi","PIC","Status TL","Dicek Ulang"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -97,7 +100,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         tbRincianMonitoring.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRincianMonitoring.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < 9; i++) {
             TableColumn column = tbRincianMonitoring.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -113,6 +116,10 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                 column.setPreferredWidth(200);
             }else if(i==6){
                 column.setPreferredWidth(120);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(230);
             }
         }
         tbRincianMonitoring.setDefaultRenderer(Object.class, new WarnaTable());
@@ -1620,7 +1627,53 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
 
     private void tampilRincian(){
         Valid.tabelKosong(tabMode2);
+        jmlcek=0;
         try{
+            ps2=koneksi.prepareStatement(
+                "select pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi_item.hasil "+
+                "from pcra_icra_monitoring_konstruksi_item "+
+                "inner join pcra_icra_monitoring_konstruksi on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
+                "where pcra_icra_monitoring_konstruksi_item.kode_item=? and pcra_icra_monitoring_konstruksi_item.hasil<>'Tidak Berlaku' and pcra_icra_monitoring_konstruksi.tanggal_monitoring>=? "+
+                "and pcra_icra_monitoring_konstruksi.no_pcra in "+
+                "(select pcra_icra_monitoring_konstruksi.no_pcra from pcra_icra_monitoring_konstruksi_item inner join pcra_icra_monitoring_konstruksi "+
+                "on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
+                "where pcra_icra_monitoring_konstruksi_item.kode_item=? and pcra_icra_monitoring_konstruksi_item.hasil='Tidak Sesuai' and pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?) "+
+                "order by pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi.no_monitoring"
+            );
+            try {
+                ps2.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
+                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(3,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
+                ps2.setString(4,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(5,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                rs2=ps2.executeQuery();
+                if(rs2.last()){
+                    jmlcek=rs2.getRow();
+                    proyekcek=new String[jmlcek];
+                    nomorcek=new String[jmlcek];
+                    tanggalcek=new String[jmlcek];
+                    hasilcek=new String[jmlcek];
+                    rs2.first();
+                    k=0;
+                    do{
+                        proyekcek[k]=rs2.getString("no_pcra");
+                        nomorcek[k]=rs2.getString("no_monitoring");
+                        tanggalcek[k]=rs2.getString("tanggal_monitoring");
+                        hasilcek[k]=rs2.getString("hasil");
+                        k++;
+                    }while(rs2.next());
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs2!=null){
+                    rs2.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
+                }
+            }
+
             ps2=koneksi.prepareStatement(
                 "select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
                 "pcra_icra_monitoring_konstruksi_item.keterangan,pcra_icra_monitoring_konstruksi_item.tindakan_koreksi,pcra_icra_monitoring_konstruksi_item.pic "+
@@ -1635,8 +1688,24 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                 ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
+                    statuscek="Belum Dicek Ulang";
+                    cekulang="";
+                    for(k=0;k<jmlcek;k++){
+                        if(nomorcek[k].equals(rs2.getString("no_monitoring"))){
+                            if(((k+1)<jmlcek)&&proyekcek[k+1].equals(proyekcek[k])){
+                                if(hasilcek[k+1].equals("Sesuai")){
+                                    statuscek="Selesai";
+                                }else{
+                                    statuscek="Berulang";
+                                }
+                                cekulang=nomorcek[k+1]+" ("+tanggalcek[k+1]+")";
+                            }
+                            break;
+                        }
+                    }
                     tabMode2.addRow(new Object[]{
-                        rs2.getString("no_monitoring"),rs2.getString("tanggal_monitoring"),rs2.getString("no_pcra"),rs2.getString("nama_proyek"),rs2.getString("keterangan"),rs2.getString("tindakan_koreksi"),rs2.getString("pic")
+                        rs2.getString("no_monitoring"),rs2.getString("tanggal_monitoring"),rs2.getString("no_pcra"),rs2.getString("nama_proyek"),rs2.getString("keterangan"),rs2.getString("tindakan_koreksi"),rs2.getString("pic"),
+                        statuscek,cekulang
                     });
                 }
             } catch (Exception e) {
@@ -1652,6 +1721,10 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        proyekcek=null;
+        nomorcek=null;
+        tanggalcek=null;
+        hasilcek=null;
     }
 
     private void tampil2(){

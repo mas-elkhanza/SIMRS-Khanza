@@ -10876,6 +10876,18 @@ CREATE TABLE `hemodialisa` (
   `hcv` varchar(10) DEFAULT NULL,
   `lain` varchar(200) DEFAULT NULL,
   `kd_penyakit` varchar(15) DEFAULT NULL,
+  `id_observation_dialisis` varchar(40) DEFAULT '',
+  `id_observation_penarikan` varchar(40) DEFAULT '',
+  `id_observation_aliran` varchar(40) DEFAULT '',
+  `id_observation_ureum` varchar(40) DEFAULT '',
+  `id_observation_hb` varchar(40) DEFAULT '',
+  `id_observation_hbsag` varchar(40) DEFAULT '',
+  `id_observation_creatinin` varchar(40) DEFAULT '',
+  `id_observation_hiv` varchar(40) DEFAULT '',
+  `id_observation_hcv` varchar(40) DEFAULT '',
+  `id_observation_lain` varchar(40) DEFAULT '',
+  `id_condition_diagnosa` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `kd_penyakit` (`kd_penyakit`),
   KEY `kd_dokter` (`kd_dokter`),
@@ -15762,6 +15774,9 @@ CREATE TABLE `layanan_program_kfr` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `program` varchar(50) DEFAULT NULL,
+  `id_observation_layanan` varchar(40) DEFAULT '',
+  `id_careplan_program` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `no_rawat_layanan` (`no_rawat_layanan`),
   KEY `nip` (`nip`),
@@ -15777,7 +15792,7 @@ CREATE TABLE `layanan_program_kfr` (
 
 LOCK TABLES `layanan_program_kfr` WRITE;
 /*!40000 ALTER TABLE `layanan_program_kfr` DISABLE KEYS */;
-INSERT INTO `layanan_program_kfr` VALUES ('2026/09/19/000001','2026/09/19/000001','2026-09-19 09:59:25','12/09/1988/001','qwqw'),('2026/11/18/000001','2026/11/18/000001','2026-11-18 11:31:09','12/09/1988/001','tes');
+INSERT INTO `layanan_program_kfr` VALUES ('2026/09/19/000001','2026/09/19/000001','2026-09-19 09:59:25','12/09/1988/001','qwqw','','',''),('2026/11/18/000001','2026/11/18/000001','2026-11-18 11:31:09','12/09/1988/001','tes','','','');
 /*!40000 ALTER TABLE `layanan_program_kfr` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -44716,6 +44731,12 @@ CREATE TABLE `uji_fungsi_kfr` (
   `kesimpulan` varchar(100) DEFAULT NULL,
   `rekomedasi` varchar(100) DEFAULT NULL,
   `kd_dokter` varchar(20) DEFAULT NULL,
+  `id_condition_diagnosis_fungsional` varchar(40) DEFAULT '',
+  `id_condition_diagnosis_medis` varchar(40) DEFAULT '',
+  `id_observation_hasil` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_careplan_rekomendasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `uji_fungsi_kfr_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON UPDATE CASCADE,
@@ -47038,4 +47059,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-10 22:01:34
+-- Dump completed on 2026-12-11  8:06:05

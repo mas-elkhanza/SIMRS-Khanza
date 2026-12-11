@@ -62,7 +62,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
     private JsonNode response;
     private FileReader myObj;
     private boolean[] pilih;
-    private String[] kode,nama,hasil,ket;
+    private String[] kode,nama,hasil,ket,tindakan,pic;
     private PCRAICRACariICRA cariicra;
     private PCRAICRAItemMonitoringInfeksi itemmonitoring;
     private DlgCariPegawai pegawai;
@@ -134,14 +134,16 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabModeItemData=new DefaultTableModel(null,new Object[]{"Kode","Item Monitoring","Hasil","Keterangan"}){
+        tabModeItemData=new DefaultTableModel(null,new Object[]{
+                "Kode","Item Monitoring","Hasil","Keterangan","Tindakan Koreksi","PIC"
+            }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
 
         tbItemData.setModel(tabModeItemData);
         tbItemData.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbItemData.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < 6; i++) {
             TableColumn column = tbItemData.getColumnModel().getColumn(i);
             if(i==0){
                 column.setMinWidth(0);
@@ -151,7 +153,11 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             }else if(i==2){
                 column.setPreferredWidth(80);
             }else if(i==3){
-                column.setPreferredWidth(250);
+                column.setPreferredWidth(200);
+            }else if(i==4){
+                column.setPreferredWidth(200);
+            }else if(i==5){
+                column.setPreferredWidth(150);
             }
         }
         tbItemData.setDefaultRenderer(Object.class, new WarnaTable());
@@ -159,16 +165,18 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         ChkAccor.setSelected(false);
         isMenu();
 
-        tabModeItem=new DefaultTableModel(null,new Object[]{"P","Kode","Item Monitoring","Hasil","Keterangan"}){
+        tabModeItem=new DefaultTableModel(null,new Object[]{
+                "P","Kode","Item Monitoring","Hasil","Keterangan","Tindakan Koreksi","PIC"
+            }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
-                if (colIndex==0||colIndex==3||colIndex==4) {
+                if (colIndex==0||colIndex==3||colIndex==4||colIndex==5||colIndex==6) {
                     a=true;
                 }
                 return a;
              }
              Class[] types = new Class[] {
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -181,7 +189,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         tbItem.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbItem.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < 7; i++) {
             TableColumn column = tbItem.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -194,7 +202,11 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                 column.setPreferredWidth(80);
                 column.setCellEditor(new javax.swing.DefaultCellEditor(new javax.swing.JComboBox(new String[]{"Sesuai","Tidak Sesuai","Tidak Berlaku"})));
             }else if(i==4){
-                column.setPreferredWidth(308);
+                column.setPreferredWidth(200);
+            }else if(i==5){
+                column.setPreferredWidth(200);
+            }else if(i==6){
+                column.setPreferredWidth(150);
             }
         }
         tbItem.setDefaultRenderer(Object.class, new WarnaTable());
@@ -1280,8 +1292,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                 })==true){
                     for (i = 0; i < tbItem.getRowCount(); i++) {
                         if(tbItem.getValueAt(i,0).toString().equals("true")){
-                            Sequel.menyimpantf2("pcra_icra_monitoring_infeksi_item","?,?,?,?",4,new String[]{
-                                NoMonitoring.getText(),tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString()
+                            Sequel.menyimpantf2("pcra_icra_monitoring_infeksi_item","?,?,?,?,?,?",6,new String[]{
+                                NoMonitoring.getText(),tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString(),tbItem.getValueAt(i,5).toString(),tbItem.getValueAt(i,6).toString()
                             });
                         }
                     }
@@ -1771,8 +1783,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                 "pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
                 "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,pcra_icra_monitoring_infeksi.tekanan_diferensial,pcra_icra_monitoring_infeksi.suhu,"+
                 "pcra_icra_monitoring_infeksi.kelembapan,pcra_icra_monitoring_infeksi.temuan,pcra_icra_monitoring_infeksi.tindak_lanjut,pcra_icra_monitoring_infeksi.kesimpulan,pcra_icra_monitoring_infeksi.pengawas_pelaksana,pegawai.nama,"+
-                "pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan "+
-                "from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
+                "pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan,pcra_icra_monitoring_infeksi_item.tindakan_koreksi,"+
+                "pcra_icra_monitoring_infeksi_item.pic from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                 "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
                 "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
                 "inner join pegawai on pegawai.nik=pcra_icra_monitoring_infeksi.nik_ppi inner join pcra_icra_monitoring_infeksi_item on pcra_icra_monitoring_infeksi_item.no_monitoring=pcra_icra_monitoring_infeksi.no_monitoring "+
@@ -2282,7 +2294,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             Valid.tabelKosong(tabModeItem);
             for (i = 0; i < tbItemData.getRowCount(); i++) {
                 tabModeItem.addRow(new Object[]{
-                    true,tbItemData.getValueAt(i,0).toString(),tbItemData.getValueAt(i,1).toString(),tbItemData.getValueAt(i,2).toString(),tbItemData.getValueAt(i,3).toString()
+                    true,tbItemData.getValueAt(i,0).toString(),tbItemData.getValueAt(i,1).toString(),tbItemData.getValueAt(i,2).toString(),tbItemData.getValueAt(i,3).toString(),
+                    tbItemData.getValueAt(i,4).toString(),tbItemData.getValueAt(i,5).toString()
                 });
             }
         }
@@ -2311,7 +2324,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             try {
                 Valid.tabelKosong(tabModeItemData);
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan "+
+                    "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan,"+
+                    "pcra_icra_monitoring_infeksi_item.tindakan_koreksi,pcra_icra_monitoring_infeksi_item.pic "+
                     "from pcra_icra_monitoring_infeksi_item inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item "+
                     "where pcra_icra_monitoring_infeksi_item.no_monitoring=? order by pcra_icra_item_monitoring_infeksi.kode_item"
                 );
@@ -2319,7 +2333,9 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        tabModeItemData.addRow(new Object[]{rs.getString("kode_item"),rs.getString("nama_item"),rs.getString("hasil"),rs.getString("keterangan")});
+                        tabModeItemData.addRow(new Object[]{
+                            rs.getString("kode_item"),rs.getString("nama_item"),rs.getString("hasil"),rs.getString("keterangan"),rs.getString("tindakan_koreksi"),rs.getString("pic")
+                        });
                     }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
@@ -2346,11 +2362,11 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             Sequel.meghapus("pcra_icra_monitoring_infeksi_item","no_monitoring",NoMonitoring.getText());
             for (i = 0; i < tbItem.getRowCount(); i++) {
                 if(tbItem.getValueAt(i,0).toString().equals("true")){
-                    if(Sequel.menyimpantf2("pcra_icra_monitoring_infeksi_item","?,?,?,?",4,new String[]{
-                            NoMonitoring.getText(),tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString()
+                    if(Sequel.menyimpantf2("pcra_icra_monitoring_infeksi_item","?,?,?,?,?,?",6,new String[]{
+                            NoMonitoring.getText(),tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString(),tbItem.getValueAt(i,5).toString(),tbItem.getValueAt(i,6).toString()
                         })==true){
                             tabModeItemData.addRow(new Object[]{
-                                tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,2).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString()
+                                tbItem.getValueAt(i,1).toString(),tbItem.getValueAt(i,2).toString(),tbItem.getValueAt(i,3).toString(),tbItem.getValueAt(i,4).toString(),tbItem.getValueAt(i,5).toString(),tbItem.getValueAt(i,6).toString()
                             });
                     }
                 }
@@ -2428,7 +2444,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    tabModeItem.addRow(new Object[]{false,rs.getString(1),rs.getString(2),"Sesuai",""});
+                    tabModeItem.addRow(new Object[]{false,rs.getString(1),rs.getString(2),"Sesuai","","",""});
                     iyembuilder.append("{\"Kode\":\"").append(rs.getString(1).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(rs.getString(2).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
@@ -2461,7 +2477,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
         try{
             jml=0;
             for(i=0;i<tbItem.getRowCount();i++){
-                if(tbItem.getValueAt(i,0).toString().equals("true")||!tbItem.getValueAt(i,3).toString().equals("Sesuai")||!tbItem.getValueAt(i,4).toString().equals("")){
+                if(tbItem.getValueAt(i,0).toString().equals("true")||!tbItem.getValueAt(i,3).toString().equals("Sesuai")||!tbItem.getValueAt(i,4).toString().equals("")||
+                        !tbItem.getValueAt(i,5).toString().equals("")||!tbItem.getValueAt(i,6).toString().equals("")){
                     jml++;
                 }
             }
@@ -2471,15 +2488,20 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             nama=new String[jml];
             hasil=new String[jml];
             ket=new String[jml];
+            tindakan=new String[jml];
+            pic=new String[jml];
 
             index=0;
             for(i=0;i<tbItem.getRowCount();i++){
-                if(tbItem.getValueAt(i,0).toString().equals("true")||!tbItem.getValueAt(i,3).toString().equals("Sesuai")||!tbItem.getValueAt(i,4).toString().equals("")){
+                if(tbItem.getValueAt(i,0).toString().equals("true")||!tbItem.getValueAt(i,3).toString().equals("Sesuai")||!tbItem.getValueAt(i,4).toString().equals("")||
+                        !tbItem.getValueAt(i,5).toString().equals("")||!tbItem.getValueAt(i,6).toString().equals("")){
                     pilih[index]=Boolean.parseBoolean(tbItem.getValueAt(i,0).toString());
                     kode[index]=tbItem.getValueAt(i,1).toString();
                     nama[index]=tbItem.getValueAt(i,2).toString();
                     hasil[index]=tbItem.getValueAt(i,3).toString();
                     ket[index]=tbItem.getValueAt(i,4).toString();
+                    tindakan[index]=tbItem.getValueAt(i,5).toString();
+                    pic[index]=tbItem.getValueAt(i,6).toString();
                     index++;
                 }
             }
@@ -2488,7 +2510,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
 
             for(i=0;i<jml;i++){
                 tabModeItem.addRow(new Object[] {
-                    pilih[i],kode[i],nama[i],hasil[i],ket[i]
+                    pilih[i],kode[i],nama[i],hasil[i],ket[i],tindakan[i],pic[i]
                 });
             }
 
@@ -2497,6 +2519,8 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
             nama=null;
             hasil=null;
             ket=null;
+            tindakan=null;
+            pic=null;
 
             myObj = new FileReader("./cache/pcraicraitemmonitoring.iyem");
             root = mapper.readTree(myObj);
@@ -2505,7 +2529,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                 if(TCariItem.getText().trim().equals("")){
                     for(JsonNode list:response){
                         tabModeItem.addRow(new Object[]{
-                            false,list.path("Kode").asText(),list.path("Nama").asText(),"Sesuai",""
+                            false,list.path("Kode").asText(),list.path("Nama").asText(),"Sesuai","","",""
                         });
                     }
                 }else{
@@ -2513,7 +2537,7 @@ public final class PCRAICRAMonitoringRisikoInfeksi extends javax.swing.JDialog {
                     for(JsonNode list:response){
                         if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
                             tabModeItem.addRow(new Object[]{
-                                false,list.path("Kode").asText(),list.path("Nama").asText(),"Sesuai",""
+                                false,list.path("Kode").asText(),list.path("Nama").asText(),"Sesuai","","",""
                             });
                         }
                     }

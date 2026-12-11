@@ -801,7 +801,7 @@ public final class RMUjiFungsiKFR extends javax.swing.JDialog {
         }else if(Rekomendasi.getText().trim().equals("")){
             Valid.textKosong(Rekomendasi,"Rekomendasi");
         }else{
-            if(Sequel.menyimpantf("uji_fungsi_kfr","?,?,?,?,?,?,?,?","Data",8,new String[]{
+            if(Sequel.menyimpantf("uji_fungsi_kfr","?,?,?,?,?,?,?,?,'','','','','',''","Data",8,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 DiagnosisFungsional.getText(),DiagnosisMedis.getText(),HasilYangDidapat.getText(),Kesimpulan.getText(),Rekomendasi.getText(),KdDokter.getText()
             })==true){
