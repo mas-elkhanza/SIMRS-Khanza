@@ -455,7 +455,6 @@ public final class SuratKlasifikasi extends javax.swing.JDialog {
             }else{
                 TKd.requestFocus();
             }
-            
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -1744,7 +1744,7 @@ public final class RMDataCatatanObservasiInduksiPersalinan extends javax.swing.J
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_induksi_persalinan","?,?,?,?,?,?,?,?,?,?","Data",10,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_induksi_persalinan","?,?,?,?,?,?,?,?,?,?,'','','','',''","Data",10,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Obat.getText(),
             Cairan.getText(),Dosis.getText(),HIS.getText(),DJJ.getText(),Keterangan.getText(),KdPetugas.getText()
         })==true){

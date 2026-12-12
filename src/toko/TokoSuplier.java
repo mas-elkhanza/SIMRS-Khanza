@@ -916,7 +916,6 @@ public class TokoSuplier extends javax.swing.JDialog {
                 LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }
-                
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

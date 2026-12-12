@@ -328,7 +328,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         MnFormulir.setText("Formulir Rekapitulasi Pengkajian SKP");
         MnFormulir.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnFormulir.setName("MnFormulir"); // NOI18N
-        MnFormulir.setPreferredSize(new java.awt.Dimension(280, 26));
+        MnFormulir.setPreferredSize(new java.awt.Dimension(260, 26));
         MnFormulir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnFormulirActionPerformed(evt);
@@ -521,7 +521,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         icLabel2.setBounds(240, 10, 65, 23);
 
         TanggalRekap.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalRekap.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-12-2026 14:49:51" }));
+        TanggalRekap.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-12-2026 16:12:05" }));
         TanggalRekap.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalRekap.setName("TanggalRekap"); // NOI18N
         TanggalRekap.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1015,7 +1015,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         TNamaDinilaiData.setBackground(new java.awt.Color(245, 250, 240));
         TNamaDinilaiData.setHighlighter(null);
         TNamaDinilaiData.setName("TNamaDinilaiData"); // NOI18N
-        TNamaDinilaiData.setPreferredSize(new java.awt.Dimension(220, 23));
+        TNamaDinilaiData.setPreferredSize(new java.awt.Dimension(240, 23));
         FormMenu.add(TNamaDinilaiData);
 
         PanelAccor.add(FormMenu, java.awt.BorderLayout.NORTH);

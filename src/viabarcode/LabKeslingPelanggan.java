@@ -916,7 +916,6 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
                 LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }
-                
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

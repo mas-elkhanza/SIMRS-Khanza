@@ -34,6 +34,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.SwingUtilities;
 import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
+import javax.swing.event.HyperlinkEvent;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
@@ -75,11 +76,19 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                 ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
                 ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
                 ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"+
-                ".head td{border-right: 1px solid #777777;font: 8.5px tahoma;height:10px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
+                ".head td{border-right: 1px solid #777777;font: 8.5px tahoma;height:10px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                "a{text-decoration:none;color:#323232;}"
         );
         
         Document doc = kit.createDefaultDocument();
         LoadHTML2.setDocument(doc);
+        LoadHTML2.setEditable(false);
+        LoadHTML2.addHyperlinkListener(e -> {
+            if (HyperlinkEvent.EventType.ACTIVATED.equals(e.getEventType())) {
+                NoPenilaian.setText(e.getDescription());
+                NoPenilaian.requestFocus();
+            }
+        });
     }
 
     /** This method is called from within the constructor to
@@ -966,7 +975,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 rs=ps.executeQuery();
                 while(rs.next()){
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='top' align='center' rowspan='2'>").append(rs.getString("nomor_penilaian")).append("</td>").
+                            append("<td valign='top' align='center' rowspan='2'><a href='").append(rs.getString("nomor_penilaian")).append("'>").append(rs.getString("nomor_penilaian")).append("</a></td>").
                             append("<td valign='top' align='left'>").append(rs.getString("nik_dinilai")).append(" ").append(rs.getString("dinilai")).append("</td>").
                             append("<td valign='top' align='left'>").append(rs.getString("nik_penilai")).append(" ").append(rs.getString("penilai")).append("</td>").
                             append("<td valign='top' align='center'>").append(rs.getString("tanggal")).append("</td>").

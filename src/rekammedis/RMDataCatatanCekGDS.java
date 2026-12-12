@@ -1627,7 +1627,7 @@ public final class RMDataCatatanCekGDS extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_cek_gds","?,?,?,?,?,?,?","Data",7,new String[]{
+        if(Sequel.menyimpantf("catatan_cek_gds","?,?,?,?,?,?,?,'','','',''","Data",7,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             GDP.getText(),Insulin.getText(),ObatGula.getText(),KdPetugas.getText()
         })==true){

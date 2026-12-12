@@ -4961,6 +4961,10 @@ CREATE TABLE `catatan_cek_gds` (
   `insulin` varchar(30) DEFAULT NULL,
   `obat_gula` varchar(30) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_gds` varchar(40) DEFAULT '',
+  `id_observation_insulin` varchar(40) DEFAULT '',
+  `id_observation_obat_gula` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `catatan_cek_gds_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -4974,7 +4978,7 @@ CREATE TABLE `catatan_cek_gds` (
 
 LOCK TABLES `catatan_cek_gds` WRITE;
 /*!40000 ALTER TABLE `catatan_cek_gds` DISABLE KEYS */;
-INSERT INTO `catatan_cek_gds` VALUES ('2026/02/25/000005','2026-05-18','13:38:21','240','apidral 5 unit','','120000134'),('2026/05/13/000001','2026-05-18','14:26:06','1','1','1','12/09/1988/001'),('2026/05/13/000001','2026-05-18','14:26:13','1','2','2','12/09/1988/001'),('2026/05/13/000001','2026-05-18','14:26:17','3','3','3','12/09/1988/001');
+INSERT INTO `catatan_cek_gds` VALUES ('2026/02/25/000005','2026-05-18','13:38:21','240','apidral 5 unit','','120000134','','','',''),('2026/05/13/000001','2026-05-18','14:26:06','1','1','1','12/09/1988/001','','','',''),('2026/05/13/000001','2026-05-18','14:26:13','1','2','2','12/09/1988/001','','','',''),('2026/05/13/000001','2026-05-18','14:26:17','3','3','3','12/09/1988/001','','','','');
 /*!40000 ALTER TABLE `catatan_cek_gds` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -5300,6 +5304,11 @@ CREATE TABLE `catatan_observasi_induksi_persalinan` (
   `djj` varchar(5) DEFAULT NULL,
   `keterangan` varchar(50) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_induksi` varchar(40) DEFAULT '',
+  `id_observation_his` varchar(40) DEFAULT '',
+  `id_observation_djj` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `no_rawat` (`no_rawat`),
   KEY `nip` (`nip`),
@@ -47463,4 +47472,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-12 16:03:30
+-- Dump completed on 2026-12-12 16:34:44

@@ -496,7 +496,6 @@ public final class DlgMasterBerkasPegawai extends javax.swing.JDialog {
             }else{
                 TKd.requestFocus();
             }
-            
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

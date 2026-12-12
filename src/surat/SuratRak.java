@@ -456,7 +456,6 @@ public final class SuratRak extends javax.swing.JDialog {
             }else{
                 TKd.requestFocus();
             }
-            
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
