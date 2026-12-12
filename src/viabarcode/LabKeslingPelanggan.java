@@ -908,11 +908,15 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
             Valid.textKosong(PersonalDihubungi,"Nomer Rekening");
         }else{
             if(Sequel.menyimpantf("labkesling_pelanggan","?,?,?,?,?,?,?","No.Pelanggan",7,new String[]{
-                Kode.getText(),Nama.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),KegiatanUsaha.getText(),PersonalDihubungi.getText()        
+                Kode.getText(),Nama.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),KegiatanUsaha.getText(),PersonalDihubungi.getText()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    Kode.getText(),Nama.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),KegiatanUsaha.getText(),PersonalDihubungi.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
-            }                
+            }
+                
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

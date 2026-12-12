@@ -564,10 +564,13 @@ public final class DlgICD9 extends javax.swing.JDialog {
             Valid.textKosong(Panjang,"Deskripsi Pajang");
         }else{            
             if(Sequel.menyimpantf("icd9","?,?,?,?,?,?","Kode Prosedur",6,new String[]{
-                Kode.getText(),Panjang.getText(),Pendek.getText(),cmbValidCode.getSelectedItem().toString(),
-                cmbACCPDX.getSelectedItem().toString(),cmbIM.getSelectedItem().toString()
+                Kode.getText(),Panjang.getText(),Pendek.getText(),cmbValidCode.getSelectedItem().toString(),cmbACCPDX.getSelectedItem().toString(),cmbIM.getSelectedItem().toString()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    false,Kode.getText(),Panjang.getText(),Pendek.getText(),cmbValidCode.getSelectedItem().toString(),cmbACCPDX.getSelectedItem().toString(),
+                    cmbIM.getSelectedItem().toString()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }
         }

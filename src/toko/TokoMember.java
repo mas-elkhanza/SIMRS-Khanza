@@ -626,11 +626,17 @@ public final class TokoMember extends javax.swing.JDialog {
             Valid.textKosong(Alamat,"Alamat");
         }else{
             if(Sequel.menyimpantf("tokomember","?,?,?,?,?,?,?,?","No.Member",8,new String[]{
-                NoMember.getText(),NamaMember.getText(),JK.getSelectedItem().toString().substring(0,1),TmpLahir.getText(),Valid.SetTgl(TglLahir.getSelectedItem()+""),Alamat.getText(),NoTelp.getText(),Email.getText()
+                NoMember.getText(),NamaMember.getText(),JK.getSelectedItem().toString().substring(0,1),TmpLahir.getText(),Valid.SetTgl(TglLahir.getSelectedItem()+""),Alamat.getText(),
+                NoTelp.getText(),Email.getText()
             })==true){
+                tabMode.addRow(new Object[]{
+                    NoMember.getText(),NamaMember.getText(),JK.getSelectedItem().toString().substring(0,1),TmpLahir.getText(),Valid.SetTgl(TglLahir.getSelectedItem()+""),Alamat.getText(),
+                    NoTelp.getText(),Email.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
-                runBackground(() ->tampil());
-            }         
+            }
+         
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

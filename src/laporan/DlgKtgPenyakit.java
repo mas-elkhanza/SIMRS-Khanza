@@ -467,9 +467,15 @@ public final class DlgKtgPenyakit extends javax.swing.JDialog {
         }else if(TCiri.getText().trim().equals("")){
             Valid.textKosong(TCiri,"ciri-ciri umum");
         }else{
-            Sequel.menyimpan("kategori_penyakit","'"+TKd.getText()+"','"+TNm.getText()+"','"+TCiri.getText()+"'","Kode Kategori");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("kategori_penyakit","?,?,?","Kode Kategori",3,new String[]{
+                TKd.getText(),TNm.getText(),TCiri.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,TKd.getText(),TNm.getText(),TCiri.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

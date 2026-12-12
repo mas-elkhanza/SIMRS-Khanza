@@ -445,12 +445,18 @@ public final class SuratRuang extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"ruang");
         }else{
-            if(Sequel.menyimpantf("surat_ruang","?,?","Kode",2,new String[]{TKd.getText(),TNm.getText()})==true){
-                runBackground(() ->tampil());
+            if(Sequel.menyimpantf("surat_ruang","?,?","Kode",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }else{
                 TKd.requestFocus();
-            }            
+            }
+            
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

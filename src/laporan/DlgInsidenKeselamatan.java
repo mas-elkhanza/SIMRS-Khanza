@@ -509,9 +509,13 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
             if(Sequel.menyimpantf("insiden_keselamatan","?,?,?,?","Kode Insiden",4,new String[]{
                 Kode.getText(),Nama.getText(),Jenis.getSelectedItem().toString(),Dampak.getSelectedItem().toString()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    false,Kode.getText(),Nama.getText(),Jenis.getSelectedItem().toString(),Dampak.getSelectedItem().toString()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
-            }                
+            }
+                
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

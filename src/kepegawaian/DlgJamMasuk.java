@@ -508,13 +508,19 @@ public class DlgJamMasuk extends javax.swing.JDialog {
 }//GEN-LAST:event_cmbDtk2KeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        Sequel.menyimpan("jam_masuk","?,?,?","Shift",3,new String[]{
+        if(Sequel.menyimpantf("jam_masuk","?,?,?","Shift",3,new String[]{
             cmbShift.getSelectedItem().toString(),
             cmbJam1.getSelectedItem()+":"+cmbMnt1.getSelectedItem()+":"+cmbDtk1.getSelectedItem(),
             cmbJam2.getSelectedItem()+":"+cmbMnt2.getSelectedItem()+":"+cmbDtk2.getSelectedItem()
-        });
-        runBackground(() ->tampil());
-        emptTeks();
+        })==true){
+            tabMode.addRow(new Object[]{
+                false,cmbShift.getSelectedItem().toString(),
+                cmbJam1.getSelectedItem()+":"+cmbMnt1.getSelectedItem()+":"+cmbDtk1.getSelectedItem(),
+                cmbJam2.getSelectedItem()+":"+cmbMnt2.getSelectedItem()+":"+cmbDtk2.getSelectedItem()
+            });
+            LCount.setText(""+tabMode.getRowCount());
+            emptTeks();
+        }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnSimpanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSimpanKeyPressed

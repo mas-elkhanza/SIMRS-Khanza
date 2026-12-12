@@ -430,12 +430,18 @@ public final class DlgRuangOperasi extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"Nama Ruang Operasi");
         }else{
-            if(Sequel.menyimpantf("ruang_ok","?,?","Kode Ruang",2,new String[]{TKd.getText(),TNm.getText()})==true){
-                runBackground(() ->tampil());
+            if(Sequel.menyimpantf("ruang_ok","?,?","Kode Ruang",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }else{
                 TKd.requestFocus();
-            }            
+            }
+            
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

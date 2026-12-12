@@ -506,9 +506,15 @@ public final class TokoJenis extends javax.swing.JDialog {
         }else if(Nm.getText().trim().equals("")){
             Valid.textKosong(Nm,"Nama Jenis Barang");
         }else{
-            Sequel.menyimpan("tokojenisbarang","'"+Kd.getText()+"','"+Nm.getText()+"'","Kode Jenis Barang");
-            BtnCariActionPerformed(evt);
-            emptTeks();
+            if(Sequel.menyimpantf("tokojenisbarang","?,?","Kode Jenis Barang",2,new String[]{
+                Kd.getText(),Nm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,Kd.getText(),Nm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

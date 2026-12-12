@@ -856,11 +856,15 @@ public class DlgIndustriFarmasi extends javax.swing.JDialog {
         }else if(Kota.getText().trim().equals("")){
             Valid.textKosong(Kota,"Kota");
         }else{
-            Sequel.menyimpan("industrifarmasi","?,?,?,?,?","Kode Industri Farmasi",5,new String[]{
-                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()        
-            });
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("industrifarmasi","?,?,?,?,?","Kode Industri Farmasi",5,new String[]{
+                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

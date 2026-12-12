@@ -486,13 +486,17 @@ public final class DlgMasterBerkasPegawai extends javax.swing.JDialog {
             Valid.textKosong(TUrut,"Urutan Berkas");
         }else{
             if(Sequel.menyimpantf("master_berkas_pegawai","?,?,?,?","Kode Berkas",4,new String[]{
-                    TKd.getText(),CmbKategori.getSelectedItem().toString(),TNm.getText(),TUrut.getText()
-                })==true){
-                runBackground(() ->tampil());
+                TKd.getText(),CmbKategori.getSelectedItem().toString(),TNm.getText(),TUrut.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,TKd.getText(),CmbKategori.getSelectedItem().toString(),TNm.getText(),TUrut.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }else{
                 TKd.requestFocus();
-            }            
+            }
+            
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

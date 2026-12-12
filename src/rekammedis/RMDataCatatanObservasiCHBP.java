@@ -1800,7 +1800,7 @@ public final class RMDataCatatanObservasiCHBP extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_chbp","?,?,?,?,?,?,?,?,?,?,?","Data",11,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_chbp","?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",11,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             TD.getText(),Nadi.getText(),Suhu.getText(),DJJ.getText(),HIS.getText(),PPV.getText(),Keterangan.getText(),KdPetugas.getText()
         })==true){

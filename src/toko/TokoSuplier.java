@@ -908,11 +908,15 @@ public class TokoSuplier extends javax.swing.JDialog {
             Valid.textKosong(NoRek,"Nomer Rekening");
         }else{
             if(Sequel.menyimpantf("tokosuplier","?,?,?,?,?,?,?","Kode Supplier",7,new String[]{
-                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),Bank.getText(),NoRek.getText()        
+                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),Bank.getText(),NoRek.getText()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText(),Bank.getText(),NoRek.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
-            }                
+            }
+                
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

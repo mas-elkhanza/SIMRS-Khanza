@@ -846,11 +846,15 @@ public class InventarisAsalHibah extends javax.swing.JDialog {
             Valid.textKosong(Kota,"Kota");
         }else{
             if(Sequel.menyimpantf("pemberihibah","?,?,?,?,?","Kode Pemberi Hibah",5,new String[]{
-                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()   
+                Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    Kd.getText(),Nm.getText(),Alamat.getText(),Kota.getText(),Telp.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
-            }                
+            }
+                
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

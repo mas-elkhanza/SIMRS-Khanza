@@ -441,11 +441,15 @@ public class DlgJamDietPasien extends javax.swing.JDialog {
 }//GEN-LAST:event_cmbMnt1KeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        Sequel.menyimpan("jam_diet_pasien","?,?","Waktu",2,new String[]{
+        if(Sequel.menyimpantf("jam_diet_pasien","?,?","Waktu",2,new String[]{
             cmbWaktu.getSelectedItem().toString(),cmbJam1.getSelectedItem()+":"+cmbMnt1.getSelectedItem()
-        });
-        runBackground(() ->tampil());
-        emptTeks();
+        })==true){
+            tabMode.addRow(new Object[]{
+                false,cmbWaktu.getSelectedItem().toString(),cmbJam1.getSelectedItem()+":"+cmbMnt1.getSelectedItem()
+            });
+            LCount.setText(""+tabMode.getRowCount());
+            emptTeks();
+        }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnSimpanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSimpanKeyPressed

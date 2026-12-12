@@ -429,9 +429,15 @@ public final class DlgSatuan extends javax.swing.JDialog {
         }else if(Nm.getText().trim().equals("")){
             Valid.textKosong(Nm,"Nama Satuan");
         }else{
-            Sequel.menyimpan("kodesatuan","'"+Kd.getText()+"','"+Nm.getText()+"'","Kode Satuan");
-            BtnCariActionPerformed(evt);
-            emptTeks();
+            if(Sequel.menyimpantf("kodesatuan","?,?","Kode Satuan",2,new String[]{
+                Kd.getText(),Nm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,Kd.getText(),Nm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

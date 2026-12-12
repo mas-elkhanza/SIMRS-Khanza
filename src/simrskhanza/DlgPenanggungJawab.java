@@ -677,9 +677,15 @@ public final class DlgPenanggungJawab extends javax.swing.JDialog {
         }else if(Attn.getText().trim().equals("")){
             Valid.textKosong(Attn,"Attn");
         }else{
-            Sequel.menyimpan("penjab","'"+KdAsuransi.getText()+"','"+NmAsuransi.getText()+"','"+Perusahaan.getText()+"','"+AlamatAsuransi.getText()+"','"+NoTelp.getText()+"','"+Attn.getText()+"','1'","Kode Penanggung/Askes/Asuransi");
-            BtnCariActionPerformed(evt);
-            emptTeks();
+            if(Sequel.menyimpantf("penjab","?,?,?,?,?,?,?","Kode Penanggung/Askes/Asuransi",7,new String[]{
+                KdAsuransi.getText(),NmAsuransi.getText(),Perusahaan.getText(),AlamatAsuransi.getText(),NoTelp.getText(),Attn.getText(),"1"
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,KdAsuransi.getText(),NmAsuransi.getText(),Perusahaan.getText(),AlamatAsuransi.getText(),NoTelp.getText(),Attn.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

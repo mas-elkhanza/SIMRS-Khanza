@@ -541,11 +541,15 @@ public final class DlgJenis extends javax.swing.JDialog {
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
         }else{
-            Sequel.menyimpan("jenis","'"+Kd.getText()+"','"+
-                    Nm.getText()+"','"+
-                    Keterangan.getText()+"'","Kode Jenis");
-            BtnCariActionPerformed(evt);
-            emptTeks();
+            if(Sequel.menyimpantf("jenis","?,?,?","Kode Jenis",3,new String[]{
+                Kd.getText(),Nm.getText(),Keterangan.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,Kd.getText(),Nm.getText(),Keterangan.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

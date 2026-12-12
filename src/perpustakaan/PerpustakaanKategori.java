@@ -379,9 +379,15 @@ public class PerpustakaanKategori extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"Nama Kategori");
         }else{
-            Sequel.menyimpan("perpustakaan_kategori","'"+TKd.getText()+"','"+TNm.getText()+"'","Kode Kategori");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("perpustakaan_kategori","?,?","Kode Kategori",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

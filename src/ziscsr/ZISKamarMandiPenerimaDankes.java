@@ -455,9 +455,15 @@ public final class ZISKamarMandiPenerimaDankes extends javax.swing.JDialog {
         }else if(Nm.getText().trim().equals("")){
             Valid.textKosong(Nm,"Keterangan");
         }else{
-            Sequel.menyimpan("zis_keterangan_kamar_mandi_penerima_dankes","'"+Kd.getText()+"','"+Nm.getText()+"'","Kode");
-            BtnCariActionPerformed(evt);
-            emptTeks();
+            if(Sequel.menyimpantf("zis_keterangan_kamar_mandi_penerima_dankes","?,?","Kode",2,new String[]{
+                Kd.getText(),Nm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,Kd.getText(),Nm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

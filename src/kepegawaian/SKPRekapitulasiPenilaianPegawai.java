@@ -30,6 +30,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -55,7 +57,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
-    private String nomordipilih="";
+    private String nomordipilih="",finger="";
     private DlgCariPegawai pegawai;
 
     /** Creates new form SKPRekapitulasiPenilaianPegawai
@@ -100,8 +102,8 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModePengkajian=new DefaultTableModel(null,new Object[]{
-                "P","No.Penilaian","Tanggal","NIP","Yang Menilai","Keterangan","Kriteria Dinilai","Ya","Tidak","Ya 1",
-                "Nilai 1","Ya 2","Nilai 2","Ya 3","Nilai 3","Ya 4","Nilai 4","Ya 5","Nilai 5","Ya 6","Nilai 6"
+                "P","No.Penilaian","Tanggal","NIP","Yang Menilai","Keterangan","Ya 1","Nilai 1","Ya 2","Nilai 2","Ya 3",
+                "Nilai 3","Ya 4","Nilai 4","Ya 5","Nilai 5","Ya 6","Nilai 6","Ya","Tidak","Kriteria Dinilai"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -139,19 +141,21 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                 column.setPreferredWidth(160);
             }else if(i==5){
                 column.setPreferredWidth(200);
-            }else if(i==6){
-                column.setPreferredWidth(85);
-            }else if(i==7){
+            }else if((i==6)||(i==8)||(i==10)||(i==12)||(i==14)||(i==16)||(i==18)){
+                column.setPreferredWidth(30);
+            }else if(i==19){
                 column.setPreferredWidth(40);
+            }else if(i==20){
+                column.setPreferredWidth(85);
             }else{
-                column.setPreferredWidth(50);
+                column.setPreferredWidth(38);
             }
         }
         tbPengkajian.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeDetail=new DefaultTableModel(null,new Object[]{
-                "No.Penilaian","Tanggal","NIP","Yang Menilai","Keterangan","Kriteria Dinilai","Ya","Tidak",
-                "Ya 1","Nilai 1","Ya 2","Nilai 2","Ya 3","Nilai 3","Ya 4","Nilai 4","Ya 5","Nilai 5","Ya 6","Nilai 6"
+                "No.Penilaian","Tanggal","NIP","Yang Menilai","Keterangan","Ya 1","Nilai 1","Ya 2","Nilai 2","Ya 3",
+                "Nilai 3","Ya 4","Nilai 4","Ya 5","Nilai 5","Ya 6","Nilai 6","Ya","Tidak","Kriteria Dinilai"
             }){
             @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -171,10 +175,14 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                 column.setPreferredWidth(150);
             }else if(i==4){
                 column.setPreferredWidth(180);
-            }else if(i==5){
+            }else if((i==5)||(i==7)||(i==9)||(i==11)||(i==13)||(i==15)||(i==17)){
+                column.setPreferredWidth(30);
+            }else if(i==18){
+                column.setPreferredWidth(40);
+            }else if(i==19){
                 column.setPreferredWidth(85);
             }else{
-                column.setPreferredWidth(50);
+                column.setPreferredWidth(38);
             }
         }
         tbItemData.setDefaultRenderer(Object.class, new WarnaTable());
@@ -213,6 +221,8 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnFormulir = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -309,6 +319,22 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
+
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnFormulir.setBackground(new java.awt.Color(255, 255, 254));
+        MnFormulir.setForeground(new java.awt.Color(50, 50, 50));
+        MnFormulir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnFormulir.setText("Formulir Rekapitulasi Pengkajian SKP");
+        MnFormulir.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnFormulir.setName("MnFormulir"); // NOI18N
+        MnFormulir.setPreferredSize(new java.awt.Dimension(280, 26));
+        MnFormulir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnFormulirActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnFormulir);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -495,7 +521,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         icLabel2.setBounds(240, 10, 65, 23);
 
         TanggalRekap.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalRekap.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-12-2026 11:34:29" }));
+        TanggalRekap.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-12-2026 14:49:51" }));
         TanggalRekap.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalRekap.setName("TanggalRekap"); // NOI18N
         TanggalRekap.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -827,7 +853,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         LSasaran6.setBounds(574, 450, 280, 23);
 
         icLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        icLabel20.setText("Total");
+        icLabel20.setText("Total :");
         icLabel20.setName("icLabel20"); // NOI18N
         FormInput.add(icLabel20);
         icLabel20.setBounds(40, 480, 50, 23);
@@ -929,6 +955,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -1008,9 +1035,9 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        jLabel19.setText("Tgl.Rekap :");
+        jLabel19.setText("Tanggal :");
         jLabel19.setName("jLabel19"); // NOI18N
-        jLabel19.setPreferredSize(new java.awt.Dimension(90, 23));
+        jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
@@ -1078,6 +1105,8 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         internalFrame3.add(panelGlass9, java.awt.BorderLayout.PAGE_END);
 
         TabRawat.addTab("Data Rekapitulasi", internalFrame3);
+
+        TabRawat.setSelectedIndex(1);
 
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
@@ -1152,14 +1181,14 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbObat.getSelectedRow()>-1){
             if(akses.getkode().equals("Admin Utama")||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString())){
+                Sequel.queryu2(
+                    "update skp_penilaian inner join skp_detail_rekapitulasi_penilaian on skp_detail_rekapitulasi_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                    "set skp_penilaian.status='Proses Penilaian' where skp_detail_rekapitulasi_penilaian.nomor_rekapitulasi=?",1,new String[]{
+                    tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+                });
                 if(Sequel.queryu2tf("delete from skp_rekapitulasi_penilaian where nomor_rekapitulasi=?",1,new String[]{
                     tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
                 })==true){
-                    Sequel.queryu2(
-                        "update skp_penilaian inner join skp_detail_rekapitulasi_penilaian on skp_detail_rekapitulasi_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
-                        "set skp_penilaian.status='Proses Penilaian' where skp_detail_rekapitulasi_penilaian.nomor_rekapitulasi=?",1,new String[]{
-                        tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
-                    });
                     tabMode.removeRow(tbObat.getSelectedRow());
                     LCount.setText(""+tabMode.getRowCount());
                     TNoRekapData.setText("");
@@ -1207,7 +1236,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
             if(tbObat.getSelectedRow()>-1){
                 if(!(akses.getkode().equals("Admin Utama")||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString()))){
                     JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh penilai yang bersangkutan..!!");
-                }else {
+                }else{
                     if(Sequel.mengedittf2("skp_rekapitulasi_penilaian","nomor_rekapitulasi=?","nomor_rekapitulasi=?,skp_pertama=?,skp_kedua=?,skp_ketiga=?,skp_keempat=?,skp_kelima=?,skp_keenam=?,kesimpulan=?,rekomendasi=?,tanggal=?,nik_penilai=?,nik_dinilai=?",13,new String[]{
                             NoRekapitulasi.getText(),SKP1.getText(),SKP2.getText(),SKP3.getText(),SKP4.getText(),SKP5.getText(),SKP6.getText(),Kesimpulan.getText(),Rekomendasi.getText(),Valid.SetTgl(TanggalRekap.getSelectedItem()+"")+" "+TanggalRekap.getSelectedItem().toString().substring(11,19),
                             KdPenilai.getText(),KdDinilai.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
@@ -1784,6 +1813,41 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         Valid.pindah2(evt,Kesimpulan,BtnSimpan);
     }//GEN-LAST:event_RekomendasiKeyPressed
 
+    private void MnFormulirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnFormulirActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),3).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),2).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),1).toString().substring(0,10));
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
+            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),4).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),1).toString().substring(0,10));
+            Valid.MyReportqry("rptFormulirSKPRekapitulasiPenilaianPegawai.jasper","report","::[ Rekapitulasi Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",
+                "select skp_rekapitulasi_penilaian.nomor_rekapitulasi,skp_rekapitulasi_penilaian.tanggal,skp_rekapitulasi_penilaian.nik_penilai,penilai.nama as nama_penilai,"+
+                "skp_rekapitulasi_penilaian.nik_dinilai,dinilai.nama as nama_dinilai,dinilai.jbtn,skp_rekapitulasi_penilaian.skp_pertama,skp_rekapitulasi_penilaian.skp_kedua,"+
+                "skp_rekapitulasi_penilaian.skp_ketiga,skp_rekapitulasi_penilaian.skp_keempat,skp_rekapitulasi_penilaian.skp_kelima,skp_rekapitulasi_penilaian.skp_keenam,"+
+                "skp_rekapitulasi_penilaian.kesimpulan,skp_rekapitulasi_penilaian.rekomendasi,skp_penilaian.nomor_penilaian,skp_penilaian.tanggal as tanggal_penilaian,"+
+                "penilai_pengkajian.nama as nama_penilai_pengkajian,skp_penilaian.keterangan,count(skp_detail_penilaian.kode_kriteria) as dinilai,"+
+                "sum(if(skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya from skp_rekapitulasi_penilaian "+
+                "inner join pegawai as penilai on penilai.nik=skp_rekapitulasi_penilaian.nik_penilai "+
+                "inner join pegawai as dinilai on dinilai.nik=skp_rekapitulasi_penilaian.nik_dinilai "+
+                "inner join skp_detail_rekapitulasi_penilaian on skp_detail_rekapitulasi_penilaian.nomor_rekapitulasi=skp_rekapitulasi_penilaian.nomor_rekapitulasi "+
+                "inner join skp_penilaian on skp_penilaian.nomor_penilaian=skp_detail_rekapitulasi_penilaian.nomor_penilaian "+
+                "inner join pegawai as penilai_pengkajian on penilai_pengkajian.nik=skp_penilaian.nik_penilai "+
+                "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                "where skp_rekapitulasi_penilaian.nomor_rekapitulasi='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' "+
+                "group by skp_rekapitulasi_penilaian.nomor_rekapitulasi,skp_penilaian.nomor_penilaian order by skp_penilaian.tanggal",param
+            );
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rekapitulasi terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnFormulirActionPerformed
+
     private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
         if(tbObat.getSelectedRow()!= -1){
             isMenu();
@@ -1839,6 +1903,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     private widget.Label LSasaran6;
     private widget.Label LTotal;
     private widget.editorpane LoadHTML;
+    private widget.MenuItem MnFormulir;
     private widget.TextBox NmDinilai;
     private widget.TextBox NmPenilai;
     private widget.TextBox NoRekapitulasi;
@@ -1892,6 +1957,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabelRekapData;
+    private widget.PopupMenu jPopupMenu1;
     private widget.Label label15;
     private widget.Label label16;
     private widget.Label label17;
@@ -2035,8 +2101,8 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                             System.out.println("Notifikasi : "+e);
                         }
                         tabModePengkajian.addRow(new Object[]{
-                            false,rs.getString("nomor_penilaian"),rs.getString("tanggal"),rs.getString("nik_penilai"),rs.getString("nama"),rs.getString("keterangan"),(dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6),
-                            (ya1+ya2+ya3+ya4+ya5+ya6),((dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)-(ya1+ya2+ya3+ya4+ya5+ya6)),ya1,dinilai1,ya2,dinilai2,ya3,dinilai3,ya4,dinilai4,ya5,dinilai5,ya6,dinilai6
+                            false,rs.getString("nomor_penilaian"),rs.getString("tanggal"),rs.getString("nik_penilai"),rs.getString("nama"),rs.getString("keterangan"),ya1,dinilai1,ya2,dinilai2,ya3,dinilai3,ya4,dinilai4,
+                            ya5,dinilai5,ya6,dinilai6,(ya1+ya2+ya3+ya4+ya5+ya6),((dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)-(ya1+ya2+ya3+ya4+ya5+ya6)),(dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)
                         });
                     }
                 }
@@ -2060,18 +2126,18 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         dinilai1=0;dinilai2=0;dinilai3=0;dinilai4=0;dinilai5=0;dinilai6=0;
         for(i=0;i<tbPengkajian.getRowCount();i++){
             if(tbPengkajian.getValueAt(i,0).toString().equals("true")){
-                ya1=ya1+Integer.parseInt(tbPengkajian.getValueAt(i,9).toString());
-                dinilai1=dinilai1+Integer.parseInt(tbPengkajian.getValueAt(i,10).toString());
-                ya2=ya2+Integer.parseInt(tbPengkajian.getValueAt(i,11).toString());
-                dinilai2=dinilai2+Integer.parseInt(tbPengkajian.getValueAt(i,12).toString());
-                ya3=ya3+Integer.parseInt(tbPengkajian.getValueAt(i,13).toString());
-                dinilai3=dinilai3+Integer.parseInt(tbPengkajian.getValueAt(i,14).toString());
-                ya4=ya4+Integer.parseInt(tbPengkajian.getValueAt(i,15).toString());
-                dinilai4=dinilai4+Integer.parseInt(tbPengkajian.getValueAt(i,16).toString());
-                ya5=ya5+Integer.parseInt(tbPengkajian.getValueAt(i,17).toString());
-                dinilai5=dinilai5+Integer.parseInt(tbPengkajian.getValueAt(i,18).toString());
-                ya6=ya6+Integer.parseInt(tbPengkajian.getValueAt(i,19).toString());
-                dinilai6=dinilai6+Integer.parseInt(tbPengkajian.getValueAt(i,20).toString());
+                ya1=ya1+Integer.parseInt(tbPengkajian.getValueAt(i,6).toString());
+                dinilai1=dinilai1+Integer.parseInt(tbPengkajian.getValueAt(i,7).toString());
+                ya2=ya2+Integer.parseInt(tbPengkajian.getValueAt(i,8).toString());
+                dinilai2=dinilai2+Integer.parseInt(tbPengkajian.getValueAt(i,9).toString());
+                ya3=ya3+Integer.parseInt(tbPengkajian.getValueAt(i,10).toString());
+                dinilai3=dinilai3+Integer.parseInt(tbPengkajian.getValueAt(i,11).toString());
+                ya4=ya4+Integer.parseInt(tbPengkajian.getValueAt(i,12).toString());
+                dinilai4=dinilai4+Integer.parseInt(tbPengkajian.getValueAt(i,13).toString());
+                ya5=ya5+Integer.parseInt(tbPengkajian.getValueAt(i,14).toString());
+                dinilai5=dinilai5+Integer.parseInt(tbPengkajian.getValueAt(i,15).toString());
+                ya6=ya6+Integer.parseInt(tbPengkajian.getValueAt(i,16).toString());
+                dinilai6=dinilai6+Integer.parseInt(tbPengkajian.getValueAt(i,17).toString());
             }
         }
         SKP1.setText(dinilai1==0?"-":String.valueOf(Math.round(ya1*1000.0/dinilai1)/10.0));
@@ -2153,6 +2219,9 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
             Kesimpulan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             Rekomendasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             TCariPengkajian.setText("");
+            if(!TNoRekapData.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString())){
+                tampilData();
+            }
             Valid.tabelKosong(tabModePengkajian);
             for(i=0;i<tbItemData.getRowCount();i++){
                 tabModePengkajian.addRow(new Object[]{
@@ -2213,9 +2282,8 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                         dinilai4=rs.getInt("dinilai4");dinilai5=rs.getInt("dinilai5");dinilai6=rs.getInt("dinilai6");
                         tabModeDetail.addRow(new Object[]{
                             rs.getString("nomor_penilaian"),rs.getString("tanggal"),rs.getString("nik_penilai"),rs.getString("nama"),rs.getString("keterangan"),
-                            (dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6),(ya1+ya2+ya3+ya4+ya5+ya6),
-                            ((dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)-(ya1+ya2+ya3+ya4+ya5+ya6)),
-                            ya1,dinilai1,ya2,dinilai2,ya3,dinilai3,ya4,dinilai4,ya5,dinilai5,ya6,dinilai6
+                            ya1,dinilai1,ya2,dinilai2,ya3,dinilai3,ya4,dinilai4,ya5,dinilai5,ya6,dinilai6,(ya1+ya2+ya3+ya4+ya5+ya6),
+                            ((dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)-(ya1+ya2+ya3+ya4+ya5+ya6)),(dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)
                         });
                     }
                 } catch (Exception e) {
@@ -2233,7 +2301,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
             }
         }
     }
-    
+
     public void isCek(){
         BtnSimpan.setEnabled(akses.getskp_rekapitulasi_penilaian());
         BtnHapus.setEnabled(akses.getskp_rekapitulasi_penilaian());

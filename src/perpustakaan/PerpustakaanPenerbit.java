@@ -537,16 +537,15 @@ public final class PerpustakaanPenerbit extends javax.swing.JDialog {
             Valid.textKosong(TNm,"Nama Penerbit");
         }else {
             //menyimpan-------------------------------------------------
-            Sequel.menyimpan("perpustakaan_penerbit","'"+TKd.getText()+"','"+
-                    TNm.getText()+"','"+
-                    TAlamat.getText()+"','"+
-                    TTlp.getText()+"','"+
-                    TEmail.getText()+"','"+
-                    TWeb.getText()+"' ","Kode Penerbit");
-            //----------------------------------------------------------
-            TKd.requestFocus();
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("perpustakaan_penerbit","?,?,?,?,?,?","Kode Penerbit",6,new String[]{
+                TKd.getText(),TNm.getText(),TAlamat.getText(),TTlp.getText(),TEmail.getText(),TWeb.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText(),TAlamat.getText(),TTlp.getText(),TEmail.getText(),TWeb.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -432,9 +432,15 @@ public final class DlgMetodeRacik extends javax.swing.JDialog {
         }else if(Nm.getText().trim().equals("")){
             Valid.textKosong(Nm,"Nama Racik");
         }else{
-            Sequel.menyimpan("metode_racik","'"+Kd.getText()+"','"+Nm.getText()+"'","Kode Racik");
-            BtnCariActionPerformed(evt);
-            emptTeks();
+            if(Sequel.menyimpantf("metode_racik","?,?","Kode Racik",2,new String[]{
+                Kd.getText(),Nm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    false,Kd.getText(),Nm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
