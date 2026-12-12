@@ -69,6 +69,13 @@ CREATE TABLE `admisi_skoring_tolac` (
   `keputusan` enum('Lanjut TOLAC','Lakukan SC') DEFAULT NULL,
   `keterangan` varchar(100) DEFAULT NULL,
   `kd_dokter` varchar(15) DEFAULT NULL,
+  `id_observation_his` varchar(40) DEFAULT '',
+  `id_observation_djj` varchar(40) DEFAULT '',
+  `id_observation_pemeriksaan_dalam` varchar(40) DEFAULT '',
+  `id_observation_skoring` varchar(40) DEFAULT '',
+  `id_careplan_keputusan` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `admisi_skoring_tolac_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -82,7 +89,7 @@ CREATE TABLE `admisi_skoring_tolac` (
 
 LOCK TABLES `admisi_skoring_tolac` WRITE;
 /*!40000 ALTER TABLE `admisi_skoring_tolac` DISABLE KEYS */;
-INSERT INTO `admisi_skoring_tolac` VALUES ('2026/04/07/000001','2026-10-07 08:40:35','1','2','3','4','5','6','< 40 Tahun','2','Sebelum & Sesudah SC','4','Bukan Kegagalan Kemajuan Persalinan','1','>75%','2','>=4 cm','1','10','95-99','Lanjut TOLAC','7','D0000004');
+INSERT INTO `admisi_skoring_tolac` VALUES ('2026/04/07/000001','2026-10-07 08:40:35','1','2','3','4','5','6','< 40 Tahun','2','Sebelum & Sesudah SC','4','Bukan Kegagalan Kemajuan Persalinan','1','>75%','2','>=4 cm','1','10','95-99','Lanjut TOLAC','7','D0000004','','','','','','','');
 /*!40000 ALTER TABLE `admisi_skoring_tolac` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -9214,6 +9221,17 @@ CREATE TABLE `edukasi_pasien_keluarga_rj` (
   `topik_edukasi_rencana_tindakan` enum('Ya','Tidak') NOT NULL,
   `topik_edukasi_pengobatan` enum('Ya','Tidak') NOT NULL,
   `topik_edukasi_hasil_layanan` enum('Ya','Tidak') NOT NULL,
+  `id_observation_bicara` varchar(40) DEFAULT '',
+  `id_observation_bahasa` varchar(40) DEFAULT '',
+  `id_observation_penerjemah` varchar(40) DEFAULT '',
+  `id_observation_isyarat` varchar(40) DEFAULT '',
+  `id_observation_cara_belajar` varchar(40) DEFAULT '',
+  `id_observation_hambatan_belajar` varchar(40) DEFAULT '',
+  `id_observation_kemampuan_belajar` varchar(40) DEFAULT '',
+  `id_observation_keyakinan` varchar(40) DEFAULT '',
+  `id_observation_kesediaan` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `edukasi_pasien_keluarga_rj_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -9227,7 +9245,7 @@ CREATE TABLE `edukasi_pasien_keluarga_rj` (
 
 LOCK TABLES `edukasi_pasien_keluarga_rj` WRITE;
 /*!40000 ALTER TABLE `edukasi_pasien_keluarga_rj` DISABLE KEYS */;
-INSERT INTO `edukasi_pasien_keluarga_rj` VALUES ('2026/06/19/000001','2026-06-19 10:18:33','120000134','Normal','-','','Tidak','','Tidak','Menulis','Tidak Ada','','Mampu Menerima Informasi','','Ujian/Cobaan','','Sendiri','','Pasrah','','Ada','','Ya','Ya','Ya','Ya','Ya');
+INSERT INTO `edukasi_pasien_keluarga_rj` VALUES ('2026/06/19/000001','2026-06-19 10:18:33','120000134','Normal','-','','Tidak','','Tidak','Menulis','Tidak Ada','','Mampu Menerima Informasi','','Ujian/Cobaan','','Sendiri','','Pasrah','','Ada','','Ya','Ya','Ya','Ya','Ya','','','','','','','','','','','');
 /*!40000 ALTER TABLE `edukasi_pasien_keluarga_rj` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17368,6 +17386,14 @@ CREATE TABLE `monitoring_tolac` (
   `tanda_bahaya` enum('Tidak Ada','Ada') DEFAULT NULL,
   `keterangan` varchar(255) DEFAULT NULL,
   `nip` varchar(20) DEFAULT NULL,
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_his` varchar(40) DEFAULT '',
+  `id_observation_djj` varchar(40) DEFAULT '',
+  `id_observation_pembukaan` varchar(40) DEFAULT '',
+  `id_observation_tanda_bahaya` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `monitoring_tolac_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -17381,7 +17407,7 @@ CREATE TABLE `monitoring_tolac` (
 
 LOCK TABLES `monitoring_tolac` WRITE;
 /*!40000 ALTER TABLE `monitoring_tolac` DISABLE KEYS */;
-INSERT INTO `monitoring_tolac` VALUES ('2026/04/07/000001','2026-10-10','11:14:47','1','2','6','5','4','3','Tidak Ada','7','156798');
+INSERT INTO `monitoring_tolac` VALUES ('2026/04/07/000001','2026-10-10','11:14:47','1','2','6','5','4','3','Tidak Ada','7','156798','','','','','','','','');
 /*!40000 ALTER TABLE `monitoring_tolac` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19596,6 +19622,7 @@ CREATE TABLE `pcra_icra_monitoring_infeksi` (
   PRIMARY KEY (`no_monitoring`),
   KEY `no_icra` (`no_icra`),
   KEY `nik_ppi` (`nik_ppi`),
+  KEY `tanggal_monitoring` (`tanggal_monitoring`),
   CONSTRAINT `pcra_icra_monitoring_infeksi_ibfk_1` FOREIGN KEY (`no_icra`) REFERENCES `pcra_icra_pengkajian_risiko_infeksi` (`no_icra`) ON UPDATE CASCADE,
   CONSTRAINT `pcra_icra_monitoring_infeksi_ibfk_2` FOREIGN KEY (`nik_ppi`) REFERENCES `pegawai` (`nik`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -19663,6 +19690,7 @@ CREATE TABLE `pcra_icra_monitoring_konstruksi` (
   PRIMARY KEY (`no_monitoring`),
   KEY `no_pcra` (`no_pcra`),
   KEY `nik_petugas` (`nik_petugas`),
+  KEY `tanggal_monitoring` (`tanggal_monitoring`),
   CONSTRAINT `pcra_icra_monitoring_konstruksi_ibfk_1` FOREIGN KEY (`no_pcra`) REFERENCES `pcra_icra_pengkajian_risiko_prakonstruksi` (`no_pcra`) ON UPDATE CASCADE,
   CONSTRAINT `pcra_icra_monitoring_konstruksi_ibfk_2` FOREIGN KEY (`nik_petugas`) REFERENCES `pegawai` (`nik`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -19766,7 +19794,7 @@ CREATE TABLE `pcra_icra_pengkajian_risiko_infeksi` (
 
 LOCK TABLES `pcra_icra_pengkajian_risiko_infeksi` WRITE;
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi` DISABLE KEYS */;
-INSERT INTO `pcra_icra_pengkajian_risiko_infeksi` VALUES ('ICRA20261201001','PCRA20261126001','2026-12-01 07:29:38','1','2','00:00:00','00:00:00','24 Jam','Sebagian','tes','R01','AP001','K01','ok','Disetujui Dengan Persyaratan','tes','D0000003','08998998','D0000004','D0000003','08998998');
+INSERT INTO `pcra_icra_pengkajian_risiko_infeksi` VALUES ('ICRA20261201001','PCRA20261126001','2026-12-01 07:29:38','1','2','00:00:00','00:00:00','24 Jam','Sebagian','tes','R04','AP004','K04','ok','Disetujui Dengan Persyaratan','tes','D0000003','08998998','D0000004','12/09/1988/001','08998998');
 /*!40000 ALTER TABLE `pcra_icra_pengkajian_risiko_infeksi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24032,6 +24060,58 @@ CREATE TABLE `penilaian_awal_keperawatan_ranap_bayi` (
   `nip1` varchar(20) NOT NULL,
   `nip2` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
+  `id_observation_informasi` varchar(40) DEFAULT '',
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_tumbuh_kembang` varchar(40) DEFAULT '',
+  `id_observation_urutan_anak` varchar(40) DEFAULT '',
+  `id_observation_riwayat_kelahiran` varchar(40) DEFAULT '',
+  `id_observation_bb_lahir` varchar(40) DEFAULT '',
+  `id_observation_pb_lahir` varchar(40) DEFAULT '',
+  `id_observation_kesadaran` varchar(40) DEFAULT '',
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_lp` varchar(40) DEFAULT '',
+  `id_observation_lk` varchar(40) DEFAULT '',
+  `id_observation_ld` varchar(40) DEFAULT '',
+  `id_observation_kepala_wajah` varchar(40) DEFAULT '',
+  `id_observation_leher` varchar(40) DEFAULT '',
+  `id_observation_saraf_pusat` varchar(40) DEFAULT '',
+  `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  `id_observation_respirasi` varchar(40) DEFAULT '',
+  `id_observation_mulut_tenggorokan` varchar(40) DEFAULT '',
+  `id_observation_abdomen` varchar(40) DEFAULT '',
+  `id_observation_neurologi` varchar(40) DEFAULT '',
+  `id_observation_penglihatan` varchar(40) DEFAULT '',
+  `id_observation_pendengaran` varchar(40) DEFAULT '',
+  `id_observation_integumen` varchar(40) DEFAULT '',
+  `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  `id_observation_eliminasi` varchar(40) DEFAULT '',
+  `id_observation_kondisi_psiko` varchar(40) DEFAULT '',
+  `id_observation_perilaku` varchar(40) DEFAULT '',
+  `id_observation_gangguan_jiwa` varchar(40) DEFAULT '',
+  `id_observation_hubungan` varchar(40) DEFAULT '',
+  `id_observation_tinggal_dengan` varchar(40) DEFAULT '',
+  `id_observation_pekerjaan_pj` varchar(40) DEFAULT '',
+  `id_observation_kepercayaan` varchar(40) DEFAULT '',
+  `id_observation_pendidikan_pj` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_edukasi` varchar(40) DEFAULT '',
+  `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  `id_observation_humptydumpty` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_perencanaan_pulang` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip1` (`nip1`),
   KEY `nip2` (`nip2`),
@@ -24062,6 +24142,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_ranap_bayi_masalah`;
 CREATE TABLE `penilaian_awal_keperawatan_ranap_bayi_masalah` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_masalah` varchar(3) NOT NULL,
+  `id_condition_masalah` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_masalah`),
   KEY `kode_masalah` (`kode_masalah`),
   CONSTRAINT `penilaian_awal_keperawatan_ranap_bayi_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_ranap_bayi` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -24088,6 +24169,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_ranap_bayi_rencana`;
 CREATE TABLE `penilaian_awal_keperawatan_ranap_bayi_rencana` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_rencana` varchar(3) NOT NULL,
+  `id_careplan_rencana` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_rencana`),
   KEY `kode_rencana` (`kode_rencana`),
   CONSTRAINT `penilaian_awal_keperawatan_ranap_bayi_rencana_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_ranap_bayi` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -24740,6 +24822,14 @@ CREATE TABLE `penilaian_bishop_scor` (
   `skor` tinyint(3) unsigned NOT NULL,
   `kategori` enum('Belum Matang','Menengah','Matang') NOT NULL,
   `keterangan` varchar(255) DEFAULT NULL,
+  `id_observation_pembukaan` varchar(40) DEFAULT '',
+  `id_observation_pendataran` varchar(40) DEFAULT '',
+  `id_observation_station` varchar(40) DEFAULT '',
+  `id_observation_konsistensi` varchar(40) DEFAULT '',
+  `id_observation_posisi` varchar(40) DEFAULT '',
+  `id_observation_skor` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   `kd_dokter` varchar(20) NOT NULL,
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
@@ -24754,7 +24844,7 @@ CREATE TABLE `penilaian_bishop_scor` (
 
 LOCK TABLES `penilaian_bishop_scor` WRITE;
 /*!40000 ALTER TABLE `penilaian_bishop_scor` DISABLE KEYS */;
-INSERT INTO `penilaian_bishop_scor` VALUES ('2026/04/07/000001','2026-11-02 16:59:19','0 cm (Tertutup)',0,'>= 80 %',3,'+1 Atau +2',3,'Keras',0,'Posterior',0,6,'Menengah','tes','D0000004');
+INSERT INTO `penilaian_bishop_scor` VALUES ('2026/04/07/000001','2026-11-02 16:59:19','0 cm (Tertutup)',0,'>= 80 %',3,'+1 Atau +2',3,'Keras',0,'Posterior',0,6,'Menengah','tes','','','','','','','','','D0000004');
 /*!40000 ALTER TABLE `penilaian_bishop_scor` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25633,6 +25723,25 @@ CREATE TABLE `penilaian_medis_hemodialisa` (
   `hbsag` enum('Non Reaktif','Reaktif') NOT NULL,
   `anti_hcv` enum('Non Reaktif','Reaktif') NOT NULL,
   `edukasi` varchar(1000) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_status_nutrisi` varchar(40) DEFAULT '',
+  `id_observation_riwayat_ginjal` varchar(40) DEFAULT '',
+  `id_observation_riwayat_dialisis` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_observation_serologi` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`) USING BTREE,
   KEY `kd_dokter` (`kd_dokter`) USING BTREE,
   CONSTRAINT `penilaian_medis_hemodialisa_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27456,6 +27565,32 @@ CREATE TABLE `penilaian_medis_ranap` (
   `diagnosis` varchar(500) NOT NULL,
   `tata` text NOT NULL,
   `edukasi` varchar(1000) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_ket_fisik` varchar(40) DEFAULT '',
+  `id_observation_lokalis` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_observation_rad` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_careplan_tata` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ranap_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27469,7 +27604,7 @@ CREATE TABLE `penilaian_medis_ranap` (
 
 LOCK TABLES `penilaian_medis_ranap` WRITE;
 /*!40000 ALTER TABLE `penilaian_medis_ranap` DISABLE KEYS */;
-INSERT INTO `penilaian_medis_ranap` VALUES ('2026/04/07/000001','2026-10-17 13:29:52','D0000004','Autoanamnesis','','utama','sekarang','dahulu','keluarga','guna obat','alergi','Sehat','','Compos Mentis','','','','','','','','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','7','','','','','','','');
+INSERT INTO `penilaian_medis_ranap` VALUES ('2026/04/07/000001','2026-10-17 13:29:52','D0000004','Autoanamnesis','','utama','sekarang','dahulu','keluarga','guna obat','alergi','Sehat','','Compos Mentis','','','','','','','','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','Tidak Diperiksa','7','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_medis_ranap` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -27517,6 +27652,34 @@ CREATE TABLE `penilaian_medis_ranap_jantung` (
   `terapi` varchar(500) NOT NULL,
   `tindakan` varchar(500) NOT NULL,
   `edukasi` varchar(500) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_observation_status_nutrisi` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_lainnya` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_observation_ekg` varchar(40) DEFAULT '',
+  `id_observation_penunjang_lain` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_condition_diagnosis2` varchar(40) DEFAULT '',
+  `id_observation_permasalahan` varchar(40) DEFAULT '',
+  `id_careplan_terapi` varchar(40) DEFAULT '',
+  `id_observation_tindakan` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ranap_jantung_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27589,6 +27752,35 @@ CREATE TABLE `penilaian_medis_ranap_kandungan` (
   `diagnosis` varchar(500) NOT NULL,
   `tata` text NOT NULL,
   `edukasi` varchar(1000) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_ket_fisik` varchar(40) DEFAULT '',
+  `id_observation_tfu` varchar(40) DEFAULT '',
+  `id_observation_obstetri` varchar(40) DEFAULT '',
+  `id_observation_djj` varchar(40) DEFAULT '',
+  `id_observation_pemeriksaan_obstetri` varchar(40) DEFAULT '',
+  `id_observation_ultra` varchar(40) DEFAULT '',
+  `id_observation_kardio` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_careplan_tata` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ranap_kandungan_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -27718,6 +27910,35 @@ CREATE TABLE `penilaian_medis_ranap_neonatus` (
   `diagnosis` varchar(500) NOT NULL,
   `tata` varchar(2000) NOT NULL,
   `edukasi` varchar(1000) NOT NULL,
+  `id_observation_obstetri_ibu` varchar(40) DEFAULT '',
+  `id_observation_skrining_ibu` varchar(40) DEFAULT '',
+  `id_observation_riwayat_obstetri` varchar(40) DEFAULT '',
+  `id_observation_faktor_risiko` varchar(40) DEFAULT '',
+  `id_observation_persalinan` varchar(40) DEFAULT '',
+  `id_observation_penilaian_awal` varchar(40) DEFAULT '',
+  `id_observation_apgar_1` varchar(40) DEFAULT '',
+  `id_observation_apgar_5` varchar(40) DEFAULT '',
+  `id_observation_apgar_10` varchar(40) DEFAULT '',
+  `id_observation_down_score` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_pb` varchar(40) DEFAULT '',
+  `id_observation_lk` varchar(40) DEFAULT '',
+  `id_observation_ld` varchar(40) DEFAULT '',
+  `id_observation_fisik_1` varchar(40) DEFAULT '',
+  `id_observation_fisik_2` varchar(40) DEFAULT '',
+  `id_observation_kelainan_lainnya` varchar(40) DEFAULT '',
+  `id_observation_regional` varchar(40) DEFAULT '',
+  `id_observation_lab` varchar(40) DEFAULT '',
+  `id_observation_radiologi` varchar(40) DEFAULT '',
+  `id_observation_penunjang_lain` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_careplan_tata` varchar(40) DEFAULT '',
+  `id_communication_edukasi` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   KEY `no_rkm_medis` (`no_rkm_medis_ibu`),
@@ -27733,7 +27954,7 @@ CREATE TABLE `penilaian_medis_ranap_neonatus` (
 
 LOCK TABLES `penilaian_medis_ranap_neonatus` WRITE;
 /*!40000 ALTER TABLE `penilaian_medis_ranap_neonatus` DISABLE KEYS */;
-INSERT INTO `penilaian_medis_ranap_neonatus` VALUES ('2026/02/25/000005','2026-03-13 12:44:35','D0000004','000006','','','','','','Negatif (-)','Negatif (-)','Negatif (-)','Tidak Ada','','Tidak Ada','','2026-03-13 12:44:35','','Ya','Spontan/Normal','','Ya','Ya','Ya','Ya','5','5','5','5','5','25','5','5','5','5','5','25','5','5','5','5','5','25','< 60',0,'Tidak Ada',0,'Tidak Ada',0,'Baik',0,'Tidak Ada',0,0,'','','','','','','','','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','','','','','','','',''),('2026/05/11/000003','2026-08-01 11:32:23','D0000004','000055','1212','12','12','12','12','Negatif (-)','Negatif (-)','Negatif (-)','Tidak Ada','121','Tidak Ada','2','2026-08-05 11:32:23','12','Ya','Spontan/Normal','121','Ya','Ya','Ya','Ya','1','1','1','1','1','5','1','1','1','1','1','5','1','1','1','1','1','5','< 60',0,'Tidak Ada',0,'Tidak Ada',0,'Baik',0,'Tidak Ada',0,0,'','1212','1','21','2','12','12','1','21','Normal','12','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','12','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','','','','','','','',''),('2026/09/14/000001','2026-09-17 15:20:12','D0000004','000055','','','','','','Negatif (-)','Negatif (-)','Negatif (-)','Tidak Ada','','Tidak Ada','','2026-09-17 15:20:12','','Ya','Spontan/Normal','','Ya','Ya','Ya','Ya','2','2','2','2','2','10','2','2','2','2','2','10','2','2','2','2','2','10','< 60',0,'Tidak Ada',0,'Tidak Ada',0,'Baik',0,'Tidak Ada',0,0,'','','','','','','','','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','','121','2121','21212','21212','1212','1212','212');
+INSERT INTO `penilaian_medis_ranap_neonatus` VALUES ('2026/02/25/000005','2026-03-13 12:44:35','D0000004','000006','','','','','','Negatif (-)','Negatif (-)','Negatif (-)','Tidak Ada','','Tidak Ada','','2026-03-13 12:44:35','','Ya','Spontan/Normal','','Ya','Ya','Ya','Ya','5','5','5','5','5','25','5','5','5','5','5','25','5','5','5','5','5','25','< 60',0,'Tidak Ada',0,'Tidak Ada',0,'Baik',0,'Tidak Ada',0,0,'','','','','','','','','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''),('2026/05/11/000003','2026-08-01 11:32:23','D0000004','000055','1212','12','12','12','12','Negatif (-)','Negatif (-)','Negatif (-)','Tidak Ada','121','Tidak Ada','2','2026-08-05 11:32:23','12','Ya','Spontan/Normal','121','Ya','Ya','Ya','Ya','1','1','1','1','1','5','1','1','1','1','1','5','1','1','1','1','1','5','< 60',0,'Tidak Ada',0,'Tidak Ada',0,'Baik',0,'Tidak Ada',0,0,'','1212','1','21','2','12','12','1','21','Normal','12','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','12','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''),('2026/09/14/000001','2026-09-17 15:20:12','D0000004','000055','','','','','','Negatif (-)','Negatif (-)','Negatif (-)','Tidak Ada','','Tidak Ada','','2026-09-17 15:20:12','','Ya','Spontan/Normal','','Ya','Ya','Ya','Ya','2','2','2','2','2','10','2','2','2','2','2','10','2','2','2','2','2','10','< 60',0,'Tidak Ada',0,'Tidak Ada',0,'Baik',0,'Tidak Ada',0,0,'','','','','','','','','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','Normal','','','121','2121','21212','21212','1212','1212','212','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_medis_ranap_neonatus` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -27791,6 +28012,30 @@ CREATE TABLE `penilaian_medis_ranap_psikiatrik` (
   `diagnosis` varchar(300) NOT NULL,
   `tata` varchar(1000) NOT NULL,
   `konsulrujuk` varchar(500) NOT NULL,
+  `id_observation_anamnesis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_rpo` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_psikiatrik` varchar(40) DEFAULT '',
+  `id_observation_keadaan` varchar(40) DEFAULT '',
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_fisik` varchar(40) DEFAULT '',
+  `id_observation_ket_fisik` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_condition_diagnosis` varchar(40) DEFAULT '',
+  `id_careplan_tata` varchar(40) DEFAULT '',
+  `id_observation_konsul_rujuk` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `penilaian_medis_ranap_psikiatrik_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -29060,6 +29305,20 @@ CREATE TABLE `perencanaan_pemulangan` (
   `keterangan_memerlukan_keterampilkan_khusus` varchar(100) NOT NULL,
   `nama_pasien_keluarga` varchar(50) NOT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_rencana_pulang` varchar(40) DEFAULT '',
+  `id_observation_alasan_masuk` varchar(40) DEFAULT '',
+  `id_condition_diagnosa` varchar(40) DEFAULT '',
+  `id_observation_pengaruh_ri` varchar(40) DEFAULT '',
+  `id_observation_antisipasi` varchar(40) DEFAULT '',
+  `id_observation_bantuan` varchar(40) DEFAULT '',
+  `id_observation_tinggal_sendiri` varchar(40) DEFAULT '',
+  `id_observation_peralatan` varchar(40) DEFAULT '',
+  `id_observation_perawatan_khusus` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan` varchar(40) DEFAULT '',
+  `id_observation_nyeri_kronis` varchar(40) DEFAULT '',
+  `id_observation_edukasi_keterampilan` varchar(40) DEFAULT '',
+  `id_observation_nama_keluarga` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `perencanaan_pemulangan_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -29073,7 +29332,7 @@ CREATE TABLE `perencanaan_pemulangan` (
 
 LOCK TABLES `perencanaan_pemulangan` WRITE;
 /*!40000 ALTER TABLE `perencanaan_pemulangan` DISABLE KEYS */;
-INSERT INTO `perencanaan_pemulangan` VALUES ('2026/02/25/000005','2026-05-03','2','1','Tidak','4','Tidak','5','Tidak','7','Tidak','7','Menyiapkan Makanan','8','Tidak','9','Tidak','0','Tidak','-','Tidak','-','Tidak','7','Tidak','6','Tidak','0','Tidak','-','Tidak','-','-','12/09/1988/001'),('2026/06/29/000003','2026-06-29','1212','tes','Tidak','12121','Tidak','21212','Tidak','1212','Tidak','1212','Menyiapkan Makanan','1212','Tidak','1212','Tidak','1212','Tidak','21212','Tidak','1212','Tidak','1212','Tidak','121','Tidak','121','Tidak','1212','Tidak','1212','212','120000134');
+INSERT INTO `perencanaan_pemulangan` VALUES ('2026/02/25/000005','2026-05-03','2','1','Tidak','4','Tidak','5','Tidak','7','Tidak','7','Menyiapkan Makanan','8','Tidak','9','Tidak','0','Tidak','-','Tidak','-','Tidak','7','Tidak','6','Tidak','0','Tidak','-','Tidak','-','-','12/09/1988/001','','','','','','','','','','','','','',''),('2026/06/29/000003','2026-06-29','1212','tes','Tidak','12121','Tidak','21212','Tidak','1212','Tidak','1212','Menyiapkan Makanan','1212','Tidak','1212','Tidak','1212','Tidak','21212','Tidak','1212','Tidak','1212','Tidak','121','Tidak','121','Tidak','1212','Tidak','1212','212','120000134','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `perencanaan_pemulangan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -46139,6 +46398,8 @@ CREATE TABLE `user` (
   `pcra_icra_analisis_temuan_konstruksi` enum('true','false') DEFAULT NULL,
   `pcra_icra_analisis_temuan_infeksi` enum('true','false') DEFAULT NULL,
   `pcra_icra_rekap_kinerja_kontraktor` enum('true','false') DEFAULT NULL,
+  `pcra_icra_rekap_kepatuhan_konstruksi` enum('true','false') DEFAULT NULL,
+  `pcra_icra_rekap_kepatuhan_infeksi` enum('true','false') DEFAULT NULL,
   PRIMARY KEY (`id_user`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -46149,7 +46410,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES ('$ó5ìžHÉïËvg‘ÑInc','	.Ò½,iA–RÂøu™','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true'),('ÎL¥ùx_¿`_y\\/®','™_s\0„¿qŒ­+P\"£','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true');
+INSERT INTO `user` VALUES ('ÎL¥ùx_¿`_y\\/®','™_s\0„¿qŒ­+P\"£','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true'),('$ó5ìžHÉïËvg‘ÑInc','	.Ò½,iA–RÂøu™','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -47185,4 +47446,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11 22:33:51
+-- Dump completed on 2026-12-12 14:44:20

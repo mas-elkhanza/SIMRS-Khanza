@@ -1888,7 +1888,7 @@ public final class RMDataMonitoringTOLAC extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("monitoring_tolac","?,?,?,?,?,?,?,?,?,?,?,?","Data",12,new String[]{
+        if(Sequel.menyimpantf("monitoring_tolac","?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",12,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),HIS.getText(),Durasi.getText(),
             DJJ.getText(),Nadi.getText(),TD.getText(),Pembukaan.getText(),TandaBahaya.getSelectedItem().toString(),Keterangan.getText(),KdPetugas.getText()
         })==true){

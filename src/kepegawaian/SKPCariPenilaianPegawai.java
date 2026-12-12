@@ -168,7 +168,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
         jLabel11.setPreferredSize(new java.awt.Dimension(47, 23));
         panelisi1.add(jLabel11);
 
-        Status.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Proses Pengkajian", "Keluar Hasil" }));
+        Status.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Semua", "Proses Penilaian", "Keluar Hasil" }));
         Status.setName("Status"); // NOI18N
         Status.setPreferredSize(new java.awt.Dimension(130, 23));
         Status.addKeyListener(new java.awt.event.KeyAdapter() {

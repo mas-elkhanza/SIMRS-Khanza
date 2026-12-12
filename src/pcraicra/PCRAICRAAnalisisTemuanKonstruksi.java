@@ -43,7 +43,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
     private String[] kode,nama,nomorproyek;
     private int[][] jumlah;
     private boolean[][] proyekada;
-    private String kodedata="",nomordata="";
+    private String kodedata="",nomordata="",tanggalawal="",tanggalakhir="";
     private String[] proyekcek,nomorcek,tanggalcek,hasilcek;
     private int k=0,jmlcek=0;
     private String statuscek="",cekulang="";
@@ -583,7 +583,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM MONITORING<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM MONITORING<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -631,7 +631,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM MONITORING<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM MONITORING<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -679,7 +679,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM MONITORING<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM MONITORING<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -751,7 +751,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -799,7 +799,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -847,7 +847,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -919,7 +919,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER KELAS RISIKO<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER KELAS RISIKO<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -973,7 +973,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER KELAS RISIKO<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER KELAS RISIKO<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1027,7 +1027,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER KELAS RISIKO<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER KELAS RISIKO<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1105,7 +1105,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER TAHAP PEKERJAAN<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER TAHAP PEKERJAAN<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1153,7 +1153,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER TAHAP PEKERJAAN<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER TAHAP PEKERJAAN<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1201,7 +1201,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER TAHAP PEKERJAAN<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>ANALISIS TEMUAN PCRA<br>PER TAHAP PEKERJAAN<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1437,6 +1437,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
     // End of variables declaration//GEN-END:variables
 
     private void tampil(){
+        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
+        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
         Valid.tabelKosong(tabMode);
         Valid.tabelKosong(tabMode2);
         try{
@@ -1482,8 +1484,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra in (select pcra_icra_monitoring_konstruksi.no_pcra from pcra_icra_monitoring_konstruksi where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?)"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     if(rs.last()){
                         jmlproyek=rs.getRow();
@@ -1512,8 +1514,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_monitoring_konstruksi_item.hasil='Sesuai' and pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     while(rs.next()){
                         kodedata=rs.getString("kode_item");
@@ -1540,8 +1542,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_monitoring_konstruksi_item.hasil='Tidak Sesuai' and pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     while(rs.next()){
                         kodedata=rs.getString("kode_item");
@@ -1578,8 +1580,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_monitoring_konstruksi_item.hasil='Tidak Berlaku' and pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     while(rs.next()){
                         kodedata=rs.getString("kode_item");
@@ -1642,10 +1644,10 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
             );
             try {
                 ps2.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(2,tanggalawal);
                 ps2.setString(3,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps2.setString(4,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps2.setString(5,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                ps2.setString(4,tanggalawal);
+                ps2.setString(5,tanggalakhir);
                 rs2=ps2.executeQuery();
                 if(rs2.last()){
                     jmlcek=rs2.getRow();
@@ -1684,8 +1686,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
             );
             try {
                 ps2.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                ps2.setString(2,tanggalawal);
+                ps2.setString(3,tanggalakhir);
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
                     statuscek="Belum Dicek Ulang";
@@ -1728,6 +1730,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
     }
 
     private void tampil2(){
+        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
+        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
         Valid.tabelKosong(tabMode3);
         Valid.tabelKosong(tabMode4);
         try{
@@ -1773,8 +1777,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra in (select pcra_icra_evaluasi_konstruksi.no_pcra from pcra_icra_evaluasi_konstruksi where pcra_icra_evaluasi_konstruksi.tanggal_evaluasi between ? and ?)"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     if(rs.last()){
                         jmlproyek=rs.getRow();
@@ -1803,8 +1807,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_evaluasi_konstruksi_item.hasil='Sesuai' and pcra_icra_evaluasi_konstruksi.tanggal_evaluasi between ? and ?"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     while(rs.next()){
                         kodedata=rs.getString("kode_item");
@@ -1831,8 +1835,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_evaluasi_konstruksi_item.hasil='Tidak Sesuai' and pcra_icra_evaluasi_konstruksi.tanggal_evaluasi between ? and ?"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     while(rs.next()){
                         kodedata=rs.getString("kode_item");
@@ -1869,8 +1873,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_evaluasi_konstruksi_item.hasil='Tidak Berlaku' and pcra_icra_evaluasi_konstruksi.tanggal_evaluasi between ? and ?"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     while(rs.next()){
                         kodedata=rs.getString("kode_item");
@@ -1929,8 +1933,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
             );
             try {
                 ps2.setString(1,tbItemEvaluasi.getValueAt(tbItemEvaluasi.getSelectedRow(),0).toString());
-                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                ps2.setString(2,tanggalawal);
+                ps2.setString(3,tanggalakhir);
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
                     tabMode4.addRow(new Object[]{
@@ -1953,6 +1957,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
     }
 
     private void tampil3(){
+        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
+        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
         Valid.tabelKosong(tabMode5);
         try{
             jml=0;
@@ -1996,8 +2002,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     "where pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra in (select pcra_icra_monitoring_konstruksi.no_pcra from pcra_icra_monitoring_konstruksi where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?)"
                 );
                 try {
-                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                    ps.setString(1,tanggalawal);
+                    ps.setString(2,tanggalakhir);
                     rs=ps.executeQuery();
                     if(rs.last()){
                         jmlproyek=rs.getRow();
@@ -2028,8 +2034,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     );
                     try {
                         ps.setString(1,kode[i]);
-                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        ps.setString(2,tanggalawal);
+                        ps.setString(3,tanggalakhir);
                         rs=ps.executeQuery();
                         while(rs.next()){
                             nomordata=rs.getString("no_pcra");
@@ -2072,8 +2078,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     );
                     try {
                         ps.setString(1,kode[i]);
-                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        ps.setString(2,tanggalawal);
+                        ps.setString(3,tanggalakhir);
                         rs=ps.executeQuery();
                         while(rs.next()){
                             jumlah[i][6]++;
@@ -2095,8 +2101,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     );
                     try {
                         ps.setString(1,kode[i]);
-                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        ps.setString(2,tanggalawal);
+                        ps.setString(3,tanggalakhir);
                         rs=ps.executeQuery();
                         while(rs.next()){
                             if(rs.getString("keputusan").equals("Layak Digunakan")){
@@ -2159,6 +2165,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
     }
 
     private void tampil4(){
+        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
+        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
         Valid.tabelKosong(tabMode6);
         try{
             kode=new String[]{"Persiapan / Mobilisasi","Pembongkaran / Bobok","Struktur / Pondasi","Instalasi MEP","Finishing","Pembersihan akhir","Lain-lain"};
@@ -2170,8 +2178,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                 "where pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra in (select pcra_icra_monitoring_konstruksi.no_pcra from pcra_icra_monitoring_konstruksi where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?)"
             );
             try {
-                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                ps.setString(1,tanggalawal);
+                ps.setString(2,tanggalakhir);
                 rs=ps.executeQuery();
                 if(rs.last()){
                     jmlproyek=rs.getRow();
@@ -2202,8 +2210,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     );
                     try {
                         ps.setString(1,kode[i]);
-                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        ps.setString(2,tanggalawal);
+                        ps.setString(3,tanggalakhir);
                         rs=ps.executeQuery();
                         while(rs.next()){
                             nomordata=rs.getString("no_pcra");
@@ -2245,8 +2253,8 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     );
                     try {
                         ps.setString(1,kode[i]);
-                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
-                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
+                        ps.setString(2,tanggalawal);
+                        ps.setString(3,tanggalakhir);
                         rs=ps.executeQuery();
                         while(rs.next()){
                             jumlah[i][6]++;

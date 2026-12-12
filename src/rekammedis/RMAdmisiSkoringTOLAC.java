@@ -2304,7 +2304,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
     }
     
     private void simpan() {
-        if(Sequel.menyimpantf("admisi_skoring_tolac","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",23,new String[]{
+        if(Sequel.menyimpantf("admisi_skoring_tolac","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","Data",23,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),HIS.getText(),
             Durasi.getText(),DJJ.getText(),VTPembukaan.getText(),
             VTPendataran.getText(),Kepala.getText(),UsiaIbu.getSelectedItem().toString(),
