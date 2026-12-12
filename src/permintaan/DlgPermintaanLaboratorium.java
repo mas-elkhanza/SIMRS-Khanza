@@ -74,6 +74,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
     public DlgPermintaanLaboratorium(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        pasangTombolPaket();
 
         this.setLocation(8,1);
         setSize(885,674);
@@ -2414,6 +2415,69 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
     }
     
+    private void pasangTombolPaket(){
+        widget.Button btnPaket=new widget.Button();
+        btnPaket.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        btnPaket.setText("Paket");
+        btnPaket.setMnemonic('K');
+        btnPaket.setToolTipText("Alt+K");
+        btnPaket.setPreferredSize(new Dimension(100,30));
+        btnPaket.addActionListener(e -> bukaPaket());
+        jLabel10.setPreferredSize(new Dimension(30,30));
+        panelGlass8.add(btnPaket,panelGlass8.getComponentZOrder(jLabel10));
+    }
+
+    private void bukaPaket(){
+        if(TabRawat.getSelectedIndex()!=0){
+            JOptionPane.showMessageDialog(this,"Paket hanya untuk Patologi Klinis.");
+            return;
+        }
+        java.util.List<String[]> pilihan=new java.util.ArrayList<>();
+        for(int r=0;r<tbDetailPK.getRowCount();r++){
+            String id=String.valueOf(tbDetailPK.getValueAt(r,4));
+            if(tbDetailPK.getValueAt(r,0).toString().equals("true")&&!id.equals("")){
+                pilihan.add(new String[]{String.valueOf(tbDetailPK.getValueAt(r,5)),id});
+            }
+        }
+        DlgPaketPermintaanLab paket=new DlgPaketPermintaanLab(this,pilihan);
+        paket.setVisible(true);
+        if(!paket.getHasil().isEmpty()){
+            terapkanPaket(paket.getHasil());
+        }
+    }
+
+    /** Mencentang pemeriksaan dan item paket tanpa menghapus pilihan yang sudah ada. */
+    private void terapkanPaket(java.util.List<String[]> items){
+        Pemeriksaan.setText("");
+        TCari.setText("");
+        tampiltarif();
+        java.util.Set<String> kodePaket=new java.util.HashSet<>();
+        for(String[] item:items){
+            kodePaket.add(item[0]);
+        }
+        java.util.Set<String> sudah=new java.util.HashSet<>();
+        for(int r=0;r<tbTarifPK.getRowCount();r++){
+            String kd=String.valueOf(tbTarifPK.getValueAt(r,1));
+            if(kodePaket.contains(kd)&&sudah.add(kd)){
+                tbTarifPK.setValueAt(true,r,0);
+            }
+        }
+        tampil();
+        java.util.Map<String,String> belum=new java.util.LinkedHashMap<>();
+        for(String[] item:items){
+            belum.put(item[0]+"|"+item[1],item[2]);
+        }
+        for(int r=0;r<tbDetailPK.getRowCount();r++){
+            if(belum.remove(tbDetailPK.getValueAt(r,5)+"|"+tbDetailPK.getValueAt(r,4))!=null){
+                tbDetailPK.setValueAt(true,r,0);
+            }
+        }
+        if(!belum.isEmpty()){
+            JOptionPane.showMessageDialog(this,"Item berikut tidak tersedia untuk penjamin/kelas pasien ini\n"+
+                    "dan TIDAK ikut dicentang:\n- "+String.join("\n- ",belum.values()));
+        }
+    }
+
     private void tampiltarif() {          
         try{
             jml=0;
