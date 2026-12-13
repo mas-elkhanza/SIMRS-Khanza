@@ -1823,7 +1823,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_cairan_hemodialisa","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
+        if(Sequel.menyimpantf("catatan_cairan_hemodialisa","?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",13,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 Minum.getText(),Infus.getText(),Tranfusi.getText(),Priming.getText(),WashOut.getText(),Urine.getText(),Pendarahan.getText(),Muntah.getText(),
                 Keterangan.getText(),KdPetugas.getText()

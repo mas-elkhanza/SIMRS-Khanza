@@ -1639,7 +1639,7 @@ public final class RMDataIntervensiNyeriFarmakologi extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("intervensi_nyeri_farmakologi","?,?,?,?,?,?,?","Data",7,new String[]{
+        if(Sequel.menyimpantf("intervensi_nyeri_farmakologi","?,?,?,?,?,?,?,'',''","Data",7,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             Obat.getText(),DosisEfek.getText(),Rute.getText(),KdPetugas.getText()
         })==true){

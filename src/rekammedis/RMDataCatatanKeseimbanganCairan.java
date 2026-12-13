@@ -1935,7 +1935,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_keseimbangan_cairan","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
+        if(Sequel.menyimpantf("catatan_keseimbangan_cairan","?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",13,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             Infus.getText(),Tranfusi.getText(),Minum.getText(),Urine.getText(),Drain.getText(),NGT.getText(),IWL.getText(),Keseimbangan.getText(),
             Keterangan.getText(),KdPetugas.getText()

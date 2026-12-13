@@ -1558,7 +1558,7 @@ public final class RMDataIntervensiNyeriNonFarmakologi extends javax.swing.JDial
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("intervensi_nyeri_nonfarmakologi","?,?,?,?,?","Data",5,new String[]{
+        if(Sequel.menyimpantf("intervensi_nyeri_nonfarmakologi","?,?,?,?,?,'',''","Data",5,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Intervensi.getText(),KdPetugas.getText()
         })==true){
             tabMode.addRow(new Object[]{
