@@ -41,10 +41,10 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0,sisahari=0;
-    private int j=0,jml=0;
-    private int[] interval;
-    private String[] kode,nama,kelas,mulai,terakhir;
-    private String kodedata="",tanggaljatuhtempo="";
+    private int posisibaris=0,jumlahpcra=0;
+    private int[] intervalhari;
+    private String[] nomorpcra,namaproyek,kelasrisiko,mulaiproyek,monitoringterakhir;
+    private String nomorpcradicari="",tanggaljatuhtempo="";
     private LocalDate jatuhtempo;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -570,7 +570,7 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
     public void tampil(){
         Valid.tabelKosong(tabMode);
         try{
-            jml=0;
+            jumlahpcra=0;
             ps=koneksi.prepareStatement(
                 "select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_kelas_risiko_pencegahan.nama_kelas,"+
                 "pcra_icra_jadwal_monitoring_konstruksi.interval_hari from pcra_icra_pengkajian_risiko_prakonstruksi "+
@@ -587,22 +587,22 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
                 }
                 rs=ps.executeQuery();
                 if(rs.last()){
-                    jml=rs.getRow();
-                    kode=new String[jml];
-                    nama=new String[jml];
-                    kelas=new String[jml];
-                    mulai=new String[jml];
-                    terakhir=new String[jml];
-                    interval=new int[jml];
+                    jumlahpcra=rs.getRow();
+                    nomorpcra=new String[jumlahpcra];
+                    namaproyek=new String[jumlahpcra];
+                    kelasrisiko=new String[jumlahpcra];
+                    mulaiproyek=new String[jumlahpcra];
+                    monitoringterakhir=new String[jumlahpcra];
+                    intervalhari=new int[jumlahpcra];
                     rs.first();
                     i=0;
                     do{
-                        kode[i]=rs.getString("no_pcra");
-                        nama[i]=rs.getString("nama_proyek");
-                        kelas[i]=rs.getString("nama_kelas");
-                        mulai[i]=rs.getString("mulai_proyek");
-                        terakhir[i]="";
-                        interval[i]=rs.getInt("interval_hari");
+                        nomorpcra[i]=rs.getString("no_pcra");
+                        namaproyek[i]=rs.getString("nama_proyek");
+                        kelasrisiko[i]=rs.getString("nama_kelas");
+                        mulaiproyek[i]=rs.getString("mulai_proyek");
+                        monitoringterakhir[i]="";
+                        intervalhari[i]=rs.getInt("interval_hari");
                         i++;
                     }while(rs.next());
                 }
@@ -616,7 +616,7 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
                     ps.close();
                 }
             }
-            if(jml>0){
+            if(jumlahpcra>0){
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring from pcra_icra_monitoring_konstruksi "+
                     "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
@@ -631,11 +631,11 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
                     }
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("no_pcra");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                if(rs.getString("tanggal_monitoring").compareTo(terakhir[i])>0){
-                                    terakhir[i]=rs.getString("tanggal_monitoring");
+                        nomorpcradicari=rs.getString("no_pcra");
+                        for(i=0;i<jumlahpcra;i++){
+                            if(nomorpcra[i].equals(nomorpcradicari)){
+                                if(rs.getString("tanggal_monitoring").compareTo(monitoringterakhir[i])>0){
+                                    monitoringterakhir[i]=rs.getString("tanggal_monitoring");
                                 }
                                 break;
                             }
@@ -652,29 +652,29 @@ public final class PCRAICRAPengingatMonitoringKonstruksi extends javax.swing.JDi
                     }
                 }
             }
-            for(i=0;i<jml;i++){
-                jatuhtempo=LocalDate.parse((terakhir[i].equals("")?mulai[i]:terakhir[i]).substring(0,10)).plusDays(interval[i]);
+            for(i=0;i<jumlahpcra;i++){
+                jatuhtempo=LocalDate.parse((monitoringterakhir[i].equals("")?mulaiproyek[i]:monitoringterakhir[i]).substring(0,10)).plusDays(intervalhari[i]);
                 tanggaljatuhtempo=jatuhtempo.toString();
                 sisahari=(int)ChronoUnit.DAYS.between(LocalDate.now(),jatuhtempo);
-                for(j=0;j<tabMode.getRowCount();j++){
-                    if((tabMode.getValueAt(j,5).toString().compareTo(tanggaljatuhtempo)>0)||(tabMode.getValueAt(j,5).toString().equals(tanggaljatuhtempo)&&(tabMode.getValueAt(j,0).toString().compareTo(kode[i])>0))){
+                for(posisibaris=0;posisibaris<tabMode.getRowCount();posisibaris++){
+                    if((tabMode.getValueAt(posisibaris,5).toString().compareTo(tanggaljatuhtempo)>0)||(tabMode.getValueAt(posisibaris,5).toString().equals(tanggaljatuhtempo)&&(tabMode.getValueAt(posisibaris,0).toString().compareTo(nomorpcra[i])>0))){
                         break;
                     }
                 }
-                tabMode.insertRow(j,new Object[]{
-                    kode[i],nama[i],kelas[i],interval[i]+"",(terakhir[i].equals("")?"Belum Ada":terakhir[i]),
+                tabMode.insertRow(posisibaris,new Object[]{
+                    nomorpcra[i],namaproyek[i],kelasrisiko[i],intervalhari[i]+"",(monitoringterakhir[i].equals("")?"Belum Ada":monitoringterakhir[i]),
                     tanggaljatuhtempo,(sisahari<0?"Terlambat "+(sisahari*-1)+" hari":sisahari==0?"Jatuh tempo hari ini":sisahari==1?"Jatuh tempo besok":sisahari+" hari lagi")
                 });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        kode=null;
-        nama=null;
-        kelas=null;
-        mulai=null;
-        terakhir=null;
-        interval=null;
+        nomorpcra=null;
+        namaproyek=null;
+        kelasrisiko=null;
+        mulaiproyek=null;
+        monitoringterakhir=null;
+        intervalhari=null;
         LCount.setText(""+tabMode.getRowCount());
     }
 

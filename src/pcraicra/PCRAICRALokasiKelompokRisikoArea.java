@@ -59,8 +59,6 @@ public final class PCRAICRALokasiKelompokRisikoArea extends javax.swing.JDialog 
         };
 
         tbKelompokRisikoArea.setModel(tabMode);
-        //runBackground(() ->tampil());
-        //tbJabatan.setDefaultRenderer(Object.class, new WarnaTable(Scroll.getBackground(),Color.GREEN));
         tbKelompokRisikoArea.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbKelompokRisikoArea.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 

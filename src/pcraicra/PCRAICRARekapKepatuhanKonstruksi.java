@@ -36,7 +36,7 @@ import javax.swing.text.html.StyleSheet;
  * @author perpustakaan
  */
 public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode,tabMode2;
+    private final DefaultTableModel tabModeKepatuhan,tabModeRincianItem;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
     private PreparedStatement ps,ps2;
@@ -59,12 +59,12 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
         this.setLocation(8,1);
         setSize(885,674);
 
-        tabMode=new DefaultTableModel(null,new Object[]{
+        tabModeKepatuhan=new DefaultTableModel(null,new Object[]{
                 "Periode","Proyek Dimonitor","Jml.Monitoring","Sesuai","Perlu Perbaikan","Tidak Aman","% Sesuai","Hentikan Sementara","Item Dinilai","Item Sesuai","Item Tidak Sesuai","% Kepatuhan Item"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRekap.setModel(tabMode);
+        tbRekap.setModel(tabModeKepatuhan);
         tbRekap.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRekap.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -98,12 +98,12 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
         }
         tbRekap.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode2=new DefaultTableModel(null,new Object[]{
+        tabModeRincianItem=new DefaultTableModel(null,new Object[]{
                 "Kode","Nama Item Monitoring","Dinilai","Sesuai","Tidak Sesuai","% Kepatuhan"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRincian.setModel(tabMode2);
+        tbRincian.setModel(tabModeRincianItem);
         tbRincian.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRincian.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -378,7 +378,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(ceksukses==false){
-            if(tabMode.getRowCount()==0){
+            if(tabModeKepatuhan.getRowCount()==0){
                 JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -429,7 +429,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='88px'><b>Item Tidak Sesuai</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='83px'><b>% Kepatuhan Item</b></td>").
                                         append("</tr>");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top'>").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("</td>").
                                                 append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("</td>").
@@ -484,7 +484,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='88px'><b>Item Tidak Sesuai</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='83px'><b>% Kepatuhan Item</b></td>").
                                         append("</tr>");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top'>").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("</td>").
                                                 append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("</td>").
@@ -539,7 +539,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='88px'><b>Item Tidak Sesuai</b></td>").
                                             append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='83px'><b>% Kepatuhan Item</b></td>").
                                         append("</tr>");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top'>").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("</td>").
                                                 append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("</td>").
@@ -573,7 +573,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                         case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("\"Periode\";\"Proyek Dimonitor\";\"Jml.Monitoring\";\"Sesuai\";\"Perlu Perbaikan\";\"Tidak Aman\";\"% Sesuai\";\"Hentikan Sementara\";\"Item Dinilai\";\"Item Sesuai\";\"Item Tidak Sesuai\";\"% Kepatuhan Item\"\n");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("\"").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,7),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,8),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,9),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,10),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,11),"")).append("\"\n");
                             }
                             f = new File("RekapKepatuhanMonitoringPCRA.csv");
@@ -664,7 +664,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void tbRekapMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRekapMouseClicked
-        if(tabMode.getRowCount()!=0){
+        if(tabModeKepatuhan.getRowCount()!=0){
             try {
                 isMenu();
                 if(tbRekap.getSelectedRow()!= -1){
@@ -676,7 +676,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     }//GEN-LAST:event_tbRekapMouseClicked
 
     private void tbRekapKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbRekapKeyPressed
-        if(tabMode.getRowCount()!=0){
+        if(tabModeKepatuhan.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
                 if(tbRekap.getSelectedRow()!= -1){
                     tampilRincian();
@@ -751,8 +751,8 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     // End of variables declaration//GEN-END:variables
 
     private void tampil(){
-        Valid.tabelKosong(tabMode);
-        Valid.tabelKosong(tabMode2);
+        Valid.tabelKosong(tabModeKepatuhan);
+        Valid.tabelKosong(tabModeRincianItem);
         totalproyek=0;
         totalmonitoring=0;
         totalsesuai=0;
@@ -825,7 +825,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                             }
                         }
 
-                        tabMode.addRow(new Object[]{
+                        tabModeKepatuhan.addRow(new Object[]{
                             namaperiode,rs.getString("proyek"),rs.getString("monitoring"),rs.getString("sesuai"),rs.getString("perluperbaikan"),rs.getString("tidakaman"),
                             (Math.round(rs.getInt("sesuai")*1000.0/rs.getInt("monitoring"))/10.0)+"",rs.getString("hentikan"),(itemsesuai+itemtidaksesuai)+"",itemsesuai+"",itemtidaksesuai+"",
                             ((itemsesuai+itemtidaksesuai)==0?"0.0":(Math.round(itemsesuai*1000.0/(itemsesuai+itemtidaksesuai))/10.0)+"")
@@ -880,7 +880,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                             }
                         }
 
-                        tabMode.addRow(new Object[]{
+                        tabModeKepatuhan.addRow(new Object[]{
                             namaperiode,rs.getString("proyek"),rs.getString("monitoring"),rs.getString("sesuai"),rs.getString("perluperbaikan"),rs.getString("tidakaman"),
                             (Math.round(rs.getInt("sesuai")*1000.0/rs.getInt("monitoring"))/10.0)+"",rs.getString("hentikan"),(itemsesuai+itemtidaksesuai)+"",itemsesuai+"",itemtidaksesuai+"",
                             ((itemsesuai+itemtidaksesuai)==0?"0.0":(Math.round(itemsesuai*1000.0/(itemsesuai+itemtidaksesuai))/10.0)+"")
@@ -905,7 +905,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                 }
             }
 
-            if(tabMode.getRowCount()>0){
+            if(tabModeKepatuhan.getRowCount()>0){
                 ps=koneksi.prepareStatement(
                     "select count(distinct pcra_icra_monitoring_konstruksi.no_pcra) as proyek from pcra_icra_monitoring_konstruksi "+
                     "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
@@ -934,7 +934,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                         ps.close();
                     }
                 }
-                tabMode.addRow(new Object[]{
+                tabModeKepatuhan.addRow(new Object[]{
                     "Total :",totalproyek+"",totalmonitoring+"",totalsesuai+"",totalperluperbaikan+"",totaltidakaman+"",
                     (Math.round(totalsesuai*1000.0/totalmonitoring)/10.0)+"",totalhentikan+"",(totalitemsesuai+totalitemtidaksesuai)+"",totalitemsesuai+"",totalitemtidaksesuai+"",
                     ((totalitemsesuai+totalitemtidaksesuai)==0?"0.0":(Math.round(totalitemsesuai*1000.0/(totalitemsesuai+totalitemtidaksesuai))/10.0)+"")
@@ -943,11 +943,11 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        LCount.setText(""+(tabMode.getRowCount()>0?tabMode.getRowCount()-1:0));
+        LCount.setText(""+(tabModeKepatuhan.getRowCount()>0?tabModeKepatuhan.getRowCount()-1:0));
     }
 
     private void tampilRincian(){
-        Valid.tabelKosong(tabMode2);
+        Valid.tabelKosong(tabModeRincianItem);
         if((ceksukses==false)&&(Scroll2.isVisible()==true)){
             rinciansesuai=0;
             rinciantidaksesuai=0;
@@ -988,7 +988,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                     }
                     rs2=ps2.executeQuery();
                     while(rs2.next()){
-                        tabMode2.addRow(new Object[]{
+                        tabModeRincianItem.addRow(new Object[]{
                             rs2.getString("kode_item"),rs2.getString("nama_item"),(rs2.getInt("sesuai")+rs2.getInt("tidaksesuai"))+"",rs2.getString("sesuai"),rs2.getString("tidaksesuai"),
                             (Math.round(rs2.getInt("sesuai")*1000.0/(rs2.getInt("sesuai")+rs2.getInt("tidaksesuai")))/10.0)+""
                         });
@@ -1005,8 +1005,8 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                         ps2.close();
                     }
                 }
-                if(tabMode2.getRowCount()>0){
-                    tabMode2.addRow(new Object[]{
+                if(tabModeRincianItem.getRowCount()>0){
+                    tabModeRincianItem.addRow(new Object[]{
                         "Total :","",(rinciansesuai+rinciantidaksesuai)+"",rinciansesuai+"",rinciantidaksesuai+"",(Math.round(rinciansesuai*1000.0/(rinciansesuai+rinciantidaksesuai))/10.0)+""
                     });
                 }
@@ -1026,7 +1026,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
             ChkAccor.setVisible(false);
             PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
             Scroll2.setVisible(false);
-            Valid.tabelKosong(tabMode2);
+            Valid.tabelKosong(tabModeRincianItem);
             ChkAccor.setVisible(true);
         }
     }

@@ -2643,7 +2643,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAktivitasKeyPressed
 
     private void AlasanKelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanKelasKeyPressed
-        Valid.pindah(evt,AlasanKelas,TCariPengendalian);
+        Valid.pindah(evt,BtnAktivitas,TCariPengendalian);
     }//GEN-LAST:event_AlasanKelasKeyPressed
 
     private void TCariPengendalianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariPengendalianKeyPressed
@@ -3247,7 +3247,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }
 
     private void getData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             NoICRA.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             NoPCRA.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             NamaProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -3316,7 +3316,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }
 
     private void tampilData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             TNoICRAData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNamaProyekData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             try {

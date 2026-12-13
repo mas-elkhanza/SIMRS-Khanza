@@ -506,6 +506,11 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                 BtnHapusActionPerformed(evt);
             }
         });
+        BtnHapus.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnHapusKeyPressed(evt);
+            }
+        });
         FormInput.add(BtnHapus);
         BtnHapus.setBounds(218, 10, 28, 23);
 
@@ -516,6 +521,11 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
         BtnFormulir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnFormulirActionPerformed(evt);
+            }
+        });
+        BtnFormulir.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnFormulirKeyPressed(evt);
             }
         });
         FormInput.add(BtnFormulir);
@@ -580,7 +590,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnAllActionPerformed(null);
         }else{
-            Valid.pindah(evt, BtnPrint, BtnKeluar);
+            Valid.pindah(evt,BtnCari,BtnPrint);
         }
     }//GEN-LAST:event_BtnAllKeyPressed
 
@@ -703,7 +713,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnAll,BtnAll);
+            Valid.pindah(evt,BtnAll,BtnKeluar);
         }
     }//GEN-LAST:event_BtnPrintKeyPressed
 
@@ -716,7 +726,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_Tanggal2KeyPressed
 
     private void Tanggal1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Tanggal1KeyPressed
-        Valid.pindah2(evt,NoPenilaian,Tanggal2);
+        Valid.pindah2(evt,BtnFormulir,Tanggal2);
     }//GEN-LAST:event_Tanggal1KeyPressed
 
     private void btnPenilaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenilaiActionPerformed
@@ -782,7 +792,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_btnDinilaiActionPerformed
 
     private void NoPenilaianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoPenilaianKeyPressed
-        Valid.pindah(evt, TCari, btnPenilai);
+        Valid.pindah(evt,TCari,BtnHapus);
     }//GEN-LAST:event_NoPenilaianKeyPressed
 
     private void btnKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKategoriActionPerformed
@@ -871,7 +881,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void btnPenilaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPenilaiKeyPressed
-        Valid.pindah(evt,NoPenilaian,btnDinilai);
+        Valid.pindah(evt,Tanggal2,btnDinilai);
     }//GEN-LAST:event_btnPenilaiKeyPressed
 
     private void btnDinilaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnDinilaiKeyPressed
@@ -938,6 +948,14 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnFormulirActionPerformed
 
+    private void BtnFormulirKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnFormulirKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnFormulirActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnHapus,Tanggal1);
+        }
+    }//GEN-LAST:event_BtnFormulirKeyPressed
+
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(NoPenilaian.getText().trim().equals("")){
             Valid.textKosong(NoPenilaian,"No.Pengkajian");
@@ -979,6 +997,14 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
             }
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
+
+    private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnHapusActionPerformed(null);
+        }else{
+            Valid.pindah(evt,NoPenilaian,BtnFormulir);
+        }
+    }//GEN-LAST:event_BtnHapusKeyPressed
 
     /**
     * @param args the command line arguments

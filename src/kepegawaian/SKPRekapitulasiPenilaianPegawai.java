@@ -210,7 +210,6 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         LoadHTML.setDocument(doc);
     }
 
-
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -1808,7 +1807,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllPengkajianKeyPressed
 
     private void KesimpulanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KesimpulanKeyPressed
-        Valid.pindah2(evt,TCariPengkajian,Rekomendasi);
+        Valid.pindah2(evt,BtnAllPengkajian,Rekomendasi);
     }//GEN-LAST:event_KesimpulanKeyPressed
 
     private void RekomendasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RekomendasiKeyPressed

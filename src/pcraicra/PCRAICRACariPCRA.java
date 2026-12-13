@@ -709,6 +709,15 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
 
     private void tampil() {
         Valid.tabelKosong(tabMode);
+        Valid.tabelKosong(tabModeKelompokRisikoAreaData);
+        Valid.tabelKosong(tabModeIdentifikasiRisikoKebakaranData);
+        Valid.tabelKosong(tabModeIdentifikasiRisikoInfeksiData);
+        Valid.tabelKosong(tabModeIdentifikasiRisikoKeselamatanData);
+        Valid.tabelKosong(tabModeIdentifikasiRisikoUtilitasData);
+        Valid.tabelKosong(tabModeTindakanPengendalianData);
+        Valid.tabelKosong(tabModePersyaratanDipenuhiData);
+        TNoPCRAData.setText("");
+        TNamaProyekData.setText("");
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
@@ -820,7 +829,7 @@ public final class PCRAICRACariPCRA extends javax.swing.JDialog {
     }
 
     private void tampilData() {
-        if(tbKamar.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbKamar.getSelectedRow()!= -1)){
             TNoPCRAData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
             TNamaProyekData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),2).toString());
             try {

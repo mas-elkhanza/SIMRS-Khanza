@@ -1063,7 +1063,7 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
         }else if(UraianKonsultasi.getText().trim().equals("")){
             Valid.textKosong(UraianKonsultasi,"Uraian Konsultasi");
         }else{
-            if(Sequel.menyimpantf("konsultasi_medik","?,?,?,?,?,?,?,?,'','',''","No.Permintaan",8,new String[]{
+            if(Sequel.menyimpantf("konsultasi_medik","?,?,?,?,?,?,?,?,'','','',''","No.Permintaan",8,new String[]{
                 NoPermintaan.getText(),NoRw.getText(),Valid.SetTgl(TanggalPermintaan.getSelectedItem()+"")+" "+TanggalPermintaan.getSelectedItem().toString().substring(11,19),
                 Permintaan.getSelectedItem().toString(),KdDokter.getText(),KdDokterDikonsuli.getText(),DiagnosaKerja.getText(),UraianKonsultasi.getText()
             })==true){
@@ -1548,7 +1548,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(KdDokter.getText().equals(KdDokterDikonsuli.getText())){
            JOptionPane.showMessageDialog(null,"Maaf, Dokter yang dikonsuli jangan diri sendiri...!");
         }else{
-            if(Sequel.menyimpantf("jawaban_konsultasi_medik","?,?,?,?,'',''",4,new String[]{
+            if(Sequel.menyimpantf("jawaban_konsultasi_medik","?,?,?,?,''",4,new String[]{
                     NoPermintaan.getText(),Valid.SetTgl(TanggalJawab.getSelectedItem()+"")+" "+TanggalJawab.getSelectedItem().toString().substring(11,19),JawabanDiagnosaKerja.getText(),JawabanKonsultasi.getText()
                 },"no_permintaan=?","tanggal=?,diagnosa_kerja=?,uraian_jawaban=?",4,new String[]{
                     Valid.SetTgl(TanggalJawab.getSelectedItem()+"")+" "+TanggalJawab.getSelectedItem().toString().substring(11,19),JawabanDiagnosaKerja.getText(),JawabanKonsultasi.getText(),NoPermintaan.getText()

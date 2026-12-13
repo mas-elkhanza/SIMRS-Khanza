@@ -2217,7 +2217,7 @@ public final class PCRAICRAEvaluasiAkhirKonstruksi extends javax.swing.JDialog {
     }
 
     private void getData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             NoEvaluasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             NoPCRA.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             NamaProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -2262,7 +2262,7 @@ public final class PCRAICRAEvaluasiAkhirKonstruksi extends javax.swing.JDialog {
     }
 
     private void tampilData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             TNoEvaluasiData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNamaProyekData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             try {

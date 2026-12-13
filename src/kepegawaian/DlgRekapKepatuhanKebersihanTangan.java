@@ -30,6 +30,23 @@ import javax.swing.table.TableColumn;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Font;
+import java.text.DecimalFormat;
+import javax.swing.ImageIcon;
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartFrame;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.axis.NumberAxis;
+import org.jfree.chart.axis.NumberTickUnit;
+import org.jfree.chart.labels.StandardCategoryItemLabelGenerator;
+import org.jfree.chart.plot.CategoryPlot;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.chart.renderer.category.LineAndShapeRenderer;
+import org.jfree.chart.title.TextTitle;
+import org.jfree.data.category.DefaultCategoryDataset;
 
 /**
  *
@@ -342,6 +359,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         BtnAll = new widget.Button();
         jLabel7 = new widget.Label();
         LCount = new widget.Label();
+        BtnGrafik = new widget.Button();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
 
@@ -602,6 +620,23 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         LCount.setName("LCount"); // NOI18N
         LCount.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(LCount);
+
+        BtnGrafik.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Bar Chart (copy).png"))); // NOI18N
+        BtnGrafik.setMnemonic('G');
+        BtnGrafik.setToolTipText("Alt+G");
+        BtnGrafik.setName("BtnGrafik"); // NOI18N
+        BtnGrafik.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnGrafik.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnGrafikActionPerformed(evt);
+            }
+        });
+        BtnGrafik.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnGrafikKeyPressed(evt);
+            }
+        });
+        panelGlass5.add(BtnGrafik);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
@@ -1063,11 +1098,370 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
 
+    private void BtnGrafikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGrafikActionPerformed
+        if(ceksukses==false){
+            if(((TabRawat.getSelectedIndex()==0)&&(tabModeKepatuhan.getRowCount()==0))||((TabRawat.getSelectedIndex()==1)&&(tabModeFasilitas.getRowCount()==0))){
+                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa dibuat grafik...!!!!");
+            }else{
+                DefaultCategoryDataset dcd;
+                JFreeChart freeChart;
+                CategoryPlot areagrafik;
+                NumberAxis sumbupersen;
+                LineAndShapeRenderer rendergaris;
+                BarRenderer renderbatang;
+                ChartFrame cf;
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih grafik..!","Pilihan Grafik",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Grafik Garis","Grafik Batang"},"Grafik Garis");
+                if(pilihan==null){
+                    pilihan="";
+                }
+                if(TabRawat.getSelectedIndex()==0){
+                    switch (pilihan) {
+                        case "Grafik Garis":
+                            dcd=new DefaultCategoryDataset();
+                            for(i=0;i<tabModeKepatuhan.getRowCount()-1;i++){
+                                if(tbKepatuhan.getValueAt(i,5).toString().equals("-")){
+                                    dcd.setValue(null,"Kepatuhan Keseluruhan",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,5).toString()),"Kepatuhan Keseluruhan",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,6).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 1 : Sebelum Menyentuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,6).toString()),"Momen 1 : Sebelum Menyentuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,7).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 2 : Sebelum Tehnik Aseptik",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,7).toString()),"Momen 2 : Sebelum Tehnik Aseptik",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,8).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 3 : Setelah Terpapar Cairan Tubuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,8).toString()),"Momen 3 : Setelah Terpapar Cairan Tubuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,9).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 4 : Setelah Kontak Dengan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,9).toString()),"Momen 4 : Setelah Kontak Dengan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,10).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 5 : Setelah Kontak Dengan Lingkungan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,10).toString()),"Momen 5 : Setelah Kontak Dengan Lingkungan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                            }
+                            freeChart=ChartFactory.createLineChart("Grafik Kepatuhan Kebersihan Tangan Petugas (5 Momen)","Periode","% Kepatuhan",dcd,PlotOrientation.VERTICAL,true,true,false);
+                            freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+ThnCari.getSelectedItem()));
+                            if(!TCari.getText().trim().equals("")){
+                                freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
+                            }
+                            freeChart.addSubtitle(new TextTitle("% Kepatuhan = jumlah peluang yang dilakukan kebersihan tangan / jumlah peluang yang dinilai (NA tidak dihitung) x 100",new Font("Tahoma",Font.PLAIN,11)));
+                            areagrafik=freeChart.getCategoryPlot();
+                            areagrafik.setBackgroundPaint(Color.WHITE);
+                            areagrafik.setRangeGridlinePaint(Color.LIGHT_GRAY);
+                            sumbupersen=(NumberAxis)areagrafik.getRangeAxis();
+                            sumbupersen.setRange(0,110);
+                            sumbupersen.setTickUnit(new NumberTickUnit(10));
+                            rendergaris=(LineAndShapeRenderer)areagrafik.getRenderer();
+                            rendergaris.setSeriesPaint(0,new Color(0,0,0));
+                            rendergaris.setSeriesPaint(1,new Color(214,39,40));
+                            rendergaris.setSeriesPaint(2,new Color(31,119,180));
+                            rendergaris.setSeriesPaint(3,new Color(44,160,44));
+                            rendergaris.setSeriesPaint(4,new Color(255,127,14));
+                            rendergaris.setSeriesPaint(5,new Color(148,103,189));
+                            rendergaris.setSeriesStroke(0,new BasicStroke(3.5f));
+                            rendergaris.setSeriesStroke(1,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(2,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(3,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(4,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(5,new BasicStroke(2.5f));
+                            rendergaris.setBaseShapesVisible(true);
+                            rendergaris.setBaseItemLabelGenerator(new StandardCategoryItemLabelGenerator("{2}",new DecimalFormat("0.#")));
+                            rendergaris.setBaseItemLabelsVisible(true);
+                            cf=new ChartFrame("Grafik Kepatuhan Kebersihan Tangan",freeChart);
+                            cf.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                            cf.setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
+                            cf.setLocationRelativeTo(internalFrame1);
+                            cf.setAlwaysOnTop(true);
+                            cf.setIconImage(new ImageIcon(super.getClass().getResource("/picture/addressbook-edit24.png")).getImage());
+                            cf.setVisible(true);
+                            break;
+                        case "Grafik Batang":
+                            dcd=new DefaultCategoryDataset();
+                            for(i=0;i<tabModeKepatuhan.getRowCount()-1;i++){
+                                if(tbKepatuhan.getValueAt(i,5).toString().equals("-")){
+                                    dcd.setValue(null,"Kepatuhan Keseluruhan",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,5).toString()),"Kepatuhan Keseluruhan",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,6).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 1 : Sebelum Menyentuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,6).toString()),"Momen 1 : Sebelum Menyentuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,7).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 2 : Sebelum Tehnik Aseptik",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,7).toString()),"Momen 2 : Sebelum Tehnik Aseptik",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,8).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 3 : Setelah Terpapar Cairan Tubuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,8).toString()),"Momen 3 : Setelah Terpapar Cairan Tubuh Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,9).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 4 : Setelah Kontak Dengan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,9).toString()),"Momen 4 : Setelah Kontak Dengan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                                if(tbKepatuhan.getValueAt(i,10).toString().equals("-")){
+                                    dcd.setValue(null,"Momen 5 : Setelah Kontak Dengan Lingkungan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbKepatuhan.getValueAt(i,10).toString()),"Momen 5 : Setelah Kontak Dengan Lingkungan Pasien",tbKepatuhan.getValueAt(i,0).toString());
+                                }
+                            }
+                            freeChart=ChartFactory.createBarChart("Grafik Kepatuhan Kebersihan Tangan Petugas (5 Momen)","Periode","% Kepatuhan",dcd,PlotOrientation.VERTICAL,true,true,false);
+                            freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+ThnCari.getSelectedItem()));
+                            if(!TCari.getText().trim().equals("")){
+                                freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
+                            }
+                            freeChart.addSubtitle(new TextTitle("% Kepatuhan = jumlah peluang yang dilakukan kebersihan tangan / jumlah peluang yang dinilai (NA tidak dihitung) x 100",new Font("Tahoma",Font.PLAIN,11)));
+                            areagrafik=freeChart.getCategoryPlot();
+                            areagrafik.setBackgroundPaint(Color.WHITE);
+                            areagrafik.setRangeGridlinePaint(Color.LIGHT_GRAY);
+                            sumbupersen=(NumberAxis)areagrafik.getRangeAxis();
+                            sumbupersen.setRange(0,110);
+                            sumbupersen.setTickUnit(new NumberTickUnit(10));
+                            renderbatang=(BarRenderer)areagrafik.getRenderer();
+                            renderbatang.setSeriesPaint(0,new Color(0,0,0));
+                            renderbatang.setSeriesPaint(1,new Color(214,39,40));
+                            renderbatang.setSeriesPaint(2,new Color(31,119,180));
+                            renderbatang.setSeriesPaint(3,new Color(44,160,44));
+                            renderbatang.setSeriesPaint(4,new Color(255,127,14));
+                            renderbatang.setSeriesPaint(5,new Color(148,103,189));
+                            renderbatang.setShadowVisible(false);
+                            renderbatang.setItemMargin(0.05);
+                            renderbatang.setBaseItemLabelGenerator(new StandardCategoryItemLabelGenerator("{2}",new DecimalFormat("0.#")));
+                            renderbatang.setBaseItemLabelsVisible(true);
+                            cf=new ChartFrame("Grafik Kepatuhan Kebersihan Tangan",freeChart);
+                            cf.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                            cf.setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
+                            cf.setLocationRelativeTo(internalFrame1);
+                            cf.setAlwaysOnTop(true);
+                            cf.setIconImage(new ImageIcon(super.getClass().getResource("/picture/addressbook-edit24.png")).getImage());
+                            cf.setVisible(true);
+                            break;
+                    }
+                }else{
+                    switch (pilihan) {
+                        case "Grafik Garis":
+                            dcd=new DefaultCategoryDataset();
+                            for(i=0;i<tabModeFasilitas.getRowCount()-1;i++){
+                                if(tbFasilitas.getValueAt(i,5).toString().equals("-")){
+                                    dcd.setValue(null,"Pemenuhan Keseluruhan",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,5).toString()),"Pemenuhan Keseluruhan",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,6).toString().equals("-")){
+                                    dcd.setValue(null,"1. Tersedia Wastafel Dan Berfungsi Dengan Baik",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,6).toString()),"1. Tersedia Wastafel Dan Berfungsi Dengan Baik",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,7).toString().equals("-")){
+                                    dcd.setValue(null,"2. Tersedia Sabun Cair Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,7).toString()),"2. Tersedia Sabun Cair Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,8).toString().equals("-")){
+                                    dcd.setValue(null,"3. Tersedia Tisu Kertas Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,8).toString()),"3. Tersedia Tisu Kertas Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,9).toString().equals("-")){
+                                    dcd.setValue(null,"4. Tersedia Cairan Antiseptik Untuk Cuci Tangan Di Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,9).toString()),"4. Tersedia Cairan Antiseptik Untuk Cuci Tangan Di Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,10).toString().equals("-")){
+                                    dcd.setValue(null,"5. Wastafel Bebas Dari Peralatan Yang Tidak Tepat",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,10).toString()),"5. Wastafel Bebas Dari Peralatan Yang Tidak Tepat",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,11).toString().equals("-")){
+                                    dcd.setValue(null,"6. Fasilitas Tempat Cuci Tangan Bersih",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,11).toString()),"6. Fasilitas Tempat Cuci Tangan Bersih",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,12).toString().equals("-")){
+                                    dcd.setValue(null,"7. Ada Tempat Sampah Di Bawah Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,12).toString()),"7. Ada Tempat Sampah Di Bawah Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,13).toString().equals("-")){
+                                    dcd.setValue(null,"8. Tersedia Handrub Di Setiap Ruangan",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,13).toString()),"8. Tersedia Handrub Di Setiap Ruangan",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,14).toString().equals("-")){
+                                    dcd.setValue(null,"9. Tersedia Poster Kebersihan Tangan",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,14).toString()),"9. Tersedia Poster Kebersihan Tangan",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                            }
+                            freeChart=ChartFactory.createLineChart("Grafik Pemenuhan Fasilitas Kebersihan Tangan","Periode","% Pemenuhan",dcd,PlotOrientation.VERTICAL,true,true,false);
+                            freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+ThnCari.getSelectedItem()));
+                            if(!TCari.getText().trim().equals("")){
+                                freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
+                            }
+                            freeChart.addSubtitle(new TextTitle("% Pemenuhan = jumlah item sesuai / jumlah item yang dinilai (NA tidak dihitung) x 100",new Font("Tahoma",Font.PLAIN,11)));
+                            areagrafik=freeChart.getCategoryPlot();
+                            areagrafik.setBackgroundPaint(Color.WHITE);
+                            areagrafik.setRangeGridlinePaint(Color.LIGHT_GRAY);
+                            sumbupersen=(NumberAxis)areagrafik.getRangeAxis();
+                            sumbupersen.setRange(0,110);
+                            sumbupersen.setTickUnit(new NumberTickUnit(10));
+                            rendergaris=(LineAndShapeRenderer)areagrafik.getRenderer();
+                            rendergaris.setSeriesPaint(0,new Color(0,0,0));
+                            rendergaris.setSeriesPaint(1,new Color(214,39,40));
+                            rendergaris.setSeriesPaint(2,new Color(31,119,180));
+                            rendergaris.setSeriesPaint(3,new Color(44,160,44));
+                            rendergaris.setSeriesPaint(4,new Color(255,127,14));
+                            rendergaris.setSeriesPaint(5,new Color(148,103,189));
+                            rendergaris.setSeriesPaint(6,new Color(23,190,207));
+                            rendergaris.setSeriesPaint(7,new Color(140,86,75));
+                            rendergaris.setSeriesPaint(8,new Color(227,119,194));
+                            rendergaris.setSeriesPaint(9,new Color(188,189,34));
+                            rendergaris.setSeriesStroke(0,new BasicStroke(3.5f));
+                            rendergaris.setSeriesStroke(1,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(2,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(3,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(4,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(5,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(6,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(7,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(8,new BasicStroke(2.5f));
+                            rendergaris.setSeriesStroke(9,new BasicStroke(2.5f));
+                            rendergaris.setBaseShapesVisible(true);
+                            rendergaris.setBaseItemLabelGenerator(new StandardCategoryItemLabelGenerator("{2}",new DecimalFormat("0.#")));
+                            rendergaris.setBaseItemLabelsVisible(true);
+                            cf=new ChartFrame("Grafik Kepatuhan Kebersihan Tangan",freeChart);
+                            cf.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                            cf.setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
+                            cf.setLocationRelativeTo(internalFrame1);
+                            cf.setAlwaysOnTop(true);
+                            cf.setIconImage(new ImageIcon(super.getClass().getResource("/picture/addressbook-edit24.png")).getImage());
+                            cf.setVisible(true);
+                            break;
+                        case "Grafik Batang":
+                            dcd=new DefaultCategoryDataset();
+                            for(i=0;i<tabModeFasilitas.getRowCount()-1;i++){
+                                if(tbFasilitas.getValueAt(i,5).toString().equals("-")){
+                                    dcd.setValue(null,"Pemenuhan Keseluruhan",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,5).toString()),"Pemenuhan Keseluruhan",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,6).toString().equals("-")){
+                                    dcd.setValue(null,"1. Tersedia Wastafel Dan Berfungsi Dengan Baik",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,6).toString()),"1. Tersedia Wastafel Dan Berfungsi Dengan Baik",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,7).toString().equals("-")){
+                                    dcd.setValue(null,"2. Tersedia Sabun Cair Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,7).toString()),"2. Tersedia Sabun Cair Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,8).toString().equals("-")){
+                                    dcd.setValue(null,"3. Tersedia Tisu Kertas Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,8).toString()),"3. Tersedia Tisu Kertas Di Setiap Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,9).toString().equals("-")){
+                                    dcd.setValue(null,"4. Tersedia Cairan Antiseptik Untuk Cuci Tangan Di Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,9).toString()),"4. Tersedia Cairan Antiseptik Untuk Cuci Tangan Di Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,10).toString().equals("-")){
+                                    dcd.setValue(null,"5. Wastafel Bebas Dari Peralatan Yang Tidak Tepat",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,10).toString()),"5. Wastafel Bebas Dari Peralatan Yang Tidak Tepat",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,11).toString().equals("-")){
+                                    dcd.setValue(null,"6. Fasilitas Tempat Cuci Tangan Bersih",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,11).toString()),"6. Fasilitas Tempat Cuci Tangan Bersih",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,12).toString().equals("-")){
+                                    dcd.setValue(null,"7. Ada Tempat Sampah Di Bawah Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,12).toString()),"7. Ada Tempat Sampah Di Bawah Wastafel",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,13).toString().equals("-")){
+                                    dcd.setValue(null,"8. Tersedia Handrub Di Setiap Ruangan",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,13).toString()),"8. Tersedia Handrub Di Setiap Ruangan",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                                if(tbFasilitas.getValueAt(i,14).toString().equals("-")){
+                                    dcd.setValue(null,"9. Tersedia Poster Kebersihan Tangan",tbFasilitas.getValueAt(i,0).toString());
+                                }else{
+                                    dcd.setValue(Double.parseDouble(tbFasilitas.getValueAt(i,14).toString()),"9. Tersedia Poster Kebersihan Tangan",tbFasilitas.getValueAt(i,0).toString());
+                                }
+                            }
+                            freeChart=ChartFactory.createBarChart("Grafik Pemenuhan Fasilitas Kebersihan Tangan","Periode","% Pemenuhan",dcd,PlotOrientation.VERTICAL,true,true,false);
+                            freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+ThnCari.getSelectedItem()));
+                            if(!TCari.getText().trim().equals("")){
+                                freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
+                            }
+                            freeChart.addSubtitle(new TextTitle("% Pemenuhan = jumlah item sesuai / jumlah item yang dinilai (NA tidak dihitung) x 100",new Font("Tahoma",Font.PLAIN,11)));
+                            areagrafik=freeChart.getCategoryPlot();
+                            areagrafik.setBackgroundPaint(Color.WHITE);
+                            areagrafik.setRangeGridlinePaint(Color.LIGHT_GRAY);
+                            sumbupersen=(NumberAxis)areagrafik.getRangeAxis();
+                            sumbupersen.setRange(0,110);
+                            sumbupersen.setTickUnit(new NumberTickUnit(10));
+                            renderbatang=(BarRenderer)areagrafik.getRenderer();
+                            renderbatang.setSeriesPaint(0,new Color(0,0,0));
+                            renderbatang.setSeriesPaint(1,new Color(214,39,40));
+                            renderbatang.setSeriesPaint(2,new Color(31,119,180));
+                            renderbatang.setSeriesPaint(3,new Color(44,160,44));
+                            renderbatang.setSeriesPaint(4,new Color(255,127,14));
+                            renderbatang.setSeriesPaint(5,new Color(148,103,189));
+                            renderbatang.setSeriesPaint(6,new Color(23,190,207));
+                            renderbatang.setSeriesPaint(7,new Color(140,86,75));
+                            renderbatang.setSeriesPaint(8,new Color(227,119,194));
+                            renderbatang.setSeriesPaint(9,new Color(188,189,34));
+                            renderbatang.setShadowVisible(false);
+                            renderbatang.setItemMargin(0.05);
+                            renderbatang.setBaseItemLabelGenerator(new StandardCategoryItemLabelGenerator("{2}",new DecimalFormat("0.#")));
+                            renderbatang.setBaseItemLabelsVisible(true);
+                            cf=new ChartFrame("Grafik Kepatuhan Kebersihan Tangan",freeChart);
+                            cf.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                            cf.setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
+                            cf.setLocationRelativeTo(internalFrame1);
+                            cf.setAlwaysOnTop(true);
+                            cf.setIconImage(new ImageIcon(super.getClass().getResource("/picture/addressbook-edit24.png")).getImage());
+                            cf.setVisible(true);
+                            break;
+                    }
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+        }
+    }//GEN-LAST:event_BtnGrafikActionPerformed
+
+    private void BtnGrafikKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnGrafikKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnGrafikActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnAll,BtnPrint);
+        }
+    }//GEN-LAST:event_BtnGrafikKeyPressed
+
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnAll,BtnKeluar);
+            Valid.pindah(evt,BtnGrafik,BtnKeluar);
         }
     }//GEN-LAST:event_BtnPrintKeyPressed
 
@@ -1118,7 +1512,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnAllActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnCari,BtnPrint);
+            Valid.pindah(evt,BtnCari,BtnGrafik);
         }
     }//GEN-LAST:event_BtnAllKeyPressed
 
@@ -1244,6 +1638,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
     private widget.Button BtnCari;
+    private widget.Button BtnGrafik;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.CekBox ChkAccorKepatuhan;

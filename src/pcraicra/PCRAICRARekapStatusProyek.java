@@ -42,11 +42,13 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
     private PreparedStatement ps,ps2,ps3,ps4,ps5;
     private ResultSet rs,rs2,rs3,rs4,rs5;
     private int i=0;
-    private int jml=0;
-    private String[] kode,noproyek,namaproyek,mulaiproyek,kelasrisiko,perluicra;
-    private int[][] jumlah;
-    private String[][] tanggalterakhir,nomorterakhir,statusterakhir;
-    private String kodedata="",tanggalawal="",tanggalakhir="";
+    private int jumlahpcra=0;
+    private String[] nomorpcra,noproyek,namaproyek,mulaiproyek,kelasrisiko,perluicra;
+    private int[] jumlahicra,jumlahmonitoringpcra,jumlahevaluasipcra,jumlahmonitoringicra,jumlahevaluasiicra;
+    private String[] tanggalicraterakhir,tanggalmonitoringpcraterakhir,tanggalevaluasipcraterakhir,tanggalmonitoringicraterakhir,tanggalevaluasiicraterakhir;
+    private String[] nomoricraterakhir,nomormonitoringpcraterakhir,nomorevaluasipcraterakhir,nomormonitoringicraterakhir,nomorevaluasiicraterakhir;
+    private String[] keputusanicraterakhir,keputusanmonitoringpcraterakhir,keputusanevaluasipcraterakhir,kesimpulanmonitoringicraterakhir,kesimpulanevaluasiicraterakhir;
+    private String nomorpcradicari="";
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -457,7 +459,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                 append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                 append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                 append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                append("<font size='2' face='Tahoma'>REKAP STATUS PROYEK PCRA/ICRA<br>PERIODE TANGGAL PENGKAJIAN ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                append("<font size='2' face='Tahoma'>REKAP STATUS PROYEK PCRA/ICRA<br>PERIODE TANGGAL PENGKAJIAN ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                             append("</td>").
                                         append("</tr>").
                                         append("<tr class='isi'>").
@@ -530,7 +532,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                 append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                 append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                 append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                append("<font size='2' face='Tahoma'>REKAP STATUS PROYEK PCRA/ICRA<br>PERIODE TANGGAL PENGKAJIAN ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                append("<font size='2' face='Tahoma'>REKAP STATUS PROYEK PCRA/ICRA<br>PERIODE TANGGAL PENGKAJIAN ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                             append("</td>").
                                         append("</tr>").
                                         append("<tr class='isi'>").
@@ -603,7 +605,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                                                 append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                 append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                 append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                append("<font size='2' face='Tahoma'>REKAP STATUS PROYEK PCRA/ICRA<br>PERIODE TANGGAL PENGKAJIAN ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                append("<font size='2' face='Tahoma'>REKAP STATUS PROYEK PCRA/ICRA<br>PERIODE TANGGAL PENGKAJIAN ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                             append("</td>").
                                         append("</tr>").
                                         append("<tr class='isi'>").
@@ -915,12 +917,10 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil(){
-        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
-        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
         try{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Valid.tabelKosong(tabMode);
-            jml=0;
+            jumlahpcra=0;
             ps=koneksi.prepareStatement(
                 "select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,"+
                 "pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_kelas_risiko_pencegahan.nama_kelas,pcra_icra_pengkajian_risiko_prakonstruksi.dibutuhkan_icra from pcra_icra_pengkajian_risiko_prakonstruksi "+
@@ -930,8 +930,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                 "order by pcra_icra_pengkajian_risiko_prakonstruksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra"
             );
             try {
-                ps.setString(1,tanggalawal);
-                ps.setString(2,tanggalakhir);
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(3,"%"+TCari.getText().trim()+"%");
                     ps.setString(4,"%"+TCari.getText().trim()+"%");
@@ -939,21 +939,37 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                 }
                 rs=ps.executeQuery();
                 if(rs.last()){
-                    jml=rs.getRow();
-                    kode=new String[jml];
-                    noproyek=new String[jml];
-                    namaproyek=new String[jml];
-                    mulaiproyek=new String[jml];
-                    kelasrisiko=new String[jml];
-                    perluicra=new String[jml];
-                    jumlah=new int[jml][5];
-                    tanggalterakhir=new String[jml][5];
-                    nomorterakhir=new String[jml][5];
-                    statusterakhir=new String[jml][5];
+                    jumlahpcra=rs.getRow();
+                    nomorpcra=new String[jumlahpcra];
+                    noproyek=new String[jumlahpcra];
+                    namaproyek=new String[jumlahpcra];
+                    mulaiproyek=new String[jumlahpcra];
+                    kelasrisiko=new String[jumlahpcra];
+                    perluicra=new String[jumlahpcra];
+                    jumlahicra=new int[jumlahpcra];
+                    jumlahmonitoringpcra=new int[jumlahpcra];
+                    jumlahevaluasipcra=new int[jumlahpcra];
+                    jumlahmonitoringicra=new int[jumlahpcra];
+                    jumlahevaluasiicra=new int[jumlahpcra];
+                    tanggalicraterakhir=new String[jumlahpcra];
+                    tanggalmonitoringpcraterakhir=new String[jumlahpcra];
+                    tanggalevaluasipcraterakhir=new String[jumlahpcra];
+                    tanggalmonitoringicraterakhir=new String[jumlahpcra];
+                    tanggalevaluasiicraterakhir=new String[jumlahpcra];
+                    nomoricraterakhir=new String[jumlahpcra];
+                    nomormonitoringpcraterakhir=new String[jumlahpcra];
+                    nomorevaluasipcraterakhir=new String[jumlahpcra];
+                    nomormonitoringicraterakhir=new String[jumlahpcra];
+                    nomorevaluasiicraterakhir=new String[jumlahpcra];
+                    keputusanicraterakhir=new String[jumlahpcra];
+                    keputusanmonitoringpcraterakhir=new String[jumlahpcra];
+                    keputusanevaluasipcraterakhir=new String[jumlahpcra];
+                    kesimpulanmonitoringicraterakhir=new String[jumlahpcra];
+                    kesimpulanevaluasiicraterakhir=new String[jumlahpcra];
                     rs.first();
                     i=0;
                     do{
-                        kode[i]=rs.getString("no_pcra");
+                        nomorpcra[i]=rs.getString("no_pcra");
                         noproyek[i]=rs.getString("no_proyek");
                         namaproyek[i]=rs.getString("nama_proyek");
                         mulaiproyek[i]=rs.getString("mulai_proyek");
@@ -972,7 +988,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     ps.close();
                 }
             }
-            if(jml>0){
+            if(jumlahpcra>0){
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.keputusan "+
                     "from pcra_icra_pengkajian_risiko_infeksi "+
@@ -981,8 +997,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?) ")
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     if(!TCari.getText().trim().equals("")){
                         ps.setString(3,"%"+TCari.getText().trim()+"%");
                         ps.setString(4,"%"+TCari.getText().trim()+"%");
@@ -990,14 +1006,14 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     }
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("no_pcra");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][0]++;
-                                if((tanggalterakhir[i][0]==null)||(rs.getString("tanggal_pengkajian").compareTo(tanggalterakhir[i][0])>0)||(rs.getString("tanggal_pengkajian").equals(tanggalterakhir[i][0])&&(rs.getString("no_icra").compareTo(nomorterakhir[i][0])>0))){
-                                    tanggalterakhir[i][0]=rs.getString("tanggal_pengkajian");
-                                    nomorterakhir[i][0]=rs.getString("no_icra");
-                                    statusterakhir[i][0]=rs.getString("keputusan");
+                        nomorpcradicari=rs.getString("no_pcra");
+                        for(i=0;i<jumlahpcra;i++){
+                            if(nomorpcra[i].equals(nomorpcradicari)){
+                                jumlahicra[i]++;
+                                if((tanggalicraterakhir[i]==null)||(rs.getString("tanggal_pengkajian").compareTo(tanggalicraterakhir[i])>0)||(rs.getString("tanggal_pengkajian").equals(tanggalicraterakhir[i])&&(rs.getString("no_icra").compareTo(nomoricraterakhir[i])>0))){
+                                    tanggalicraterakhir[i]=rs.getString("tanggal_pengkajian");
+                                    nomoricraterakhir[i]=rs.getString("no_icra");
+                                    keputusanicraterakhir[i]=rs.getString("keputusan");
                                 }
                                 break;
                             }
@@ -1021,8 +1037,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?) ")
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     if(!TCari.getText().trim().equals("")){
                         ps.setString(3,"%"+TCari.getText().trim()+"%");
                         ps.setString(4,"%"+TCari.getText().trim()+"%");
@@ -1030,14 +1046,14 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     }
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("no_pcra");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][1]++;
-                                if((tanggalterakhir[i][1]==null)||(rs.getString("tanggal_monitoring").compareTo(tanggalterakhir[i][1])>0)||(rs.getString("tanggal_monitoring").equals(tanggalterakhir[i][1])&&(rs.getString("no_monitoring").compareTo(nomorterakhir[i][1])>0))){
-                                    tanggalterakhir[i][1]=rs.getString("tanggal_monitoring");
-                                    nomorterakhir[i][1]=rs.getString("no_monitoring");
-                                    statusterakhir[i][1]=rs.getString("keputusan");
+                        nomorpcradicari=rs.getString("no_pcra");
+                        for(i=0;i<jumlahpcra;i++){
+                            if(nomorpcra[i].equals(nomorpcradicari)){
+                                jumlahmonitoringpcra[i]++;
+                                if((tanggalmonitoringpcraterakhir[i]==null)||(rs.getString("tanggal_monitoring").compareTo(tanggalmonitoringpcraterakhir[i])>0)||(rs.getString("tanggal_monitoring").equals(tanggalmonitoringpcraterakhir[i])&&(rs.getString("no_monitoring").compareTo(nomormonitoringpcraterakhir[i])>0))){
+                                    tanggalmonitoringpcraterakhir[i]=rs.getString("tanggal_monitoring");
+                                    nomormonitoringpcraterakhir[i]=rs.getString("no_monitoring");
+                                    keputusanmonitoringpcraterakhir[i]=rs.getString("keputusan");
                                 }
                                 break;
                             }
@@ -1060,8 +1076,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?) ")
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     if(!TCari.getText().trim().equals("")){
                         ps.setString(3,"%"+TCari.getText().trim()+"%");
                         ps.setString(4,"%"+TCari.getText().trim()+"%");
@@ -1069,14 +1085,14 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     }
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("no_pcra");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][2]++;
-                                if((tanggalterakhir[i][2]==null)||(rs.getString("tanggal_evaluasi").compareTo(tanggalterakhir[i][2])>0)||(rs.getString("tanggal_evaluasi").equals(tanggalterakhir[i][2])&&(rs.getString("no_evaluasi").compareTo(nomorterakhir[i][2])>0))){
-                                    tanggalterakhir[i][2]=rs.getString("tanggal_evaluasi");
-                                    nomorterakhir[i][2]=rs.getString("no_evaluasi");
-                                    statusterakhir[i][2]=rs.getString("keputusan");
+                        nomorpcradicari=rs.getString("no_pcra");
+                        for(i=0;i<jumlahpcra;i++){
+                            if(nomorpcra[i].equals(nomorpcradicari)){
+                                jumlahevaluasipcra[i]++;
+                                if((tanggalevaluasipcraterakhir[i]==null)||(rs.getString("tanggal_evaluasi").compareTo(tanggalevaluasipcraterakhir[i])>0)||(rs.getString("tanggal_evaluasi").equals(tanggalevaluasipcraterakhir[i])&&(rs.getString("no_evaluasi").compareTo(nomorevaluasipcraterakhir[i])>0))){
+                                    tanggalevaluasipcraterakhir[i]=rs.getString("tanggal_evaluasi");
+                                    nomorevaluasipcraterakhir[i]=rs.getString("no_evaluasi");
+                                    keputusanevaluasipcraterakhir[i]=rs.getString("keputusan");
                                 }
                                 break;
                             }
@@ -1100,8 +1116,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?) ")
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     if(!TCari.getText().trim().equals("")){
                         ps.setString(3,"%"+TCari.getText().trim()+"%");
                         ps.setString(4,"%"+TCari.getText().trim()+"%");
@@ -1109,14 +1125,14 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     }
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("no_pcra");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][3]++;
-                                if((tanggalterakhir[i][3]==null)||(rs.getString("tanggal_monitoring").compareTo(tanggalterakhir[i][3])>0)||(rs.getString("tanggal_monitoring").equals(tanggalterakhir[i][3])&&(rs.getString("no_monitoring").compareTo(nomorterakhir[i][3])>0))){
-                                    tanggalterakhir[i][3]=rs.getString("tanggal_monitoring");
-                                    nomorterakhir[i][3]=rs.getString("no_monitoring");
-                                    statusterakhir[i][3]=rs.getString("kesimpulan");
+                        nomorpcradicari=rs.getString("no_pcra");
+                        for(i=0;i<jumlahpcra;i++){
+                            if(nomorpcra[i].equals(nomorpcradicari)){
+                                jumlahmonitoringicra[i]++;
+                                if((tanggalmonitoringicraterakhir[i]==null)||(rs.getString("tanggal_monitoring").compareTo(tanggalmonitoringicraterakhir[i])>0)||(rs.getString("tanggal_monitoring").equals(tanggalmonitoringicraterakhir[i])&&(rs.getString("no_monitoring").compareTo(nomormonitoringicraterakhir[i])>0))){
+                                    tanggalmonitoringicraterakhir[i]=rs.getString("tanggal_monitoring");
+                                    nomormonitoringicraterakhir[i]=rs.getString("no_monitoring");
+                                    kesimpulanmonitoringicraterakhir[i]=rs.getString("kesimpulan");
                                 }
                                 break;
                             }
@@ -1140,8 +1156,8 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     (TCari.getText().trim().equals("")?"":"and (pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ?) ")
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     if(!TCari.getText().trim().equals("")){
                         ps.setString(3,"%"+TCari.getText().trim()+"%");
                         ps.setString(4,"%"+TCari.getText().trim()+"%");
@@ -1149,14 +1165,14 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     }
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("no_pcra");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][4]++;
-                                if((tanggalterakhir[i][4]==null)||(rs.getString("tanggal_evaluasi").compareTo(tanggalterakhir[i][4])>0)||(rs.getString("tanggal_evaluasi").equals(tanggalterakhir[i][4])&&(rs.getString("no_evaluasi").compareTo(nomorterakhir[i][4])>0))){
-                                    tanggalterakhir[i][4]=rs.getString("tanggal_evaluasi");
-                                    nomorterakhir[i][4]=rs.getString("no_evaluasi");
-                                    statusterakhir[i][4]=rs.getString("kesimpulan");
+                        nomorpcradicari=rs.getString("no_pcra");
+                        for(i=0;i<jumlahpcra;i++){
+                            if(nomorpcra[i].equals(nomorpcradicari)){
+                                jumlahevaluasiicra[i]++;
+                                if((tanggalevaluasiicraterakhir[i]==null)||(rs.getString("tanggal_evaluasi").compareTo(tanggalevaluasiicraterakhir[i])>0)||(rs.getString("tanggal_evaluasi").equals(tanggalevaluasiicraterakhir[i])&&(rs.getString("no_evaluasi").compareTo(nomorevaluasiicraterakhir[i])>0))){
+                                    tanggalevaluasiicraterakhir[i]=rs.getString("tanggal_evaluasi");
+                                    nomorevaluasiicraterakhir[i]=rs.getString("no_evaluasi");
+                                    kesimpulanevaluasiicraterakhir[i]=rs.getString("kesimpulan");
                                 }
                                 break;
                             }
@@ -1173,13 +1189,13 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
                     }
                 }
             }
-            for(i=0;i<jml;i++){
+            for(i=0;i<jumlahpcra;i++){
                 tabMode.addRow(new Object[]{
-                    kode[i],noproyek[i],namaproyek[i],mulaiproyek[i],kelasrisiko[i],perluicra[i],
-                    jumlah[i][0]+"",statusterakhir[i][0],jumlah[i][1]+"",tanggalterakhir[i][1],
-                    statusterakhir[i][1],jumlah[i][2]+"",tanggalterakhir[i][2],statusterakhir[i][2],
-                    jumlah[i][3]+"",tanggalterakhir[i][3],statusterakhir[i][3],jumlah[i][4]+"",
-                    tanggalterakhir[i][4],statusterakhir[i][4]
+                    nomorpcra[i],noproyek[i],namaproyek[i],mulaiproyek[i],kelasrisiko[i],perluicra[i],
+                    jumlahicra[i]+"",keputusanicraterakhir[i],jumlahmonitoringpcra[i]+"",tanggalmonitoringpcraterakhir[i],
+                    keputusanmonitoringpcraterakhir[i],jumlahevaluasipcra[i]+"",tanggalevaluasipcraterakhir[i],keputusanevaluasipcraterakhir[i],
+                    jumlahmonitoringicra[i]+"",tanggalmonitoringicraterakhir[i],kesimpulanmonitoringicraterakhir[i],jumlahevaluasiicra[i]+"",
+                    tanggalevaluasiicraterakhir[i],kesimpulanevaluasiicraterakhir[i]
                 });
             }
             LCount.setText(""+tabMode.getRowCount());
@@ -1187,16 +1203,32 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        kode=null;
+        nomorpcra=null;
         noproyek=null;
         namaproyek=null;
         mulaiproyek=null;
         kelasrisiko=null;
         perluicra=null;
-        jumlah=null;
-        tanggalterakhir=null;
-        nomorterakhir=null;
-        statusterakhir=null;
+        jumlahicra=null;
+        jumlahmonitoringpcra=null;
+        jumlahevaluasipcra=null;
+        jumlahmonitoringicra=null;
+        jumlahevaluasiicra=null;
+        tanggalicraterakhir=null;
+        tanggalmonitoringpcraterakhir=null;
+        tanggalevaluasipcraterakhir=null;
+        tanggalmonitoringicraterakhir=null;
+        tanggalevaluasiicraterakhir=null;
+        nomoricraterakhir=null;
+        nomormonitoringpcraterakhir=null;
+        nomorevaluasipcraterakhir=null;
+        nomormonitoringicraterakhir=null;
+        nomorevaluasiicraterakhir=null;
+        keputusanicraterakhir=null;
+        keputusanmonitoringpcraterakhir=null;
+        keputusanevaluasipcraterakhir=null;
+        kesimpulanmonitoringicraterakhir=null;
+        kesimpulanevaluasiicraterakhir=null;
     }
 
     private void panggilRiwayat() {

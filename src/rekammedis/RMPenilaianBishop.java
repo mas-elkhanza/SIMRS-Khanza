@@ -77,7 +77,6 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         };
         tbObat.setModel(tabMode);
 
-        //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -1436,7 +1435,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
     }//GEN-LAST:event_TPasienKeyPressed
 
     private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalKeyPressed
-        Valid.pindah(evt,TCari,BtnDokter);
+        Valid.pindah2(evt,TCari,BtnDokter);
     }//GEN-LAST:event_TanggalKeyPressed
 
     private void PembukaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PembukaanKeyPressed

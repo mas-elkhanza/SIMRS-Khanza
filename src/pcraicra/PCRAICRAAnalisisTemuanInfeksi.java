@@ -33,21 +33,22 @@ import javax.swing.text.html.StyleSheet;
  * @author perpustakaan
  */
 public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode,tabMode2,tabMode3,tabMode4,tabMode5;
+    private final DefaultTableModel tabModeItemMonitoring,tabModeRincianMonitoring,tabModeItemEvaluasi,tabModeRincianEvaluasi,tabModePerKelas;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
     private int i=0,totalicra=0,totalmonitoring=0,totalpatuh=0,totalperluperbaikan=0,totalpekerjaandihentikan=0,totalitemtidaksesuai=0,
                 totallayakdibukakembali=0,totallayakdengancatatan=0,totalbelumlayak=0;
-    private int j=0,jml=0,jmlproyek=0;
-    private String[] kode,nama,nomorproyek;
-    private int[][] jumlah;
-    private boolean[][] proyekada;
-    private String kodedata="",nomordata="",tanggalawal="",tanggalakhir="";
-    private String[] proyekcek,nomorcek,tanggalcek,hasilcek;
-    private int k=0,jmlcek=0;
-    private String statuscek="",cekulang="";
+    private int j=0,jumlahitem=0,jumlahkelas=0,jumlahnomorproyek=0;
+    private String[] kodeitem,namaitem,kodekelas,namakelas,nomorproyek;
+    private int[] jumlahsesuai,jumlahtidaksesuai,jumlahtidakberlaku,jumlahproyektidaksesuai;
+    private int[] jumlahicradimonitor,jumlahmonitoring,jumlahkesimpulanpatuh,jumlahkesimpulanperluperbaikan,jumlahkesimpulanpekerjaandihentikan,jumlahitemtidaksesuai,jumlahlayakdibukakembali,jumlahlayakdengancatatan,jumlahbelumlayak;
+    private boolean[][] proyeksudahdihitung;
+    private String kodeitemdicari="",nomorproyekdicari="";
+    private String[] nomorproyekriwayat,nomorriwayat,tanggalriwayat,hasilriwayat;
+    private int k=0,jumlahriwayat=0;
+    private String statustindaklanjut="",monitoringulang="";
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -61,12 +62,12 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         this.setLocation(8,1);
         setSize(885,674);
 
-        tabMode=new DefaultTableModel(null,new Object[]{
+        tabModeItemMonitoring=new DefaultTableModel(null,new Object[]{
                 "Kode","Nama Item Monitoring","Dinilai","Sesuai","Tidak Sesuai","Tidak Berlaku","% Tidak Sesuai","Jml.ICRA"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbItemMonitoring.setModel(tabMode);
+        tbItemMonitoring.setModel(tabModeItemMonitoring);
         tbItemMonitoring.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbItemMonitoring.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -92,12 +93,12 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }
         tbItemMonitoring.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode2=new DefaultTableModel(null,new Object[]{
+        tabModeRincianMonitoring=new DefaultTableModel(null,new Object[]{
                 "No.Monitoring","Tanggal","No.ICRA","Nama Proyek","Keterangan","Tindakan Koreksi","PIC","Status TL","Dicek Ulang"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRincianMonitoring.setModel(tabMode2);
+        tbRincianMonitoring.setModel(tabModeRincianMonitoring);
         tbRincianMonitoring.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRincianMonitoring.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -125,12 +126,12 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }
         tbRincianMonitoring.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode3=new DefaultTableModel(null,new Object[]{
+        tabModeItemEvaluasi=new DefaultTableModel(null,new Object[]{
                 "Kode","Nama Item Evaluasi","Dinilai","Sesuai","Tidak Sesuai","Tidak Berlaku","% Tidak Sesuai","Jml.ICRA"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbItemEvaluasi.setModel(tabMode3);
+        tbItemEvaluasi.setModel(tabModeItemEvaluasi);
         tbItemEvaluasi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbItemEvaluasi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -156,12 +157,12 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }
         tbItemEvaluasi.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode4=new DefaultTableModel(null,new Object[]{
+        tabModeRincianEvaluasi=new DefaultTableModel(null,new Object[]{
                 "No.Evaluasi","Tanggal","No.ICRA","Nama Proyek","Keterangan","Rekomendasi"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRincianEvaluasi.setModel(tabMode4);
+        tbRincianEvaluasi.setModel(tabModeRincianEvaluasi);
         tbRincianEvaluasi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRincianEvaluasi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -183,12 +184,12 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }
         tbRincianEvaluasi.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode5=new DefaultTableModel(null,new Object[]{
+        tabModePerKelas=new DefaultTableModel(null,new Object[]{
                 "Kelas Kewaspadaan","Jml.ICRA","Jml.Monitoring","Mon.Patuh","Mon.Perlu Perbaikan","Pekerjaan Dihentikan","Item Tidak Sesuai","Eval.Layak Dibuka Kembali","Layak Dengan Catatan","Belum Layak"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbPerKelas.setModel(tabMode5);
+        tbPerKelas.setModel(tabModePerKelas);
         tbPerKelas.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbPerKelas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -525,7 +526,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 if(TabRawat.getSelectedIndex()==0){
-                    if(tabMode.getRowCount()==0){
+                    if(tabModeItemMonitoring.getRowCount()==0){
                         JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
@@ -540,7 +541,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM MONITORING<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM MONITORING<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -553,7 +554,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>% Tidak Sesuai</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Jml.ICRA</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemMonitoring.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemMonitoring.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemMonitoring.getValueAt(i,1),"")).append("</td>").
@@ -588,7 +589,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM MONITORING<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM MONITORING<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -601,7 +602,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>% Tidak Sesuai</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Jml.ICRA</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemMonitoring.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemMonitoring.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemMonitoring.getValueAt(i,1),"")).append("</td>").
@@ -636,7 +637,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM MONITORING<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM MONITORING<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -649,7 +650,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>% Tidak Sesuai</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Jml.ICRA</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemMonitoring.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemMonitoring.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemMonitoring.getValueAt(i,1),"")).append("</td>").
@@ -680,7 +681,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                             case "Laporan 4 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("\"Kode\";\"Nama Item Monitoring\";\"Dinilai\";\"Sesuai\";\"Tidak Sesuai\";\"Tidak Berlaku\";\"% Tidak Sesuai\";\"Jml.ICRA\"\n");
-                                for (i = 0; i < tabMode.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemMonitoring.getRowCount(); i++) {
                                     htmlContent.append("\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbItemMonitoring.getValueAt(i,7),"")).append("\"\n");
                                 }
                                 f = new File("AnalisisTemuanICRA1.csv");
@@ -693,7 +694,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         }
                     }
                 }else if(TabRawat.getSelectedIndex()==1){
-                    if(tabMode3.getRowCount()==0){
+                    if(tabModeItemEvaluasi.getRowCount()==0){
                         JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
@@ -708,7 +709,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -721,7 +722,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>% Tidak Sesuai</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Jml.ICRA</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode3.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemEvaluasi.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemEvaluasi.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemEvaluasi.getValueAt(i,1),"")).append("</td>").
@@ -756,7 +757,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -769,7 +770,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>% Tidak Sesuai</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Jml.ICRA</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode3.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemEvaluasi.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemEvaluasi.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemEvaluasi.getValueAt(i,1),"")).append("</td>").
@@ -804,7 +805,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>ITEM EVALUASI AKHIR<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -817,7 +818,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>% Tidak Sesuai</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Jml.ICRA</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode3.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemEvaluasi.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemEvaluasi.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbItemEvaluasi.getValueAt(i,1),"")).append("</td>").
@@ -848,7 +849,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                             case "Laporan 4 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("\"Kode\";\"Nama Item Evaluasi\";\"Dinilai\";\"Sesuai\";\"Tidak Sesuai\";\"Tidak Berlaku\";\"% Tidak Sesuai\";\"Jml.ICRA\"\n");
-                                for (i = 0; i < tabMode3.getRowCount(); i++) {
+                                for (i = 0; i < tabModeItemEvaluasi.getRowCount(); i++) {
                                     htmlContent.append("\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbItemEvaluasi.getValueAt(i,7),"")).append("\"\n");
                                 }
                                 f = new File("AnalisisTemuanICRA2.csv");
@@ -861,7 +862,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         }
                     }
                 }else if(TabRawat.getSelectedIndex()==2){
-                    if(tabMode5.getRowCount()==0){
+                    if(tabModePerKelas.getRowCount()==0){
                         JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
@@ -876,7 +877,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>PER KELAS KEWASPADAAN<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>PER KELAS KEWASPADAAN<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -891,7 +892,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='135px'><b>Layak Dengan Catatan</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Belum Layak</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode5.getRowCount(); i++) {
+                                for (i = 0; i < tabModePerKelas.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbPerKelas.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbPerKelas.getValueAt(i,1),"")).append("</td>").
@@ -928,7 +929,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>PER KELAS KEWASPADAAN<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>PER KELAS KEWASPADAAN<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -943,7 +944,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='135px'><b>Layak Dengan Catatan</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Belum Layak</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode5.getRowCount(); i++) {
+                                for (i = 0; i < tabModePerKelas.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbPerKelas.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbPerKelas.getValueAt(i,1),"")).append("</td>").
@@ -980,7 +981,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>PER KELAS KEWASPADAAN<br>PERIODE ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>ANALISIS TEMUAN ICRA<br>PER KELAS KEWASPADAAN<br>PERIODE ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -995,7 +996,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='135px'><b>Layak Dengan Catatan</b></td>").
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Belum Layak</b></td>").
                                             append("</tr>");
-                                for (i = 0; i < tabMode5.getRowCount(); i++) {
+                                for (i = 0; i < tabModePerKelas.getRowCount(); i++) {
                                     htmlContent.append("<tr class='isi'>").
                                                     append("<td valign='top'>").append(Objects.toString(tbPerKelas.getValueAt(i,0),"")).append("</td>").
                                                     append("<td valign='top'>").append(Objects.toString(tbPerKelas.getValueAt(i,1),"")).append("</td>").
@@ -1028,7 +1029,7 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                             case "Laporan 4 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append("\"Kelas Kewaspadaan\";\"Jml.ICRA\";\"Jml.Monitoring\";\"Mon.Patuh\";\"Mon.Perlu Perbaikan\";\"Pekerjaan Dihentikan\";\"Item Tidak Sesuai\";\"Eval.Layak Dibuka Kembali\";\"Layak Dengan Catatan\";\"Belum Layak\"\n");
-                                for (i = 0; i < tabMode5.getRowCount(); i++) {
+                                for (i = 0; i < tabModePerKelas.getRowCount(); i++) {
                                     htmlContent.append("\"").append(Objects.toString(tbPerKelas.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,7),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,8),"")).append("\";\"").append(Objects.toString(tbPerKelas.getValueAt(i,9),"")).append("\"\n");
                                 }
                                 f = new File("AnalisisTemuanICRA3.csv");
@@ -1106,36 +1107,36 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void tbItemMonitoringMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbItemMonitoringMouseClicked
-        if(tabMode.getRowCount()!=0){
+        if(tabModeItemMonitoring.getRowCount()!=0){
             if(tbItemMonitoring.getSelectedRow()!= -1){
-                tampilRincian();
+                tampilRincianMonitoring();
             }
         }
     }//GEN-LAST:event_tbItemMonitoringMouseClicked
 
     private void tbItemMonitoringKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbItemMonitoringKeyPressed
-        if(tabMode.getRowCount()!=0){
+        if(tabModeItemMonitoring.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
                 if(tbItemMonitoring.getSelectedRow()!= -1){
-                    tampilRincian();
+                    tampilRincianMonitoring();
                 }
             }
         }
     }//GEN-LAST:event_tbItemMonitoringKeyPressed
 
     private void tbItemEvaluasiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbItemEvaluasiMouseClicked
-        if(tabMode3.getRowCount()!=0){
+        if(tabModeItemEvaluasi.getRowCount()!=0){
             if(tbItemEvaluasi.getSelectedRow()!= -1){
-                tampilRincian2();
+                tampilRincianEvaluasi();
             }
         }
     }//GEN-LAST:event_tbItemEvaluasiMouseClicked
 
     private void tbItemEvaluasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbItemEvaluasiKeyPressed
-        if(tabMode3.getRowCount()!=0){
+        if(tabModeItemEvaluasi.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
                 if(tbItemEvaluasi.getSelectedRow()!= -1){
-                    tampilRincian2();
+                    tampilRincianEvaluasi();
                 }
             }
         }
@@ -1217,13 +1218,11 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
     private widget.Table tbRincianMonitoring;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){
-        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
-        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
-        Valid.tabelKosong(tabMode);
-        Valid.tabelKosong(tabMode2);
+    private void tampilItemMonitoring(){
+        Valid.tabelKosong(tabModeItemMonitoring);
+        Valid.tabelKosong(tabModeRincianMonitoring);
         try{
-            jml=0;
+            jumlahitem=0;
             ps=koneksi.prepareStatement(
                 "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item from pcra_icra_item_monitoring_infeksi "+
                 (TCari.getText().trim().equals("")?"":"where pcra_icra_item_monitoring_infeksi.kode_item like ? or pcra_icra_item_monitoring_infeksi.nama_item like ? ")+
@@ -1236,15 +1235,18 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                 }
                 rs=ps.executeQuery();
                 if(rs.last()){
-                    jml=rs.getRow();
-                    kode=new String[jml];
-                    nama=new String[jml];
-                    jumlah=new int[jml][4];
+                    jumlahitem=rs.getRow();
+                    kodeitem=new String[jumlahitem];
+                    namaitem=new String[jumlahitem];
+                    jumlahsesuai=new int[jumlahitem];
+                    jumlahtidaksesuai=new int[jumlahitem];
+                    jumlahtidakberlaku=new int[jumlahitem];
+                    jumlahproyektidaksesuai=new int[jumlahitem];
                     rs.first();
                     i=0;
                     do{
-                        kode[i]=rs.getString("kode_item");
-                        nama[i]=rs.getString("nama_item");
+                        kodeitem[i]=rs.getString("kode_item");
+                        namaitem[i]=rs.getString("nama_item");
                         i++;
                     }while(rs.next());
                 }
@@ -1258,19 +1260,19 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     ps.close();
                 }
             }
-            if(jml>0){
-                jmlproyek=0;
+            if(jumlahitem>0){
+                jumlahnomorproyek=0;
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_pengkajian_risiko_infeksi.no_icra from pcra_icra_pengkajian_risiko_infeksi "+
                     "where pcra_icra_pengkajian_risiko_infeksi.no_icra in (select pcra_icra_monitoring_infeksi.no_icra from pcra_icra_monitoring_infeksi where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?)"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     if(rs.last()){
-                        jmlproyek=rs.getRow();
-                        nomorproyek=new String[jmlproyek];
+                        jumlahnomorproyek=rs.getRow();
+                        nomorproyek=new String[jumlahnomorproyek];
                         rs.first();
                         j=0;
                         do{
@@ -1288,21 +1290,21 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         ps.close();
                     }
                 }
-                proyekada=new boolean[jml][jmlproyek];
+                proyeksudahdihitung=new boolean[jumlahitem][jumlahnomorproyek];
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_monitoring_infeksi_item.kode_item from pcra_icra_monitoring_infeksi_item "+
                     "inner join pcra_icra_monitoring_infeksi on pcra_icra_monitoring_infeksi.no_monitoring=pcra_icra_monitoring_infeksi_item.no_monitoring "+
                     "where pcra_icra_monitoring_infeksi_item.hasil='Sesuai' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("kode_item");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][0]++;
+                        kodeitemdicari=rs.getString("kode_item");
+                        for(i=0;i<jumlahitem;i++){
+                            if(kodeitem[i].equals(kodeitemdicari)){
+                                jumlahsesuai[i]++;
                                 break;
                             }
                         }
@@ -1323,20 +1325,20 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("kode_item");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][1]++;
-                                nomordata=rs.getString("no_icra");
-                                for(j=0;j<jmlproyek;j++){
-                                    if(nomorproyek[j].equals(nomordata)){
-                                        if(proyekada[i][j]==false){
-                                            proyekada[i][j]=true;
-                                            jumlah[i][3]++;
+                        kodeitemdicari=rs.getString("kode_item");
+                        for(i=0;i<jumlahitem;i++){
+                            if(kodeitem[i].equals(kodeitemdicari)){
+                                jumlahtidaksesuai[i]++;
+                                nomorproyekdicari=rs.getString("no_icra");
+                                for(j=0;j<jumlahnomorproyek;j++){
+                                    if(nomorproyek[j].equals(nomorproyekdicari)){
+                                        if(proyeksudahdihitung[i][j]==false){
+                                            proyeksudahdihitung[i][j]=true;
+                                            jumlahproyektidaksesuai[i]++;
                                         }
                                         break;
                                     }
@@ -1361,14 +1363,14 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Berlaku' and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("kode_item");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][2]++;
+                        kodeitemdicari=rs.getString("kode_item");
+                        for(i=0;i<jumlahitem;i++){
+                            if(kodeitem[i].equals(kodeitemdicari)){
+                                jumlahtidakberlaku[i]++;
                                 break;
                             }
                         }
@@ -1383,16 +1385,16 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         ps.close();
                     }
                 }
-                for(i=0;i<jml;i++){
-                    if((jumlah[i][0]+jumlah[i][1]+jumlah[i][2])>0){
-                        for(j=0;j<tabMode.getRowCount();j++){
-                            if(Integer.parseInt(tabMode.getValueAt(j,4).toString())<jumlah[i][1]){
+                for(i=0;i<jumlahitem;i++){
+                    if((jumlahsesuai[i]+jumlahtidaksesuai[i]+jumlahtidakberlaku[i])>0){
+                        for(j=0;j<tabModeItemMonitoring.getRowCount();j++){
+                            if(Integer.parseInt(tabModeItemMonitoring.getValueAt(j,4).toString())<jumlahtidaksesuai[i]){
                                 break;
                             }
                         }
-                        tabMode.insertRow(j,new Object[]{
-                            kode[i],nama[i],(jumlah[i][0]+jumlah[i][1])+"",jumlah[i][0]+"",jumlah[i][1]+"",jumlah[i][2]+"",
-                            ((jumlah[i][0]+jumlah[i][1])==0?"0.0":(Math.round(jumlah[i][1]*1000.0/(jumlah[i][0]+jumlah[i][1]))/10.0)+""),jumlah[i][3]+""
+                        tabModeItemMonitoring.insertRow(j,new Object[]{
+                            kodeitem[i],namaitem[i],(jumlahsesuai[i]+jumlahtidaksesuai[i])+"",jumlahsesuai[i]+"",jumlahtidaksesuai[i]+"",jumlahtidakberlaku[i]+"",
+                            ((jumlahsesuai[i]+jumlahtidaksesuai[i])==0?"0.0":(Math.round(jumlahtidaksesuai[i]*1000.0/(jumlahsesuai[i]+jumlahtidaksesuai[i]))/10.0)+""),jumlahproyektidaksesuai[i]+""
                         });
                     }
                 }
@@ -1400,17 +1402,20 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        kode=null;
-        nama=null;
-        jumlah=null;
+        kodeitem=null;
+        namaitem=null;
+        jumlahsesuai=null;
+        jumlahtidaksesuai=null;
+        jumlahtidakberlaku=null;
+        jumlahproyektidaksesuai=null;
         nomorproyek=null;
-        proyekada=null;
-        LCount.setText(""+tabMode.getRowCount());
+        proyeksudahdihitung=null;
+        LCount.setText(""+tabModeItemMonitoring.getRowCount());
     }
 
-    private void tampilRincian(){
-        Valid.tabelKosong(tabMode2);
-        jmlcek=0;
+    private void tampilRincianMonitoring(){
+        Valid.tabelKosong(tabModeRincianMonitoring);
+        jumlahriwayat=0;
         try{
             ps2=koneksi.prepareStatement(
                 "select pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_monitoring_infeksi_item.hasil from pcra_icra_monitoring_infeksi_item "+
@@ -1422,24 +1427,24 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
             );
             try {
                 ps2.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps2.setString(2,tanggalawal);
+                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
                 ps2.setString(3,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps2.setString(4,tanggalawal);
-                ps2.setString(5,tanggalakhir);
+                ps2.setString(4,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(5,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 rs2=ps2.executeQuery();
                 if(rs2.last()){
-                    jmlcek=rs2.getRow();
-                    proyekcek=new String[jmlcek];
-                    nomorcek=new String[jmlcek];
-                    tanggalcek=new String[jmlcek];
-                    hasilcek=new String[jmlcek];
+                    jumlahriwayat=rs2.getRow();
+                    nomorproyekriwayat=new String[jumlahriwayat];
+                    nomorriwayat=new String[jumlahriwayat];
+                    tanggalriwayat=new String[jumlahriwayat];
+                    hasilriwayat=new String[jumlahriwayat];
                     rs2.first();
                     k=0;
                     do{
-                        proyekcek[k]=rs2.getString("no_icra");
-                        nomorcek[k]=rs2.getString("no_monitoring");
-                        tanggalcek[k]=rs2.getString("tanggal_monitoring");
-                        hasilcek[k]=rs2.getString("hasil");
+                        nomorproyekriwayat[k]=rs2.getString("no_icra");
+                        nomorriwayat[k]=rs2.getString("no_monitoring");
+                        tanggalriwayat[k]=rs2.getString("tanggal_monitoring");
+                        hasilriwayat[k]=rs2.getString("hasil");
                         k++;
                     }while(rs2.next());
                 }
@@ -1465,28 +1470,28 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
             );
             try {
                 ps2.setString(1,tbItemMonitoring.getValueAt(tbItemMonitoring.getSelectedRow(),0).toString());
-                ps2.setString(2,tanggalawal);
-                ps2.setString(3,tanggalakhir);
+                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
-                    statuscek="Belum Dicek Ulang";
-                    cekulang="";
-                    for(k=0;k<jmlcek;k++){
-                        if(nomorcek[k].equals(rs2.getString("no_monitoring"))){
-                            if(((k+1)<jmlcek)&&proyekcek[k+1].equals(proyekcek[k])){
-                                if(hasilcek[k+1].equals("Sesuai")){
-                                    statuscek="Selesai";
+                    statustindaklanjut="Belum Dicek Ulang";
+                    monitoringulang="";
+                    for(k=0;k<jumlahriwayat;k++){
+                        if(nomorriwayat[k].equals(rs2.getString("no_monitoring"))){
+                            if(((k+1)<jumlahriwayat)&&nomorproyekriwayat[k+1].equals(nomorproyekriwayat[k])){
+                                if(hasilriwayat[k+1].equals("Sesuai")){
+                                    statustindaklanjut="Selesai";
                                 }else{
-                                    statuscek="Berulang";
+                                    statustindaklanjut="Berulang";
                                 }
-                                cekulang=nomorcek[k+1]+" ("+tanggalcek[k+1]+")";
+                                monitoringulang=nomorriwayat[k+1]+" ("+tanggalriwayat[k+1]+")";
                             }
                             break;
                         }
                     }
-                    tabMode2.addRow(new Object[]{
+                    tabModeRincianMonitoring.addRow(new Object[]{
                         rs2.getString("no_monitoring"),rs2.getString("tanggal_monitoring"),rs2.getString("no_icra"),rs2.getString("nama_proyek"),rs2.getString("keterangan"),rs2.getString("tindakan_koreksi"),rs2.getString("pic"),
-                        statuscek,cekulang
+                        statustindaklanjut,monitoringulang
                     });
                 }
             } catch (Exception e) {
@@ -1502,19 +1507,17 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        proyekcek=null;
-        nomorcek=null;
-        tanggalcek=null;
-        hasilcek=null;
+        nomorproyekriwayat=null;
+        nomorriwayat=null;
+        tanggalriwayat=null;
+        hasilriwayat=null;
     }
 
-    private void tampil2(){
-        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
-        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
-        Valid.tabelKosong(tabMode3);
-        Valid.tabelKosong(tabMode4);
+    private void tampilItemEvaluasi(){
+        Valid.tabelKosong(tabModeItemEvaluasi);
+        Valid.tabelKosong(tabModeRincianEvaluasi);
         try{
-            jml=0;
+            jumlahitem=0;
             ps=koneksi.prepareStatement(
                 "select pcra_icra_item_evaluasi.kode_item,pcra_icra_item_evaluasi.nama_item from pcra_icra_item_evaluasi "+
                 (TCari.getText().trim().equals("")?"":"where pcra_icra_item_evaluasi.kode_item like ? or pcra_icra_item_evaluasi.nama_item like ? ")+
@@ -1527,15 +1530,18 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                 }
                 rs=ps.executeQuery();
                 if(rs.last()){
-                    jml=rs.getRow();
-                    kode=new String[jml];
-                    nama=new String[jml];
-                    jumlah=new int[jml][4];
+                    jumlahitem=rs.getRow();
+                    kodeitem=new String[jumlahitem];
+                    namaitem=new String[jumlahitem];
+                    jumlahsesuai=new int[jumlahitem];
+                    jumlahtidaksesuai=new int[jumlahitem];
+                    jumlahtidakberlaku=new int[jumlahitem];
+                    jumlahproyektidaksesuai=new int[jumlahitem];
                     rs.first();
                     i=0;
                     do{
-                        kode[i]=rs.getString("kode_item");
-                        nama[i]=rs.getString("nama_item");
+                        kodeitem[i]=rs.getString("kode_item");
+                        namaitem[i]=rs.getString("nama_item");
                         i++;
                     }while(rs.next());
                 }
@@ -1549,19 +1555,19 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     ps.close();
                 }
             }
-            if(jml>0){
-                jmlproyek=0;
+            if(jumlahitem>0){
+                jumlahnomorproyek=0;
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_pengkajian_risiko_infeksi.no_icra from pcra_icra_pengkajian_risiko_infeksi "+
                     "where pcra_icra_pengkajian_risiko_infeksi.no_icra in (select pcra_icra_evaluasi_akhir.no_icra from pcra_icra_evaluasi_akhir where pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?)"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     if(rs.last()){
-                        jmlproyek=rs.getRow();
-                        nomorproyek=new String[jmlproyek];
+                        jumlahnomorproyek=rs.getRow();
+                        nomorproyek=new String[jumlahnomorproyek];
                         rs.first();
                         j=0;
                         do{
@@ -1579,21 +1585,21 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         ps.close();
                     }
                 }
-                proyekada=new boolean[jml][jmlproyek];
+                proyeksudahdihitung=new boolean[jumlahitem][jumlahnomorproyek];
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_evaluasi_akhir_item.kode_item from pcra_icra_evaluasi_akhir_item "+
                     "inner join pcra_icra_evaluasi_akhir on pcra_icra_evaluasi_akhir.no_evaluasi=pcra_icra_evaluasi_akhir_item.no_evaluasi "+
                     "where pcra_icra_evaluasi_akhir_item.hasil='Sesuai' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("kode_item");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][0]++;
+                        kodeitemdicari=rs.getString("kode_item");
+                        for(i=0;i<jumlahitem;i++){
+                            if(kodeitem[i].equals(kodeitemdicari)){
+                                jumlahsesuai[i]++;
                                 break;
                             }
                         }
@@ -1614,20 +1620,20 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     "where pcra_icra_evaluasi_akhir_item.hasil='Tidak Sesuai' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("kode_item");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][1]++;
-                                nomordata=rs.getString("no_icra");
-                                for(j=0;j<jmlproyek;j++){
-                                    if(nomorproyek[j].equals(nomordata)){
-                                        if(proyekada[i][j]==false){
-                                            proyekada[i][j]=true;
-                                            jumlah[i][3]++;
+                        kodeitemdicari=rs.getString("kode_item");
+                        for(i=0;i<jumlahitem;i++){
+                            if(kodeitem[i].equals(kodeitemdicari)){
+                                jumlahtidaksesuai[i]++;
+                                nomorproyekdicari=rs.getString("no_icra");
+                                for(j=0;j<jumlahnomorproyek;j++){
+                                    if(nomorproyek[j].equals(nomorproyekdicari)){
+                                        if(proyeksudahdihitung[i][j]==false){
+                                            proyeksudahdihitung[i][j]=true;
+                                            jumlahproyektidaksesuai[i]++;
                                         }
                                         break;
                                     }
@@ -1652,14 +1658,14 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     "where pcra_icra_evaluasi_akhir_item.hasil='Tidak Berlaku' and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     while(rs.next()){
-                        kodedata=rs.getString("kode_item");
-                        for(i=0;i<jml;i++){
-                            if(kode[i].equals(kodedata)){
-                                jumlah[i][2]++;
+                        kodeitemdicari=rs.getString("kode_item");
+                        for(i=0;i<jumlahitem;i++){
+                            if(kodeitem[i].equals(kodeitemdicari)){
+                                jumlahtidakberlaku[i]++;
                                 break;
                             }
                         }
@@ -1674,16 +1680,16 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         ps.close();
                     }
                 }
-                for(i=0;i<jml;i++){
-                    if((jumlah[i][0]+jumlah[i][1]+jumlah[i][2])>0){
-                        for(j=0;j<tabMode3.getRowCount();j++){
-                            if(Integer.parseInt(tabMode3.getValueAt(j,4).toString())<jumlah[i][1]){
+                for(i=0;i<jumlahitem;i++){
+                    if((jumlahsesuai[i]+jumlahtidaksesuai[i]+jumlahtidakberlaku[i])>0){
+                        for(j=0;j<tabModeItemEvaluasi.getRowCount();j++){
+                            if(Integer.parseInt(tabModeItemEvaluasi.getValueAt(j,4).toString())<jumlahtidaksesuai[i]){
                                 break;
                             }
                         }
-                        tabMode3.insertRow(j,new Object[]{
-                            kode[i],nama[i],(jumlah[i][0]+jumlah[i][1])+"",jumlah[i][0]+"",jumlah[i][1]+"",jumlah[i][2]+"",
-                            ((jumlah[i][0]+jumlah[i][1])==0?"0.0":(Math.round(jumlah[i][1]*1000.0/(jumlah[i][0]+jumlah[i][1]))/10.0)+""),jumlah[i][3]+""
+                        tabModeItemEvaluasi.insertRow(j,new Object[]{
+                            kodeitem[i],namaitem[i],(jumlahsesuai[i]+jumlahtidaksesuai[i])+"",jumlahsesuai[i]+"",jumlahtidaksesuai[i]+"",jumlahtidakberlaku[i]+"",
+                            ((jumlahsesuai[i]+jumlahtidaksesuai[i])==0?"0.0":(Math.round(jumlahtidaksesuai[i]*1000.0/(jumlahsesuai[i]+jumlahtidaksesuai[i]))/10.0)+""),jumlahproyektidaksesuai[i]+""
                         });
                     }
                 }
@@ -1691,16 +1697,19 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        kode=null;
-        nama=null;
-        jumlah=null;
+        kodeitem=null;
+        namaitem=null;
+        jumlahsesuai=null;
+        jumlahtidaksesuai=null;
+        jumlahtidakberlaku=null;
+        jumlahproyektidaksesuai=null;
         nomorproyek=null;
-        proyekada=null;
-        LCount.setText(""+tabMode3.getRowCount());
+        proyeksudahdihitung=null;
+        LCount.setText(""+tabModeItemEvaluasi.getRowCount());
     }
 
-    private void tampilRincian2(){
-        Valid.tabelKosong(tabMode4);
+    private void tampilRincianEvaluasi(){
+        Valid.tabelKosong(tabModeRincianEvaluasi);
         try{
             ps2=koneksi.prepareStatement(
                 "select pcra_icra_evaluasi_akhir.no_evaluasi,pcra_icra_evaluasi_akhir.tanggal_evaluasi,pcra_icra_evaluasi_akhir.no_icra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_evaluasi_akhir_item.keterangan,"+
@@ -1713,11 +1722,11 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
             );
             try {
                 ps2.setString(1,tbItemEvaluasi.getValueAt(tbItemEvaluasi.getSelectedRow(),0).toString());
-                ps2.setString(2,tanggalawal);
-                ps2.setString(3,tanggalakhir);
+                ps2.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                ps2.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                 rs2=ps2.executeQuery();
                 while(rs2.next()){
-                    tabMode4.addRow(new Object[]{
+                    tabModeRincianEvaluasi.addRow(new Object[]{
                         rs2.getString("no_evaluasi"),rs2.getString("tanggal_evaluasi"),rs2.getString("no_icra"),rs2.getString("nama_proyek"),rs2.getString("keterangan"),rs2.getString("rekomendasi")
                     });
                 }
@@ -1736,12 +1745,10 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
         }
     }
 
-    private void tampil3(){
-        tanggalawal=Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00";
-        tanggalakhir=Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59";
-        Valid.tabelKosong(tabMode5);
+    private void tampilPerKelas(){
+        Valid.tabelKosong(tabModePerKelas);
         try{
-            jml=0;
+            jumlahkelas=0;
             ps=koneksi.prepareStatement(
                 "select pcra_icra_kelas_kewaspadaan.kode_kewaspadaan,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan from pcra_icra_kelas_kewaspadaan "+
                 (TCari.getText().trim().equals("")?"":"where pcra_icra_kelas_kewaspadaan.nama_kewaspadaan like ? ")+
@@ -1753,15 +1760,23 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                 }
                 rs=ps.executeQuery();
                 if(rs.last()){
-                    jml=rs.getRow();
-                    kode=new String[jml];
-                    nama=new String[jml];
-                    jumlah=new int[jml][9];
+                    jumlahkelas=rs.getRow();
+                    kodekelas=new String[jumlahkelas];
+                    namakelas=new String[jumlahkelas];
+                    jumlahicradimonitor=new int[jumlahkelas];
+                    jumlahmonitoring=new int[jumlahkelas];
+                    jumlahkesimpulanpatuh=new int[jumlahkelas];
+                    jumlahkesimpulanperluperbaikan=new int[jumlahkelas];
+                    jumlahkesimpulanpekerjaandihentikan=new int[jumlahkelas];
+                    jumlahitemtidaksesuai=new int[jumlahkelas];
+                    jumlahlayakdibukakembali=new int[jumlahkelas];
+                    jumlahlayakdengancatatan=new int[jumlahkelas];
+                    jumlahbelumlayak=new int[jumlahkelas];
                     rs.first();
                     i=0;
                     do{
-                        kode[i]=rs.getString("kode_kewaspadaan");
-                        nama[i]=rs.getString("nama_kewaspadaan");
+                        kodekelas[i]=rs.getString("kode_kewaspadaan");
+                        namakelas[i]=rs.getString("nama_kewaspadaan");
                         i++;
                     }while(rs.next());
                 }
@@ -1775,19 +1790,19 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                     ps.close();
                 }
             }
-            if(jml>0){
-                jmlproyek=0;
+            if(jumlahkelas>0){
+                jumlahnomorproyek=0;
                 ps=koneksi.prepareStatement(
                     "select pcra_icra_pengkajian_risiko_infeksi.no_icra from pcra_icra_pengkajian_risiko_infeksi "+
                     "where pcra_icra_pengkajian_risiko_infeksi.no_icra in (select pcra_icra_monitoring_infeksi.no_icra from pcra_icra_monitoring_infeksi where pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?)"
                 );
                 try {
-                    ps.setString(1,tanggalawal);
-                    ps.setString(2,tanggalakhir);
+                    ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                    ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                     rs=ps.executeQuery();
                     if(rs.last()){
-                        jmlproyek=rs.getRow();
-                        nomorproyek=new String[jmlproyek];
+                        jumlahnomorproyek=rs.getRow();
+                        nomorproyek=new String[jumlahnomorproyek];
                         rs.first();
                         j=0;
                         do{
@@ -1805,36 +1820,36 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         ps.close();
                     }
                 }
-                proyekada=new boolean[jml][jmlproyek];
-                for(i=0;i<jml;i++){
+                proyeksudahdihitung=new boolean[jumlahkelas][jumlahnomorproyek];
+                for(i=0;i<jumlahkelas;i++){
                     ps=koneksi.prepareStatement(
                         "select pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi.kesimpulan from pcra_icra_monitoring_infeksi "+
                         "inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra "+
                         "where pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan=? and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
                     );
                     try {
-                        ps.setString(1,kode[i]);
-                        ps.setString(2,tanggalawal);
-                        ps.setString(3,tanggalakhir);
+                        ps.setString(1,kodekelas[i]);
+                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                         rs=ps.executeQuery();
                         while(rs.next()){
-                            nomordata=rs.getString("no_icra");
-                            for(j=0;j<jmlproyek;j++){
-                                if(nomorproyek[j].equals(nomordata)){
-                                    if(proyekada[i][j]==false){
-                                        proyekada[i][j]=true;
-                                        jumlah[i][0]++;
+                            nomorproyekdicari=rs.getString("no_icra");
+                            for(j=0;j<jumlahnomorproyek;j++){
+                                if(nomorproyek[j].equals(nomorproyekdicari)){
+                                    if(proyeksudahdihitung[i][j]==false){
+                                        proyeksudahdihitung[i][j]=true;
+                                        jumlahicradimonitor[i]++;
                                     }
                                     break;
                                 }
                             }
-                            jumlah[i][1]++;
+                            jumlahmonitoring[i]++;
                             if(rs.getString("kesimpulan").equals("Patuh")){
-                                jumlah[i][2]++;
+                                jumlahkesimpulanpatuh[i]++;
                             }else if(rs.getString("kesimpulan").equals("Perlu Perbaikan")){
-                                jumlah[i][3]++;
+                                jumlahkesimpulanperluperbaikan[i]++;
                             }else if(rs.getString("kesimpulan").equals("Pekerjaan Dihentikan")){
-                                jumlah[i][4]++;
+                                jumlahkesimpulanpekerjaandihentikan[i]++;
                             }
                         }
                     } catch (Exception e) {
@@ -1854,12 +1869,12 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         "where pcra_icra_monitoring_infeksi_item.hasil='Tidak Sesuai' and pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan=? and pcra_icra_monitoring_infeksi.tanggal_monitoring between ? and ?"
                     );
                     try {
-                        ps.setString(1,kode[i]);
-                        ps.setString(2,tanggalawal);
-                        ps.setString(3,tanggalakhir);
+                        ps.setString(1,kodekelas[i]);
+                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                         rs=ps.executeQuery();
                         while(rs.next()){
-                            jumlah[i][5]++;
+                            jumlahitemtidaksesuai[i]++;
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -1877,17 +1892,17 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
                         "where pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan=? and pcra_icra_evaluasi_akhir.tanggal_evaluasi between ? and ?"
                     );
                     try {
-                        ps.setString(1,kode[i]);
-                        ps.setString(2,tanggalawal);
-                        ps.setString(3,tanggalakhir);
+                        ps.setString(1,kodekelas[i]);
+                        ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00");
+                        ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 23:59:59");
                         rs=ps.executeQuery();
                         while(rs.next()){
                             if(rs.getString("kesimpulan").equals("Layak Dibuka Kembali")){
-                                jumlah[i][6]++;
+                                jumlahlayakdibukakembali[i]++;
                             }else if(rs.getString("kesimpulan").equals("Layak Dengan Catatan")){
-                                jumlah[i][7]++;
+                                jumlahlayakdengancatatan[i]++;
                             }else if(rs.getString("kesimpulan").equals("Belum Layak")){
-                                jumlah[i][8]++;
+                                jumlahbelumlayak[i]++;
                             }
                         }
                     } catch (Exception e) {
@@ -1911,44 +1926,52 @@ public final class PCRAICRAAnalisisTemuanInfeksi extends javax.swing.JDialog {
             totallayakdibukakembali=0;
             totallayakdengancatatan=0;
             totalbelumlayak=0;
-            for(i=0;i<jml;i++){
-                tabMode5.addRow(new Object[]{
-                    nama[i],jumlah[i][0]+"",jumlah[i][1]+"",jumlah[i][2]+"",jumlah[i][3]+"",jumlah[i][4]+"",jumlah[i][5]+"",jumlah[i][6]+"",jumlah[i][7]+"",jumlah[i][8]+""
+            for(i=0;i<jumlahkelas;i++){
+                tabModePerKelas.addRow(new Object[]{
+                    namakelas[i],jumlahicradimonitor[i]+"",jumlahmonitoring[i]+"",jumlahkesimpulanpatuh[i]+"",jumlahkesimpulanperluperbaikan[i]+"",jumlahkesimpulanpekerjaandihentikan[i]+"",jumlahitemtidaksesuai[i]+"",jumlahlayakdibukakembali[i]+"",jumlahlayakdengancatatan[i]+"",jumlahbelumlayak[i]+""
                 });
-                totalicra=totalicra+jumlah[i][0];
-                totalmonitoring=totalmonitoring+jumlah[i][1];
-                totalpatuh=totalpatuh+jumlah[i][2];
-                totalperluperbaikan=totalperluperbaikan+jumlah[i][3];
-                totalpekerjaandihentikan=totalpekerjaandihentikan+jumlah[i][4];
-                totalitemtidaksesuai=totalitemtidaksesuai+jumlah[i][5];
-                totallayakdibukakembali=totallayakdibukakembali+jumlah[i][6];
-                totallayakdengancatatan=totallayakdengancatatan+jumlah[i][7];
-                totalbelumlayak=totalbelumlayak+jumlah[i][8];
+                totalicra=totalicra+jumlahicradimonitor[i];
+                totalmonitoring=totalmonitoring+jumlahmonitoring[i];
+                totalpatuh=totalpatuh+jumlahkesimpulanpatuh[i];
+                totalperluperbaikan=totalperluperbaikan+jumlahkesimpulanperluperbaikan[i];
+                totalpekerjaandihentikan=totalpekerjaandihentikan+jumlahkesimpulanpekerjaandihentikan[i];
+                totalitemtidaksesuai=totalitemtidaksesuai+jumlahitemtidaksesuai[i];
+                totallayakdibukakembali=totallayakdibukakembali+jumlahlayakdibukakembali[i];
+                totallayakdengancatatan=totallayakdengancatatan+jumlahlayakdengancatatan[i];
+                totalbelumlayak=totalbelumlayak+jumlahbelumlayak[i];
             }
-            tabMode5.addRow(new Object[]{
+            tabModePerKelas.addRow(new Object[]{
                 "Total :",totalicra+"",totalmonitoring+"",totalpatuh+"",totalperluperbaikan+"",totalpekerjaandihentikan+"",totalitemtidaksesuai+"",totallayakdibukakembali+"",totallayakdengancatatan+"",totalbelumlayak+""
             });
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        kode=null;
-        nama=null;
-        jumlah=null;
+        kodekelas=null;
+        namakelas=null;
+        jumlahicradimonitor=null;
+        jumlahmonitoring=null;
+        jumlahkesimpulanpatuh=null;
+        jumlahkesimpulanperluperbaikan=null;
+        jumlahkesimpulanpekerjaandihentikan=null;
+        jumlahitemtidaksesuai=null;
+        jumlahlayakdibukakembali=null;
+        jumlahlayakdengancatatan=null;
+        jumlahbelumlayak=null;
         nomorproyek=null;
-        proyekada=null;
-        LCount.setText(""+jml);
+        proyeksudahdihitung=null;
+        LCount.setText(""+jumlahkelas);
     }
 
     private void tampilSesuaiTab(){
         switch (TabRawat.getSelectedIndex()) {
             case 0:
-                runBackground(() ->tampil());
+                runBackground(() ->tampilItemMonitoring());
                 break;
             case 1:
-                runBackground(() ->tampil2());
+                runBackground(() ->tampilItemEvaluasi());
                 break;
             case 2:
-                runBackground(() ->tampil3());
+                runBackground(() ->tampilPerKelas());
                 break;
             default:
                 break;

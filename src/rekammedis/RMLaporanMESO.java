@@ -3012,7 +3012,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
     }//GEN-LAST:event_TglLabKeyPressed
 
     private void KdPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KdPetugasKeyPressed
-        Valid.pindah2(evt,Tanggal,BtnPetugas);
+        Valid.pindah(evt,Tanggal,BtnPetugas);
     }//GEN-LAST:event_KdPetugasKeyPressed
 
     private void tbObatMesoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMesoMouseClicked
@@ -3337,7 +3337,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
 
     private void tampilObatPanel() {
         Valid.tabelKosong(tabModeObatData);
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             TNoRMData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TPasienData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             try {
@@ -3469,7 +3469,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
     }
 
     private void getData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             NoLaporan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
