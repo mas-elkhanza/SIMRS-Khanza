@@ -40,6 +40,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.text.DecimalFormat;
+import org.jfree.chart.axis.AxisLocation;
 import org.jfree.chart.axis.NumberAxis;
 import org.jfree.chart.axis.NumberTickUnit;
 import org.jfree.chart.labels.StandardCategoryItemLabelGenerator;
@@ -836,7 +837,13 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                 LineAndShapeRenderer rendergaris;
                 BarRenderer renderbatang;
                 ChartFrame cf;
-                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih grafik..!","Pilihan Grafik",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Grafik Garis","Grafik Batang"},"Grafik Garis");
+                int totaltidak,kumulatiftidak,jumlahkriteria;
+                String labelkriteria;
+                String[] namasasaran={
+                    "SKP 1 : Mengidentifikasi Pasien Dengan Benar","SKP 2 : Meningkatkan Komunikasi Efektif","SKP 3 : Keamanan Obat Yang Harus Diwaspadai",
+                    "SKP 4 : Tepat Lokasi, Prosedur dan Pasien Operasi","SKP 5 : Mengurangi Risiko Infeksi","SKP 6 : Mengurangi Risiko Cedera Akibat Jatuh"
+                };
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih grafik..!","Pilihan Grafik",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Grafik Garis","Grafik Batang","Grafik Pareto Kriteria Tidak Patuh"},"Grafik Garis");
                 if(pilihan==null){
                     pilihan="";
                 }
@@ -975,6 +982,72 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         cf.setAlwaysOnTop(true);
                         cf.setIconImage(new ImageIcon(super.getClass().getResource("/picture/addressbook-edit24.png")).getImage());
                         cf.setVisible(true);
+                        break;
+                    case "Grafik Pareto Kriteria Tidak Patuh":
+                        if((tabModeKriteria.getRowCount()==0)||(tbKepatuhan.getSelectedRow()==-1)){
+                            JOptionPane.showMessageDialog(null,"Silahkan pilih periode lalu buka rincian Per Kriteria terlebih dahulu...!!!!");
+                        }else{
+                            totaltidak=0;
+                            for(i=0;i<tabModeKriteria.getRowCount();i++){
+                                totaltidak=totaltidak+Integer.parseInt(tbRincianKriteria.getValueAt(i,4).toString());
+                            }
+                            if(totaltidak==0){
+                                JOptionPane.showMessageDialog(null,"Tidak ada kriteria yang dinilai Tidak pada periode ini...!!!!");
+                            }else{
+                                dcd=new DefaultCategoryDataset();
+                                kumulatiftidak=0;
+                                jumlahkriteria=0;
+                                for(i=0;i<tabModeKriteria.getRowCount();i++){
+                                    if(Integer.parseInt(tbRincianKriteria.getValueAt(i,4).toString())>0){
+                                        jumlahkriteria++;
+                                        kumulatiftidak=kumulatiftidak+Integer.parseInt(tbRincianKriteria.getValueAt(i,4).toString());
+                                        labelkriteria=jumlahkriteria+". "+tbRincianKriteria.getValueAt(i,1)+" (kumulatif "+(Math.round(kumulatiftidak*1000.0/totaltidak)/10.0)+"%)";
+                                        if(jumlahkriteria==1){
+                                            dcd.setValue(null,namasasaran[0],labelkriteria);
+                                            dcd.setValue(null,namasasaran[1],labelkriteria);
+                                            dcd.setValue(null,namasasaran[2],labelkriteria);
+                                            dcd.setValue(null,namasasaran[3],labelkriteria);
+                                            dcd.setValue(null,namasasaran[4],labelkriteria);
+                                            dcd.setValue(null,namasasaran[5],labelkriteria);
+                                        }
+                                        dcd.setValue(Integer.parseInt(tbRincianKriteria.getValueAt(i,4).toString()),namasasaran[Integer.parseInt(tbRincianKriteria.getValueAt(i,0).toString())-1],labelkriteria);
+                                    }
+                                }
+                                freeChart=ChartFactory.createStackedBarChart("Pareto Kriteria Tidak Patuh Sasaran Keselamatan Pasien","Kriteria","Jumlah Dinilai Tidak",dcd,PlotOrientation.HORIZONTAL,true,true,false);
+                                freeChart.addSubtitle(new TextTitle("Periode "+tbKepatuhan.getValueAt(tbKepatuhan.getSelectedRow(),0)));
+                                if(!TCari.getText().trim().equals("")){
+                                    freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
+                                }
+                                freeChart.addSubtitle(new TextTitle("Diurutkan dari kriteria yang paling sering dinilai Tidak. Kumulatif = persentase dari seluruh temuan Tidak pada periode ini ("+totaltidak+" temuan)",new Font("Tahoma",Font.PLAIN,11)));
+                                areagrafik=freeChart.getCategoryPlot();
+                                areagrafik.setBackgroundPaint(Color.WHITE);
+                                areagrafik.setRangeGridlinePaint(Color.LIGHT_GRAY);
+                                areagrafik.setRangeAxisLocation(AxisLocation.BOTTOM_OR_LEFT);
+                                areagrafik.getDomainAxis().setMaximumCategoryLabelWidthRatio(0.6f);
+                                sumbupersen=(NumberAxis)areagrafik.getRangeAxis();
+                                sumbupersen.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+                                renderbatang=(BarRenderer)areagrafik.getRenderer();
+                                renderbatang.setSeriesPaint(0,new Color(214,39,40));
+                                renderbatang.setSeriesPaint(1,new Color(31,119,180));
+                                renderbatang.setSeriesPaint(2,new Color(44,160,44));
+                                renderbatang.setSeriesPaint(3,new Color(255,127,14));
+                                renderbatang.setSeriesPaint(4,new Color(148,103,189));
+                                renderbatang.setSeriesPaint(5,new Color(23,190,207));
+                                renderbatang.setShadowVisible(false);
+                                renderbatang.setBaseItemLabelGenerator(new StandardCategoryItemLabelGenerator("{2}",new DecimalFormat("0")));
+                                renderbatang.setBaseItemLabelsVisible(true);
+                                cf=new ChartFrame("Grafik Kepatuhan Petugas Dalam Implementasi Sasaran Keselamatan Pasien",freeChart,true);
+                                cf.getChartPanel().setPreferredSize(new Dimension(internalFrame1.getWidth()-40,(jumlahkriteria*26)+220));
+                                cf.getChartPanel().setMaximumDrawWidth(internalFrame1.getWidth());
+                                cf.getChartPanel().setMaximumDrawHeight((jumlahkriteria*26)+220);
+                                cf.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                                cf.setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
+                                cf.setLocationRelativeTo(internalFrame1);
+                                cf.setAlwaysOnTop(true);
+                                cf.setIconImage(new ImageIcon(super.getClass().getResource("/picture/addressbook-edit24.png")).getImage());
+                                cf.setVisible(true);
+                            }
+                        }
                         break;
                 }
             }

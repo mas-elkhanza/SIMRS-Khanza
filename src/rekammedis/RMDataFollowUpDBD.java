@@ -1707,7 +1707,7 @@ public final class RMDataFollowUpDBD extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("follow_up_dbd","?,?,?,?,?,?,?,?,?","Data",9,new String[]{
+        if(Sequel.menyimpantf("follow_up_dbd","?,?,?,?,?,?,?,?,?,'','','','','',''","Data",9,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             Hemo.getText(),Hema.getText(),Leo.getText(),Trombo.getText(),TerapiCairan.getText(),KdPetugas.getText()
         })==true){

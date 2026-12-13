@@ -46,7 +46,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -176,6 +176,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelCatatanKeperawatanRanap();
         siapkanTabelKonsultasiMedik();
         siapkanTabelKonsultasiPerawat();
+        siapkanTabelFollowUpDBD();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -14824,6 +14825,81 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbKonsultasiPerawat.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelFollowUpDBD() {
+        tabModeFollowUpDBD=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Hemoglobin","ID Observation Hemoglobin","Hematokrit","ID Observation Hematokrit","Leukosit","ID Observation Leukosit","Trombosit",
+                "ID Observation Trombosit","Terapi Cairan","ID Observation Terapi Cairan","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbFollowUpDBD.setModel(tabModeFollowUpDBD);
+        tbFollowUpDBD.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbFollowUpDBD.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 20; i++) {
+            TableColumn column = tbFollowUpDBD.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbFollowUpDBD.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -15133,6 +15209,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalKonsultasiPerawat = new widget.InternalFrame();
         ScrollKonsultasiPerawat = new widget.ScrollPane();
         tbKonsultasiPerawat = new widget.Table();
+        internalFollowUpDBD = new widget.InternalFrame();
+        ScrollFollowUpDBD = new widget.ScrollPane();
+        tbFollowUpDBD = new widget.Table();
         PanelAccorAwalKeperawatanRanapBayi = new widget.PanelBiasa();
         ChkAccorAwalKeperawatanRanapBayi = new widget.CekBox();
         ScrollHTMLAwalKeperawatanRanapBayi = new widget.ScrollPane();
@@ -17248,6 +17327,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Konsultasi Perawat", internalKonsultasiPerawat);
 
+        internalFollowUpDBD.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalFollowUpDBD.setName("internalFollowUpDBD"); // NOI18N
+        internalFollowUpDBD.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollFollowUpDBD.setComponentPopupMenu(jPopupMenu1);
+        ScrollFollowUpDBD.setName("ScrollFollowUpDBD"); // NOI18N
+        ScrollFollowUpDBD.setOpaque(true);
+
+        tbFollowUpDBD.setComponentPopupMenu(jPopupMenu1);
+        tbFollowUpDBD.setName("tbFollowUpDBD"); // NOI18N
+        ScrollFollowUpDBD.setViewportView(tbFollowUpDBD);
+
+        internalFollowUpDBD.add(ScrollFollowUpDBD, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Follow Up DBD", internalFollowUpDBD);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -17670,6 +17765,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="KONSULTASI PERAWAT";
                 namaFile="DataSatuSehatCompositionRMEKonsultasiPerawat";
                 break;
+            case 80:
+                tabel=tbFollowUpDBD;
+                judul="FOLLOW UP DBD";
+                namaFile="DataSatuSehatCompositionRMEFollowUpDBD";
+                break;
             default:
                 break;
         }
@@ -17992,6 +18092,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimKonsultasiMedik();
         }else if(TabRawat.getSelectedIndex()==79){
             KirimKonsultasiPerawat();
+        }else if(TabRawat.getSelectedIndex()==80){
+            KirimFollowUpDBD();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -18316,6 +18418,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 79:
                 for(i=0;i<tbKonsultasiPerawat.getRowCount();i++){
                     tbKonsultasiPerawat.setValueAt(true,i,0);
+                }   break;
+            case 80:
+                for(i=0;i<tbFollowUpDBD.getRowCount();i++){
+                    tbFollowUpDBD.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -18644,6 +18750,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbKonsultasiPerawat.getRowCount();i++){
                     tbKonsultasiPerawat.setValueAt(false,i,0);
                 }   break;
+            case 80:
+                for(i=0;i<tbFollowUpDBD.getRowCount();i++){
+                    tbFollowUpDBD.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -18903,6 +19013,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
             case 79:
                 runBackground(() ->tampilKonsultasiPerawat());
+                break;
+            case 80:
+                runBackground(() ->tampilFollowUpDBD());
                 break;
             default:
                 break;
@@ -19165,6 +19278,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateKonsultasiMedik();
         }else if(TabRawat.getSelectedIndex()==79){
             UpdateKonsultasiPerawat();
+        }else if(TabRawat.getSelectedIndex()==80){
+            UpdateFollowUpDBD();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -19600,6 +19715,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollCatatanKeperawatanRanap;
     private widget.ScrollPane ScrollKonsultasiMedik;
     private widget.ScrollPane ScrollKonsultasiPerawat;
+    private widget.ScrollPane ScrollFollowUpDBD;
     private widget.ScrollPane ScrollHTMLMedisRalanGigi;
     private widget.PanelBiasa PanelAccorMedisRalanGigi;
     private widget.CekBox ChkAccorMedisRalanGigi;
@@ -19686,6 +19802,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalCatatanKeperawatanRanap;
     private widget.InternalFrame internalKonsultasiMedik;
     private widget.InternalFrame internalKonsultasiPerawat;
+    private widget.InternalFrame internalFollowUpDBD;
     private widget.InternalFrame internalPsikologi;
     private widget.InternalFrame internalPsikologiKlinis;
     private widget.InternalFrame internalTerapiOkupasi;
@@ -19778,6 +19895,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbCatatanKeperawatanRanap;
     private widget.Table tbKonsultasiMedik;
     private widget.Table tbKonsultasiPerawat;
+    private widget.Table tbFollowUpDBD;
     private widget.Table tbPsikologi;
     private widget.Table tbPsikologiKlinis;
     private widget.Table tbTerapiOkupasi;
@@ -26699,6 +26817,55 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Konsultasi Perawat : "+e);
         }
         LCount.setText(""+tabModeKonsultasiPerawat.getRowCount());
+    }
+
+    private void tampilFollowUpDBD() {
+        Valid.tabelKosong(tabModeFollowUpDBD);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(follow_up_dbd.tgl_perawatan,' ',follow_up_dbd.jam_rawat) as tanggal,"+
+               "follow_up_dbd.hemoglobin,follow_up_dbd.id_observation_hemoglobin,follow_up_dbd.hematokrit,follow_up_dbd.id_observation_hematokrit,"+
+               "follow_up_dbd.leokosit,follow_up_dbd.id_observation_leokosit,follow_up_dbd.trombosit,follow_up_dbd.id_observation_trombosit,"+
+               "follow_up_dbd.terapi_cairan,follow_up_dbd.id_observation_terapi_cairan,follow_up_dbd.id_composition "+
+               "from reg_periksa inner join follow_up_dbd on reg_periksa.no_rawat=follow_up_dbd.no_rawat inner join pegawai on follow_up_dbd.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where follow_up_dbd.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeFollowUpDBD.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("hemoglobin"),rs.getString("id_observation_hemoglobin"),rs.getString("hematokrit"),rs.getString("id_observation_hematokrit"),
+                        rs.getString("leokosit"),rs.getString("id_observation_leokosit"),rs.getString("trombosit"),rs.getString("id_observation_trombosit"),
+                        rs.getString("terapi_cairan"),rs.getString("id_observation_terapi_cairan"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Follow Up DBD : "+e);
+        }
+        LCount.setText(""+tabModeFollowUpDBD.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -234725,6 +234892,820 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     entrybuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimFollowUpDBD() {
+        for(i=0;i<tbFollowUpDBD.getRowCount();i++){
+            if(tbFollowUpDBD.getValueAt(i,0).toString().equals("true")&&(!tbFollowUpDBD.getValueAt(i,4).toString().equals(""))&&(!tbFollowUpDBD.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbFollowUpDBD.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbFollowUpDBD.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Hemoglobin
+                    if(tbFollowUpDBD.getValueAt(i,10).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,9).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"718-7\"," +
+                                                    "\"display\": \"Hemoglobin [Mass/volume] in Blood\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Hemoglobin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,9).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"g/dL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"g/dL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("follow_up_dbd","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_hemoglobin=?",4,new String[]{
+                                        response.asText(),tbFollowUpDBD.getValueAt(i,1).toString(),tbFollowUpDBD.getValueAt(i,8).toString().substring(0,10),tbFollowUpDBD.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbFollowUpDBD.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hemoglobin : "+e);
+                        }
+                    }
+
+                    //Hematokrit
+                    if(tbFollowUpDBD.getValueAt(i,12).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"4544-3\"," +
+                                                    "\"display\": \"Hematocrit [Volume Fraction] of Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Hematokrit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("follow_up_dbd","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_hematokrit=?",4,new String[]{
+                                        response.asText(),tbFollowUpDBD.getValueAt(i,1).toString(),tbFollowUpDBD.getValueAt(i,8).toString().substring(0,10),tbFollowUpDBD.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbFollowUpDBD.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hematokrit : "+e);
+                        }
+                    }
+
+                    //Leukosit
+                    if(tbFollowUpDBD.getValueAt(i,14).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"6690-2\"," +
+                                                    "\"display\": \"Leukocytes [#/volume] in Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Leukosit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/uL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/uL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("follow_up_dbd","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_leokosit=?",4,new String[]{
+                                        response.asText(),tbFollowUpDBD.getValueAt(i,1).toString(),tbFollowUpDBD.getValueAt(i,8).toString().substring(0,10),tbFollowUpDBD.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbFollowUpDBD.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Leukosit : "+e);
+                        }
+                    }
+
+                    //Trombosit
+                    if(tbFollowUpDBD.getValueAt(i,16).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"777-3\"," +
+                                                    "\"display\": \"Platelets [#/volume] in Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Trombosit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/uL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/uL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("follow_up_dbd","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_trombosit=?",4,new String[]{
+                                        response.asText(),tbFollowUpDBD.getValueAt(i,1).toString(),tbFollowUpDBD.getValueAt(i,8).toString().substring(0,10),tbFollowUpDBD.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbFollowUpDBD.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Trombosit : "+e);
+                        }
+                    }
+
+                    //Terapi Cairan
+                    if(tbFollowUpDBD.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"57072-1\"," +
+                                                    "\"display\": \"Intravenous fluids administered Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Terapi Cairan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbFollowUpDBD.getValueAt(i,17).toString().equals("")?"-":tbFollowUpDBD.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("follow_up_dbd","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_terapi_cairan=?",4,new String[]{
+                                        response.asText(),tbFollowUpDBD.getValueAt(i,1).toString(),tbFollowUpDBD.getValueAt(i,8).toString().substring(0,10),tbFollowUpDBD.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbFollowUpDBD.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Terapi Cairan : "+e);
+                        }
+                    }
+
+                    //Composition Follow Up DBD
+                    if(!tbFollowUpDBD.getValueAt(i,10).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,12).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,14).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,16).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,18).toString().equals("")&&tbFollowUpDBD.getValueAt(i,19).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Follow Up DBD\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Laboratorium\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,16).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Terapi Cairan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,18).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("follow_up_dbd","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbFollowUpDBD.getValueAt(i,1).toString(),tbFollowUpDBD.getValueAt(i,8).toString().substring(0,10),tbFollowUpDBD.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbFollowUpDBD.setValueAt(response.asText(),i,19);
+                                    tbFollowUpDBD.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Follow Up DBD : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateFollowUpDBD() {
+        for(i=0;i<tbFollowUpDBD.getRowCount();i++){
+            if(tbFollowUpDBD.getValueAt(i,0).toString().equals("true")&&(!tbFollowUpDBD.getValueAt(i,4).toString().equals(""))&&(!tbFollowUpDBD.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbFollowUpDBD.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbFollowUpDBD.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Hemoglobin
+                    if(!tbFollowUpDBD.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbFollowUpDBD.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"718-7\"," +
+                                                    "\"display\": \"Hemoglobin [Mass/volume] in Blood\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Hemoglobin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,9).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"g/dL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"g/dL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbFollowUpDBD.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbFollowUpDBD.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hemoglobin : "+e);
+                        }
+                    }
+
+                    //Hematokrit
+                    if(!tbFollowUpDBD.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbFollowUpDBD.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"4544-3\"," +
+                                                    "\"display\": \"Hematocrit [Volume Fraction] of Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Hematokrit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbFollowUpDBD.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbFollowUpDBD.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hematokrit : "+e);
+                        }
+                    }
+
+                    //Leukosit
+                    if(!tbFollowUpDBD.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbFollowUpDBD.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"6690-2\"," +
+                                                    "\"display\": \"Leukocytes [#/volume] in Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Leukosit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/uL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/uL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbFollowUpDBD.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbFollowUpDBD.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Leukosit : "+e);
+                        }
+                    }
+
+                    //Trombosit
+                    if(!tbFollowUpDBD.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbFollowUpDBD.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"laboratory\"," +
+                                                        "\"display\": \"Laboratory\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"777-3\"," +
+                                                    "\"display\": \"Platelets [#/volume] in Blood by Automated count\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Trombosit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbFollowUpDBD.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/uL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/uL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbFollowUpDBD.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbFollowUpDBD.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Trombosit : "+e);
+                        }
+                    }
+
+                    //Terapi Cairan
+                    if(!tbFollowUpDBD.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbFollowUpDBD.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"57072-1\"," +
+                                                    "\"display\": \"Intravenous fluids administered Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Terapi Cairan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbFollowUpDBD.getValueAt(i,17).toString().equals("")?"-":tbFollowUpDBD.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbFollowUpDBD.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbFollowUpDBD.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Terapi Cairan : "+e);
+                        }
+                    }
+
+                    //Composition Follow Up DBD
+                    if(!tbFollowUpDBD.getValueAt(i,10).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,12).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,14).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,16).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,18).toString().equals("")&&!tbFollowUpDBD.getValueAt(i,19).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbFollowUpDBD.getValueAt(i,19).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbFollowUpDBD.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbFollowUpDBD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Follow Up DBD\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Laboratorium\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,16).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Terapi Cairan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbFollowUpDBD.getValueAt(i,18).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbFollowUpDBD.getValueAt(i,19).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbFollowUpDBD.getValueAt(i,19).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbFollowUpDBD.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Follow Up DBD : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }

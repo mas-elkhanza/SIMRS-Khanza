@@ -9472,6 +9472,12 @@ CREATE TABLE `follow_up_dbd` (
   `trombosit` varchar(10) DEFAULT NULL,
   `terapi_cairan` varchar(100) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_hemoglobin` varchar(40) DEFAULT '',
+  `id_observation_hematokrit` varchar(40) DEFAULT '',
+  `id_observation_leokosit` varchar(40) DEFAULT '',
+  `id_observation_trombosit` varchar(40) DEFAULT '',
+  `id_observation_terapi_cairan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `no_rawat` (`no_rawat`),
   KEY `nip` (`nip`),
@@ -47674,4 +47680,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-14  6:01:34
+-- Dump completed on 2026-12-14  6:29:36
