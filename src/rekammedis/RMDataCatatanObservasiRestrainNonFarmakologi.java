@@ -1898,7 +1898,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_restrain_nonfarma","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_restrain_nonfarma","?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",13,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 TanganKiri.getSelectedItem().toString(),TanganKanan.getSelectedItem().toString(),KakiKiri.getSelectedItem().toString(),KakiKanan.getSelectedItem().toString(),
                 Badan.getSelectedItem().toString(),Edema.getSelectedItem().toString(),Iritasi.getSelectedItem().toString(),Sirkulasi.getSelectedItem().toString(),Kondisi.getText(),

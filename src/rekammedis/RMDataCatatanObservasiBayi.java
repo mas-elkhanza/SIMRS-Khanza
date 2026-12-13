@@ -2075,7 +2075,7 @@ public final class RMDataCatatanObservasiBayi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_bayi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",18,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_bayi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','',''","Data",18,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),NCH.getText(),IkterikStatus.getText(),RetraksiDada.getText(), 
                 OGTResidu.getText(),AsiJumlah.getText(),PasiJumlah.getText(),BakStatus.getText(),BabStatus.getText(),KdPetugas.getText()

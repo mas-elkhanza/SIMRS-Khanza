@@ -66,9 +66,9 @@
         <Property name="verticalGap" type="int" value="1"/>
       </Layout>
       <SubComponents>
-        <Container class="widget.ScrollPane" name="Scroll">
+        <Container class="widget.ScrollPane" name="ScrollKepatuhan">
           <Properties>
-            <Property name="name" type="java.lang.String" value="Scroll" noResource="true"/>
+            <Property name="name" type="java.lang.String" value="ScrollKepatuhan" noResource="true"/>
             <Property name="opaque" type="boolean" value="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
               <Dimension value="[44, 44]"/>
@@ -82,13 +82,13 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="widget.Table" name="tbRekap">
+            <Component class="widget.Table" name="tbKepatuhan">
               <Properties>
-                <Property name="name" type="java.lang.String" value="tbRekap" noResource="true"/>
+                <Property name="name" type="java.lang.String" value="tbKepatuhan" noResource="true"/>
               </Properties>
               <Events>
-                <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tbRekapMouseClicked"/>
-                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="tbRekapKeyReleased"/>
+                <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tbKepatuhanMouseClicked"/>
+                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="tbKepatuhanKeyReleased"/>
               </Events>
             </Component>
           </SubComponents>

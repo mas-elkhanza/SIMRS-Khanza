@@ -5163,6 +5163,21 @@ CREATE TABLE `catatan_observasi_bayi` (
   `bak_status` varchar(30) DEFAULT NULL,
   `bab_status` varchar(30) DEFAULT NULL,
   `nip` varchar(20) DEFAULT NULL,
+  `id_observation_gcs` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo2` varchar(40) DEFAULT '',
+  `id_observation_nch` varchar(40) DEFAULT '',
+  `id_observation_ikterik` varchar(40) DEFAULT '',
+  `id_observation_retraksi` varchar(40) DEFAULT '',
+  `id_observation_ogt` varchar(40) DEFAULT '',
+  `id_observation_asi` varchar(40) DEFAULT '',
+  `id_observation_pasi` varchar(40) DEFAULT '',
+  `id_observation_bak` varchar(40) DEFAULT '',
+  `id_observation_bab` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`) USING BTREE,
   KEY `nip` (`nip`),
   CONSTRAINT `catatan_observasi_bayi_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -5176,7 +5191,7 @@ CREATE TABLE `catatan_observasi_bayi` (
 
 LOCK TABLES `catatan_observasi_bayi` WRITE;
 /*!40000 ALTER TABLE `catatan_observasi_bayi` DISABLE KEYS */;
-INSERT INTO `catatan_observasi_bayi` VALUES ('2026/02/25/000005','2026-05-18','14:33:35','1','2','3','4','5','6','7','8','9','9','10','11','12','13','12/09/1988/001'),('2026/02/25/000005','2026-05-18','14:33:45','2','3','4','5','6','7','7','8','9','0','10','11','12','12','12/09/1988/001');
+INSERT INTO `catatan_observasi_bayi` VALUES ('2026/02/25/000005','2026-05-18','14:33:35','1','2','3','4','5','6','7','8','9','9','10','11','12','13','12/09/1988/001','','','','','','','','','','','','','','',''),('2026/02/25/000005','2026-05-18','14:33:45','2','3','4','5','6','7','7','8','9','0','10','11','12','12','12/09/1988/001','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `catatan_observasi_bayi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -5249,6 +5264,20 @@ CREATE TABLE `catatan_observasi_hemodialisa` (
   `ufg` varchar(10) DEFAULT NULL,
   `barcode_hf` varchar(50) NOT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_spo2` varchar(40) DEFAULT '',
+  `id_observation_qb` varchar(40) DEFAULT '',
+  `id_observation_qd` varchar(40) DEFAULT '',
+  `id_observation_arteri` varchar(40) DEFAULT '',
+  `id_observation_vena` varchar(40) DEFAULT '',
+  `id_observation_tmp` varchar(40) DEFAULT '',
+  `id_observation_ufr` varchar(40) DEFAULT '',
+  `id_observation_ufg` varchar(40) DEFAULT '',
+  `id_observation_tindakan` varchar(40) DEFAULT '',
+  `id_observation_barcode` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `no_rawat` (`no_rawat`),
   KEY `nip` (`nip`),
@@ -5263,7 +5292,7 @@ CREATE TABLE `catatan_observasi_hemodialisa` (
 
 LOCK TABLES `catatan_observasi_hemodialisa` WRITE;
 /*!40000 ALTER TABLE `catatan_observasi_hemodialisa` DISABLE KEYS */;
-INSERT INTO `catatan_observasi_hemodialisa` VALUES ('2026/06/29/000003','2026-06-29','13:45:34','1','1','1','1','1','1','1','1','1','1','1','1','1','120000134');
+INSERT INTO `catatan_observasi_hemodialisa` VALUES ('2026/06/29/000003','2026-06-29','13:45:34','1','1','1','1','1','1','1','1','1','1','1','1','1','120000134','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `catatan_observasi_hemodialisa` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -5514,6 +5543,16 @@ CREATE TABLE `catatan_observasi_restrain_nonfarma` (
   `sirkulasi` enum('Ya','Tidak') DEFAULT NULL,
   `kondisi_keterangan` varchar(100) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_tangan_kiri` varchar(40) DEFAULT '',
+  `id_observation_tangan_kanan` varchar(40) DEFAULT '',
+  `id_observation_kaki_kiri` varchar(40) DEFAULT '',
+  `id_observation_kaki_kanan` varchar(40) DEFAULT '',
+  `id_observation_badan` varchar(40) DEFAULT '',
+  `id_observation_edema` varchar(40) DEFAULT '',
+  `id_observation_iritasi` varchar(40) DEFAULT '',
+  `id_observation_sirkulasi` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `no_rawat` (`no_rawat`),
   KEY `nip` (`nip`),
@@ -5528,7 +5567,7 @@ CREATE TABLE `catatan_observasi_restrain_nonfarma` (
 
 LOCK TABLES `catatan_observasi_restrain_nonfarma` WRITE;
 /*!40000 ALTER TABLE `catatan_observasi_restrain_nonfarma` DISABLE KEYS */;
-INSERT INTO `catatan_observasi_restrain_nonfarma` VALUES ('2026/07/21/000001','2026-07-21','15:00:42','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','tes','12/09/1988/001');
+INSERT INTO `catatan_observasi_restrain_nonfarma` VALUES ('2026/07/21/000001','2026-07-21','15:00:42','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','tes','12/09/1988/001','','','','','','','','','','');
 /*!40000 ALTER TABLE `catatan_observasi_restrain_nonfarma` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -47617,4 +47656,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-13 10:27:40
+-- Dump completed on 2026-12-13 23:24:50

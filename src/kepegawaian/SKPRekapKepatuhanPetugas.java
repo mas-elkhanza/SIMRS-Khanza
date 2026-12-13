@@ -36,7 +36,7 @@ import javax.swing.text.html.StyleSheet;
  * @author perpustakaan
  */
 public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode,tabMode2,tabMode3;
+    private final DefaultTableModel tabModeKepatuhan,tabModeKriteria,tabModeJabatan,tabModeDepartemen,tabModePetugas;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
     private PreparedStatement ps;
@@ -58,17 +58,17 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         this.setLocation(8,1);
         setSize(885,674);
 
-        tabMode=new DefaultTableModel(null,new Object[]{
+        tabModeKepatuhan=new DefaultTableModel(null,new Object[]{
                 "Periode","Observasi","Petugas","SKP 1","% SKP 1","SKP 2","% SKP 2","SKP 3","% SKP 3","SKP 4","% SKP 4","SKP 5","% SKP 5","SKP 6","% SKP 6"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRekap.setModel(tabMode);
-        tbRekap.setPreferredScrollableViewportSize(new Dimension(500,500));
-        tbRekap.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        tbKepatuhan.setModel(tabModeKepatuhan);
+        tbKepatuhan.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbKepatuhan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         for (i = 0; i < 15; i++) {
-            TableColumn column = tbRekap.getColumnModel().getColumn(i);
+            TableColumn column = tbKepatuhan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(110);
             }else if(i==1){
@@ -101,14 +101,14 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                 column.setPreferredWidth(55);
             }
         }
-        tbRekap.setDefaultRenderer(Object.class, new WarnaTable());
+        tbKepatuhan.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode2=new DefaultTableModel(null,new Object[]{
+        tabModeKriteria=new DefaultTableModel(null,new Object[]{
                 "SKP","Kriteria","Dinilai","Ya","Tidak","%"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRincianKriteria.setModel(tabMode2);
+        tbRincianKriteria.setModel(tabModeKriteria);
         tbRincianKriteria.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRincianKriteria.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -130,22 +130,14 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         }
         tbRincianKriteria.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabMode3=new DefaultTableModel(null,new Object[]{
+        tabModeJabatan=new DefaultTableModel(null,new Object[]{
                 "Jabatan","Observasi","SKP 1","% SKP 1","SKP 2","% SKP 2","SKP 3","% SKP 3","SKP 4","% SKP 4","SKP 5","% SKP 5","SKP 6","% SKP 6"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        tbRincianJabatan.setModel(tabMode3);
+        tbRincianJabatan.setModel(tabModeJabatan);
         tbRincianJabatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbRincianJabatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        tbRincianDepartemen.setModel(tabMode3);
-        tbRincianDepartemen.setPreferredScrollableViewportSize(new Dimension(500,500));
-        tbRincianDepartemen.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        tbRincianPetugas.setModel(tabMode3);
-        tbRincianPetugas.setPreferredScrollableViewportSize(new Dimension(500,500));
-        tbRincianPetugas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        tbRincianDepartemen.getColumnModel().getColumn(0).setHeaderValue("Departemen");
-        tbRincianPetugas.getColumnModel().getColumn(0).setHeaderValue("Petugas");
 
         for (i = 0; i < 14; i++) {
             TableColumn column = tbRincianJabatan.getColumnModel().getColumn(i);
@@ -178,11 +170,93 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             }else if(i==13){
                 column.setPreferredWidth(55);
             }
-            tbRincianDepartemen.getColumnModel().getColumn(i).setPreferredWidth(column.getPreferredWidth());
-            tbRincianPetugas.getColumnModel().getColumn(i).setPreferredWidth(column.getPreferredWidth());
         }
         tbRincianJabatan.setDefaultRenderer(Object.class, new WarnaTable());
+
+        tabModeDepartemen=new DefaultTableModel(null,new Object[]{
+                "Departemen","Observasi","SKP 1","% SKP 1","SKP 2","% SKP 2","SKP 3","% SKP 3","SKP 4","% SKP 4","SKP 5","% SKP 5","SKP 6","% SKP 6"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbRincianDepartemen.setModel(tabModeDepartemen);
+        tbRincianDepartemen.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbRincianDepartemen.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 14; i++) {
+            TableColumn column = tbRincianDepartemen.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(150);
+            }else if(i==1){
+                column.setPreferredWidth(60);
+            }else if(i==2){
+                column.setPreferredWidth(50);
+            }else if(i==3){
+                column.setPreferredWidth(55);
+            }else if(i==4){
+                column.setPreferredWidth(50);
+            }else if(i==5){
+                column.setPreferredWidth(55);
+            }else if(i==6){
+                column.setPreferredWidth(50);
+            }else if(i==7){
+                column.setPreferredWidth(55);
+            }else if(i==8){
+                column.setPreferredWidth(50);
+            }else if(i==9){
+                column.setPreferredWidth(55);
+            }else if(i==10){
+                column.setPreferredWidth(50);
+            }else if(i==11){
+                column.setPreferredWidth(55);
+            }else if(i==12){
+                column.setPreferredWidth(50);
+            }else if(i==13){
+                column.setPreferredWidth(55);
+            }
+        }
         tbRincianDepartemen.setDefaultRenderer(Object.class, new WarnaTable());
+
+        tabModePetugas=new DefaultTableModel(null,new Object[]{
+                "Petugas","Observasi","SKP 1","% SKP 1","SKP 2","% SKP 2","SKP 3","% SKP 3","SKP 4","% SKP 4","SKP 5","% SKP 5","SKP 6","% SKP 6"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbRincianPetugas.setModel(tabModePetugas);
+        tbRincianPetugas.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbRincianPetugas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 14; i++) {
+            TableColumn column = tbRincianPetugas.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(150);
+            }else if(i==1){
+                column.setPreferredWidth(60);
+            }else if(i==2){
+                column.setPreferredWidth(50);
+            }else if(i==3){
+                column.setPreferredWidth(55);
+            }else if(i==4){
+                column.setPreferredWidth(50);
+            }else if(i==5){
+                column.setPreferredWidth(55);
+            }else if(i==6){
+                column.setPreferredWidth(50);
+            }else if(i==7){
+                column.setPreferredWidth(55);
+            }else if(i==8){
+                column.setPreferredWidth(50);
+            }else if(i==9){
+                column.setPreferredWidth(55);
+            }else if(i==10){
+                column.setPreferredWidth(50);
+            }else if(i==11){
+                column.setPreferredWidth(55);
+            }else if(i==12){
+                column.setPreferredWidth(50);
+            }else if(i==13){
+                column.setPreferredWidth(55);
+            }
+        }
         tbRincianPetugas.setDefaultRenderer(Object.class, new WarnaTable());
 
         Valid.LoadTahun(ThnCari);
@@ -220,8 +294,8 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
-        Scroll = new widget.ScrollPane();
-        tbRekap = new widget.Table();
+        ScrollKepatuhan = new widget.ScrollPane();
+        tbKepatuhan = new widget.Table();
         PanelAccor = new widget.PanelBiasa();
         ChkAccor = new widget.CekBox();
         TabRincian = new widget.TabPane();
@@ -263,24 +337,24 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
-        Scroll.setName("Scroll"); // NOI18N
-        Scroll.setOpaque(true);
-        Scroll.setPreferredSize(new java.awt.Dimension(44, 44));
+        ScrollKepatuhan.setName("ScrollKepatuhan"); // NOI18N
+        ScrollKepatuhan.setOpaque(true);
+        ScrollKepatuhan.setPreferredSize(new java.awt.Dimension(44, 44));
 
-        tbRekap.setName("tbRekap"); // NOI18N
-        tbRekap.addMouseListener(new java.awt.event.MouseAdapter() {
+        tbKepatuhan.setName("tbKepatuhan"); // NOI18N
+        tbKepatuhan.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tbRekapMouseClicked(evt);
+                tbKepatuhanMouseClicked(evt);
             }
         });
-        tbRekap.addKeyListener(new java.awt.event.KeyAdapter() {
+        tbKepatuhan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                tbRekapKeyReleased(evt);
+                tbKepatuhanKeyReleased(evt);
             }
         });
-        Scroll.setViewportView(tbRekap);
+        ScrollKepatuhan.setViewportView(tbKepatuhan);
 
-        internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
+        internalFrame1.add(ScrollKepatuhan, java.awt.BorderLayout.CENTER);
 
         PanelAccor.setBackground(new java.awt.Color(255, 255, 255));
         PanelAccor.setName("PanelAccor"); // NOI18N
@@ -481,7 +555,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(ceksukses==false){
-            if(tabMode.getRowCount()==0){
+            if(tabModeKepatuhan.getRowCount()==0){
                 JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -511,48 +585,48 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='15' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>REKAP KEPATUHAN PETUGAS DALAM IMPLEMENTASI SASARAN KESELAMATAN PASIEN<br>PERIODE PENGKAJIAN TAHUN ").append(ThnCari.getSelectedItem()).append(" (").append(CmbPeriode.getSelectedItem().toString().toUpperCase()).append(")<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>Periode</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Observasi</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Petugas</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 1</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 1</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 2</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 2</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 3</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 3</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 4</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 4</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 5</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 5</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 6</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 6</b></td>").
-                                append("</tr>");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                                            append("<td valign='top' colspan='15' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>REKAP KEPATUHAN PETUGAS DALAM IMPLEMENTASI SASARAN KESELAMATAN PASIEN<br>PERIODE PENGKAJIAN TAHUN ").append(ThnCari.getSelectedItem()).append(" (").append(CmbPeriode.getSelectedItem().toString().toUpperCase()).append(")<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>Periode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Observasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Petugas</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 2</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 2</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 3</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 3</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 4</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 4</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 5</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 5</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 6</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 6</b></td>").
+                                        append("</tr>");
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,2),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,3),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,4),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,5),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,6),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,7),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,8),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,9),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,10),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,11),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,12),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,13),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,14),"")).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(Objects.toString(tbKepatuhan.getValueAt(i,0),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,1),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,2),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,3),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,4),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,5),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,6),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,7),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,8),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,9),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,10),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,11),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,12),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,13),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,14),"")).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -572,48 +646,48 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='15' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>REKAP KEPATUHAN PETUGAS DALAM IMPLEMENTASI SASARAN KESELAMATAN PASIEN<br>PERIODE PENGKAJIAN TAHUN ").append(ThnCari.getSelectedItem()).append(" (").append(CmbPeriode.getSelectedItem().toString().toUpperCase()).append(")<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>Periode</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Observasi</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Petugas</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 1</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 1</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 2</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 2</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 3</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 3</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 4</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 4</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 5</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 5</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 6</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 6</b></td>").
-                                append("</tr>");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                                            append("<td valign='top' colspan='15' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>REKAP KEPATUHAN PETUGAS DALAM IMPLEMENTASI SASARAN KESELAMATAN PASIEN<br>PERIODE PENGKAJIAN TAHUN ").append(ThnCari.getSelectedItem()).append(" (").append(CmbPeriode.getSelectedItem().toString().toUpperCase()).append(")<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>Periode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Observasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Petugas</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 2</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 2</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 3</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 3</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 4</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 4</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 5</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 5</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 6</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 6</b></td>").
+                                        append("</tr>");
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,2),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,3),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,4),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,5),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,6),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,7),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,8),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,9),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,10),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,11),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,12),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,13),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,14),"")).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(Objects.toString(tbKepatuhan.getValueAt(i,0),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,1),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,2),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,3),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,4),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,5),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,6),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,7),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,8),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,9),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,10),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,11),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,12),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,13),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,14),"")).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -633,48 +707,48 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='15' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>REKAP KEPATUHAN PETUGAS DALAM IMPLEMENTASI SASARAN KESELAMATAN PASIEN<br>PERIODE PENGKAJIAN TAHUN ").append(ThnCari.getSelectedItem()).append(" (").append(CmbPeriode.getSelectedItem().toString().toUpperCase()).append(")<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>Periode</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Observasi</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Petugas</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 1</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 1</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 2</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 2</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 3</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 3</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 4</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 4</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 5</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 5</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 6</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 6</b></td>").
-                                append("</tr>");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                                            append("<td valign='top' colspan='15' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>REKAP KEPATUHAN PETUGAS DALAM IMPLEMENTASI SASARAN KESELAMATAN PASIEN<br>PERIODE PENGKAJIAN TAHUN ").append(ThnCari.getSelectedItem()).append(" (").append(CmbPeriode.getSelectedItem().toString().toUpperCase()).append(")<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>Periode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Observasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Petugas</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 1</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 2</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 2</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 3</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 3</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 4</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 4</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 5</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 5</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>SKP 6</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>% SKP 6</b></td>").
+                                        append("</tr>");
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,2),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,3),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,4),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,5),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,6),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,7),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,8),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,9),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,10),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,11),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,12),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,13),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbRekap.getValueAt(i,14),"")).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(Objects.toString(tbKepatuhan.getValueAt(i,0),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,1),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,2),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,3),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,4),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,5),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,6),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,7),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,8),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,9),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,10),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,11),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,12),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,13),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKepatuhan.getValueAt(i,14),"")).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -694,8 +768,8 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("\"Periode\";\"Observasi\";\"Petugas\";\"SKP 1\";\"% SKP 1\";\"SKP 2\";\"% SKP 2\";\"SKP 3\";\"% SKP 3\";\"SKP 4\";\"% SKP 4\";\"SKP 5\";\"% SKP 5\";\"SKP 6\";\"% SKP 6\"\n");
-                            for (i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append("\"").append(Objects.toString(tbRekap.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,7),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,8),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,9),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,10),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,11),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,12),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,13),"")).append("\";\"").append(Objects.toString(tbRekap.getValueAt(i,14),"")).append("\"\n");
+                            for (i = 0; i < tabModeKepatuhan.getRowCount(); i++) {
+                                htmlContent.append("\"").append(Objects.toString(tbKepatuhan.getValueAt(i,0),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,1),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,2),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,3),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,4),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,5),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,6),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,7),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,8),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,9),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,10),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,11),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,12),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,13),"")).append("\";\"").append(Objects.toString(tbKepatuhan.getValueAt(i,14),"")).append("\"\n");
                             }
                             f = new File("RekapKepatuhanPetugasSKP.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -775,7 +849,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     }//GEN-LAST:event_CmbPeriodeKeyPressed
 
     private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
-        if(tbRekap.getSelectedRow()!= -1){
+        if(tbKepatuhan.getSelectedRow()!= -1){
             isMenu();
             tampilRincian();
         }else{
@@ -784,27 +858,27 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
-    private void tbRekapMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRekapMouseClicked
-        if(tabMode.getRowCount()!=0){
+    private void tbKepatuhanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKepatuhanMouseClicked
+        if(tabModeKepatuhan.getRowCount()!=0){
             try {
                 isMenu();
-                if(tbRekap.getSelectedRow()!= -1){
+                if(tbKepatuhan.getSelectedRow()!= -1){
                     tampilRincian();
                 }
             } catch (java.lang.NullPointerException e) {
             }
         }
-    }//GEN-LAST:event_tbRekapMouseClicked
+    }//GEN-LAST:event_tbKepatuhanMouseClicked
 
-    private void tbRekapKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbRekapKeyReleased
-        if(tabMode.getRowCount()!=0){
+    private void tbKepatuhanKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbKepatuhanKeyReleased
+        if(tabModeKepatuhan.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
-                if(tbRekap.getSelectedRow()!= -1){
+                if(tbKepatuhan.getSelectedRow()!= -1){
                     tampilRincian();
                 }
             }
         }
-    }//GEN-LAST:event_tbRekapKeyReleased
+    }//GEN-LAST:event_tbKepatuhanKeyReleased
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(koneksiDB.CARICEPAT().equals("aktif")){
@@ -832,7 +906,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void TabRincianMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRincianMouseClicked
-        if(tbRekap.getSelectedRow()!= -1){
+        if(tbKepatuhan.getSelectedRow()!= -1){
             tampilRincian();
         }
     }//GEN-LAST:event_TabRincianMouseClicked
@@ -863,7 +937,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.PanelBiasa PanelAccor;
-    private widget.ScrollPane Scroll;
+    private widget.ScrollPane ScrollKepatuhan;
     private widget.ScrollPane ScrollDepartemen;
     private widget.ScrollPane ScrollJabatan;
     private widget.ScrollPane ScrollKriteria;
@@ -877,7 +951,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private widget.Label jLabel8;
     private widget.Label label11;
     private widget.panelisi panelGlass5;
-    private widget.Table tbRekap;
+    private widget.Table tbKepatuhan;
     private widget.Table tbRincianDepartemen;
     private widget.Table tbRincianJabatan;
     private widget.Table tbRincianKriteria;
@@ -885,9 +959,11 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil(){
-        Valid.tabelKosong(tabMode);
-        Valid.tabelKosong(tabMode2);
-        Valid.tabelKosong(tabMode3);
+        Valid.tabelKosong(tabModeKepatuhan);
+        Valid.tabelKosong(tabModeKriteria);
+        Valid.tabelKosong(tabModeJabatan);
+        Valid.tabelKosong(tabModeDepartemen);
+        Valid.tabelKosong(tabModePetugas);
         try{
             ps=koneksi.prepareStatement(
                 "select rekap.periode,rekap.observasi,rekap.petugas,"+
@@ -926,23 +1002,40 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                     ps.setString(6,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
-                while(rs.next()){
-                    if(rs.getString("periode")==null){
-                        namaperiode="Total :";
-                    }else if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                        namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
-                    }else{
-                        namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
+                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                    while(rs.next()){
+                        if(rs.getString("periode")==null){
+                            namaperiode="Total :";
+                        }else{
+                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
+                        }
+                        tabModeKepatuhan.addRow(new Object[]{
+                            namaperiode,rs.getString("observasi"),rs.getString("petugas"),
+                            rs.getString("skp1"),rs.getString("persen1"),
+                            rs.getString("skp2"),rs.getString("persen2"),
+                            rs.getString("skp3"),rs.getString("persen3"),
+                            rs.getString("skp4"),rs.getString("persen4"),
+                            rs.getString("skp5"),rs.getString("persen5"),
+                            rs.getString("skp6"),rs.getString("persen6")
+                        });
                     }
-                    tabMode.addRow(new Object[]{
-                        namaperiode,rs.getString("observasi"),rs.getString("petugas"),
-                        rs.getString("skp1"),rs.getString("persen1"),
-                        rs.getString("skp2"),rs.getString("persen2"),
-                        rs.getString("skp3"),rs.getString("persen3"),
-                        rs.getString("skp4"),rs.getString("persen4"),
-                        rs.getString("skp5"),rs.getString("persen5"),
-                        rs.getString("skp6"),rs.getString("persen6")
-                    });
+                }else{
+                    while(rs.next()){
+                        if(rs.getString("periode")==null){
+                            namaperiode="Total :";
+                        }else{
+                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
+                        }
+                        tabModeKepatuhan.addRow(new Object[]{
+                            namaperiode,rs.getString("observasi"),rs.getString("petugas"),
+                            rs.getString("skp1"),rs.getString("persen1"),
+                            rs.getString("skp2"),rs.getString("persen2"),
+                            rs.getString("skp3"),rs.getString("persen3"),
+                            rs.getString("skp4"),rs.getString("persen4"),
+                            rs.getString("skp5"),rs.getString("persen5"),
+                            rs.getString("skp6"),rs.getString("persen6")
+                        });
+                    }
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -957,12 +1050,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        LCount.setText(""+(tabMode.getRowCount()>0?tabMode.getRowCount()-1:0));
+        LCount.setText(""+(tabModeKepatuhan.getRowCount()>0?tabModeKepatuhan.getRowCount()-1:0));
     }
 
     private void tampilRincian(){
         if((ceksukses==false)&&(TabRincian.isVisible()==true)){
-            namaperiode=tbRekap.getValueAt(tbRekap.getSelectedRow(),0).toString();
+            namaperiode=tbKepatuhan.getValueAt(tbKepatuhan.getSelectedRow(),0).toString();
             if(namaperiode.equals("Total :")){
                 periodeawal=ThnCari.getSelectedItem()+"-01-01 00:00:00";
                 periodeakhir=ThnCari.getSelectedItem()+"-12-31 23:59:59";
@@ -977,7 +1070,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
             if(TabRincian.getSelectedIndex()==0){
-                Valid.tabelKosong(tabMode2);
+                Valid.tabelKosong(tabModeKriteria);
                 try{
                     ps=koneksi.prepareStatement(
                         "select skp_kategori_penilaian.sasaran,skp_kriteria_penilaian.nama_kriteria,count(skp_detail_penilaian.skala_penilaian) as dinilai,"+
@@ -1002,7 +1095,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         }
                         rs=ps.executeQuery();
                         while(rs.next()){
-                            tabMode2.addRow(new Object[]{
+                            tabModeKriteria.addRow(new Object[]{
                                 rs.getString("sasaran"),rs.getString("nama_kriteria"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("tidak"),rs.getString("persen")
                             });
                         }
@@ -1020,7 +1113,9 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                     System.out.println("Notifikasi : "+e);
                 }
             }else{
-                Valid.tabelKosong(tabMode3);
+                Valid.tabelKosong(tabModeJabatan);
+                Valid.tabelKosong(tabModeDepartemen);
+                Valid.tabelKosong(tabModePetugas);
                 try{
                     ps=koneksi.prepareStatement(
                         "select rekap.kelompok,rekap.observasi,"+
@@ -1058,16 +1153,42 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                             ps.setString(6,"%"+TCari.getText().trim()+"%");
                         }
                         rs=ps.executeQuery();
-                        while(rs.next()){
-                            tabMode3.addRow(new Object[]{
-                                rs.getString("kelompok"),rs.getString("observasi"),
-                                rs.getString("skp1"),rs.getString("persen1"),
-                                rs.getString("skp2"),rs.getString("persen2"),
-                                rs.getString("skp3"),rs.getString("persen3"),
-                                rs.getString("skp4"),rs.getString("persen4"),
-                                rs.getString("skp5"),rs.getString("persen5"),
-                                rs.getString("skp6"),rs.getString("persen6")
-                            });
+                        if(TabRincian.getSelectedIndex()==1){
+                            while(rs.next()){
+                                tabModeJabatan.addRow(new Object[]{
+                                    rs.getString("kelompok"),rs.getString("observasi"),
+                                    rs.getString("skp1"),rs.getString("persen1"),
+                                    rs.getString("skp2"),rs.getString("persen2"),
+                                    rs.getString("skp3"),rs.getString("persen3"),
+                                    rs.getString("skp4"),rs.getString("persen4"),
+                                    rs.getString("skp5"),rs.getString("persen5"),
+                                    rs.getString("skp6"),rs.getString("persen6")
+                                });
+                            }
+                        }else if(TabRincian.getSelectedIndex()==2){
+                            while(rs.next()){
+                                tabModeDepartemen.addRow(new Object[]{
+                                    rs.getString("kelompok"),rs.getString("observasi"),
+                                    rs.getString("skp1"),rs.getString("persen1"),
+                                    rs.getString("skp2"),rs.getString("persen2"),
+                                    rs.getString("skp3"),rs.getString("persen3"),
+                                    rs.getString("skp4"),rs.getString("persen4"),
+                                    rs.getString("skp5"),rs.getString("persen5"),
+                                    rs.getString("skp6"),rs.getString("persen6")
+                                });
+                            }
+                        }else{
+                            while(rs.next()){
+                                tabModePetugas.addRow(new Object[]{
+                                    rs.getString("kelompok"),rs.getString("observasi"),
+                                    rs.getString("skp1"),rs.getString("persen1"),
+                                    rs.getString("skp2"),rs.getString("persen2"),
+                                    rs.getString("skp3"),rs.getString("persen3"),
+                                    rs.getString("skp4"),rs.getString("persen4"),
+                                    rs.getString("skp5"),rs.getString("persen5"),
+                                    rs.getString("skp6"),rs.getString("persen6")
+                                });
+                            }
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -1079,16 +1200,36 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                             ps.close();
                         }
                     }
-                    if(tabMode3.getRowCount()>0){
-                        i=tbRekap.getSelectedRow();
-                        tabMode3.addRow(new Object[]{
-                            "Total :",tbRekap.getValueAt(i,1),
-                            tbRekap.getValueAt(i,3),tbRekap.getValueAt(i,4),
-                            tbRekap.getValueAt(i,5),tbRekap.getValueAt(i,6),
-                            tbRekap.getValueAt(i,7),tbRekap.getValueAt(i,8),
-                            tbRekap.getValueAt(i,9),tbRekap.getValueAt(i,10),
-                            tbRekap.getValueAt(i,11),tbRekap.getValueAt(i,12),
-                            tbRekap.getValueAt(i,13),tbRekap.getValueAt(i,14)
+                    i=tbKepatuhan.getSelectedRow();
+                    if((TabRincian.getSelectedIndex()==1)&&(tabModeJabatan.getRowCount()>0)){
+                        tabModeJabatan.addRow(new Object[]{
+                            "Total :",tbKepatuhan.getValueAt(i,1),
+                            tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
+                            tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
+                            tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
+                            tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
+                            tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
+                            tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
+                        });
+                    }else if((TabRincian.getSelectedIndex()==2)&&(tabModeDepartemen.getRowCount()>0)){
+                        tabModeDepartemen.addRow(new Object[]{
+                            "Total :",tbKepatuhan.getValueAt(i,1),
+                            tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
+                            tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
+                            tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
+                            tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
+                            tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
+                            tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
+                        });
+                    }else if((TabRincian.getSelectedIndex()==3)&&(tabModePetugas.getRowCount()>0)){
+                        tabModePetugas.addRow(new Object[]{
+                            "Total :",tbKepatuhan.getValueAt(i,1),
+                            tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
+                            tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
+                            tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
+                            tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
+                            tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
+                            tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
                         });
                     }
                 }catch(Exception e){
@@ -1108,8 +1249,10 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             ChkAccor.setVisible(false);
             PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
             TabRincian.setVisible(false);
-            Valid.tabelKosong(tabMode2);
-            Valid.tabelKosong(tabMode3);
+            Valid.tabelKosong(tabModeKriteria);
+            Valid.tabelKosong(tabModeJabatan);
+            Valid.tabelKosong(tabModeDepartemen);
+            Valid.tabelKosong(tabModePetugas);
             ChkAccor.setVisible(true);
         }
     }
