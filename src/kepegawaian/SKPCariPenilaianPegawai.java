@@ -50,6 +50,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
     private ResultSet rs,rs2;
     private final sekuel Sequel=new sekuel();
     private StringBuilder htmlContent;
+    private int i=0;
     private DlgCariPegawai pegawai;
     private DlgCariSKPKategoriPenilaian kategori;
 
@@ -1059,7 +1060,29 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                 (!KdDInilai.getText().equals("")?"and skp_penilaian.nik_dinilai='"+KdDInilai.getText()+"' ":"")+
                 (!NoPenilaian.getText().equals("")?"and skp_penilaian.nomor_penilaian='"+NoPenilaian.getText()+"' ":"")+" order by skp_penilaian.tanggal"
             );
+            ps2=koneksi.prepareStatement(
+                "select skp_detail_penilaian.kode_kriteria,skp_kriteria_penilaian.nama_kriteria,skp_detail_penilaian.skala_penilaian,skp_kategori_penilaian.nama_kategori,"+
+                "skp_kategori_penilaian.sasaran from skp_detail_penilaian inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
+                "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori where skp_detail_penilaian.nomor_penilaian=? "+
+                (!Sasaran.getSelectedItem().toString().equals("Semua")?"and skp_kategori_penilaian.sasaran=? ":"")+
+                (!KdKategori.getText().equals("")?"and skp_kategori_penilaian.kode_kategori=? ":"")+
+                (TCari.getText().trim().equals("")?"":"and (skp_detail_penilaian.kode_kriteria like ? or skp_kriteria_penilaian.nama_kriteria like ?) ")+
+                "order by skp_kategori_penilaian.sasaran"
+            );
             try {
+                i=2;
+                if(!Sasaran.getSelectedItem().toString().equals("Semua")){
+                    ps2.setString(i,Sasaran.getSelectedItem().toString().substring(0,1));
+                    i++;
+                }
+                if(!KdKategori.getText().equals("")){
+                    ps2.setString(i,KdKategori.getText());
+                    i++;
+                }
+                if(!TCari.getText().trim().equals("")){
+                    ps2.setString(i,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(i+1,"%"+TCari.getText().trim()+"%");
+                }
                 rs=ps.executeQuery();
                 while(rs.next()){
                     htmlContent.append("<tr class='isi'>").
@@ -1080,14 +1103,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                                                 append("<td valign='top' bgcolor='#FFFAFA' align='center' width='26%'>Kategori</td>").
                                                 append("<td valign='top' bgcolor='#FFFAFA' align='center' width='25%'>Sasaran</td>").
                                             append("</tr>");
-                    ps2=koneksi.prepareStatement(
-                        "select skp_detail_penilaian.kode_kriteria,skp_kriteria_penilaian.nama_kriteria,skp_detail_penilaian.skala_penilaian,skp_kategori_penilaian.nama_kategori,"+
-                        "skp_kategori_penilaian.sasaran from skp_detail_penilaian inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
-                        "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori where skp_detail_penilaian.nomor_penilaian='"+rs.getString("nomor_penilaian")+"' "+
-                        (!Sasaran.getSelectedItem().toString().equals("Semua")?"and skp_kategori_penilaian.sasaran='"+Sasaran.getSelectedItem().toString().substring(0,1)+"' ":"")+
-                        (!KdKategori.getText().equals("")?"and skp_kategori_penilaian.kode_kategori='"+KdKategori.getText()+"' ":"")+(TCari.getText().trim().equals("")?"":" and "+
-                        "(skp_detail_penilaian.kode_kriteria like '%"+TCari.getText()+"%' or skp_kriteria_penilaian.nama_kriteria like '%"+TCari.getText()+"%')")+" order by skp_kategori_penilaian.sasaran"
-                    );
+                    ps2.setString(1,rs.getString("nomor_penilaian"));
                     try {
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
@@ -1112,15 +1128,13 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                         if(rs2!=null){
                             rs2.close();
                         }
-                        if(ps2!=null){
-                            ps2.close();
-                        }
                     }
                     htmlContent.append("</table>").
                                 append("</td>").
                                 append("</tr>");
 
                 }
+                rs.last();
                 LTotal.setText(rs.getRow()+"");
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -1130,6 +1144,9 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                 }
                 if(ps!=null){
                     ps.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
                 }
             }
             LoadHTML2.setText(

@@ -229719,7 +229719,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
-                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append("]},");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
@@ -230663,7 +230663,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
-                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append("]},");
                             }
                             StringBuilder iyembuilder3 = new StringBuilder();
                             if(masalahbuilder.length()>0){
@@ -233605,7 +233605,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"11488-4\"," +
-                                                        "\"display\": \"Consult note\"" +
+                                                        "\"display\": \"Consult Note\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -233910,7 +233910,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"11488-4\"," +
-                                                        "\"display\": \"Consult note\"" +
+                                                        "\"display\": \"Consult Note\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
