@@ -1573,7 +1573,7 @@ public final class RMDataCatatanKeperawatanRalan extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_keperawatan_ralan","?,?,?,?,?","Data",5,new String[]{
+        if(Sequel.menyimpantf("catatan_keperawatan_ralan","?,?,?,?,?,'',''","Data",5,new String[]{
             Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),TNoRw.getText(),Uraian.getText(),KdPetugas.getText()
         })==true){
             tabMode.addRow(new Object[]{
