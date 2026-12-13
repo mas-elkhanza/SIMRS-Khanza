@@ -46,7 +46,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -165,6 +165,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelCatatanKeperawatanRalan();
         siapkanTabelPemeriksaanRanap();
         siapkanTabelPemeriksaanObstetriRanap();
+        siapkanTabelPemeriksaanGinekologiRanap();
+        siapkanTabelCatatanObservasiRanap();
+        siapkanTabelCatatanObservasiRanapKebidanan();
+        siapkanTabelCatatanObservasiRanapPostPartum();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -13798,6 +13802,394 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbPemeriksaanObstetriRanap.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelPemeriksaanGinekologiRanap() {
+        tabModePemeriksaanGinekologiRanap=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Inspeksi","Inspeksi Vulva/Uretra/Vagina","ID Observation Inspeksi","Inspekulo","Inspekulo Vulva/Vagina","ID Observation Vagina","Fluxus",
+                "ID Observation Fluxus","Fluor Albus","ID Observation Fluor","Inspekulo Portio","Pemeriksaan Dalam Portio","ID Observation Portio","Sondage","Pemeriksaan Dalam Bentuk","Pemeriksaan Dalam Cavum Uteri","Mobilitas","Ukuran Cavum Uteri","Nyeri Tekan",
+                "ID Observation Uterus","Adnexa Kanan","ID Observation Adnexa Kanan","Adnexa Kiri","ID Observation Adnexa Kiri","Cavum Douglas","ID Observation Cavum Douglas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbPemeriksaanGinekologiRanap.setModel(tabModePemeriksaanGinekologiRanap);
+        tbPemeriksaanGinekologiRanap.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPemeriksaanGinekologiRanap.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 36; i++) {
+            TableColumn column = tbPemeriksaanGinekologiRanap.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(180);
+            }else if(i==21){
+                column.setPreferredWidth(215);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(180);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbPemeriksaanGinekologiRanap.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelCatatanObservasiRanap() {
+        tabModeCatatanObservasiRanap=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","GCS (E,V,M)","ID Observation GCS (E,V,M)","TD","ID Observation TD","HR","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu",
+                "SpO2","ID Observation SpO2","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbCatatanObservasiRanap.setModel(tabModeCatatanObservasiRanap);
+        tbCatatanObservasiRanap.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbCatatanObservasiRanap.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 22; i++) {
+            TableColumn column = tbCatatanObservasiRanap.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbCatatanObservasiRanap.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelCatatanObservasiRanapKebidanan() {
+        tabModeCatatanObservasiRanapKebidanan=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","GCS (E,V,M)","ID Observation GCS (E,V,M)","TD","ID Observation TD","HR","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu",
+                "SpO2","ID Observation SpO2","HIS","ID Observation His","DJJ","ID Observation Djj","PPV","ID Observation PPV","VT","ID Observation VT","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbCatatanObservasiRanapKebidanan.setModel(tabModeCatatanObservasiRanapKebidanan);
+        tbCatatanObservasiRanapKebidanan.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbCatatanObservasiRanapKebidanan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 30; i++) {
+            TableColumn column = tbCatatanObservasiRanapKebidanan.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbCatatanObservasiRanapKebidanan.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelCatatanObservasiRanapPostPartum() {
+        tabModeCatatanObservasiRanapPostPartum=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","GCS (E,V,M)","ID Observation GCS (E,V,M)","TD","ID Observation TD","HR","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu",
+                "SpO2","ID Observation SpO2","TFU","ID Observation TFU","Kontraksi","ID Observation Kontraksi","Perdarahan","ID Observation Perdarahan","Keterangan","ID Observation Keterangan","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbCatatanObservasiRanapPostPartum.setModel(tabModeCatatanObservasiRanapPostPartum);
+        tbCatatanObservasiRanapPostPartum.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbCatatanObservasiRanapPostPartum.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 30; i++) {
+            TableColumn column = tbCatatanObservasiRanapPostPartum.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbCatatanObservasiRanapPostPartum.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     private void initComponents() {
 
         jPopupMenu1 = new widget.PopupMenu();
@@ -14067,6 +14459,18 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalPemeriksaanObstetriRanap = new widget.InternalFrame();
         ScrollPemeriksaanObstetriRanap = new widget.ScrollPane();
         tbPemeriksaanObstetriRanap = new widget.Table();
+        internalPemeriksaanGinekologiRanap = new widget.InternalFrame();
+        ScrollPemeriksaanGinekologiRanap = new widget.ScrollPane();
+        tbPemeriksaanGinekologiRanap = new widget.Table();
+        internalCatatanObservasiRanap = new widget.InternalFrame();
+        ScrollCatatanObservasiRanap = new widget.ScrollPane();
+        tbCatatanObservasiRanap = new widget.Table();
+        internalCatatanObservasiRanapKebidanan = new widget.InternalFrame();
+        ScrollCatatanObservasiRanapKebidanan = new widget.ScrollPane();
+        tbCatatanObservasiRanapKebidanan = new widget.Table();
+        internalCatatanObservasiRanapPostPartum = new widget.InternalFrame();
+        ScrollCatatanObservasiRanapPostPartum = new widget.ScrollPane();
+        tbCatatanObservasiRanapPostPartum = new widget.Table();
         PanelAccorAwalKeperawatanRanapBayi = new widget.PanelBiasa();
         ChkAccorAwalKeperawatanRanapBayi = new widget.CekBox();
         ScrollHTMLAwalKeperawatanRanapBayi = new widget.ScrollPane();
@@ -16006,6 +16410,70 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Pemeriksaan Obstetri Rawat Inap", internalPemeriksaanObstetriRanap);
 
+        internalPemeriksaanGinekologiRanap.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalPemeriksaanGinekologiRanap.setName("internalPemeriksaanGinekologiRanap"); // NOI18N
+        internalPemeriksaanGinekologiRanap.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollPemeriksaanGinekologiRanap.setComponentPopupMenu(jPopupMenu1);
+        ScrollPemeriksaanGinekologiRanap.setName("ScrollPemeriksaanGinekologiRanap"); // NOI18N
+        ScrollPemeriksaanGinekologiRanap.setOpaque(true);
+
+        tbPemeriksaanGinekologiRanap.setComponentPopupMenu(jPopupMenu1);
+        tbPemeriksaanGinekologiRanap.setName("tbPemeriksaanGinekologiRanap"); // NOI18N
+        ScrollPemeriksaanGinekologiRanap.setViewportView(tbPemeriksaanGinekologiRanap);
+
+        internalPemeriksaanGinekologiRanap.add(ScrollPemeriksaanGinekologiRanap, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pemeriksaan Ginekologi Rawat Inap", internalPemeriksaanGinekologiRanap);
+
+        internalCatatanObservasiRanap.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalCatatanObservasiRanap.setName("internalCatatanObservasiRanap"); // NOI18N
+        internalCatatanObservasiRanap.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollCatatanObservasiRanap.setComponentPopupMenu(jPopupMenu1);
+        ScrollCatatanObservasiRanap.setName("ScrollCatatanObservasiRanap"); // NOI18N
+        ScrollCatatanObservasiRanap.setOpaque(true);
+
+        tbCatatanObservasiRanap.setComponentPopupMenu(jPopupMenu1);
+        tbCatatanObservasiRanap.setName("tbCatatanObservasiRanap"); // NOI18N
+        ScrollCatatanObservasiRanap.setViewportView(tbCatatanObservasiRanap);
+
+        internalCatatanObservasiRanap.add(ScrollCatatanObservasiRanap, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Catatan Observasi Rawat Inap", internalCatatanObservasiRanap);
+
+        internalCatatanObservasiRanapKebidanan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalCatatanObservasiRanapKebidanan.setName("internalCatatanObservasiRanapKebidanan"); // NOI18N
+        internalCatatanObservasiRanapKebidanan.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollCatatanObservasiRanapKebidanan.setComponentPopupMenu(jPopupMenu1);
+        ScrollCatatanObservasiRanapKebidanan.setName("ScrollCatatanObservasiRanapKebidanan"); // NOI18N
+        ScrollCatatanObservasiRanapKebidanan.setOpaque(true);
+
+        tbCatatanObservasiRanapKebidanan.setComponentPopupMenu(jPopupMenu1);
+        tbCatatanObservasiRanapKebidanan.setName("tbCatatanObservasiRanapKebidanan"); // NOI18N
+        ScrollCatatanObservasiRanapKebidanan.setViewportView(tbCatatanObservasiRanapKebidanan);
+
+        internalCatatanObservasiRanapKebidanan.add(ScrollCatatanObservasiRanapKebidanan, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Catatan Observasi Rawat Inap Kebidanan", internalCatatanObservasiRanapKebidanan);
+
+        internalCatatanObservasiRanapPostPartum.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalCatatanObservasiRanapPostPartum.setName("internalCatatanObservasiRanapPostPartum"); // NOI18N
+        internalCatatanObservasiRanapPostPartum.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollCatatanObservasiRanapPostPartum.setComponentPopupMenu(jPopupMenu1);
+        ScrollCatatanObservasiRanapPostPartum.setName("ScrollCatatanObservasiRanapPostPartum"); // NOI18N
+        ScrollCatatanObservasiRanapPostPartum.setOpaque(true);
+
+        tbCatatanObservasiRanapPostPartum.setComponentPopupMenu(jPopupMenu1);
+        tbCatatanObservasiRanapPostPartum.setName("tbCatatanObservasiRanapPostPartum"); // NOI18N
+        ScrollCatatanObservasiRanapPostPartum.setViewportView(tbCatatanObservasiRanapPostPartum);
+
+        internalCatatanObservasiRanapPostPartum.add(ScrollCatatanObservasiRanapPostPartum, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Catatan Observasi Rawat Inap Post Partum", internalCatatanObservasiRanapPostPartum);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -16373,6 +16841,26 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="PEMERIKSAAN OBSTETRI RAWAT INAP";
                 namaFile="DataSatuSehatCompositionRMEPemeriksaanObstetriRawatInap";
                 break;
+            case 69:
+                tabel=tbPemeriksaanGinekologiRanap;
+                judul="PEMERIKSAAN GINEKOLOGI RAWAT INAP";
+                namaFile="DataSatuSehatCompositionRMEPemeriksaanGinekologiRawatInap";
+                break;
+            case 70:
+                tabel=tbCatatanObservasiRanap;
+                judul="CATATAN OBSERVASI RAWAT INAP";
+                namaFile="DataSatuSehatCompositionRMECatatanObservasiRawatInap";
+                break;
+            case 71:
+                tabel=tbCatatanObservasiRanapKebidanan;
+                judul="CATATAN OBSERVASI RAWAT INAP KEBIDANAN";
+                namaFile="DataSatuSehatCompositionRMECatatanObservasiRawatInapKebidanan";
+                break;
+            case 72:
+                tabel=tbCatatanObservasiRanapPostPartum;
+                judul="CATATAN OBSERVASI RAWAT INAP POST PARTUM";
+                namaFile="DataSatuSehatCompositionRMECatatanObservasiRawatInapPostPartum";
+                break;
             default:
                 break;
         }
@@ -16673,6 +17161,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimPemeriksaanRanap();
         }else if(TabRawat.getSelectedIndex()==68){
             KirimPemeriksaanObstetriRanap();
+        }else if(TabRawat.getSelectedIndex()==69){
+            KirimPemeriksaanGinekologiRanap();
+        }else if(TabRawat.getSelectedIndex()==70){
+            KirimCatatanObservasiRanap();
+        }else if(TabRawat.getSelectedIndex()==71){
+            KirimCatatanObservasiRanapKebidanan();
+        }else if(TabRawat.getSelectedIndex()==72){
+            KirimCatatanObservasiRanapPostPartum();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -16953,6 +17449,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 68:
                 for(i=0;i<tbPemeriksaanObstetriRanap.getRowCount();i++){
                     tbPemeriksaanObstetriRanap.setValueAt(true,i,0);
+                }   break;
+            case 69:
+                for(i=0;i<tbPemeriksaanGinekologiRanap.getRowCount();i++){
+                    tbPemeriksaanGinekologiRanap.setValueAt(true,i,0);
+                }   break;
+            case 70:
+                for(i=0;i<tbCatatanObservasiRanap.getRowCount();i++){
+                    tbCatatanObservasiRanap.setValueAt(true,i,0);
+                }   break;
+            case 71:
+                for(i=0;i<tbCatatanObservasiRanapKebidanan.getRowCount();i++){
+                    tbCatatanObservasiRanapKebidanan.setValueAt(true,i,0);
+                }   break;
+            case 72:
+                for(i=0;i<tbCatatanObservasiRanapPostPartum.getRowCount();i++){
+                    tbCatatanObservasiRanapPostPartum.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -17237,6 +17749,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbPemeriksaanObstetriRanap.getRowCount();i++){
                     tbPemeriksaanObstetriRanap.setValueAt(false,i,0);
                 }   break;
+            case 69:
+                for(i=0;i<tbPemeriksaanGinekologiRanap.getRowCount();i++){
+                    tbPemeriksaanGinekologiRanap.setValueAt(false,i,0);
+                }   break;
+            case 70:
+                for(i=0;i<tbCatatanObservasiRanap.getRowCount();i++){
+                    tbCatatanObservasiRanap.setValueAt(false,i,0);
+                }   break;
+            case 71:
+                for(i=0;i<tbCatatanObservasiRanapKebidanan.getRowCount();i++){
+                    tbCatatanObservasiRanapKebidanan.setValueAt(false,i,0);
+                }   break;
+            case 72:
+                for(i=0;i<tbCatatanObservasiRanapPostPartum.getRowCount();i++){
+                    tbCatatanObservasiRanapPostPartum.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -17463,6 +17991,18 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
             case 68:
                 runBackground(() ->tampilPemeriksaanObstetriRanap());
+                break;
+            case 69:
+                runBackground(() ->tampilPemeriksaanGinekologiRanap());
+                break;
+            case 70:
+                runBackground(() ->tampilCatatanObservasiRanap());
+                break;
+            case 71:
+                runBackground(() ->tampilCatatanObservasiRanapKebidanan());
+                break;
+            case 72:
+                runBackground(() ->tampilCatatanObservasiRanapPostPartum());
                 break;
             default:
                 break;
@@ -17703,6 +18243,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdatePemeriksaanRanap();
         }else if(TabRawat.getSelectedIndex()==68){
             UpdatePemeriksaanObstetriRanap();
+        }else if(TabRawat.getSelectedIndex()==69){
+            UpdatePemeriksaanGinekologiRanap();
+        }else if(TabRawat.getSelectedIndex()==70){
+            UpdateCatatanObservasiRanap();
+        }else if(TabRawat.getSelectedIndex()==71){
+            UpdateCatatanObservasiRanapKebidanan();
+        }else if(TabRawat.getSelectedIndex()==72){
+            UpdateCatatanObservasiRanapPostPartum();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -18127,6 +18675,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollCatatanKeperawatanRalan;
     private widget.ScrollPane ScrollPemeriksaanRanap;
     private widget.ScrollPane ScrollPemeriksaanObstetriRanap;
+    private widget.ScrollPane ScrollPemeriksaanGinekologiRanap;
+    private widget.ScrollPane ScrollCatatanObservasiRanap;
+    private widget.ScrollPane ScrollCatatanObservasiRanapKebidanan;
+    private widget.ScrollPane ScrollCatatanObservasiRanapPostPartum;
     private widget.ScrollPane ScrollHTMLMedisRalanGigi;
     private widget.PanelBiasa PanelAccorMedisRalanGigi;
     private widget.CekBox ChkAccorMedisRalanGigi;
@@ -18202,6 +18754,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalCatatanKeperawatanRalan;
     private widget.InternalFrame internalPemeriksaanRanap;
     private widget.InternalFrame internalPemeriksaanObstetriRanap;
+    private widget.InternalFrame internalPemeriksaanGinekologiRanap;
+    private widget.InternalFrame internalCatatanObservasiRanap;
+    private widget.InternalFrame internalCatatanObservasiRanapKebidanan;
+    private widget.InternalFrame internalCatatanObservasiRanapPostPartum;
     private widget.InternalFrame internalPsikologi;
     private widget.InternalFrame internalPsikologiKlinis;
     private widget.InternalFrame internalTerapiOkupasi;
@@ -18283,6 +18839,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbCatatanKeperawatanRalan;
     private widget.Table tbPemeriksaanRanap;
     private widget.Table tbPemeriksaanObstetriRanap;
+    private widget.Table tbPemeriksaanGinekologiRanap;
+    private widget.Table tbCatatanObservasiRanap;
+    private widget.Table tbCatatanObservasiRanapKebidanan;
+    private widget.Table tbCatatanObservasiRanapPostPartum;
     private widget.Table tbPsikologi;
     private widget.Table tbPsikologiKlinis;
     private widget.Table tbTerapiOkupasi;
@@ -24607,6 +25167,224 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Pemeriksaan Obstetri Rawat Inap : "+e);
         }
         LCount.setText(""+tabModePemeriksaanObstetriRanap.getRowCount());
+    }
+
+    private void tampilPemeriksaanGinekologiRanap() {
+        Valid.tabelKosong(tabModePemeriksaanGinekologiRanap);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(pemeriksaan_ginekologi_ranap.tgl_perawatan,' ',pemeriksaan_ginekologi_ranap.jam_rawat) as tanggal,"+
+               "pemeriksaan_ginekologi_ranap.inspeksi,pemeriksaan_ginekologi_ranap.inspeksi_vulva,pemeriksaan_ginekologi_ranap.id_observation_inspeksi,pemeriksaan_ginekologi_ranap.inspekulo_gine,"+
+               "pemeriksaan_ginekologi_ranap.vulva_inspekulo,pemeriksaan_ginekologi_ranap.id_observation_vagina,pemeriksaan_ginekologi_ranap.fluxus_gine,pemeriksaan_ginekologi_ranap.id_observation_fluxus,"+
+               "pemeriksaan_ginekologi_ranap.fluor_gine,pemeriksaan_ginekologi_ranap.id_observation_fluor,pemeriksaan_ginekologi_ranap.portio_inspekulo,pemeriksaan_ginekologi_ranap.portio_dalam,"+
+               "pemeriksaan_ginekologi_ranap.id_observation_portio,pemeriksaan_ginekologi_ranap.sondage,pemeriksaan_ginekologi_ranap.bentuk,pemeriksaan_ginekologi_ranap.cavum_uteri,"+
+               "pemeriksaan_ginekologi_ranap.mobilitas,pemeriksaan_ginekologi_ranap.ukuran,pemeriksaan_ginekologi_ranap.nyeri_tekan,pemeriksaan_ginekologi_ranap.id_observation_uterus,"+
+               "pemeriksaan_ginekologi_ranap.adnexa_kanan,pemeriksaan_ginekologi_ranap.id_observation_adnexa_kanan,pemeriksaan_ginekologi_ranap.adnexa_kiri,pemeriksaan_ginekologi_ranap.id_observation_adnexa_kiri,"+
+               "pemeriksaan_ginekologi_ranap.cavum_douglas,pemeriksaan_ginekologi_ranap.id_observation_cavum_douglas,pemeriksaan_ginekologi_ranap.id_composition "+
+               "from reg_periksa inner join pemeriksaan_ginekologi_ranap on reg_periksa.no_rawat=pemeriksaan_ginekologi_ranap.no_rawat inner join pegawai on reg_periksa.kd_dokter=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where pemeriksaan_ginekologi_ranap.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModePemeriksaanGinekologiRanap.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("inspeksi"),rs.getString("inspeksi_vulva"),rs.getString("id_observation_inspeksi"),rs.getString("inspekulo_gine"),
+                        rs.getString("vulva_inspekulo"),rs.getString("id_observation_vagina"),rs.getString("fluxus_gine"),rs.getString("id_observation_fluxus"),
+                        rs.getString("fluor_gine"),rs.getString("id_observation_fluor"),rs.getString("portio_inspekulo"),rs.getString("portio_dalam"),
+                        rs.getString("id_observation_portio"),rs.getString("sondage"),rs.getString("bentuk"),rs.getString("cavum_uteri"),
+                        rs.getString("mobilitas"),rs.getString("ukuran"),rs.getString("nyeri_tekan"),rs.getString("id_observation_uterus"),
+                        rs.getString("adnexa_kanan"),rs.getString("id_observation_adnexa_kanan"),rs.getString("adnexa_kiri"),rs.getString("id_observation_adnexa_kiri"),
+                        rs.getString("cavum_douglas"),rs.getString("id_observation_cavum_douglas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pemeriksaan Ginekologi Rawat Inap : "+e);
+        }
+        LCount.setText(""+tabModePemeriksaanGinekologiRanap.getRowCount());
+    }
+
+    private void tampilCatatanObservasiRanap() {
+        Valid.tabelKosong(tabModeCatatanObservasiRanap);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(catatan_observasi_ranap.tgl_perawatan,' ',catatan_observasi_ranap.jam_rawat) as tanggal,"+
+               "catatan_observasi_ranap.gcs,catatan_observasi_ranap.id_observation_gcs,catatan_observasi_ranap.td,catatan_observasi_ranap.id_observation_td,"+
+               "catatan_observasi_ranap.hr,catatan_observasi_ranap.id_observation_nadi,catatan_observasi_ranap.rr,catatan_observasi_ranap.id_observation_rr,"+
+               "catatan_observasi_ranap.suhu,catatan_observasi_ranap.id_observation_suhu,catatan_observasi_ranap.spo2,catatan_observasi_ranap.id_observation_spo2,"+
+               "catatan_observasi_ranap.id_composition "+
+               "from reg_periksa inner join catatan_observasi_ranap on reg_periksa.no_rawat=catatan_observasi_ranap.no_rawat inner join pegawai on catatan_observasi_ranap.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where catatan_observasi_ranap.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeCatatanObservasiRanap.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("gcs"),rs.getString("id_observation_gcs"),rs.getString("td"),rs.getString("id_observation_td"),
+                        rs.getString("hr"),rs.getString("id_observation_nadi"),rs.getString("rr"),rs.getString("id_observation_rr"),
+                        rs.getString("suhu"),rs.getString("id_observation_suhu"),rs.getString("spo2"),rs.getString("id_observation_spo2"),
+                        rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Catatan Observasi Rawat Inap : "+e);
+        }
+        LCount.setText(""+tabModeCatatanObservasiRanap.getRowCount());
+    }
+
+    private void tampilCatatanObservasiRanapKebidanan() {
+        Valid.tabelKosong(tabModeCatatanObservasiRanapKebidanan);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(catatan_observasi_ranap_kebidanan.tgl_perawatan,' ',catatan_observasi_ranap_kebidanan.jam_rawat) as tanggal,"+
+               "catatan_observasi_ranap_kebidanan.gcs,catatan_observasi_ranap_kebidanan.id_observation_gcs,catatan_observasi_ranap_kebidanan.td,catatan_observasi_ranap_kebidanan.id_observation_td,"+
+               "catatan_observasi_ranap_kebidanan.hr,catatan_observasi_ranap_kebidanan.id_observation_nadi,catatan_observasi_ranap_kebidanan.rr,catatan_observasi_ranap_kebidanan.id_observation_rr,"+
+               "catatan_observasi_ranap_kebidanan.suhu,catatan_observasi_ranap_kebidanan.id_observation_suhu,catatan_observasi_ranap_kebidanan.spo2,catatan_observasi_ranap_kebidanan.id_observation_spo2,"+
+               "catatan_observasi_ranap_kebidanan.kontraksi,catatan_observasi_ranap_kebidanan.id_observation_his,catatan_observasi_ranap_kebidanan.bjj,catatan_observasi_ranap_kebidanan.id_observation_djj,"+
+               "catatan_observasi_ranap_kebidanan.ppv,catatan_observasi_ranap_kebidanan.id_observation_ppv,catatan_observasi_ranap_kebidanan.vt,catatan_observasi_ranap_kebidanan.id_observation_vt,"+
+               "catatan_observasi_ranap_kebidanan.id_composition "+
+               "from reg_periksa inner join catatan_observasi_ranap_kebidanan on reg_periksa.no_rawat=catatan_observasi_ranap_kebidanan.no_rawat inner join pegawai on catatan_observasi_ranap_kebidanan.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where catatan_observasi_ranap_kebidanan.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeCatatanObservasiRanapKebidanan.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("gcs"),rs.getString("id_observation_gcs"),rs.getString("td"),rs.getString("id_observation_td"),
+                        rs.getString("hr"),rs.getString("id_observation_nadi"),rs.getString("rr"),rs.getString("id_observation_rr"),
+                        rs.getString("suhu"),rs.getString("id_observation_suhu"),rs.getString("spo2"),rs.getString("id_observation_spo2"),
+                        rs.getString("kontraksi"),rs.getString("id_observation_his"),rs.getString("bjj"),rs.getString("id_observation_djj"),
+                        rs.getString("ppv"),rs.getString("id_observation_ppv"),rs.getString("vt"),rs.getString("id_observation_vt"),
+                        rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Catatan Observasi Rawat Inap Kebidanan : "+e);
+        }
+        LCount.setText(""+tabModeCatatanObservasiRanapKebidanan.getRowCount());
+    }
+
+    private void tampilCatatanObservasiRanapPostPartum() {
+        Valid.tabelKosong(tabModeCatatanObservasiRanapPostPartum);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(catatan_observasi_ranap_postpartum.tgl_perawatan,' ',catatan_observasi_ranap_postpartum.jam_rawat) as tanggal,"+
+               "catatan_observasi_ranap_postpartum.gcs,catatan_observasi_ranap_postpartum.id_observation_gcs,catatan_observasi_ranap_postpartum.td,catatan_observasi_ranap_postpartum.id_observation_td,"+
+               "catatan_observasi_ranap_postpartum.hr,catatan_observasi_ranap_postpartum.id_observation_nadi,catatan_observasi_ranap_postpartum.rr,catatan_observasi_ranap_postpartum.id_observation_rr,"+
+               "catatan_observasi_ranap_postpartum.suhu,catatan_observasi_ranap_postpartum.id_observation_suhu,catatan_observasi_ranap_postpartum.spo2,catatan_observasi_ranap_postpartum.id_observation_spo2,"+
+               "catatan_observasi_ranap_postpartum.tfu,catatan_observasi_ranap_postpartum.id_observation_tfu,catatan_observasi_ranap_postpartum.kontraksi,catatan_observasi_ranap_postpartum.id_observation_kontraksi,"+
+               "catatan_observasi_ranap_postpartum.perdarahan,catatan_observasi_ranap_postpartum.id_observation_perdarahan,catatan_observasi_ranap_postpartum.keterangan,catatan_observasi_ranap_postpartum.id_observation_keterangan,"+
+               "catatan_observasi_ranap_postpartum.id_composition "+
+               "from reg_periksa inner join catatan_observasi_ranap_postpartum on reg_periksa.no_rawat=catatan_observasi_ranap_postpartum.no_rawat inner join pegawai on catatan_observasi_ranap_postpartum.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where catatan_observasi_ranap_postpartum.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeCatatanObservasiRanapPostPartum.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("gcs"),rs.getString("id_observation_gcs"),rs.getString("td"),rs.getString("id_observation_td"),
+                        rs.getString("hr"),rs.getString("id_observation_nadi"),rs.getString("rr"),rs.getString("id_observation_rr"),
+                        rs.getString("suhu"),rs.getString("id_observation_suhu"),rs.getString("spo2"),rs.getString("id_observation_spo2"),
+                        rs.getString("tfu"),rs.getString("id_observation_tfu"),rs.getString("kontraksi"),rs.getString("id_observation_kontraksi"),
+                        rs.getString("perdarahan"),rs.getString("id_observation_perdarahan"),rs.getString("keterangan"),rs.getString("id_observation_keterangan"),
+                        rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Catatan Observasi Rawat Inap Post Partum : "+e);
+        }
+        LCount.setText(""+tabModeCatatanObservasiRanapPostPartum.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -219328,6 +220106,5456 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Pemeriksaan Obstetri Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimPemeriksaanGinekologiRanap() {
+        for(i=0;i<tbPemeriksaanGinekologiRanap.getRowCount();i++){
+            if(tbPemeriksaanGinekologiRanap.getValueAt(i,0).toString().equals("true")&&(!tbPemeriksaanGinekologiRanap.getValueAt(i,4).toString().equals(""))&&(!tbPemeriksaanGinekologiRanap.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPemeriksaanGinekologiRanap.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPemeriksaanGinekologiRanap.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Inspeksi
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11432-2\"," +
+                                                    "\"display\": \"Physical findings of Female genitalia\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Inspeksi Genitalia\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Inspeksi : "+tbPemeriksaanGinekologiRanap.getValueAt(i,9).toString()+", "+"Inspeksi Vulva/Uretra/Vagina : "+tbPemeriksaanGinekologiRanap.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_inspeksi=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inspeksi : "+e);
+                        }
+                    }
+
+                    //Inspekulo Vagina
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32487-1\"," +
+                                                    "\"display\": \"Physical findings of Vagina\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Inspekulo Vulva/Vagina\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Inspekulo : "+tbPemeriksaanGinekologiRanap.getValueAt(i,12).toString()+", "+"Vulva/Vagina : "+tbPemeriksaanGinekologiRanap.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_vagina=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inspekulo Vagina : "+e);
+                        }
+                    }
+
+                    //Fluxus
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"289530006\"," +
+                                                    "\"display\": \"Vaginal bleeding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Fluxus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,15).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_fluxus=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Fluxus : "+e);
+                        }
+                    }
+
+                    //Fluor Albus
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"271939006\"," +
+                                                    "\"display\": \"Vaginal discharge\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Fluor Albus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,17).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_fluor=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Fluor Albus : "+e);
+                        }
+                    }
+
+                    //Portio
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32423-6\"," +
+                                                    "\"display\": \"Physical findings of Cervix\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Portio\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Inspekulo Portio : "+tbPemeriksaanGinekologiRanap.getValueAt(i,19).toString()+", "+"Pemeriksaan Dalam Portio : "+tbPemeriksaanGinekologiRanap.getValueAt(i,20).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_portio=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,21);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Portio : "+e);
+                        }
+                    }
+
+                    //Uterus
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32486-3\"," +
+                                                    "\"display\": \"Physical findings of Uterus\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Uterus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Sondage : "+tbPemeriksaanGinekologiRanap.getValueAt(i,22).toString()+", "+"Bentuk : "+tbPemeriksaanGinekologiRanap.getValueAt(i,23).toString()+", "+"Cavum Uteri : "+tbPemeriksaanGinekologiRanap.getValueAt(i,24).toString()+", "+"Mobilitas : "+tbPemeriksaanGinekologiRanap.getValueAt(i,25).toString()+", "+"Ukuran : "+tbPemeriksaanGinekologiRanap.getValueAt(i,26).toString()+", "+"Nyeri Tekan : "+tbPemeriksaanGinekologiRanap.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_uterus=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,28);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Uterus : "+e);
+                        }
+                    }
+
+                    //Adnexa Kanan
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32420-2\"," +
+                                                    "\"display\": \"Physical findings of Adnexa\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Adnexa Kanan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,29).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_adnexa_kanan=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,30);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Adnexa Kanan : "+e);
+                        }
+                    }
+
+                    //Adnexa Kiri
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32420-2\"," +
+                                                    "\"display\": \"Physical findings of Adnexa\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Adnexa Kiri\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,31).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_adnexa_kiri=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Adnexa Kiri : "+e);
+                        }
+                    }
+
+                    //Cavum Douglas
+                    if(tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8707-2\"," +
+                                                    "\"display\": \"Physical findings of Pelvis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Cavum Douglas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,33).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_cavum_douglas=?",4,new String[]{
+                                        response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(), i,34);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Cavum Douglas : "+e);
+                        }
+                    }
+
+                    //Composition Pemeriksaan Ginekologi Rawat Inap
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString().equals("")&&tbPemeriksaanGinekologiRanap.getValueAt(i,35).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11506-3\"," +
+                                                    "\"display\": \"Progress Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pemeriksaan Ginekologi Rawat Inap\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Inspeksi dan Inspekulo\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Dalam\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("pemeriksaan_ginekologi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbPemeriksaanGinekologiRanap.getValueAt(i,1).toString(),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbPemeriksaanGinekologiRanap.setValueAt(response.asText(),i,35);
+                                    tbPemeriksaanGinekologiRanap.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pemeriksaan Ginekologi Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdatePemeriksaanGinekologiRanap() {
+        for(i=0;i<tbPemeriksaanGinekologiRanap.getRowCount();i++){
+            if(tbPemeriksaanGinekologiRanap.getValueAt(i,0).toString().equals("true")&&(!tbPemeriksaanGinekologiRanap.getValueAt(i,4).toString().equals(""))&&(!tbPemeriksaanGinekologiRanap.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPemeriksaanGinekologiRanap.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPemeriksaanGinekologiRanap.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Inspeksi
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11432-2\"," +
+                                                    "\"display\": \"Physical findings of Female genitalia\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Inspeksi Genitalia\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Inspeksi : "+tbPemeriksaanGinekologiRanap.getValueAt(i,9).toString()+", "+"Inspeksi Vulva/Uretra/Vagina : "+tbPemeriksaanGinekologiRanap.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inspeksi : "+e);
+                        }
+                    }
+
+                    //Inspekulo Vagina
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32487-1\"," +
+                                                    "\"display\": \"Physical findings of Vagina\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Inspekulo Vulva/Vagina\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Inspekulo : "+tbPemeriksaanGinekologiRanap.getValueAt(i,12).toString()+", "+"Vulva/Vagina : "+tbPemeriksaanGinekologiRanap.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inspekulo Vagina : "+e);
+                        }
+                    }
+
+                    //Fluxus
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"289530006\"," +
+                                                    "\"display\": \"Vaginal bleeding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Fluxus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,15).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Fluxus : "+e);
+                        }
+                    }
+
+                    //Fluor Albus
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"271939006\"," +
+                                                    "\"display\": \"Vaginal discharge\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Fluor Albus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,17).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Fluor Albus : "+e);
+                        }
+                    }
+
+                    //Portio
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32423-6\"," +
+                                                    "\"display\": \"Physical findings of Cervix\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Portio\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Inspekulo Portio : "+tbPemeriksaanGinekologiRanap.getValueAt(i,19).toString()+", "+"Pemeriksaan Dalam Portio : "+tbPemeriksaanGinekologiRanap.getValueAt(i,20).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Portio : "+e);
+                        }
+                    }
+
+                    //Uterus
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32486-3\"," +
+                                                    "\"display\": \"Physical findings of Uterus\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Uterus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Sondage : "+tbPemeriksaanGinekologiRanap.getValueAt(i,22).toString()+", "+"Bentuk : "+tbPemeriksaanGinekologiRanap.getValueAt(i,23).toString()+", "+"Cavum Uteri : "+tbPemeriksaanGinekologiRanap.getValueAt(i,24).toString()+", "+"Mobilitas : "+tbPemeriksaanGinekologiRanap.getValueAt(i,25).toString()+", "+"Ukuran : "+tbPemeriksaanGinekologiRanap.getValueAt(i,26).toString()+", "+"Nyeri Tekan : "+tbPemeriksaanGinekologiRanap.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Uterus : "+e);
+                        }
+                    }
+
+                    //Adnexa Kanan
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32420-2\"," +
+                                                    "\"display\": \"Physical findings of Adnexa\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Adnexa Kanan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,29).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Adnexa Kanan : "+e);
+                        }
+                    }
+
+                    //Adnexa Kiri
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32420-2\"," +
+                                                    "\"display\": \"Physical findings of Adnexa\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Adnexa Kiri\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,31).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Adnexa Kiri : "+e);
+                        }
+                    }
+
+                    //Cavum Douglas
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8707-2\"," +
+                                                    "\"display\": \"Physical findings of Pelvis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Cavum Douglas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbPemeriksaanGinekologiRanap.getValueAt(i,33).toString().equals("")?"-":tbPemeriksaanGinekologiRanap.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Cavum Douglas : "+e);
+                        }
+                    }
+
+                    //Composition Pemeriksaan Ginekologi Rawat Inap
+                    if(!tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString().equals("")&&!tbPemeriksaanGinekologiRanap.getValueAt(i,35).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11506-3\"," +
+                                                    "\"display\": \"Progress Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPemeriksaanGinekologiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPemeriksaanGinekologiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pemeriksaan Ginekologi Rawat Inap\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Inspeksi dan Inspekulo\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,18).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Dalam\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,21).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPemeriksaanGinekologiRanap.getValueAt(i,34).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbPemeriksaanGinekologiRanap.getValueAt(i,35).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbPemeriksaanGinekologiRanap.getValueAt(i,35).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbPemeriksaanGinekologiRanap.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pemeriksaan Ginekologi Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimCatatanObservasiRanap() {
+        for(i=0;i<tbCatatanObservasiRanap.getRowCount();i++){
+            if(tbCatatanObservasiRanap.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiRanap.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiRanap.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiRanap.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiRanap.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //GCS
+                    if(tbCatatanObservasiRanap.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9269-2\"," +
+                                                    "\"display\": \"Glasgow coma score total\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"GCS (E,V,M)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("GCS(E,V,M) : "+tbCatatanObservasiRanap.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_gcs=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi GCS : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(tbCatatanObservasiRanap.getValueAt(i,12).toString().equals("")&&!tbCatatanObservasiRanap.getValueAt(i,11).toString().replaceAll("[^0-9]","").equals("")){
+                        arrSplit = tbCatatanObservasiRanap.getValueAt(i,11).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_td=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(tbCatatanObservasiRanap.getValueAt(i,14).toString().equals("")&&!tbCatatanObservasiRanap.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_nadi=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(tbCatatanObservasiRanap.getValueAt(i,16).toString().equals("")&&!tbCatatanObservasiRanap.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_rr=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(tbCatatanObservasiRanap.getValueAt(i,18).toString().equals("")&&!tbCatatanObservasiRanap.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"degree Celsius\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"Cel\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_suhu=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Saturasi Oksigen
+                    if(tbCatatanObservasiRanap.getValueAt(i,20).toString().equals("")&&!tbCatatanObservasiRanap.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_spo2=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi Rawat Inap
+                    if(!tbCatatanObservasiRanap.getValueAt(i,10).toString().equals("")&&tbCatatanObservasiRanap.getValueAt(i,21).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbCatatanObservasiRanap.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi Rawat Inap\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kesadaran\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanap.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbCatatanObservasiRanap.getValueAt(i,1).toString(),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanap.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbCatatanObservasiRanap.setValueAt(response.asText(),i,21);
+                                    tbCatatanObservasiRanap.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateCatatanObservasiRanap() {
+        for(i=0;i<tbCatatanObservasiRanap.getRowCount();i++){
+            if(tbCatatanObservasiRanap.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiRanap.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiRanap.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiRanap.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiRanap.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //GCS
+                    if(!tbCatatanObservasiRanap.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9269-2\"," +
+                                                    "\"display\": \"Glasgow coma score total\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"GCS (E,V,M)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("GCS(E,V,M) : "+tbCatatanObservasiRanap.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi GCS : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(!tbCatatanObservasiRanap.getValueAt(i,12).toString().equals("")){
+                        arrSplit = tbCatatanObservasiRanap.getValueAt(i,11).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(!tbCatatanObservasiRanap.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(!tbCatatanObservasiRanap.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(!tbCatatanObservasiRanap.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"degree Celsius\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"Cel\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Saturasi Oksigen
+                    if(!tbCatatanObservasiRanap.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanap.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanap.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi Rawat Inap
+                    if(!tbCatatanObservasiRanap.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiRanap.getValueAt(i,21).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbCatatanObservasiRanap.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanap.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanap.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanap.getValueAt(i,21).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi Rawat Inap\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kesadaran\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanap.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbCatatanObservasiRanap.getValueAt(i,21).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbCatatanObservasiRanap.getValueAt(i,21).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbCatatanObservasiRanap.setValueAt(false,i,0);
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimCatatanObservasiRanapKebidanan() {
+        for(i=0;i<tbCatatanObservasiRanapKebidanan.getRowCount();i++){
+            if(tbCatatanObservasiRanapKebidanan.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiRanapKebidanan.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiRanapKebidanan.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiRanapKebidanan.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiRanapKebidanan.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //GCS
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9269-2\"," +
+                                                    "\"display\": \"Glasgow coma score total\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"GCS (E,V,M)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("GCS(E,V,M) : "+tbCatatanObservasiRanapKebidanan.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_gcs=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi GCS : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,11).toString().replaceAll("[^0-9]","").equals("")){
+                        arrSplit = tbCatatanObservasiRanapKebidanan.getValueAt(i,11).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_td=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_nadi=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_rr=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"degree Celsius\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"Cel\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_suhu=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Saturasi Oksigen
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_spo2=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //HIS
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"70514001\"," +
+                                                    "\"display\": \"Uterine contraction\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"His (Kontraksi Uterus)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,21).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_his=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi HIS : "+e);
+                        }
+                    }
+
+                    //DJJ
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"55283-6\"," +
+                                                    "\"display\": \"Fetal Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Denyut Jantung Janin (DJJ)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,23).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_djj=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,24);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi DJJ : "+e);
+                        }
+                    }
+
+                    //PPV
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"289530006\"," +
+                                                    "\"display\": \"Vaginal bleeding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Perdarahan Per Vaginam (PPV)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,25).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_ppv=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi PPV : "+e);
+                        }
+                    }
+
+                    //Vaginal Toucher
+                    if(tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8707-2\"," +
+                                                    "\"display\": \"Physical findings of Pelvis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Vaginal Toucher (VT)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,27).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_vt=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(), i,28);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Vaginal Toucher : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi Rawat Inap Kebidanan
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString().equals("")&&tbCatatanObservasiRanapKebidanan.getValueAt(i,29).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi Rawat Inap Kebidanan\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kesadaran\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Pemantauan Ibu dan Janin\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbCatatanObservasiRanapKebidanan.getValueAt(i,1).toString(),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(response.asText(),i,29);
+                                    tbCatatanObservasiRanapKebidanan.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi Rawat Inap Kebidanan : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateCatatanObservasiRanapKebidanan() {
+        for(i=0;i<tbCatatanObservasiRanapKebidanan.getRowCount();i++){
+            if(tbCatatanObservasiRanapKebidanan.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiRanapKebidanan.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiRanapKebidanan.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiRanapKebidanan.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiRanapKebidanan.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //GCS
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9269-2\"," +
+                                                    "\"display\": \"Glasgow coma score total\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"GCS (E,V,M)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("GCS(E,V,M) : "+tbCatatanObservasiRanapKebidanan.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi GCS : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString().equals("")){
+                        arrSplit = tbCatatanObservasiRanapKebidanan.getValueAt(i,11).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"degree Celsius\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"Cel\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Saturasi Oksigen
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapKebidanan.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //HIS
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"70514001\"," +
+                                                    "\"display\": \"Uterine contraction\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"His (Kontraksi Uterus)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,21).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi HIS : "+e);
+                        }
+                    }
+
+                    //DJJ
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"55283-6\"," +
+                                                    "\"display\": \"Fetal Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Denyut Jantung Janin (DJJ)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,23).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi DJJ : "+e);
+                        }
+                    }
+
+                    //PPV
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"289530006\"," +
+                                                    "\"display\": \"Vaginal bleeding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Perdarahan Per Vaginam (PPV)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,25).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi PPV : "+e);
+                        }
+                    }
+
+                    //Vaginal Toucher
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8707-2\"," +
+                                                    "\"display\": \"Physical findings of Pelvis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Vaginal Toucher (VT)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapKebidanan.getValueAt(i,27).toString().equals("")?"-":tbCatatanObservasiRanapKebidanan.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Vaginal Toucher : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi Rawat Inap Kebidanan
+                    if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString().equals("")&&!tbCatatanObservasiRanapKebidanan.getValueAt(i,29).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapKebidanan.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiRanapKebidanan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi Rawat Inap Kebidanan\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kesadaran\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Pemantauan Ibu dan Janin\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,29).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbCatatanObservasiRanapKebidanan.getValueAt(i,29).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbCatatanObservasiRanapKebidanan.setValueAt(false,i,0);
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi Rawat Inap Kebidanan : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimCatatanObservasiRanapPostPartum() {
+        for(i=0;i<tbCatatanObservasiRanapPostPartum.getRowCount();i++){
+            if(tbCatatanObservasiRanapPostPartum.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiRanapPostPartum.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiRanapPostPartum.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiRanapPostPartum.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiRanapPostPartum.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //GCS
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9269-2\"," +
+                                                    "\"display\": \"Glasgow coma score total\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"GCS (E,V,M)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("GCS(E,V,M) : "+tbCatatanObservasiRanapPostPartum.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_gcs=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi GCS : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,11).toString().replaceAll("[^0-9]","").equals("")){
+                        arrSplit = tbCatatanObservasiRanapPostPartum.getValueAt(i,11).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_td=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_nadi=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_rr=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"degree Celsius\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"Cel\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_suhu=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Saturasi Oksigen
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_spo2=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //TFU
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"364253002\"," +
+                                                    "\"display\": \"Fundal height of uterus\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tinggi Fundus Uteri (TFU)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,21).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_tfu=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi TFU : "+e);
+                        }
+                    }
+
+                    //Kontraksi
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"70514001\"," +
+                                                    "\"display\": \"Uterine contraction\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kontraksi Uterus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,23).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_kontraksi=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,24);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontraksi : "+e);
+                        }
+                    }
+
+                    //Perdarahan
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"719051004\"," +
+                                                    "\"display\": \"Quantity of postpartum maternal blood loss\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Perdarahan Postpartum\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,25).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_perdarahan=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perdarahan : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Keterangan Observasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,27).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_keterangan=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(), i,28);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi Rawat Inap Post Partum
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString().equals("")&&tbCatatanObservasiRanapPostPartum.getValueAt(i,29).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi Rawat Inap Post Partum\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kesadaran\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Pemantauan Ibu Post Partum\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbCatatanObservasiRanapPostPartum.getValueAt(i,1).toString(),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(response.asText(),i,29);
+                                    tbCatatanObservasiRanapPostPartum.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi Rawat Inap Post Partum : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateCatatanObservasiRanapPostPartum() {
+        for(i=0;i<tbCatatanObservasiRanapPostPartum.getRowCount();i++){
+            if(tbCatatanObservasiRanapPostPartum.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiRanapPostPartum.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiRanapPostPartum.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiRanapPostPartum.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiRanapPostPartum.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //GCS
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9269-2\"," +
+                                                    "\"display\": \"Glasgow coma score total\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"GCS (E,V,M)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("GCS(E,V,M) : "+tbCatatanObservasiRanapPostPartum.getValueAt(i,9).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi GCS : "+e);
+                        }
+                    }
+
+                    //Tekanan Darah
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString().equals("")){
+                        arrSplit = tbCatatanObservasiRanapPostPartum.getValueAt(i,11).toString().split("/");
+                        sistole="0";
+                        try {
+                            if(!arrSplit[0].equals("")){
+                                sistole=arrSplit[0].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            sistole="0";
+                        }
+                        diastole="0";
+                        try {
+                            if(!arrSplit[1].equals("")){
+                                diastole=arrSplit[1].replaceAll("[^0-9]","");
+                            }
+                        } catch (Exception e) {
+                            diastole="0";
+                        }
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"35094-2\"," +
+                                                    "\"display\": \"Blood pressure panel\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tekanan Darah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"component\" : ["+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8480-6\"," +
+                                                            "\"display\" : \"Systolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+sistole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+","+
+                                            "{" +
+                                                "\"code\" : {" +
+                                                    "\"coding\" : ["+
+                                                        "{" +
+                                                            "\"system\" : \"http://loinc.org\"," +
+                                                            "\"code\" : \"8462-4\"," +
+                                                            "\"display\" : \"Diastolic blood pressure\"" +
+                                                        "}"+
+                                                    "]" +
+                                                "}," +
+                                                "\"valueQuantity\" : {" +
+                                                    "\"value\" : "+diastole+"," +
+                                                    "\"unit\" : \"mmHg\"," +
+                                                    "\"system\" : \"http://unitsofmeasure.org\"," +
+                                                    "\"code\" : \"mm[Hg]\"" +
+                                                "}" +
+                                            "}"+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tekanan Darah : "+e);
+                        }
+                    }
+
+                    //Nadi
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8867-4\"," +
+                                                    "\"display\": \"Heart rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Nadi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Nadi : "+e);
+                        }
+                    }
+
+                    //Respirasi
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"9279-1\"," +
+                                                    "\"display\": \"Respiratory rate\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respirasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Respirasi : "+e);
+                        }
+                    }
+
+                    //Suhu
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8310-5\"," +
+                                                    "\"display\": \"Body temperature\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Suhu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,17).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"degree Celsius\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"Cel\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Suhu : "+e);
+                        }
+                    }
+
+                    //Saturasi Oksigen
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"59408-5\"," +
+                                                    "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Saturasi Oksigen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiRanapPostPartum.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"%\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"%\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Saturasi Oksigen : "+e);
+                        }
+                    }
+
+                    //TFU
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"364253002\"," +
+                                                    "\"display\": \"Fundal height of uterus\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tinggi Fundus Uteri (TFU)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,21).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi TFU : "+e);
+                        }
+                    }
+
+                    //Kontraksi
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"70514001\"," +
+                                                    "\"display\": \"Uterine contraction\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Kontraksi Uterus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,23).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontraksi : "+e);
+                        }
+                    }
+
+                    //Perdarahan
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"719051004\"," +
+                                                    "\"display\": \"Quantity of postpartum maternal blood loss\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Perdarahan Postpartum\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,25).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Perdarahan : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Keterangan Observasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiRanapPostPartum.getValueAt(i,27).toString().equals("")?"-":tbCatatanObservasiRanapPostPartum.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi Rawat Inap Post Partum
+                    if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString().equals("")&&!tbCatatanObservasiRanapPostPartum.getValueAt(i,29).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,16).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,18).toString()).append("\"},");
+                            }
+                            if(!tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbCatatanObservasiRanapPostPartum.getValueAt(i,20).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiRanapPostPartum.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi Rawat Inap Post Partum\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kesadaran\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Pemantauan Ibu Post Partum\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,29).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbCatatanObservasiRanapPostPartum.getValueAt(i,29).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbCatatanObservasiRanapPostPartum.setValueAt(false,i,0);
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi Rawat Inap Post Partum : "+e);
                         }
                     }
                     masalahbuilder=null;

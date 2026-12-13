@@ -117,7 +117,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             if(i==0){
                 column.setPreferredWidth(35);
             }else if(i==1){
-                column.setPreferredWidth(330);
+                column.setPreferredWidth(350);
             }else if(i==2){
                 column.setPreferredWidth(50);
             }else if(i==3){

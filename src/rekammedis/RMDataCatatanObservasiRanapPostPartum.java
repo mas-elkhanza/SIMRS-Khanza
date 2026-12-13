@@ -1936,7 +1936,7 @@ public final class RMDataCatatanObservasiRanapPostPartum extends javax.swing.JDi
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_ranap_postpartum","?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",14,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_ranap_postpartum","?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",14,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),GCS.getText(),
             TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),TFU.getText(),Kontraksi.getText(),Perdarahan.getText(),Keterangan.getText(),KdPetugas.getText()
         })==true){

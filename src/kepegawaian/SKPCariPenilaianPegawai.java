@@ -28,6 +28,8 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -140,6 +142,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
         NoPenilaian = new widget.TextBox();
         label15 = new widget.Label();
         BtnHapus = new widget.Button();
+        BtnFormulir = new widget.Button();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -150,7 +153,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Cari Data Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Cari Data Penilaian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
@@ -482,7 +485,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
             }
         });
         FormInput.add(NoPenilaian);
-        NoPenilaian.setBounds(64, 10, 183, 23);
+        NoPenilaian.setBounds(64, 10, 151, 23);
 
         label15.setText("Nomor :");
         label15.setName("label15"); // NOI18N
@@ -501,7 +504,19 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnHapus);
-        BtnHapus.setBounds(249, 10, 28, 23);
+        BtnHapus.setBounds(218, 10, 28, 23);
+
+        BtnFormulir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item (copy).png"))); // NOI18N
+        BtnFormulir.setToolTipText("Formulir Pengkajian SKP");
+        BtnFormulir.setName("BtnFormulir"); // NOI18N
+        BtnFormulir.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnFormulir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnFormulirActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnFormulir);
+        BtnFormulir.setBounds(249, 10, 28, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -879,6 +894,66 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         Valid.pindah(evt,btnPenilai,btnKategori);
     }//GEN-LAST:event_btnDinilaiKeyPressed
 
+    private void BtnFormulirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnFormulirActionPerformed
+        if(NoPenilaian.getText().trim().equals("")){
+            Valid.textKosong(NoPenilaian,"No.Pengkajian");
+        }else if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+        }else{
+            try {
+                ps=koneksi.prepareStatement(
+                    "select skp_penilaian.tanggal,skp_penilaian.nik_penilai,penilai.nama as nama_penilai,sha1(sidikjari_penilai.sidikjari) as finger_penilai,"+
+                    "skp_penilaian.nik_dinilai,dinilai.nama as nama_dinilai,sha1(sidikjari_dinilai.sidikjari) as finger_dinilai from skp_penilaian "+
+                    "inner join pegawai as penilai on penilai.nik=skp_penilaian.nik_penilai inner join pegawai as dinilai on dinilai.nik=skp_penilaian.nik_dinilai "+
+                    "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                    "left join sidikjari as sidikjari_penilai on sidikjari_penilai.id=penilai.id left join sidikjari as sidikjari_dinilai on sidikjari_dinilai.id=dinilai.id "+
+                    "where skp_penilaian.nomor_penilaian=? limit 1"
+                );
+                try {
+                    ps.setString(1,NoPenilaian.getText().trim());
+                    rs=ps.executeQuery();
+                    if(rs.next()){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_penilai")+"\nID "+(rs.getString("finger_penilai")==null?rs.getString("nik_penilai"):rs.getString("finger_penilai"))+"\n"+rs.getString("tanggal").substring(0,10));
+                        param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_dinilai")+"\nID "+(rs.getString("finger_dinilai")==null?rs.getString("nik_dinilai"):rs.getString("finger_dinilai"))+"\n"+rs.getString("tanggal").substring(0,10));
+                        Valid.MyReportqry("rptFormulirSKPPenilaianPegawai.jasper","report","::[ Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",
+                            "select skp_penilaian.nomor_penilaian,skp_penilaian.tanggal,skp_penilaian.nik_penilai,penilai.nama as nama_penilai,skp_penilaian.nik_dinilai,"+
+                            "dinilai.nama as nama_dinilai,dinilai.jbtn,departemen.nama as departemen,skp_penilaian.keterangan,skp_kategori_penilaian.sasaran,"+
+                            "skp_kategori_penilaian.nama_kategori,skp_kriteria_penilaian.nama_kriteria,skp_detail_penilaian.skala_penilaian from skp_penilaian "+
+                            "inner join pegawai as penilai on penilai.nik=skp_penilaian.nik_penilai inner join pegawai as dinilai on dinilai.nik=skp_penilaian.nik_dinilai "+
+                            "inner join departemen on departemen.dep_id=dinilai.departemen "+
+                            "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                            "inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
+                            "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori "+
+                            "where skp_penilaian.nomor_penilaian='"+NoPenilaian.getText().trim()+"' "+
+                            "order by skp_kategori_penilaian.sasaran,skp_kategori_penilaian.kode_kategori,skp_kriteria_penilaian.kode_kriteria",param
+                        );
+                    }else{
+                        JOptionPane.showMessageDialog(null,"Maaf, No.Pengkajian tidak ditemukan atau belum ada kriteria yang dinilai...!!!!");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            }
+        }
+    }//GEN-LAST:event_BtnFormulirActionPerformed
+
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(NoPenilaian.getText().trim().equals("")){
             Valid.textKosong(NoPenilaian,"No.Pengkajian");
@@ -912,6 +987,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
     private widget.Button BtnCari;
+    private widget.Button BtnFormulir;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
