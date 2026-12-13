@@ -46,14 +46,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
     private int i=0,cekada=0;
-    private String link="",json="",iddokter="",idpasien="",sistole="0",diastole="0",statuslanjut="",namapenyakit="";
+    private String link="",json="",iddokter="",iddikonsuli="",idpasien="",sistole="0",diastole="0",statuslanjut="",namapenyakit="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -172,6 +172,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelCatatanObservasiBayi();
         siapkanTabelCatatanObservasiHemodialisa();
         siapkanTabelCatatanObservasiRestrainNonFarma();
+        siapkanTabelCatatanObservasiVentilator();
+        siapkanTabelCatatanKeperawatanRanap();
+        siapkanTabelKonsultasiMedik();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -14516,6 +14519,228 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbCatatanObservasiRestrainNonFarma.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelCatatanObservasiVentilator() {
+        tabModeCatatanObservasiVentilator=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Mode","ID Observation Mode","VT","ID Observation VT","Pakar","ID Observation Pakar","RR","ID Observation RR","REEF/PS","ID Observation Peep","EE",
+                "ID Observation EE","Keterangan","ID Observation Keterangan","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbCatatanObservasiVentilator.setModel(tabModeCatatanObservasiVentilator);
+        tbCatatanObservasiVentilator.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbCatatanObservasiVentilator.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 24; i++) {
+            TableColumn column = tbCatatanObservasiVentilator.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbCatatanObservasiVentilator.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelCatatanKeperawatanRanap() {
+        tabModeCatatanKeperawatanRanap=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Uraian","ID Observation Uraian","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbCatatanKeperawatanRanap.setModel(tabModeCatatanKeperawatanRanap);
+        tbCatatanKeperawatanRanap.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbCatatanKeperawatanRanap.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 12; i++) {
+            TableColumn column = tbCatatanKeperawatanRanap.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbCatatanKeperawatanRanap.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelKonsultasiMedik() {
+        tabModeKonsultasiMedik=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Dokter Peminta","No.KTP Peminta","Tanggal Konsultasi","No.Permintaan","Jenis Permintaan","Dokter Dikonsuli","No.KTP Dikonsuli","Diagnosa Kerja","ID Condition Diagnosa Kerja",
+                "Uraian Konsultasi","ID Communication Konsultasi","Tanggal Jawaban","Diagnosa Kerja Jawaban","ID Condition Diagnosa Jawaban","Uraian Jawaban","ID Communication Jawaban","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbKonsultasiMedik.setModel(tabModeKonsultasiMedik);
+        tbKonsultasiMedik.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbKonsultasiMedik.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 23; i++) {
+            TableColumn column = tbKonsultasiMedik.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(120);
+            }else if(i==10){
+                column.setPreferredWidth(120);
+            }else if(i==11){
+                column.setPreferredWidth(160);
+            }else if(i==12){
+                column.setPreferredWidth(110);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(250);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(115);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(215);
+            }else if(i==20){
+                column.setPreferredWidth(250);
+            }else if(i==21){
+                column.setPreferredWidth(215);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbKonsultasiMedik.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -14813,6 +15038,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalCatatanObservasiRestrainNonFarma = new widget.InternalFrame();
         ScrollCatatanObservasiRestrainNonFarma = new widget.ScrollPane();
         tbCatatanObservasiRestrainNonFarma = new widget.Table();
+        internalCatatanObservasiVentilator = new widget.InternalFrame();
+        ScrollCatatanObservasiVentilator = new widget.ScrollPane();
+        tbCatatanObservasiVentilator = new widget.Table();
+        internalCatatanKeperawatanRanap = new widget.InternalFrame();
+        ScrollCatatanKeperawatanRanap = new widget.ScrollPane();
+        tbCatatanKeperawatanRanap = new widget.Table();
+        internalKonsultasiMedik = new widget.InternalFrame();
+        ScrollKonsultasiMedik = new widget.ScrollPane();
+        tbKonsultasiMedik = new widget.Table();
         PanelAccorAwalKeperawatanRanapBayi = new widget.PanelBiasa();
         ChkAccorAwalKeperawatanRanapBayi = new widget.CekBox();
         ScrollHTMLAwalKeperawatanRanapBayi = new widget.ScrollPane();
@@ -16864,6 +17098,54 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Catatan Observasi Restrain Nonfarmakologi", internalCatatanObservasiRestrainNonFarma);
 
+        internalCatatanObservasiVentilator.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalCatatanObservasiVentilator.setName("internalCatatanObservasiVentilator"); // NOI18N
+        internalCatatanObservasiVentilator.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollCatatanObservasiVentilator.setComponentPopupMenu(jPopupMenu1);
+        ScrollCatatanObservasiVentilator.setName("ScrollCatatanObservasiVentilator"); // NOI18N
+        ScrollCatatanObservasiVentilator.setOpaque(true);
+
+        tbCatatanObservasiVentilator.setComponentPopupMenu(jPopupMenu1);
+        tbCatatanObservasiVentilator.setName("tbCatatanObservasiVentilator"); // NOI18N
+        ScrollCatatanObservasiVentilator.setViewportView(tbCatatanObservasiVentilator);
+
+        internalCatatanObservasiVentilator.add(ScrollCatatanObservasiVentilator, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu", internalCatatanObservasiVentilator);
+
+        internalCatatanKeperawatanRanap.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalCatatanKeperawatanRanap.setName("internalCatatanKeperawatanRanap"); // NOI18N
+        internalCatatanKeperawatanRanap.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollCatatanKeperawatanRanap.setComponentPopupMenu(jPopupMenu1);
+        ScrollCatatanKeperawatanRanap.setName("ScrollCatatanKeperawatanRanap"); // NOI18N
+        ScrollCatatanKeperawatanRanap.setOpaque(true);
+
+        tbCatatanKeperawatanRanap.setComponentPopupMenu(jPopupMenu1);
+        tbCatatanKeperawatanRanap.setName("tbCatatanKeperawatanRanap"); // NOI18N
+        ScrollCatatanKeperawatanRanap.setViewportView(tbCatatanKeperawatanRanap);
+
+        internalCatatanKeperawatanRanap.add(ScrollCatatanKeperawatanRanap, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Catatan Keperawatan Rawat Inap", internalCatatanKeperawatanRanap);
+
+        internalKonsultasiMedik.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalKonsultasiMedik.setName("internalKonsultasiMedik"); // NOI18N
+        internalKonsultasiMedik.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollKonsultasiMedik.setComponentPopupMenu(jPopupMenu1);
+        ScrollKonsultasiMedik.setName("ScrollKonsultasiMedik"); // NOI18N
+        ScrollKonsultasiMedik.setOpaque(true);
+
+        tbKonsultasiMedik.setComponentPopupMenu(jPopupMenu1);
+        tbKonsultasiMedik.setName("tbKonsultasiMedik"); // NOI18N
+        ScrollKonsultasiMedik.setViewportView(tbKonsultasiMedik);
+
+        internalKonsultasiMedik.add(ScrollKonsultasiMedik, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Konsultasi Medik", internalKonsultasiMedik);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -17266,6 +17548,21 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="CATATAN OBSERVASI RESTRAIN NONFARMAKOLOGI";
                 namaFile="DataSatuSehatCompositionRMECatatanObservasiRestrainNonfarmakologi";
                 break;
+            case 76:
+                tabel=tbCatatanObservasiVentilator;
+                judul="CATATAN OBSERVASI & PEMASANGAN VENTILATOR INSTALASI INTENSIF TERPADU";
+                namaFile="DataSatuSehatCompositionRMECatatanObservasi&PemasanganVentilatorInstalasiIntensifTerpadu";
+                break;
+            case 77:
+                tabel=tbCatatanKeperawatanRanap;
+                judul="CATATAN KEPERAWATAN RAWAT INAP";
+                namaFile="DataSatuSehatCompositionRMECatatanKeperawatanRawatInap";
+                break;
+            case 78:
+                tabel=tbKonsultasiMedik;
+                judul="KONSULTASI MEDIK";
+                namaFile="DataSatuSehatCompositionRMEKonsultasiMedik";
+                break;
             default:
                 break;
         }
@@ -17580,6 +17877,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimCatatanObservasiHemodialisa();
         }else if(TabRawat.getSelectedIndex()==75){
             KirimCatatanObservasiRestrainNonFarma();
+        }else if(TabRawat.getSelectedIndex()==76){
+            KirimCatatanObservasiVentilator();
+        }else if(TabRawat.getSelectedIndex()==77){
+            KirimCatatanKeperawatanRanap();
+        }else if(TabRawat.getSelectedIndex()==78){
+            KirimKonsultasiMedik();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -17888,6 +18191,18 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 75:
                 for(i=0;i<tbCatatanObservasiRestrainNonFarma.getRowCount();i++){
                     tbCatatanObservasiRestrainNonFarma.setValueAt(true,i,0);
+                }   break;
+            case 76:
+                for(i=0;i<tbCatatanObservasiVentilator.getRowCount();i++){
+                    tbCatatanObservasiVentilator.setValueAt(true,i,0);
+                }   break;
+            case 77:
+                for(i=0;i<tbCatatanKeperawatanRanap.getRowCount();i++){
+                    tbCatatanKeperawatanRanap.setValueAt(true,i,0);
+                }   break;
+            case 78:
+                for(i=0;i<tbKonsultasiMedik.getRowCount();i++){
+                    tbKonsultasiMedik.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -18200,6 +18515,18 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbCatatanObservasiRestrainNonFarma.getRowCount();i++){
                     tbCatatanObservasiRestrainNonFarma.setValueAt(false,i,0);
                 }   break;
+            case 76:
+                for(i=0;i<tbCatatanObservasiVentilator.getRowCount();i++){
+                    tbCatatanObservasiVentilator.setValueAt(false,i,0);
+                }   break;
+            case 77:
+                for(i=0;i<tbCatatanKeperawatanRanap.getRowCount();i++){
+                    tbCatatanKeperawatanRanap.setValueAt(false,i,0);
+                }   break;
+            case 78:
+                for(i=0;i<tbKonsultasiMedik.getRowCount();i++){
+                    tbKonsultasiMedik.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -18447,6 +18774,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
             case 75:
                 runBackground(() ->tampilCatatanObservasiRestrainNonFarma());
+                break;
+            case 76:
+                runBackground(() ->tampilCatatanObservasiVentilator());
+                break;
+            case 77:
+                runBackground(() ->tampilCatatanKeperawatanRanap());
+                break;
+            case 78:
+                runBackground(() ->tampilKonsultasiMedik());
                 break;
             default:
                 break;
@@ -18701,6 +19037,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateCatatanObservasiHemodialisa();
         }else if(TabRawat.getSelectedIndex()==75){
             UpdateCatatanObservasiRestrainNonFarma();
+        }else if(TabRawat.getSelectedIndex()==76){
+            UpdateCatatanObservasiVentilator();
+        }else if(TabRawat.getSelectedIndex()==77){
+            UpdateCatatanKeperawatanRanap();
+        }else if(TabRawat.getSelectedIndex()==78){
+            UpdateKonsultasiMedik();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -19132,6 +19474,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollCatatanObservasiBayi;
     private widget.ScrollPane ScrollCatatanObservasiHemodialisa;
     private widget.ScrollPane ScrollCatatanObservasiRestrainNonFarma;
+    private widget.ScrollPane ScrollCatatanObservasiVentilator;
+    private widget.ScrollPane ScrollCatatanKeperawatanRanap;
+    private widget.ScrollPane ScrollKonsultasiMedik;
     private widget.ScrollPane ScrollHTMLMedisRalanGigi;
     private widget.PanelBiasa PanelAccorMedisRalanGigi;
     private widget.CekBox ChkAccorMedisRalanGigi;
@@ -19214,6 +19559,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalCatatanObservasiBayi;
     private widget.InternalFrame internalCatatanObservasiHemodialisa;
     private widget.InternalFrame internalCatatanObservasiRestrainNonFarma;
+    private widget.InternalFrame internalCatatanObservasiVentilator;
+    private widget.InternalFrame internalCatatanKeperawatanRanap;
+    private widget.InternalFrame internalKonsultasiMedik;
     private widget.InternalFrame internalPsikologi;
     private widget.InternalFrame internalPsikologiKlinis;
     private widget.InternalFrame internalTerapiOkupasi;
@@ -19302,6 +19650,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbCatatanObservasiBayi;
     private widget.Table tbCatatanObservasiHemodialisa;
     private widget.Table tbCatatanObservasiRestrainNonFarma;
+    private widget.Table tbCatatanObservasiVentilator;
+    private widget.Table tbCatatanKeperawatanRanap;
+    private widget.Table tbKonsultasiMedik;
     private widget.Table tbPsikologi;
     private widget.Table tbPsikologiKlinis;
     private widget.Table tbTerapiOkupasi;
@@ -26013,6 +26364,160 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Catatan Observasi Restrain Nonfarmakologi : "+e);
         }
         LCount.setText(""+tabModeCatatanObservasiRestrainNonFarma.getRowCount());
+    }
+
+    private void tampilCatatanObservasiVentilator() {
+        Valid.tabelKosong(tabModeCatatanObservasiVentilator);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(catatan_observasi_ventilator.tgl_perawatan,' ',catatan_observasi_ventilator.jam_rawat) as tanggal,"+
+               "catatan_observasi_ventilator.mode,catatan_observasi_ventilator.id_observation_mode,catatan_observasi_ventilator.vt,catatan_observasi_ventilator.id_observation_vt,"+
+               "catatan_observasi_ventilator.pakar,catatan_observasi_ventilator.id_observation_pakar,catatan_observasi_ventilator.rr,catatan_observasi_ventilator.id_observation_rr,"+
+               "catatan_observasi_ventilator.reefps,catatan_observasi_ventilator.id_observation_peep,catatan_observasi_ventilator.ee,catatan_observasi_ventilator.id_observation_ee,"+
+               "catatan_observasi_ventilator.keterangan,catatan_observasi_ventilator.id_observation_keterangan,catatan_observasi_ventilator.id_composition "+
+               "from reg_periksa inner join catatan_observasi_ventilator on reg_periksa.no_rawat=catatan_observasi_ventilator.no_rawat inner join pegawai on catatan_observasi_ventilator.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where catatan_observasi_ventilator.tgl_perawatan between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeCatatanObservasiVentilator.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("mode"),rs.getString("id_observation_mode"),rs.getString("vt"),rs.getString("id_observation_vt"),
+                        rs.getString("pakar"),rs.getString("id_observation_pakar"),rs.getString("rr"),rs.getString("id_observation_rr"),
+                        rs.getString("reefps"),rs.getString("id_observation_peep"),rs.getString("ee"),rs.getString("id_observation_ee"),
+                        rs.getString("keterangan"),rs.getString("id_observation_keterangan"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu : "+e);
+        }
+        LCount.setText(""+tabModeCatatanObservasiVentilator.getRowCount());
+    }
+
+    private void tampilCatatanKeperawatanRanap() {
+        Valid.tabelKosong(tabModeCatatanKeperawatanRanap);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,concat(catatan_keperawatan_ranap.tanggal,' ',catatan_keperawatan_ranap.jam) as tanggal,"+
+               "catatan_keperawatan_ranap.uraian,catatan_keperawatan_ranap.id_observation_uraian,catatan_keperawatan_ranap.id_composition "+
+               "from reg_periksa inner join catatan_keperawatan_ranap on reg_periksa.no_rawat=catatan_keperawatan_ranap.no_rawat inner join pegawai on catatan_keperawatan_ranap.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where catatan_keperawatan_ranap.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeCatatanKeperawatanRanap.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("uraian"),rs.getString("id_observation_uraian"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Catatan Keperawatan Rawat Inap : "+e);
+        }
+        LCount.setText(""+tabModeCatatanKeperawatanRanap.getRowCount());
+    }
+
+    private void tampilKonsultasiMedik() {
+        Valid.tabelKosong(tabModeKonsultasiMedik);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,"+
+               "date_format(konsultasi_medik.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,konsultasi_medik.no_permintaan,konsultasi_medik.jenis_permintaan,pegawai2.nama as nama_dikonsuli,"+
+               "pegawai2.no_ktp as ktp_dikonsuli,konsultasi_medik.diagnosa_kerja,konsultasi_medik.id_condition_diagnosa_kerja,konsultasi_medik.uraian_konsultasi,konsultasi_medik.id_communication_konsul,"+
+               "ifnull(date_format(jawaban_konsultasi_medik.tanggal,'%Y-%m-%d %H:%i:%s'),'') as tanggal_jawaban,ifnull(jawaban_konsultasi_medik.diagnosa_kerja,'') as diagnosa_jawaban,"+
+               "ifnull(jawaban_konsultasi_medik.id_condition_diagnosa_jawaban,'') as id_condition_diagnosa_jawaban,ifnull(jawaban_konsultasi_medik.uraian_jawaban,'') as uraian_jawaban,"+
+               "ifnull(jawaban_konsultasi_medik.id_communication_jawaban,'') as id_communication_jawaban,konsultasi_medik.id_composition "+
+               "from reg_periksa inner join konsultasi_medik on reg_periksa.no_rawat=konsultasi_medik.no_rawat inner join pegawai on konsultasi_medik.kd_dokter=pegawai.nik "+
+               "inner join pegawai as pegawai2 on konsultasi_medik.kd_dokter_dikonsuli=pegawai2.nik inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+               "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat left join jawaban_konsultasi_medik on jawaban_konsultasi_medik.no_permintaan=konsultasi_medik.no_permintaan "+
+               "where konsultasi_medik.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ? or "+
+               "konsultasi_medik.no_permintaan like ? or pegawai2.nama like ? or pegawai2.no_ktp like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                    ps.setString(9,"%"+TCari.getText()+"%");
+                    ps.setString(10,"%"+TCari.getText()+"%");
+                    ps.setString(11,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeKonsultasiMedik.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),
+                        rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
+                        rs.getString("no_permintaan"),rs.getString("jenis_permintaan"),rs.getString("nama_dikonsuli"),rs.getString("ktp_dikonsuli"),
+                        rs.getString("diagnosa_kerja"),rs.getString("id_condition_diagnosa_kerja"),rs.getString("uraian_konsultasi"),rs.getString("id_communication_konsul"),
+                        rs.getString("tanggal_jawaban"),rs.getString("diagnosa_jawaban"),rs.getString("id_condition_diagnosa_jawaban"),rs.getString("uraian_jawaban"),
+                        rs.getString("id_communication_jawaban"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Konsultasi Medik : "+e);
+        }
+        LCount.setText(""+tabModeKonsultasiMedik.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -231493,6 +231998,1952 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
                     masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimCatatanObservasiVentilator() {
+        for(i=0;i<tbCatatanObservasiVentilator.getRowCount();i++){
+            if(tbCatatanObservasiVentilator.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiVentilator.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiVentilator.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiVentilator.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiVentilator.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Mode
+                    if(tbCatatanObservasiVentilator.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"20124-4\"," +
+                                                    "\"display\": \"Ventilation mode Ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Mode Ventilator\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,9).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_mode=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Mode : "+e);
+                        }
+                    }
+
+                    //VT
+                    if(tbCatatanObservasiVentilator.getValueAt(i,12).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"20112-9\"," +
+                                                    "\"display\": \"Tidal volume setting Ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tidal Volume (VT)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiVentilator.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"mL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"mL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_vt=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi VT : "+e);
+                        }
+                    }
+
+                    //Pakar
+                    if(tbCatatanObservasiVentilator.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pakar\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,13).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_pakar=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pakar : "+e);
+                        }
+                    }
+
+                    //RR
+                    if(tbCatatanObservasiVentilator.getValueAt(i,16).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"19834-1\"," +
+                                                    "\"display\": \"Breath rate setting Ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respiratory Rate (RR) Ventilator\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiVentilator.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_rr=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi RR : "+e);
+                        }
+                    }
+
+                    //REEF/PS
+                    if(tbCatatanObservasiVentilator.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"76248-4\"," +
+                                                    "\"display\": \"PEEP Respiratory system --on ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"PEEP/Pressure Support (REEF/PS)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,17).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_peep=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi REEF/PS : "+e);
+                        }
+                    }
+
+                    //EE
+                    if(tbCatatanObservasiVentilator.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"EE\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,19).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_ee=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi EE : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(tbCatatanObservasiVentilator.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Keterangan Ventilator\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,21).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_observation_keterangan=?",4,new String[]{
+                                        response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,12).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,14).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,16).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,18).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,20).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,22).toString().equals("")&&tbCatatanObservasiVentilator.getValueAt(i,23).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Pengaturan Ventilator\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,20).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Keterangan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,22).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_observasi_ventilator","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbCatatanObservasiVentilator.getValueAt(i,1).toString(),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(0,10),tbCatatanObservasiVentilator.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbCatatanObservasiVentilator.setValueAt(response.asText(),i,23);
+                                    tbCatatanObservasiVentilator.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateCatatanObservasiVentilator() {
+        for(i=0;i<tbCatatanObservasiVentilator.getRowCount();i++){
+            if(tbCatatanObservasiVentilator.getValueAt(i,0).toString().equals("true")&&(!tbCatatanObservasiVentilator.getValueAt(i,4).toString().equals(""))&&(!tbCatatanObservasiVentilator.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanObservasiVentilator.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanObservasiVentilator.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Mode
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"20124-4\"," +
+                                                    "\"display\": \"Ventilation mode Ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Mode Ventilator\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,9).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Mode : "+e);
+                        }
+                    }
+
+                    //VT
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"20112-9\"," +
+                                                    "\"display\": \"Tidal volume setting Ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tidal Volume (VT)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiVentilator.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"mL\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"mL\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi VT : "+e);
+                        }
+                    }
+
+                    //Pakar
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pakar\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,13).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pakar : "+e);
+                        }
+                    }
+
+                    //RR
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"19834-1\"," +
+                                                    "\"display\": \"Breath rate setting Ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Respiratory Rate (RR) Ventilator\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbCatatanObservasiVentilator.getValueAt(i,15).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"/min\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"/min\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi RR : "+e);
+                        }
+                    }
+
+                    //REEF/PS
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"76248-4\"," +
+                                                    "\"display\": \"PEEP Respiratory system --on ventilator\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"PEEP/Pressure Support (REEF/PS)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,17).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi REEF/PS : "+e);
+                        }
+                    }
+
+                    //EE
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"EE\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,19).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi EE : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Keterangan Ventilator\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanObservasiVentilator.getValueAt(i,21).toString().equals("")?"-":tbCatatanObservasiVentilator.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanObservasiVentilator.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu
+                    if(!tbCatatanObservasiVentilator.getValueAt(i,10).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,12).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,14).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,16).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,18).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,20).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,22).toString().equals("")&&!tbCatatanObservasiVentilator.getValueAt(i,23).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbCatatanObservasiVentilator.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanObservasiVentilator.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanObservasiVentilator.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Pengaturan Ventilator\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,20).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Keterangan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanObservasiVentilator.getValueAt(i,22).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbCatatanObservasiVentilator.getValueAt(i,23).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbCatatanObservasiVentilator.getValueAt(i,23).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbCatatanObservasiVentilator.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Observasi & Pemasangan Ventilator Instalasi Intensif Terpadu : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimCatatanKeperawatanRanap() {
+        for(i=0;i<tbCatatanKeperawatanRanap.getRowCount();i++){
+            if(tbCatatanKeperawatanRanap.getValueAt(i,0).toString().equals("true")&&(!tbCatatanKeperawatanRanap.getValueAt(i,4).toString().equals(""))&&(!tbCatatanKeperawatanRanap.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanKeperawatanRanap.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanKeperawatanRanap.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Uraian
+                    if(tbCatatanKeperawatanRanap.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Keperawatan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanKeperawatanRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanKeperawatanRanap.getValueAt(i,9).toString().equals("")?"-":tbCatatanKeperawatanRanap.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_keperawatan_ranap","no_rawat=? and tanggal=? and jam=?","id_observation_uraian=?",4,new String[]{
+                                        response.asText(),tbCatatanKeperawatanRanap.getValueAt(i,1).toString(),tbCatatanKeperawatanRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanKeperawatanRanap.getValueAt(i,8).toString().substring(11)
+                                    })==true){
+                                    tbCatatanKeperawatanRanap.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Uraian : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Keperawatan Rawat Inap
+                    if(!tbCatatanKeperawatanRanap.getValueAt(i,10).toString().equals("")&&tbCatatanKeperawatanRanap.getValueAt(i,11).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanKeperawatanRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Keperawatan Rawat Inap\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Catatan Keperawatan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanKeperawatanRanap.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("catatan_keperawatan_ranap","no_rawat=? and tanggal=? and jam=?","id_composition=?",4,new String[]{
+                                    response.asText(),tbCatatanKeperawatanRanap.getValueAt(i,1).toString(),tbCatatanKeperawatanRanap.getValueAt(i,8).toString().substring(0,10),tbCatatanKeperawatanRanap.getValueAt(i,8).toString().substring(11)
+                                })==true){
+                                    tbCatatanKeperawatanRanap.setValueAt(response.asText(),i,11);
+                                    tbCatatanKeperawatanRanap.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Keperawatan Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateCatatanKeperawatanRanap() {
+        for(i=0;i<tbCatatanKeperawatanRanap.getRowCount();i++){
+            if(tbCatatanKeperawatanRanap.getValueAt(i,0).toString().equals("true")&&(!tbCatatanKeperawatanRanap.getValueAt(i,4).toString().equals(""))&&(!tbCatatanKeperawatanRanap.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbCatatanKeperawatanRanap.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbCatatanKeperawatanRanap.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Uraian
+                    if(!tbCatatanKeperawatanRanap.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbCatatanKeperawatanRanap.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Catatan Keperawatan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanKeperawatanRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbCatatanKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbCatatanKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbCatatanKeperawatanRanap.getValueAt(i,9).toString().equals("")?"-":tbCatatanKeperawatanRanap.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbCatatanKeperawatanRanap.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbCatatanKeperawatanRanap.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Uraian : "+e);
+                        }
+                    }
+
+                    //Composition Catatan Keperawatan Rawat Inap
+                    if(!tbCatatanKeperawatanRanap.getValueAt(i,10).toString().equals("")&&!tbCatatanKeperawatanRanap.getValueAt(i,11).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbCatatanKeperawatanRanap.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbCatatanKeperawatanRanap.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbCatatanKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Catatan Keperawatan Rawat Inap\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Catatan Keperawatan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbCatatanKeperawatanRanap.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbCatatanKeperawatanRanap.getValueAt(i,11).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbCatatanKeperawatanRanap.getValueAt(i,11).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbCatatanKeperawatanRanap.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Catatan Keperawatan Rawat Inap : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimKonsultasiMedik() {
+        for(i=0;i<tbKonsultasiMedik.getRowCount();i++){
+            if(tbKonsultasiMedik.getValueAt(i,0).toString().equals("true")&&(!tbKonsultasiMedik.getValueAt(i,5).toString().equals(""))&&(!tbKonsultasiMedik.getValueAt(i,7).toString().equals(""))&&(!tbKonsultasiMedik.getValueAt(i,12).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbKonsultasiMedik.getValueAt(i,7).toString());
+                    iddikonsuli = cekViaSatuSehat.tampilIDParktisi(tbKonsultasiMedik.getValueAt(i,12).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbKonsultasiMedik.getValueAt(i,4).toString());
+                    StringBuilder entrybuilder = new StringBuilder();
+                    StringBuilder iyembuilder = new StringBuilder();
+
+                    //Diagnosa Kerja Konsul
+                    if(tbKonsultasiMedik.getValueAt(i,14).toString().equals("")&&(!tbKonsultasiMedik.getValueAt(i,13).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,13).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+(tbKonsultasiMedik.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+tbKonsultasiMedik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("konsultasi_medik","no_permintaan=?","id_condition_diagnosa_kerja=?",2,new String[]{
+                                    response.asText(),tbKonsultasiMedik.getValueAt(i,9).toString()
+                                })==true){
+                                    tbKonsultasiMedik.setValueAt(response.asText(),i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Kerja Konsul : "+e);
+                        }
+                    }
+
+                    //Komunikasi Konsultasi
+                    if(tbKonsultasiMedik.getValueAt(i,16).toString().equals("")&&(!(!tbKonsultasiMedik.getValueAt(i,13).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,13).toString().equals("-"))||!tbKonsultasiMedik.getValueAt(i,14).toString().equals(""))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        (tbKonsultasiMedik.getValueAt(i,14).toString().equals("")?"":"\"reasonReference\": [{\"reference\": \"Condition/"+tbKonsultasiMedik.getValueAt(i,14).toString()+"\"}],") +
+                                        "\"sent\": \""+tbKonsultasiMedik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+("Jenis Permintaan : "+tbKonsultasiMedik.getValueAt(i,10).toString()+", Diagnosa Kerja : "+tbKonsultasiMedik.getValueAt(i,13).toString()+", Uraian Konsultasi : "+tbKonsultasiMedik.getValueAt(i,15).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Communication");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Communication",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("konsultasi_medik","no_permintaan=?","id_communication_konsul=?",2,new String[]{
+                                    response.asText(),tbKonsultasiMedik.getValueAt(i,9).toString()
+                                })==true){
+                                    tbKonsultasiMedik.setValueAt(response.asText(),i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Komunikasi Konsultasi : "+e);
+                        }
+                    }
+
+                    //Diagnosa Kerja Jawaban
+                    if(!tbKonsultasiMedik.getValueAt(i,17).toString().equals("")&&tbKonsultasiMedik.getValueAt(i,19).toString().equals("")&&(!tbKonsultasiMedik.getValueAt(i,18).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,18).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+(tbKonsultasiMedik.getValueAt(i,18).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+tbKonsultasiMedik.getValueAt(i,17).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("jawaban_konsultasi_medik","no_permintaan=?","id_condition_diagnosa_jawaban=?",2,new String[]{
+                                    response.asText(),tbKonsultasiMedik.getValueAt(i,9).toString()
+                                })==true){
+                                    tbKonsultasiMedik.setValueAt(response.asText(),i,19);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Kerja Jawaban : "+e);
+                        }
+                    }
+
+                    //Komunikasi Jawaban
+                    if(!tbKonsultasiMedik.getValueAt(i,17).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,16).toString().equals("")&&tbKonsultasiMedik.getValueAt(i,21).toString().equals("")&&(!(!tbKonsultasiMedik.getValueAt(i,18).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,18).toString().equals("-"))||!tbKonsultasiMedik.getValueAt(i,19).toString().equals(""))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"status\": \"completed\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"inResponseTo\": [" +
+                                            "{" +
+                                                "\"reference\": \"Communication/"+tbKonsultasiMedik.getValueAt(i,16).toString()+"\"" +
+                                            "}" +
+                                        "]," +
+                                        (tbKonsultasiMedik.getValueAt(i,19).toString().equals("")?"":"\"reasonReference\": [{\"reference\": \"Condition/"+tbKonsultasiMedik.getValueAt(i,19).toString()+"\"}],") +
+                                        "\"sent\": \""+tbKonsultasiMedik.getValueAt(i,17).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+("Diagnosa Kerja : "+tbKonsultasiMedik.getValueAt(i,18).toString()+", Uraian Jawaban : "+tbKonsultasiMedik.getValueAt(i,20).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Communication");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Communication",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("jawaban_konsultasi_medik","no_permintaan=?","id_communication_jawaban=?",2,new String[]{
+                                    response.asText(),tbKonsultasiMedik.getValueAt(i,9).toString()
+                                })==true){
+                                    tbKonsultasiMedik.setValueAt(response.asText(),i,21);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Komunikasi Jawaban : "+e);
+                        }
+                    }
+
+                    //Composition Konsultasi Medik
+                    if(!tbKonsultasiMedik.getValueAt(i,16).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,17).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,21).toString().equals("")&&tbKonsultasiMedik.getValueAt(i,22).toString().equals("")){
+                        try{
+                            if(!tbKonsultasiMedik.getValueAt(i,14).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Condition/").append(tbKonsultasiMedik.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            entrybuilder.append("{\"reference\": \"Communication/").append(tbKonsultasiMedik.getValueAt(i,16).toString()).append("\"},");
+                            entrybuilder.setLength(entrybuilder.length()-1);
+                            iyembuilder.append("{\"title\": \"Permintaan Konsultasi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                            entrybuilder.setLength(0);
+                            if(!tbKonsultasiMedik.getValueAt(i,19).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Condition/").append(tbKonsultasiMedik.getValueAt(i,19).toString()).append("\"},");
+                            }
+                            entrybuilder.append("{\"reference\": \"Communication/").append(tbKonsultasiMedik.getValueAt(i,21).toString()).append("\"},");
+                            entrybuilder.setLength(entrybuilder.length()-1);
+                            iyembuilder.append("{\"title\": \"Jawaban Konsultasi\",\"entry\": [").append(entrybuilder.toString()).append("]}");
+                                headers = new HttpHeaders();
+                                headers.setContentType(MediaType.APPLICATION_JSON);
+                                headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                json = "{" +
+                                            "\"resourceType\": \"Composition\"," +
+                                            "\"status\": \"final\"," +
+                                            "\"type\": {" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://loinc.org\"," +
+                                                        "\"code\": \"11488-4\"," +
+                                                        "\"display\": \"Consult note\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}," +
+                                            "\"subject\": {" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}," +
+                                            "\"encounter\": {" +
+                                                "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                            "}," +
+                                            "\"author\": [" +
+                                                "{" +
+                                                    "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"date\": \""+tbKonsultasiMedik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                            "\"title\": \"Konsultasi Medik\"," +
+                                            "\"section\": [" +
+                                                iyembuilder.toString() +
+                                            "]" +
+                                       "}";
+                                System.out.println("URL : "+link+"/Composition");
+                                System.out.println("Request JSON : "+json);
+                                requestEntity = new HttpEntity(json,headers);
+                                json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                                System.out.println("Result JSON : "+json);
+                                root = mapper.readTree(json);
+                                response = root.path("id");
+                                if(!response.asText().equals("")){
+                                    if(Sequel.mengedittf("konsultasi_medik","no_permintaan=?","id_composition=?",2,new String[]{
+                                        response.asText(),tbKonsultasiMedik.getValueAt(i,9).toString()
+                                    })==true){
+                                        tbKonsultasiMedik.setValueAt(response.asText(),i,22);
+                                    }
+                                }
+                            tbKonsultasiMedik.setValueAt(false,i,0);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Konsultasi Medik : "+e);
+                        }
+                    }
+
+                    entrybuilder=null;
+                    iyembuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateKonsultasiMedik() {
+        for(i=0;i<tbKonsultasiMedik.getRowCount();i++){
+            if(tbKonsultasiMedik.getValueAt(i,0).toString().equals("true")&&(!tbKonsultasiMedik.getValueAt(i,5).toString().equals(""))&&(!tbKonsultasiMedik.getValueAt(i,7).toString().equals(""))&&(!tbKonsultasiMedik.getValueAt(i,12).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbKonsultasiMedik.getValueAt(i,7).toString());
+                    iddikonsuli = cekViaSatuSehat.tampilIDParktisi(tbKonsultasiMedik.getValueAt(i,12).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbKonsultasiMedik.getValueAt(i,4).toString());
+                    StringBuilder entrybuilder = new StringBuilder();
+                    StringBuilder iyembuilder = new StringBuilder();
+
+                    //Diagnosa Kerja Konsul
+                    if(!tbKonsultasiMedik.getValueAt(i,14).toString().equals("")&&(!tbKonsultasiMedik.getValueAt(i,13).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,13).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"id\": \""+tbKonsultasiMedik.getValueAt(i,14).toString()+"\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+(tbKonsultasiMedik.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+tbKonsultasiMedik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbKonsultasiMedik.getValueAt(i,14).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbKonsultasiMedik.getValueAt(i,14).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Kerja Konsul : "+e);
+                        }
+                    }
+
+                    //Komunikasi Konsultasi
+                    if(!tbKonsultasiMedik.getValueAt(i,16).toString().equals("")&&(!(!tbKonsultasiMedik.getValueAt(i,13).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,13).toString().equals("-"))||!tbKonsultasiMedik.getValueAt(i,14).toString().equals(""))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"id\": \""+tbKonsultasiMedik.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"completed\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        (tbKonsultasiMedik.getValueAt(i,14).toString().equals("")?"":"\"reasonReference\": [{\"reference\": \"Condition/"+tbKonsultasiMedik.getValueAt(i,14).toString()+"\"}],") +
+                                        "\"sent\": \""+tbKonsultasiMedik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+("Jenis Permintaan : "+tbKonsultasiMedik.getValueAt(i,10).toString()+", Diagnosa Kerja : "+tbKonsultasiMedik.getValueAt(i,13).toString()+", Uraian Konsultasi : "+tbKonsultasiMedik.getValueAt(i,15).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Communication/"+tbKonsultasiMedik.getValueAt(i,16).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Communication/"+tbKonsultasiMedik.getValueAt(i,16).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Komunikasi Konsultasi : "+e);
+                        }
+                    }
+
+                    //Diagnosa Kerja Jawaban
+                    if(!tbKonsultasiMedik.getValueAt(i,17).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,19).toString().equals("")&&(!tbKonsultasiMedik.getValueAt(i,18).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,18).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"Condition\"," +
+                                    "\"id\": \""+tbKonsultasiMedik.getValueAt(i,19).toString()+"\"," +
+                                    "\"clinicalStatus\": {" +
+                                        "\"coding\": [" +
+                                            "{" +
+                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                "\"code\": \"active\"," +
+                                                "\"display\": \"Active\"" +
+                                            "}" +
+                                        "]" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                    "\"code\": \"problem-list-item\"," +
+                                                    "\"display\": \"Problem List Item\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"code\": {" +
+                                        "\"text\": \""+(tbKonsultasiMedik.getValueAt(i,18).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                    "}," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"recordedDate\": \""+tbKonsultasiMedik.getValueAt(i,17).toString().replace(" ", "T")+"+07:00\"," +
+                                    "\"recorder\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbKonsultasiMedik.getValueAt(i,19).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbKonsultasiMedik.getValueAt(i,19).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosa Kerja Jawaban : "+e);
+                        }
+                    }
+
+                    //Komunikasi Jawaban
+                    if(!tbKonsultasiMedik.getValueAt(i,17).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,16).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,21).toString().equals("")&&(!(!tbKonsultasiMedik.getValueAt(i,18).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,18).toString().equals("-"))||!tbKonsultasiMedik.getValueAt(i,19).toString().equals(""))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Communication\"," +
+                                        "\"id\": \""+tbKonsultasiMedik.getValueAt(i,21).toString()+"\"," +
+                                        "\"status\": \"completed\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
+                                                        "\"code\": \"instruction\"," +
+                                                        "\"display\": \"Instruction\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"inResponseTo\": [" +
+                                            "{" +
+                                                "\"reference\": \"Communication/"+tbKonsultasiMedik.getValueAt(i,16).toString()+"\"" +
+                                            "}" +
+                                        "]," +
+                                        (tbKonsultasiMedik.getValueAt(i,19).toString().equals("")?"":"\"reasonReference\": [{\"reference\": \"Condition/"+tbKonsultasiMedik.getValueAt(i,19).toString()+"\"}],") +
+                                        "\"sent\": \""+tbKonsultasiMedik.getValueAt(i,17).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recipient\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"sender\": {" +
+                                            "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                        "}," +
+                                        "\"payload\": [" +
+                                            "{" +
+                                                "\"contentString\": \""+("Diagnosa Kerja : "+tbKonsultasiMedik.getValueAt(i,18).toString()+", Uraian Jawaban : "+tbKonsultasiMedik.getValueAt(i,20).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Communication/"+tbKonsultasiMedik.getValueAt(i,21).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Communication/"+tbKonsultasiMedik.getValueAt(i,21).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Komunikasi Jawaban : "+e);
+                        }
+                    }
+
+                    //Composition Konsultasi Medik
+                    if(!tbKonsultasiMedik.getValueAt(i,16).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,17).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,21).toString().equals("")&&!tbKonsultasiMedik.getValueAt(i,22).toString().equals("")){
+                        try{
+                            if(!tbKonsultasiMedik.getValueAt(i,14).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Condition/").append(tbKonsultasiMedik.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            entrybuilder.append("{\"reference\": \"Communication/").append(tbKonsultasiMedik.getValueAt(i,16).toString()).append("\"},");
+                            entrybuilder.setLength(entrybuilder.length()-1);
+                            iyembuilder.append("{\"title\": \"Permintaan Konsultasi\",\"entry\": [").append(entrybuilder.toString()).append("]},");
+                            entrybuilder.setLength(0);
+                            if(!tbKonsultasiMedik.getValueAt(i,19).toString().equals("")){
+                                entrybuilder.append("{\"reference\": \"Condition/").append(tbKonsultasiMedik.getValueAt(i,19).toString()).append("\"},");
+                            }
+                            entrybuilder.append("{\"reference\": \"Communication/").append(tbKonsultasiMedik.getValueAt(i,21).toString()).append("\"},");
+                            entrybuilder.setLength(entrybuilder.length()-1);
+                            iyembuilder.append("{\"title\": \"Jawaban Konsultasi\",\"entry\": [").append(entrybuilder.toString()).append("]}");
+                                headers = new HttpHeaders();
+                                headers.setContentType(MediaType.APPLICATION_JSON);
+                                headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                json = "{" +
+                                            "\"resourceType\": \"Composition\"," +
+                                            "\"id\": \""+tbKonsultasiMedik.getValueAt(i,22).toString()+"\"," +
+                                            "\"status\": \"final\"," +
+                                            "\"type\": {" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://loinc.org\"," +
+                                                        "\"code\": \"11488-4\"," +
+                                                        "\"display\": \"Consult note\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}," +
+                                            "\"subject\": {" +
+                                                "\"reference\": \"Patient/"+idpasien+"\"" +
+                                            "}," +
+                                            "\"encounter\": {" +
+                                                "\"reference\": \"Encounter/"+tbKonsultasiMedik.getValueAt(i,5).toString()+"\"" +
+                                            "}," +
+                                            "\"author\": [" +
+                                                "{" +
+                                                    "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"date\": \""+tbKonsultasiMedik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                            "\"title\": \"Konsultasi Medik\"," +
+                                            "\"section\": [" +
+                                                iyembuilder.toString() +
+                                            "]" +
+                                       "}";
+                                System.out.println("URL : "+link+"/Composition/"+tbKonsultasiMedik.getValueAt(i,22).toString());
+                                System.out.println("Request JSON : "+json);
+                                requestEntity = new HttpEntity(json,headers);
+                                json=api.getRest().exchange(link+"/Composition/"+tbKonsultasiMedik.getValueAt(i,22).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                                System.out.println("Result JSON : "+json);
+                            tbKonsultasiMedik.setValueAt(false,i,0);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Konsultasi Medik : "+e);
+                        }
+                    }
+
+                    entrybuilder=null;
+                    iyembuilder=null;
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }

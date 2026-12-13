@@ -1780,7 +1780,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_ventilator","?,?,?,?,?,?,?,?,?,?,?","Data",11,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_ventilator","?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",11,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             Mode.getSelectedItem().toString(),VT.getText(),Pakar.getText(),RR.getText(),REEFPS.getText(),EE.getText(),Keterangan.getText(),
             KdPetugas.getText()

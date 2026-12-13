@@ -51,8 +51,8 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private PreparedStatement ps,ps2;
-    private ResultSet rs,rs2;
+    private PreparedStatement ps;
+    private ResultSet rs;
     private int i=0,jml=0,ya1=0,ya2=0,ya3=0,ya4=0,ya5=0,ya6=0,dinilai1=0,dinilai2=0,dinilai3=0,dinilai4=0,dinilai5=0,dinilai6=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -1144,11 +1144,12 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                         Sequel.menyimpan2("skp_detail_rekapitulasi_penilaian","?,?",2,new String[]{
                             NoRekapitulasi.getText(),tbPengkajian.getValueAt(i,1).toString()
                         });
-                        Sequel.mengedit("skp_penilaian","nomor_penilaian=?","status='Keluar Hasil'",1,new String[]{
-                            tbPengkajian.getValueAt(i,1).toString()
-                        });
                     }
                 }
+                Sequel.queryu2(
+                    "update skp_penilaian inner join skp_detail_rekapitulasi_penilaian on skp_detail_rekapitulasi_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                    "set skp_penilaian.status='Keluar Hasil' where skp_detail_rekapitulasi_penilaian.nomor_rekapitulasi=?",1,new String[]{NoRekapitulasi.getText()}
+                );
                 tabMode.addRow(new Object[]{
                     NoRekapitulasi.getText(),Valid.SetTgl(TanggalRekap.getSelectedItem()+"")+" "+TanggalRekap.getSelectedItem().toString().substring(11,19),
                     KdPenilai.getText(),NmPenilai.getText(),KdDinilai.getText(),NmDinilai.getText(),SKP1.getText(),SKP2.getText(),SKP3.getText(),
@@ -1252,9 +1253,6 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                                 Sequel.menyimpan2("skp_detail_rekapitulasi_penilaian","?,?",2,new String[]{
                                     NoRekapitulasi.getText(),tbPengkajian.getValueAt(i,1).toString()
                                 });
-                                Sequel.mengedit("skp_penilaian","nomor_penilaian=?","status='Keluar Hasil'",1,new String[]{
-                                    tbPengkajian.getValueAt(i,1).toString()
-                                });
                                 tabModeDetail.addRow(new Object[]{
                                     tbPengkajian.getValueAt(i,1),tbPengkajian.getValueAt(i,2),tbPengkajian.getValueAt(i,3),tbPengkajian.getValueAt(i,4),tbPengkajian.getValueAt(i,5),
                                     tbPengkajian.getValueAt(i,6),tbPengkajian.getValueAt(i,7),tbPengkajian.getValueAt(i,8),tbPengkajian.getValueAt(i,9),tbPengkajian.getValueAt(i,10),
@@ -1263,6 +1261,10 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                                 });
                             }
                         }
+                        Sequel.queryu2(
+                            "update skp_penilaian inner join skp_detail_rekapitulasi_penilaian on skp_detail_rekapitulasi_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                            "set skp_penilaian.status='Keluar Hasil' where skp_detail_rekapitulasi_penilaian.nomor_rekapitulasi=?",1,new String[]{NoRekapitulasi.getText()}
+                        );
                         tabMode.setValueAt(NoRekapitulasi.getText(),tbObat.getSelectedRow(),0);
                         tabMode.setValueAt(Valid.SetTgl(TanggalRekap.getSelectedItem()+"")+" "+TanggalRekap.getSelectedItem().toString().substring(11,19),tbObat.getSelectedRow(),1);
                         tabMode.setValueAt(KdPenilai.getText(),tbObat.getSelectedRow(),2);
@@ -2031,10 +2033,22 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         }
         try{
             ps=koneksi.prepareStatement(
-                "select skp_penilaian.nomor_penilaian,skp_penilaian.tanggal,skp_penilaian.nik_penilai,pegawai.nama,skp_penilaian.keterangan from skp_penilaian "+
-                "inner join pegawai on pegawai.nik=skp_penilaian.nik_penilai where skp_penilaian.status='Proses Penilaian' and skp_penilaian.nik_dinilai=? "+
+                "select skp_penilaian.nomor_penilaian,skp_penilaian.tanggal,skp_penilaian.nik_penilai,pegawai.nama,skp_penilaian.keterangan,"+
+                "sum(if(skp_kategori_penilaian.sasaran='1' and skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya1,sum(if(skp_kategori_penilaian.sasaran='1',1,0)) as dinilai1,"+
+                "sum(if(skp_kategori_penilaian.sasaran='2' and skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya2,sum(if(skp_kategori_penilaian.sasaran='2',1,0)) as dinilai2,"+
+                "sum(if(skp_kategori_penilaian.sasaran='3' and skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya3,sum(if(skp_kategori_penilaian.sasaran='3',1,0)) as dinilai3,"+
+                "sum(if(skp_kategori_penilaian.sasaran='4' and skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya4,sum(if(skp_kategori_penilaian.sasaran='4',1,0)) as dinilai4,"+
+                "sum(if(skp_kategori_penilaian.sasaran='5' and skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya5,sum(if(skp_kategori_penilaian.sasaran='5',1,0)) as dinilai5,"+
+                "sum(if(skp_kategori_penilaian.sasaran='6' and skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya6,sum(if(skp_kategori_penilaian.sasaran='6',1,0)) as dinilai6 "+
+                "from skp_penilaian inner join pegawai on pegawai.nik=skp_penilaian.nik_penilai "+
+                "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
+                "inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
+                "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori "+
+                "where skp_penilaian.status='Proses Penilaian' and skp_penilaian.nik_dinilai=? "+
                 (TCariPengkajian.getText().trim().equals("")?"":"and (skp_penilaian.nomor_penilaian like ? or skp_penilaian.nik_penilai like ? "+
-                "or pegawai.nama like ? or skp_penilaian.keterangan like ?) ")+"order by skp_penilaian.tanggal");
+                "or pegawai.nama like ? or skp_penilaian.keterangan like ?) ")+
+                "group by skp_penilaian.nomor_penilaian,skp_penilaian.tanggal,skp_penilaian.nik_penilai,pegawai.nama,skp_penilaian.keterangan order by skp_penilaian.tanggal"
+            );
             try {
                 ps.setString(1,KdDinilai.getText());
                 if(!TCariPengkajian.getText().trim().equals("")){
@@ -2046,60 +2060,9 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     if(!nomordipilih.contains("|"+rs.getString("nomor_penilaian")+"|")){
-                        ya1=0;ya2=0;ya3=0;ya4=0;ya5=0;ya6=0;
-                        dinilai1=0;dinilai2=0;dinilai3=0;dinilai4=0;dinilai5=0;dinilai6=0;
-                        try {
-                            ps2=koneksi.prepareStatement(
-                                "select skp_kategori_penilaian.sasaran,count(skp_detail_penilaian.kode_kriteria) as dinilai,sum(if(skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya "+
-                                "from skp_detail_penilaian inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
-                                "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori where skp_detail_penilaian.nomor_penilaian=? "+
-                                "group by skp_kategori_penilaian.sasaran");
-                            try {
-                                ps2.setString(1,rs.getString("nomor_penilaian"));
-                                rs2=ps2.executeQuery();
-                                while(rs2.next()){
-                                    switch (rs2.getString("sasaran")) {
-                                        case "1":
-                                            ya1=rs2.getInt("ya");
-                                            dinilai1=rs2.getInt("dinilai");
-                                            break;
-                                        case "2":
-                                            ya2=rs2.getInt("ya");
-                                            dinilai2=rs2.getInt("dinilai");
-                                            break;
-                                        case "3":
-                                            ya3=rs2.getInt("ya");
-                                            dinilai3=rs2.getInt("dinilai");
-                                            break;
-                                        case "4":
-                                            ya4=rs2.getInt("ya");
-                                            dinilai4=rs2.getInt("dinilai");
-                                            break;
-                                        case "5":
-                                            ya5=rs2.getInt("ya");
-                                            dinilai5=rs2.getInt("dinilai");
-                                            break;
-                                        case "6":
-                                            ya6=rs2.getInt("ya");
-                                            dinilai6=rs2.getInt("dinilai");
-                                            break;
-                                        default:
-                                            break;
-                                    }
-                                }
-                            } catch (Exception e) {
-                                System.out.println("Notif : "+e);
-                            } finally{
-                                if(rs2!=null){
-                                    rs2.close();
-                                }
-                                if(ps2!=null){
-                                    ps2.close();
-                                }
-                            }
-                        } catch (Exception e) {
-                            System.out.println("Notifikasi : "+e);
-                        }
+                        ya1=rs.getInt("ya1");ya2=rs.getInt("ya2");ya3=rs.getInt("ya3");ya4=rs.getInt("ya4");ya5=rs.getInt("ya5");ya6=rs.getInt("ya6");
+                        dinilai1=rs.getInt("dinilai1");dinilai2=rs.getInt("dinilai2");dinilai3=rs.getInt("dinilai3");
+                        dinilai4=rs.getInt("dinilai4");dinilai5=rs.getInt("dinilai5");dinilai6=rs.getInt("dinilai6");
                         tabModePengkajian.addRow(new Object[]{
                             false,rs.getString("nomor_penilaian"),rs.getString("tanggal"),rs.getString("nik_penilai"),rs.getString("nama"),rs.getString("keterangan"),ya1,dinilai1,ya2,dinilai2,ya3,dinilai3,ya4,dinilai4,
                             ya5,dinilai5,ya6,dinilai6,(ya1+ya2+ya3+ya4+ya5+ya6),((dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)-(ya1+ya2+ya3+ya4+ya5+ya6)),(dinilai1+dinilai2+dinilai3+dinilai4+dinilai5+dinilai6)
@@ -2212,7 +2175,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     }
 
     private void getData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             NoRekapitulasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             KdDinilai.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             NmDinilai.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
@@ -2253,7 +2216,7 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
     }
 
     private void tampilData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             TNoRekapData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNamaDinilaiData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             try {

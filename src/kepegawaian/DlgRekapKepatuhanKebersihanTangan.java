@@ -1416,6 +1416,13 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                                 rs.getString("momen1"),rs.getString("momen2"),rs.getString("momen3"),rs.getString("momen4"),rs.getString("momen5")
                             });
                         }
+                        if(tabModeJabatan.getRowCount()>0){
+                            i=tbKepatuhan.getSelectedRow();
+                            tabModeJabatan.addRow(new Object[]{
+                                "Total :",tbKepatuhan.getValueAt(i,1),tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),tbKepatuhan.getValueAt(i,5),
+                                tbKepatuhan.getValueAt(i,6),tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10)
+                            });
+                        }
                     }else if(TabRincian.getSelectedIndex()==1){
                         while(rs.next()){
                             tabModeDepartemen.addRow(new Object[]{
@@ -1423,11 +1430,25 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                                 rs.getString("momen1"),rs.getString("momen2"),rs.getString("momen3"),rs.getString("momen4"),rs.getString("momen5")
                             });
                         }
+                        if(tabModeDepartemen.getRowCount()>0){
+                            i=tbKepatuhan.getSelectedRow();
+                            tabModeDepartemen.addRow(new Object[]{
+                                "Total :",tbKepatuhan.getValueAt(i,1),tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),tbKepatuhan.getValueAt(i,5),
+                                tbKepatuhan.getValueAt(i,6),tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10)
+                            });
+                        }
                     }else{
                         while(rs.next()){
                             tabModePetugas.addRow(new Object[]{
                                 rs.getString("kelompok"),rs.getString("petugas"),rs.getString("peluang"),rs.getString("dilakukan"),rs.getString("persen"),
                                 rs.getString("momen1"),rs.getString("momen2"),rs.getString("momen3"),rs.getString("momen4"),rs.getString("momen5")
+                            });
+                        }
+                        if(tabModePetugas.getRowCount()>0){
+                            i=tbKepatuhan.getSelectedRow();
+                            tabModePetugas.addRow(new Object[]{
+                                "Total :",tbKepatuhan.getValueAt(i,1),tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),tbKepatuhan.getValueAt(i,5),
+                                tbKepatuhan.getValueAt(i,6),tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10)
                             });
                         }
                     }
@@ -1440,23 +1461,6 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                     if(ps!=null){
                         ps.close();
                     }
-                }
-                i=tbKepatuhan.getSelectedRow();
-                if((TabRincian.getSelectedIndex()==0)&&(tabModeJabatan.getRowCount()>0)){
-                    tabModeJabatan.addRow(new Object[]{
-                        "Total :",tbKepatuhan.getValueAt(i,1),tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),tbKepatuhan.getValueAt(i,5),
-                        tbKepatuhan.getValueAt(i,6),tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10)
-                    });
-                }else if((TabRincian.getSelectedIndex()==1)&&(tabModeDepartemen.getRowCount()>0)){
-                    tabModeDepartemen.addRow(new Object[]{
-                        "Total :",tbKepatuhan.getValueAt(i,1),tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),tbKepatuhan.getValueAt(i,5),
-                        tbKepatuhan.getValueAt(i,6),tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10)
-                    });
-                }else if((TabRincian.getSelectedIndex()==2)&&(tabModePetugas.getRowCount()>0)){
-                    tabModePetugas.addRow(new Object[]{
-                        "Total :",tbKepatuhan.getValueAt(i,1),tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),tbKepatuhan.getValueAt(i,5),
-                        tbKepatuhan.getValueAt(i,6),tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10)
-                    });
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
