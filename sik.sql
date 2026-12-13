@@ -71,7 +71,9 @@ CREATE TABLE `admisi_skoring_tolac` (
   `kd_dokter` varchar(15) DEFAULT NULL,
   `id_observation_his` varchar(40) DEFAULT '',
   `id_observation_djj` varchar(40) DEFAULT '',
-  `id_observation_pemeriksaan_dalam` varchar(40) DEFAULT '',
+  `id_observation_pembukaan` varchar(40) DEFAULT '',
+  `id_observation_pendataran` varchar(40) DEFAULT '',
+  `id_observation_penurunan_kepala` varchar(40) DEFAULT '',
   `id_observation_skoring` varchar(40) DEFAULT '',
   `id_careplan_keputusan` varchar(40) DEFAULT '',
   `id_observation_keterangan` varchar(40) DEFAULT '',
@@ -89,7 +91,7 @@ CREATE TABLE `admisi_skoring_tolac` (
 
 LOCK TABLES `admisi_skoring_tolac` WRITE;
 /*!40000 ALTER TABLE `admisi_skoring_tolac` DISABLE KEYS */;
-INSERT INTO `admisi_skoring_tolac` VALUES ('2026/04/07/000001','2026-10-07 08:40:35','1','2','3','4','5','6','< 40 Tahun','2','Sebelum & Sesudah SC','4','Bukan Kegagalan Kemajuan Persalinan','1','>75%','2','>=4 cm','1','10','95-99','Lanjut TOLAC','7','D0000004','','','','','','','');
+INSERT INTO `admisi_skoring_tolac` VALUES ('2026/04/07/000001','2026-10-07 08:40:35','1','2','3','4','5','6','< 40 Tahun','2','Sebelum & Sesudah SC','4','Bukan Kegagalan Kemajuan Persalinan','1','>75%','2','>=4 cm','1','10','95-99','Lanjut TOLAC','7','D0000004','','','','','','','','','');
 /*!40000 ALTER TABLE `admisi_skoring_tolac` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -47547,4 +47549,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-13  8:23:03
+-- Dump completed on 2026-12-13  8:31:56
