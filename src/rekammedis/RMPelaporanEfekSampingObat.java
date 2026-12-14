@@ -34,6 +34,25 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPegawai;
 import simrskhanza.DlgCariBangsal;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 
 
 
@@ -53,7 +72,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     public  DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
     private RMCariJumlahObatMeso cariobatdosis=new RMCariJumlahObatMeso(null,false);
     private StringBuilder htmlContent;
-    private String finger="";
+    private String finger="",json="",emailpenandatangan="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -61,6 +82,8 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     public RMPelaporanEfekSampingObat(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
         
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Umur","Pekerjaan","Suku","No Laporan","Tanggal Laporan","Profesi Pelapor","Kode Pelapor","Nama Pelapor","Kode Ruangan","Nama Ruangan","BB(Kg)",
@@ -553,7 +576,27 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         LoadHTML = new widget.editorpane();
         jPopupMenu1 = new widget.PopupMenu();
         MnMonitoringEso = new widget.MenuItem();
+        MnMonitoringEsoESign = new widget.MenuItem();
+        MnMonitoringEsoSertisign = new widget.MenuItem();
         TanggalRegistrasi = new widget.TextBox();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel50 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -816,8 +859,181 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         });
         jPopupMenu1.add(MnMonitoringEso);
 
+        MnMonitoringEsoESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnMonitoringEsoESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnMonitoringEsoESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnMonitoringEsoESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnMonitoringEsoESign.setText("Laporan Monitoring Efek Samping Obat PDF E-Sign");
+        MnMonitoringEsoESign.setName("MnMonitoringEsoESign"); // NOI18N
+        MnMonitoringEsoESign.setPreferredSize(new java.awt.Dimension(305, 26));
+        MnMonitoringEsoESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnMonitoringEsoESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnMonitoringEsoESign);
+
+        MnMonitoringEsoSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnMonitoringEsoSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnMonitoringEsoSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnMonitoringEsoSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnMonitoringEsoSertisign.setText("Laporan Monitoring Efek Samping Obat PDF Sertisign");
+        MnMonitoringEsoSertisign.setName("MnMonitoringEsoSertisign"); // NOI18N
+        MnMonitoringEsoSertisign.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnMonitoringEsoSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnMonitoringEsoSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnMonitoringEsoSertisign);
+
         TanggalRegistrasi.setHighlighter(null);
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel50.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel50.setText("%");
+        jLabel50.setName("jLabel50"); // NOI18N
+        internalFrame9.add(jLabel50, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44"); // NOI18N
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45"); // NOI18N
+        internalFrame8.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setHighlighter(null);
+        Phrase.setName("Phrase"); // NOI18N
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -2777,7 +2993,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
             }
         });
         FormInput.add(Naranjo8);
-        Naranjo8.setBounds(780, 1210, 90, 23);
+        Naranjo8.setBounds(780, 1180, 90, 23);
 
         NilaiNaranjo9.setEditable(false);
         NilaiNaranjo9.setFocusTraversalPolicyProvider(true);
@@ -2798,7 +3014,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
             }
         });
         FormInput.add(Naranjo9);
-        Naranjo9.setBounds(780, 1180, 90, 23);
+        Naranjo9.setBounds(780, 1210, 90, 23);
 
         jLabel251.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel251.setText("8. Apakah efek samping obat bertambah parah ketika dosis obat ditingkatkan atau bertambah ringan ketika obat diturunkan dosisnya ?");
@@ -4466,6 +4682,253 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         
     }//GEN-LAST:event_MnMonitoringEsoActionPerformed
 
+    private void MnMonitoringEsoESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnMonitoringEsoESignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString())){
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter/petugas yang bersangkutan..!!");
+            }
+        }
+
+    }//GEN-LAST:event_MnMonitoringEsoESignActionPerformed
+
+    private void MnMonitoringEsoSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnMonitoringEsoSertisignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString())){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
+                param.put("finger","#1A");
+
+                Valid.MyReportqryPDF2("rptCetakMonitoringEfekSampingObatTTE.jasper","report","::[ Laporan Monitoring Efek Samping Obat ]::",
+                            "select monitoring_efek_samping_obat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,pasien.umur,pasien.pekerjaan,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,monitoring_efek_samping_obat.no_laporan,monitoring_efek_samping_obat.tanggal,monitoring_efek_samping_obat.profesi,monitoring_efek_samping_obat.nik,pegawai.nama,monitoring_efek_samping_obat.kd_bangsal,"+
+                            "bangsal.nm_bangsal,monitoring_efek_samping_obat.berat_badan,monitoring_efek_samping_obat.pasien_hamil,monitoring_efek_samping_obat.kesudahan,monitoring_efek_samping_obat.penyakit_lain,monitoring_efek_samping_obat.penyakit_utama,monitoring_efek_samping_obat.tanggal_kejadian,monitoring_efek_samping_obat.manifestasi,monitoring_efek_samping_obat.masalah_kualitas,"+
+                            "monitoring_efek_samping_obat.riwayat_eso,monitoring_efek_samping_obat.tanggal_kesudahan,monitoring_efek_samping_obat.hasil_kesudahan,"+
+                            "monitoring_efek_samping_obat.obat1,monitoring_efek_samping_obat.sedian1,monitoring_efek_samping_obat.obat_jkn1,monitoring_efek_samping_obat.batch1,monitoring_efek_samping_obat.cara1,monitoring_efek_samping_obat.dosis1,monitoring_efek_samping_obat.tanggal_mulai1,monitoring_efek_samping_obat.tanggal_akhir1,monitoring_efek_samping_obat.indikasi1,"+
+                            "monitoring_efek_samping_obat.obat2,monitoring_efek_samping_obat.sedian2,monitoring_efek_samping_obat.obat_jkn2,monitoring_efek_samping_obat.batch2,monitoring_efek_samping_obat.cara2,monitoring_efek_samping_obat.dosis2,monitoring_efek_samping_obat.tanggal_mulai2,monitoring_efek_samping_obat.tanggal_akhir2,monitoring_efek_samping_obat.indikasi2,"+
+                            "monitoring_efek_samping_obat.obat3,monitoring_efek_samping_obat.sedian3,monitoring_efek_samping_obat.obat_jkn3,monitoring_efek_samping_obat.batch3,monitoring_efek_samping_obat.cara3,monitoring_efek_samping_obat.dosis3,monitoring_efek_samping_obat.tanggal_mulai3,monitoring_efek_samping_obat.tanggal_akhir3,monitoring_efek_samping_obat.indikasi3,"+
+                            "monitoring_efek_samping_obat.obat4,monitoring_efek_samping_obat.sedian4,monitoring_efek_samping_obat.obat_jkn4,monitoring_efek_samping_obat.batch4,monitoring_efek_samping_obat.cara4,monitoring_efek_samping_obat.dosis4,monitoring_efek_samping_obat.tanggal_mulai4,monitoring_efek_samping_obat.tanggal_akhir4,monitoring_efek_samping_obat.indikasi4,"+
+                            "monitoring_efek_samping_obat.obat5,monitoring_efek_samping_obat.sedian5,monitoring_efek_samping_obat.obat_jkn5,monitoring_efek_samping_obat.batch5,monitoring_efek_samping_obat.cara5,monitoring_efek_samping_obat.dosis5,monitoring_efek_samping_obat.tanggal_mulai5,monitoring_efek_samping_obat.tanggal_akhir5,monitoring_efek_samping_obat.indikasi5,"+
+                            "monitoring_efek_samping_obat.obat6,monitoring_efek_samping_obat.sedian6,monitoring_efek_samping_obat.obat_jkn6,monitoring_efek_samping_obat.batch6,monitoring_efek_samping_obat.cara6,monitoring_efek_samping_obat.dosis6,monitoring_efek_samping_obat.tanggal_mulai6,monitoring_efek_samping_obat.tanggal_akhir6,monitoring_efek_samping_obat.indikasi6,"+
+                            "monitoring_efek_samping_obat.obat7,monitoring_efek_samping_obat.sedian7,monitoring_efek_samping_obat.obat_jkn7,monitoring_efek_samping_obat.batch7,monitoring_efek_samping_obat.cara7,monitoring_efek_samping_obat.dosis7,monitoring_efek_samping_obat.tanggal_mulai7,monitoring_efek_samping_obat.tanggal_akhir7,monitoring_efek_samping_obat.indikasi7,"+
+                            "monitoring_efek_samping_obat.obat8,monitoring_efek_samping_obat.sedian8,monitoring_efek_samping_obat.obat_jkn8,monitoring_efek_samping_obat.batch8,monitoring_efek_samping_obat.cara8,monitoring_efek_samping_obat.dosis8,monitoring_efek_samping_obat.tanggal_mulai8,monitoring_efek_samping_obat.tanggal_akhir8,monitoring_efek_samping_obat.indikasi8,"+
+                            "monitoring_efek_samping_obat.obat9,monitoring_efek_samping_obat.sedian9,monitoring_efek_samping_obat.obat_jkn9,monitoring_efek_samping_obat.batch9,monitoring_efek_samping_obat.cara9,monitoring_efek_samping_obat.dosis9,monitoring_efek_samping_obat.tanggal_mulai9,monitoring_efek_samping_obat.tanggal_akhir9,monitoring_efek_samping_obat.indikasi9,"+
+                            "monitoring_efek_samping_obat.obat10,monitoring_efek_samping_obat.sedian10,monitoring_efek_samping_obat.obat_jkn10,monitoring_efek_samping_obat.batch10,monitoring_efek_samping_obat.cara10,monitoring_efek_samping_obat.dosis10,monitoring_efek_samping_obat.tanggal_mulai10,monitoring_efek_samping_obat.tanggal_akhir10,monitoring_efek_samping_obat.indikasi10,"+
+                            "monitoring_efek_samping_obat.reaksi_setelah,monitoring_efek_samping_obat.reaksi_sama,monitoring_efek_samping_obat.naranjo1,monitoring_efek_samping_obat.nilai_naranjo1,monitoring_efek_samping_obat.naranjo2,monitoring_efek_samping_obat.nilai_naranjo2,monitoring_efek_samping_obat.naranjo3,monitoring_efek_samping_obat.nilai_naranjo3,monitoring_efek_samping_obat.naranjo4,"+
+                            "monitoring_efek_samping_obat.nilai_naranjo4,monitoring_efek_samping_obat.naranjo5,monitoring_efek_samping_obat.nilai_naranjo5,monitoring_efek_samping_obat.naranjo6,monitoring_efek_samping_obat.nilai_naranjo6,monitoring_efek_samping_obat.naranjo7,monitoring_efek_samping_obat.nilai_naranjo7,monitoring_efek_samping_obat.naranjo8,monitoring_efek_samping_obat.nilai_naranjo8,"+
+                            "monitoring_efek_samping_obat.naranjo9,monitoring_efek_samping_obat.nilai_naranjo9,monitoring_efek_samping_obat.naranjo10,monitoring_efek_samping_obat.nilai_naranjo10,monitoring_efek_samping_obat.total_nilai_naranjo,monitoring_efek_samping_obat.kategori_naranjo "+
+                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                            "inner join monitoring_efek_samping_obat on reg_periksa.no_rawat=monitoring_efek_samping_obat.no_rawat "+
+                            "inner join pegawai on monitoring_efek_samping_obat.nik=pegawai.nik "+
+                            "inner join bangsal on monitoring_efek_samping_obat.kd_bangsal=bangsal.kd_bangsal "+
+                            "inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                            "where monitoring_efek_samping_obat.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                File f = new File("./report/rptCetakMonitoringEfekSampingObatTTE.pdf");
+                emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                if(emailpenandatangan.equals("")){
+                    emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                }
+                try {
+                    CloseableHttpClient httpClient = HttpClients.createDefault();
+                    HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                    post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                    post.addHeader("Accept","application/json");
+                    MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                        .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                        .addTextBody("signer",emailpenandatangan)
+                        .addTextBody("keyword","#1A")
+                        .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()))
+                        .addTextBody("w", "40")
+                        .addTextBody("h", "40");
+                    HttpEntity entity = entityBuilder.build();
+                    post.setEntity(entity);
+                    System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                        if (response.getCode() == 200) {
+                            json=EntityUtils.toString(response.getEntity());
+                            System.out.println("Respon Kirim File : " + json);
+                            root = mapper.readTree(json);
+                            System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                            System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                            URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                            WindowURLSertisign.setAlwaysOnTop(true);
+                            WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                            WindowURLSertisign.setVisible(true);
+                        } else {
+                            System.out.println("Notifikasi : " + EntityUtils.toString(response.getEntity()));
+                        }
+                    } catch (Exception a) {
+                        System.out.println("Notifikasi : " + a);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : " + e);
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter/petugas yang bersangkutan..!!");
+            }
+        }
+
+    }//GEN-LAST:event_MnMonitoringEsoSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
+            FileOutputStream fileOutputStream = new FileOutputStream("RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            fileOutputStream.close();
+            readableByteChannel.close();
+            System.out.println("Download Selesai : " + "RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
+            FileOutputStream fileOutputStream = new FileOutputStream("RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            fileOutputStream.close();
+            readableByteChannel.close();
+            System.out.println("Download Selesai : " + "RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(tbObat.getSelectedRow()>-1){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
+                param.put("finger","#");
+
+                Valid.MyReportqryPDF2("rptCetakMonitoringEfekSampingObatTTE.jasper","report","::[ Laporan Monitoring Efek Samping Obat ]::",
+                            "select monitoring_efek_samping_obat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,pasien.umur,pasien.pekerjaan,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,monitoring_efek_samping_obat.no_laporan,monitoring_efek_samping_obat.tanggal,monitoring_efek_samping_obat.profesi,monitoring_efek_samping_obat.nik,pegawai.nama,monitoring_efek_samping_obat.kd_bangsal,"+
+                            "bangsal.nm_bangsal,monitoring_efek_samping_obat.berat_badan,monitoring_efek_samping_obat.pasien_hamil,monitoring_efek_samping_obat.kesudahan,monitoring_efek_samping_obat.penyakit_lain,monitoring_efek_samping_obat.penyakit_utama,monitoring_efek_samping_obat.tanggal_kejadian,monitoring_efek_samping_obat.manifestasi,monitoring_efek_samping_obat.masalah_kualitas,"+
+                            "monitoring_efek_samping_obat.riwayat_eso,monitoring_efek_samping_obat.tanggal_kesudahan,monitoring_efek_samping_obat.hasil_kesudahan,"+
+                            "monitoring_efek_samping_obat.obat1,monitoring_efek_samping_obat.sedian1,monitoring_efek_samping_obat.obat_jkn1,monitoring_efek_samping_obat.batch1,monitoring_efek_samping_obat.cara1,monitoring_efek_samping_obat.dosis1,monitoring_efek_samping_obat.tanggal_mulai1,monitoring_efek_samping_obat.tanggal_akhir1,monitoring_efek_samping_obat.indikasi1,"+
+                            "monitoring_efek_samping_obat.obat2,monitoring_efek_samping_obat.sedian2,monitoring_efek_samping_obat.obat_jkn2,monitoring_efek_samping_obat.batch2,monitoring_efek_samping_obat.cara2,monitoring_efek_samping_obat.dosis2,monitoring_efek_samping_obat.tanggal_mulai2,monitoring_efek_samping_obat.tanggal_akhir2,monitoring_efek_samping_obat.indikasi2,"+
+                            "monitoring_efek_samping_obat.obat3,monitoring_efek_samping_obat.sedian3,monitoring_efek_samping_obat.obat_jkn3,monitoring_efek_samping_obat.batch3,monitoring_efek_samping_obat.cara3,monitoring_efek_samping_obat.dosis3,monitoring_efek_samping_obat.tanggal_mulai3,monitoring_efek_samping_obat.tanggal_akhir3,monitoring_efek_samping_obat.indikasi3,"+
+                            "monitoring_efek_samping_obat.obat4,monitoring_efek_samping_obat.sedian4,monitoring_efek_samping_obat.obat_jkn4,monitoring_efek_samping_obat.batch4,monitoring_efek_samping_obat.cara4,monitoring_efek_samping_obat.dosis4,monitoring_efek_samping_obat.tanggal_mulai4,monitoring_efek_samping_obat.tanggal_akhir4,monitoring_efek_samping_obat.indikasi4,"+
+                            "monitoring_efek_samping_obat.obat5,monitoring_efek_samping_obat.sedian5,monitoring_efek_samping_obat.obat_jkn5,monitoring_efek_samping_obat.batch5,monitoring_efek_samping_obat.cara5,monitoring_efek_samping_obat.dosis5,monitoring_efek_samping_obat.tanggal_mulai5,monitoring_efek_samping_obat.tanggal_akhir5,monitoring_efek_samping_obat.indikasi5,"+
+                            "monitoring_efek_samping_obat.obat6,monitoring_efek_samping_obat.sedian6,monitoring_efek_samping_obat.obat_jkn6,monitoring_efek_samping_obat.batch6,monitoring_efek_samping_obat.cara6,monitoring_efek_samping_obat.dosis6,monitoring_efek_samping_obat.tanggal_mulai6,monitoring_efek_samping_obat.tanggal_akhir6,monitoring_efek_samping_obat.indikasi6,"+
+                            "monitoring_efek_samping_obat.obat7,monitoring_efek_samping_obat.sedian7,monitoring_efek_samping_obat.obat_jkn7,monitoring_efek_samping_obat.batch7,monitoring_efek_samping_obat.cara7,monitoring_efek_samping_obat.dosis7,monitoring_efek_samping_obat.tanggal_mulai7,monitoring_efek_samping_obat.tanggal_akhir7,monitoring_efek_samping_obat.indikasi7,"+
+                            "monitoring_efek_samping_obat.obat8,monitoring_efek_samping_obat.sedian8,monitoring_efek_samping_obat.obat_jkn8,monitoring_efek_samping_obat.batch8,monitoring_efek_samping_obat.cara8,monitoring_efek_samping_obat.dosis8,monitoring_efek_samping_obat.tanggal_mulai8,monitoring_efek_samping_obat.tanggal_akhir8,monitoring_efek_samping_obat.indikasi8,"+
+                            "monitoring_efek_samping_obat.obat9,monitoring_efek_samping_obat.sedian9,monitoring_efek_samping_obat.obat_jkn9,monitoring_efek_samping_obat.batch9,monitoring_efek_samping_obat.cara9,monitoring_efek_samping_obat.dosis9,monitoring_efek_samping_obat.tanggal_mulai9,monitoring_efek_samping_obat.tanggal_akhir9,monitoring_efek_samping_obat.indikasi9,"+
+                            "monitoring_efek_samping_obat.obat10,monitoring_efek_samping_obat.sedian10,monitoring_efek_samping_obat.obat_jkn10,monitoring_efek_samping_obat.batch10,monitoring_efek_samping_obat.cara10,monitoring_efek_samping_obat.dosis10,monitoring_efek_samping_obat.tanggal_mulai10,monitoring_efek_samping_obat.tanggal_akhir10,monitoring_efek_samping_obat.indikasi10,"+
+                            "monitoring_efek_samping_obat.reaksi_setelah,monitoring_efek_samping_obat.reaksi_sama,monitoring_efek_samping_obat.naranjo1,monitoring_efek_samping_obat.nilai_naranjo1,monitoring_efek_samping_obat.naranjo2,monitoring_efek_samping_obat.nilai_naranjo2,monitoring_efek_samping_obat.naranjo3,monitoring_efek_samping_obat.nilai_naranjo3,monitoring_efek_samping_obat.naranjo4,"+
+                            "monitoring_efek_samping_obat.nilai_naranjo4,monitoring_efek_samping_obat.naranjo5,monitoring_efek_samping_obat.nilai_naranjo5,monitoring_efek_samping_obat.naranjo6,monitoring_efek_samping_obat.nilai_naranjo6,monitoring_efek_samping_obat.naranjo7,monitoring_efek_samping_obat.nilai_naranjo7,monitoring_efek_samping_obat.naranjo8,monitoring_efek_samping_obat.nilai_naranjo8,"+
+                            "monitoring_efek_samping_obat.naranjo9,monitoring_efek_samping_obat.nilai_naranjo9,monitoring_efek_samping_obat.naranjo10,monitoring_efek_samping_obat.nilai_naranjo10,monitoring_efek_samping_obat.total_nilai_naranjo,monitoring_efek_samping_obat.kategori_naranjo "+
+                            "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                            "inner join monitoring_efek_samping_obat on reg_periksa.no_rawat=monitoring_efek_samping_obat.no_rawat "+
+                            "inner join pegawai on monitoring_efek_samping_obat.nik=pegawai.nik "+
+                            "inner join bangsal on monitoring_efek_samping_obat.kd_bangsal=bangsal.kd_bangsal "+
+                            "inner join suku_bangsa on suku_bangsa.id=pasien.suku_bangsa "+
+                            "where monitoring_efek_samping_obat.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                File f = new File("./report/rptCetakMonitoringEfekSampingObatTTE.pdf");
+                try {
+                    CloseableHttpClient httpClient = HttpClients.createDefault();
+                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                    post.setHeader("Content-Type", "application/json");
+                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                    json="{" +
+                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                             "\"passphrase\":\""+Phrase.getText()+"\"," +
+                             "\"tampilan\":\"visible\"," +
+                             "\"image\":\"false\"," +
+                             "\"linkQR\":\"Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString())+"\"," +
+                             "\"width\":\"55\"," +
+                             "\"height\":\"55\"," +
+                             "\"tag_koordinat\":\"#\"" +
+                          "}";
+
+                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                    System.out.println("JSON Dikirim :"+json);
+                    post.setEntity(new StringEntity(json));
+                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                        System.out.println("Response Status : " + response.getCode());
+                        json=EntityUtils.toString(response.getEntity());
+                        root = mapper.readTree(json);
+                        if (response.getCode() == 200) {
+                            try (FileOutputStream fos = new FileOutputStream(new File("RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                fos.write(fileBytes);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                Desktop.getDesktop().browse(new File("RMPelaporanEfekSampingObat"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                            } catch (Exception e) {
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                System.out.println("Notif : " +e);
+                            }
+                        } else {
+                            WindowPhrase.dispose();
+                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                        }
+                    } catch (IOException a) {
+                        System.out.println("Notifikasi : " + a);
+                        WindowPhrase.dispose();
+                        JOptionPane.showMessageDialog(null,""+a);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : " + e);
+                    WindowPhrase.dispose();
+                    JOptionPane.showMessageDialog(null,""+e);
+                }
+            }
+
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
+
     private void ProfesiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ProfesiKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_ProfesiKeyPressed
@@ -5341,7 +5804,12 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.TextArea Bentuk_Manifestasi;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
@@ -5357,6 +5825,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.Button BtnObat9;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.TextBox Cara1;
     private widget.TextBox Cara10;
     private widget.TextBox Cara2;
@@ -5410,6 +5879,8 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.editorpane LoadHTML;
     private widget.TextArea Masalah_Kualitas;
     private widget.MenuItem MnMonitoringEso;
+    private widget.MenuItem MnMonitoringEsoESign;
+    private widget.MenuItem MnMonitoringEsoSertisign;
     private widget.ComboBox Naranjo1;
     private widget.ComboBox Naranjo10;
     private widget.ComboBox Naranjo2;
@@ -5446,6 +5917,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.TextBox Pekerjaan;
     private widget.ComboBox PenyakitLain;
     private widget.TextArea Penyakit_Utama;
+    private widget.TextBox Phrase;
     private widget.ComboBox Profesi;
     private widget.ComboBox ReaksiSama;
     private widget.ComboBox ReaksiSetelah;
@@ -5493,12 +5965,17 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.TextBox TglLahir;
     private widget.Tanggal TglLaporan;
     private widget.Label TingkatResiko1;
+    private widget.TextBox URLSertisign;
     private widget.TextBox Umur;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.Button btnPegawai;
     private widget.Button btnRuangan;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel10;
     private widget.Label jLabel11;
     private widget.Label jLabel12;
@@ -5530,9 +6007,13 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.Label jLabel41;
     private widget.Label jLabel42;
     private widget.Label jLabel43;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
     private widget.Label jLabel47;
     private widget.Label jLabel48;
     private widget.Label jLabel49;
+    private widget.Label jLabel50;
     private widget.Label jLabel53;
     private widget.Label jLabel54;
     private widget.Label jLabel55;
@@ -5567,6 +6048,8 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private widget.TextBox nmruangan;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.ScrollPane scrollInput;
     private widget.ScrollPane scrollPane2;
     private widget.ScrollPane scrollPane4;

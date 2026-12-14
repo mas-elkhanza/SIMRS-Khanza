@@ -1404,7 +1404,7 @@ public final class RMPenilaianTambahanGeriatri extends javax.swing.JDialog {
         }else if(DiagnosaMedis.getText().trim().equals("")){
             Valid.textKosong(DiagnosaMedis,"Diagnosa Medis");
         }else{
-            if(Sequel.menyimpantf("penilaian_tambahan_geriatri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",30,new String[]{
+            if(Sequel.menyimpantf("penilaian_tambahan_geriatri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",30,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),
                     AsalMasuk.getSelectedItem().toString(),KondisiMasuk.getSelectedItem().toString(),KeteranganKondisiMasuk.getText(),Anamnesis.getSelectedItem().toString(),
                     DiagnosaMedis.getText(),InfeksiTelinga.getSelectedItem().toString(),Sinus.getSelectedItem().toString(),Antibiotik.getSelectedItem().toString(),
