@@ -3274,100 +3274,114 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnDokter6ActionPerformed
 
     private void MnLaporanResumeESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanResumeESignActionPerformed
-        WindowPhrase.setAlwaysOnTop(true);
-        WindowPhrase.setLocationRelativeTo(internalFrame1);
-        WindowPhrase.setVisible(true);
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString())){
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+            }
+        }else{
+            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
+        }
     }//GEN-LAST:event_MnLaporanResumeESignActionPerformed
 
     private void MnLaporanResumeSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanResumeSertisignActionPerformed
         if(tbObat.getSelectedRow()>-1){
-            Map<String, Object> param = new HashMap<>();    
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            param.put("norawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-            param.put("finger","#1A"); 
-            try {
-                ps=koneksi.prepareStatement("select dpjp_ranap.kd_dokter,dokter.nm_dokter from dpjp_ranap inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where dpjp_ranap.no_rawat=? and dpjp_ranap.kd_dokter<>?");
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString())){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("norawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                param.put("finger","#1A");
                 try {
-                    ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-                    ps.setString(2,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-                    rs=ps.executeQuery();
-                    i=2;
-                    while(rs.next()){
-                       if(i==2){
-                           finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
-                           param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+Valid.SetTgl3(Keluar.getText()));
-                           param.put("namadokter2",rs.getString("nm_dokter")); 
-                       }
-                       if(i==3){
-                           finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
-                           param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+Valid.SetTgl3(Keluar.getText()));
-                           param.put("namadokter3",rs.getString("nm_dokter")); 
-                       }
-                       i++;
+                    ps=koneksi.prepareStatement("select dpjp_ranap.kd_dokter,dokter.nm_dokter from dpjp_ranap inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where dpjp_ranap.no_rawat=? and dpjp_ranap.kd_dokter<>?");
+                    try {
+                        ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                        ps.setString(2,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                        rs=ps.executeQuery();
+                        i=2;
+                        while(rs.next()){
+                           if(i==2){
+                               finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
+                               param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+Valid.SetTgl3(Keluar.getText()));
+                               param.put("namadokter2",rs.getString("nm_dokter"));
+                           }
+                           if(i==3){
+                               finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
+                               param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+Valid.SetTgl3(Keluar.getText()));
+                               param.put("namadokter3",rs.getString("nm_dokter"));
+                           }
+                           i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
                     }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
-                    }
                 }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            }
-            param.put("ruang",KdRuang.getText()+" "+NmRuang.getText());
-            param.put("tanggalkeluar",Valid.SetTgl3(Keluar.getText()));
-            param.put("jamkeluar",JamKeluar.getText());
-            if(Valid.MyReportPDF2("rptLaporanResumeRanap2.jasper","report","::[ Laporan Resume Pasien ]::",param)){
-                File f = new File("./report/rptLaporanResumeRanap2.pdf");
-                try {
-                    HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
-                    post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
-                    post.addHeader("Accept","application/json");
-                    MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
-                        .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
-                        .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
-                        .addTextBody("keyword","#1A")
-                        .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmDokter.getText()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(Keluar.getText()))
-                        .addTextBody("w", "40")
-                        .addTextBody("h", "40");
-                    HttpEntity entity = entityBuilder.build();
-                    post.setEntity(entity);
-                    System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
-                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
-                        if (response.getCode() == 200) {
-                            json=EntityUtils.toString(response.getEntity());
-                            System.out.println("Respon Kirim File : " + json);
-                            root = mapper.readTree(json);
-                            System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
-                            System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
-                            URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
-                            WindowURLSertisign.setAlwaysOnTop(true);
-                            WindowURLSertisign.setLocationRelativeTo(internalFrame1);
-                            WindowURLSertisign.setVisible(true);
-                        } else {
-                            json=EntityUtils.toString(response.getEntity());
-                            System.out.println("Notifikasi : " + json);
-                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                param.put("ruang",KdRuang.getText()+" "+NmRuang.getText());
+                param.put("tanggalkeluar",Valid.SetTgl3(Keluar.getText()));
+                param.put("jamkeluar",JamKeluar.getText());
+                if(Valid.MyReportPDF2("rptLaporanResumeRanap2.jasper","report","::[ Laporan Resume Pasien ]::",param)){
+                    File f = new File("./report/rptLaporanResumeRanap2.pdf");
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmDokter.getText()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(Keluar.getText()))
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
                         }
-                    } catch (Exception a) {
-                        System.out.println("Notifikasi : " + a);
-                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                     }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : " + e);
-                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                 }
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
             }
+        }else{
+            JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
         }
     }//GEN-LAST:event_MnLaporanResumeSertisignActionPerformed
 

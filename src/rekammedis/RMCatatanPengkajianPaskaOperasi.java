@@ -1672,7 +1672,6 @@ public final class RMCatatanPengkajianPaskaOperasi extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
 
                 if(Valid.MyReportqryPDF2("rptCetakCatatanPengkajianPaskaOperasiTTE.jasper","report","::[ Laporan Catatan Pengkajian Paska Operasi ]::",
@@ -1788,7 +1787,6 @@ public final class RMCatatanPengkajianPaskaOperasi extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
 
                 if(Valid.MyReportqryPDF2("rptCetakCatatanPengkajianPaskaOperasiTTE.jasper","report","::[ Laporan Catatan Pengkajian Paska Operasi ]::",
@@ -2256,7 +2254,7 @@ public final class RMCatatanPengkajianPaskaOperasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_pengkajian_paska_operasi","?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",12,new String[]{
+        if(Sequel.menyimpantf("catatan_pengkajian_paska_operasi","?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","No.Rawat",12,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 RawatPaskaOperasi.getText(),Cairan.getText(),Antibiotika.getText(),Analgetika.getText(),MedikamentosaLain.getText(),Diet.getText(),
                 PemeriksaanLaborat.getText(),Transfusi.getText(),Lainlain.getText()

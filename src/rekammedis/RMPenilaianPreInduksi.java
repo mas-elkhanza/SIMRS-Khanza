@@ -1938,7 +1938,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         }else if(TeknikRegionalHasil.getText().trim().equals("")){
             Valid.textKosong(TeknikRegionalHasil,"Hasil");
         }else{
-            if(Sequel.menyimpantf("penilaian_pre_induksi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat, Tanggal & Jam",44,new String[]{
+            if(Sequel.menyimpantf("penilaian_pre_induksi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat, Tanggal & Jam",44,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                     TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),EKG.getText(),Lainlain.getText(),Asesmen.getSelectedItem().toString(),Perencanaan.getText(),
                     InfusPerifier.getText(),CVC.getText(),PosisiInfus.getSelectedItem().toString(),Premedikasi.getSelectedItem().toString(),KeteranganPremedikasi.getText(),
@@ -2676,7 +2676,6 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianPreInduksiTTE.jasper","report","::[ Laporan Pengkajian Pre Induksi ]::",
@@ -2799,7 +2798,6 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianPreInduksiTTE.jasper","report","::[ Laporan Pengkajian Pre Induksi ]::",

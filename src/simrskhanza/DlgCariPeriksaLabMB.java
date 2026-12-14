@@ -41,11 +41,33 @@ import kepegawaian.DlgCariDokter;
 import laporan.DlgBerkasRawat;
 import rekammedis.RMRiwayatPerawatan;
 import surat.SuratKeteranganCovid;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 
 public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
     private final DefaultTableModel tabMode,tabMode2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
+    private String json="",templatetandatangan="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     private Jurnal jur=new Jurnal();
     private Connection koneksi=koneksiDB.condb();
     private DlgCariPasien member;
@@ -70,6 +92,8 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
     public DlgCariPeriksaLabMB(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
 
         Object[] row={"No.Rawat","Pasien","Petugas","Tanggal Periksa","Jam","Dokter Perujuk","Penanggung Jawab"};
         tabMode=new DefaultTableModel(null,row){
@@ -184,7 +208,11 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         jPopupMenu1 = new widget.PopupMenu();
         MnCetakLab = new widget.Menu();
         MnCetakHasilLab = new widget.MenuItem();
+        MnCetakHasilLabESign = new widget.MenuItem();
+        MnCetakHasilLabSertisign = new widget.MenuItem();
         MnCetakHasilLab1 = new widget.MenuItem();
+        MnCetakHasilLab1ESign = new widget.MenuItem();
+        MnCetakHasilLab1Sertisign = new widget.MenuItem();
         MnPDFLab = new widget.Menu();
         MnCetakHasilLab11 = new widget.MenuItem();
         MnCetakHasilLab12 = new widget.MenuItem();
@@ -222,6 +250,24 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         KdPtgUbah = new widget.TextBox();
         NmPtgUbah = new widget.TextBox();
         btnPetugas1 = new widget.Button();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         panelisi3 = new widget.panelisi();
         label15 = new widget.Label();
@@ -284,6 +330,34 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         });
         MnCetakLab.add(MnCetakHasilLab);
 
+        MnCetakHasilLabESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLabESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLabESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLabESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLabESign.setText("Model 1 PDF E-Sign");
+        MnCetakHasilLabESign.setName("MnCetakHasilLabESign"); // NOI18N
+        MnCetakHasilLabESign.setPreferredSize(new java.awt.Dimension(140, 26));
+        MnCetakHasilLabESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLabESignActionPerformed(evt);
+            }
+        });
+        MnCetakLab.add(MnCetakHasilLabESign);
+
+        MnCetakHasilLabSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLabSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLabSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLabSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLabSertisign.setText("Model 1 PDF Sertisign");
+        MnCetakHasilLabSertisign.setName("MnCetakHasilLabSertisign"); // NOI18N
+        MnCetakHasilLabSertisign.setPreferredSize(new java.awt.Dimension(160, 26));
+        MnCetakHasilLabSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLabSertisignActionPerformed(evt);
+            }
+        });
+        MnCetakLab.add(MnCetakHasilLabSertisign);
+
         MnCetakHasilLab1.setBackground(new java.awt.Color(255, 255, 254));
         MnCetakHasilLab1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnCetakHasilLab1.setForeground(new java.awt.Color(50, 50, 50));
@@ -297,6 +371,34 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
             }
         });
         MnCetakLab.add(MnCetakHasilLab1);
+
+        MnCetakHasilLab1ESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLab1ESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLab1ESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLab1ESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLab1ESign.setText("Model 2 PDF E-Sign");
+        MnCetakHasilLab1ESign.setName("MnCetakHasilLab1ESign"); // NOI18N
+        MnCetakHasilLab1ESign.setPreferredSize(new java.awt.Dimension(140, 26));
+        MnCetakHasilLab1ESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLab1ESignActionPerformed(evt);
+            }
+        });
+        MnCetakLab.add(MnCetakHasilLab1ESign);
+
+        MnCetakHasilLab1Sertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLab1Sertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLab1Sertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLab1Sertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLab1Sertisign.setText("Model 2 PDF Sertisign");
+        MnCetakHasilLab1Sertisign.setName("MnCetakHasilLab1Sertisign"); // NOI18N
+        MnCetakHasilLab1Sertisign.setPreferredSize(new java.awt.Dimension(160, 26));
+        MnCetakHasilLab1Sertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLab1SertisignActionPerformed(evt);
+            }
+        });
+        MnCetakLab.add(MnCetakHasilLab1Sertisign);
 
         jPopupMenu1.add(MnCetakLab);
 
@@ -656,6 +758,152 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         internalFrame5.add(FormInput, java.awt.BorderLayout.CENTER);
 
         WindowGantiDokterParamedis.getContentPane().add(internalFrame5, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43"); // NOI18N
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44"); // NOI18N
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45"); // NOI18N
+        internalFrame8.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -2235,6 +2483,411 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnCetakHasilLabActionPerformed
 
+    private void MnCetakHasilLabESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakHasilLabESignActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(Kd2.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Gagal mencetak. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
+        }else if(!(Kd2.getText().trim().equals(""))){
+            boolean bisatandatangan=false;
+            try {
+                ps4=koneksi.prepareStatement(
+                    "select periksa_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,petugas.nama,DATE_FORMAT(periksa_lab.tgl_periksa,'%d-%m-%Y') as tgl_periksa,periksa_lab.jam,periksa_lab.nip,"+
+                    "periksa_lab.dokter_perujuk,periksa_lab.kd_dokter,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') as lahir "+
+                    " from periksa_lab inner join reg_periksa inner join pasien inner join petugas  inner join dokter inner join kelurahan inner join kecamatan inner join kabupaten "+
+                    "on periksa_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and periksa_lab.nip=petugas.nip and periksa_lab.kd_dokter=dokter.kd_dokter "+
+                    "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where periksa_lab.kategori='MB' and "+
+                    "periksa_lab.tgl_periksa=? and periksa_lab.jam=? and periksa_lab.no_rawat=? group by concat(periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam)");
+                try {
+                    ps4.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                    ps4.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                    ps4.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                    rs=ps4.executeQuery();
+                    while(rs.next()){
+                        if(akses.getkode().equals(rs.getString("kd_dokter"))||akses.getkode().equals(rs.getString("nip"))){
+                            bisatandatangan=true;
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif ps4 : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps4!=null){
+                        ps4.close();
+                    }
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex);
+            }
+            if(bisatandatangan){
+                templatetandatangan="MnCetakHasilLab";
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_MnCetakHasilLabESignActionPerformed
+
+    private void MnCetakHasilLabSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakHasilLabSertisignActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(Kd2.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Gagal mencetak. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
+        }else if(!(Kd2.getText().trim().equals(""))){
+            try {
+                ps4=koneksi.prepareStatement(
+                    "select periksa_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,petugas.nama,DATE_FORMAT(periksa_lab.tgl_periksa,'%d-%m-%Y') as tgl_periksa,periksa_lab.jam,periksa_lab.nip,"+
+                    "periksa_lab.dokter_perujuk,periksa_lab.kd_dokter,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') as lahir "+
+                    " from periksa_lab inner join reg_periksa inner join pasien inner join petugas  inner join dokter inner join kelurahan inner join kecamatan inner join kabupaten "+
+                    "on periksa_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and periksa_lab.nip=petugas.nip and periksa_lab.kd_dokter=dokter.kd_dokter "+
+                    "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where periksa_lab.kategori='MB' and "+
+                    "periksa_lab.tgl_periksa=? and periksa_lab.jam=? and periksa_lab.no_rawat=? group by concat(periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam)");
+                try {
+                    ps4.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                    ps4.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                    ps4.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                    rs=ps4.executeQuery();
+                    while(rs.next()){
+                        if(akses.getkode().equals(rs.getString("kd_dokter"))){
+                            String laporan;
+                            kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                            if(!kamar.equals("")){
+                                namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                        " where kamar.kd_kamar='"+kamar+"' ");
+                                kamar="Kamar";
+                            }else if(kamar.equals("")){
+                                kamar="Poli";
+                                namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                        "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                            }
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("noperiksa",rs.getString("no_rawat"));
+                            param.put("norm",rs.getString("no_rkm_medis"));
+                            param.put("namapasien",rs.getString("nm_pasien"));
+                            param.put("jkel",rs.getString("jk"));
+                            param.put("umur",rs.getString("umur"));
+                            param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                            param.put("tanggal",rs.getString("tgl_periksa"));
+                            param.put("penjab",rs.getString("nm_dokter"));
+                            param.put("petugas",rs.getString("nama"));
+                            param.put("jam",rs.getString("jam"));
+                            param.put("alamat",rs.getString("alamat"));
+                            param.put("kamar",kamar);
+                            param.put("namakamar",namakamar);
+                            param.put("finger","#1A");
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
+                            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));
+                            Sequel.queryu("delete from temporary_lab");
+
+                            ps2=koneksi.prepareStatement(
+                                "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                "and periksa_lab.jam=?");
+                            try {
+                                ps2.setString(1,rs.getString("no_rawat"));
+                                ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                ps2.setString(3,rs.getString("jam"));
+                                rs2=ps2.executeQuery();
+                                i=0;
+                                while(rs2.next()){
+                                    Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                    i++;
+                                    ps3=koneksi.prepareStatement(
+                                        "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                        "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                        "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                    try {
+                                        ps3.setString(1,rs.getString("no_rawat"));
+                                        ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                        ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps3.setString(4,rs.getString("jam"));
+                                        rs3=ps3.executeQuery();
+                                        while(rs3.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                    +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps3 : "+e);
+                                    } finally{
+                                        if(rs3!=null){
+                                            rs3.close();
+                                        }
+                                        if(ps3!=null){
+                                            ps3.close();
+                                        }
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif ps2 : "+e);
+                            } finally{
+                                if(rs2!=null){
+                                    rs2.close();
+                                }
+                                if(ps2!=null){
+                                    ps2.close();
+                                }
+                            }
+
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            pspermintaan=koneksi.prepareStatement(
+                                    "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                    "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                            try {
+                                pspermintaan.setString(1,rs.getString("no_rawat"));
+                                pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                pspermintaan.setString(3,rs.getString("jam"));
+                                rspermintaan=pspermintaan.executeQuery();
+                                if(rspermintaan.next()){
+                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                    laporan="rptPeriksaLabPermintaanMB";
+                                }else{
+                                    laporan="rptPeriksaLabMB";
+                                }
+                                if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                    File f = new File("./report/"+laporan+"TTE.pdf");
+                                    try {
+                                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                                        post.addHeader("Accept","application/json");
+                                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                            .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                                            .addTextBody("keyword","#1A")
+                                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+rs.getString("tgl_periksa"))
+                                            .addTextBody("w", "40")
+                                            .addTextBody("h", "40");
+                                        HttpEntity entity = entityBuilder.build();
+                                        post.setEntity(entity);
+                                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                            if (response.getCode() == 200) {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Respon Kirim File : " + json);
+                                                root = mapper.readTree(json);
+                                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                WindowURLSertisign.setAlwaysOnTop(true);
+                                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                                WindowURLSertisign.setVisible(true);
+                                            } else {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Notifikasi : " + json);
+                                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                            }
+                                        } catch (Exception a) {
+                                            System.out.println("Notifikasi : " + a);
+                                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notifikasi : " + e);
+                                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif : "+e);
+                            } finally{
+                                if(rspermintaan!=null){
+                                    rspermintaan.close();
+                                }
+                                if(pspermintaan!=null){
+                                    pspermintaan.close();
+                                }
+                            }
+                        }else if(akses.getkode().equals(rs.getString("nip"))){
+                            String laporan;
+                            kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                            if(!kamar.equals("")){
+                                namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                        " where kamar.kd_kamar='"+kamar+"' ");
+                                kamar="Kamar";
+                            }else if(kamar.equals("")){
+                                kamar="Poli";
+                                namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                        "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                            }
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("noperiksa",rs.getString("no_rawat"));
+                            param.put("norm",rs.getString("no_rkm_medis"));
+                            param.put("namapasien",rs.getString("nm_pasien"));
+                            param.put("jkel",rs.getString("jk"));
+                            param.put("umur",rs.getString("umur"));
+                            param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                            param.put("tanggal",rs.getString("tgl_periksa"));
+                            param.put("penjab",rs.getString("nm_dokter"));
+                            param.put("petugas",rs.getString("nama"));
+                            param.put("jam",rs.getString("jam"));
+                            param.put("alamat",rs.getString("alamat"));
+                            param.put("kamar",kamar);
+                            param.put("namakamar",namakamar);
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
+                            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+rs.getString("tgl_periksa"));
+                            param.put("finger2","#1A");
+                            Sequel.queryu("delete from temporary_lab");
+
+                            ps2=koneksi.prepareStatement(
+                                "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                "and periksa_lab.jam=?");
+                            try {
+                                ps2.setString(1,rs.getString("no_rawat"));
+                                ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                ps2.setString(3,rs.getString("jam"));
+                                rs2=ps2.executeQuery();
+                                i=0;
+                                while(rs2.next()){
+                                    Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                    i++;
+                                    ps3=koneksi.prepareStatement(
+                                        "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                        "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                        "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                    try {
+                                        ps3.setString(1,rs.getString("no_rawat"));
+                                        ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                        ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps3.setString(4,rs.getString("jam"));
+                                        rs3=ps3.executeQuery();
+                                        while(rs3.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                    +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps3 : "+e);
+                                    } finally{
+                                        if(rs3!=null){
+                                            rs3.close();
+                                        }
+                                        if(ps3!=null){
+                                            ps3.close();
+                                        }
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif ps2 : "+e);
+                            } finally{
+                                if(rs2!=null){
+                                    rs2.close();
+                                }
+                                if(ps2!=null){
+                                    ps2.close();
+                                }
+                            }
+
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            pspermintaan=koneksi.prepareStatement(
+                                    "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                    "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                            try {
+                                pspermintaan.setString(1,rs.getString("no_rawat"));
+                                pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                pspermintaan.setString(3,rs.getString("jam"));
+                                rspermintaan=pspermintaan.executeQuery();
+                                if(rspermintaan.next()){
+                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                    laporan="rptPeriksaLabPermintaanMB";
+                                }else{
+                                    laporan="rptPeriksaLabMB";
+                                }
+                                if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                    File f = new File("./report/"+laporan+"TTE.pdf");
+                                    try {
+                                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                                        post.addHeader("Accept","application/json");
+                                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                            .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                                            .addTextBody("keyword","#1A")
+                                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+rs.getString("tgl_periksa"))
+                                            .addTextBody("w", "40")
+                                            .addTextBody("h", "40");
+                                        HttpEntity entity = entityBuilder.build();
+                                        post.setEntity(entity);
+                                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                            if (response.getCode() == 200) {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Respon Kirim File : " + json);
+                                                root = mapper.readTree(json);
+                                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                WindowURLSertisign.setAlwaysOnTop(true);
+                                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                                WindowURLSertisign.setVisible(true);
+                                            } else {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Notifikasi : " + json);
+                                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                            }
+                                        } catch (Exception a) {
+                                            System.out.println("Notifikasi : " + a);
+                                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notifikasi : " + e);
+                                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif : "+e);
+                            } finally{
+                                if(rspermintaan!=null){
+                                    rspermintaan.close();
+                                }
+                                if(pspermintaan!=null){
+                                    pspermintaan.close();
+                                }
+                            }
+                        }else{
+                            JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif ps4 : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps4!=null){
+                        ps4.close();
+                    }
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_MnCetakHasilLabSertisignActionPerformed
+
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(akuntindakanlaborat.getSuspen_Piutang_Laborat_Ralan().equals("")||akuntindakanlaborat.getSuspen_Piutang_Laborat_Ranap().equals("")){
             akuntindakanlaborat.SetAkunTindakanLaborat();
@@ -2521,6 +3174,1234 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnCetakHasilLab1ActionPerformed
+
+    private void MnCetakHasilLab1ESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakHasilLab1ESignActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(Kd2.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Gagal mencteak. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
+        }else if(!(Kd2.getText().trim().equals(""))){
+            boolean bisatandatangan=false;
+            try {
+                ps4=koneksi.prepareStatement(
+                    "select periksa_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,petugas.nama,DATE_FORMAT(periksa_lab.tgl_periksa,'%d-%m-%Y') as tgl_periksa,periksa_lab.jam,periksa_lab.nip,"+
+                    "periksa_lab.dokter_perujuk,periksa_lab.kd_dokter,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') as lahir "+
+                    " from periksa_lab inner join reg_periksa inner join pasien inner join petugas  inner join dokter inner join kelurahan inner join kecamatan inner join kabupaten "+
+                    "on periksa_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and periksa_lab.nip=petugas.nip and periksa_lab.kd_dokter=dokter.kd_dokter "+
+                    "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where periksa_lab.kategori='MB' and "+
+                    "periksa_lab.tgl_periksa=? and periksa_lab.jam=? and periksa_lab.no_rawat=? group by concat(periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam)");
+                try {
+                    ps4.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                    ps4.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                    ps4.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                    rs=ps4.executeQuery();
+                    while(rs.next()){
+                        if(akses.getkode().equals(rs.getString("kd_dokter"))||akses.getkode().equals(rs.getString("nip"))){
+                            bisatandatangan=true;
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif ps4 : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps4!=null){
+                        ps4.close();
+                    }
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex);
+            }
+            if(bisatandatangan){
+                templatetandatangan="MnCetakHasilLab1";
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_MnCetakHasilLab1ESignActionPerformed
+
+    private void MnCetakHasilLab1SertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakHasilLab1SertisignActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(Kd2.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Gagal mencteak. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
+        }else if(!(Kd2.getText().trim().equals(""))){
+            try {
+                ps4=koneksi.prepareStatement(
+                    "select periksa_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,petugas.nama,DATE_FORMAT(periksa_lab.tgl_periksa,'%d-%m-%Y') as tgl_periksa,periksa_lab.jam,periksa_lab.nip,"+
+                    "periksa_lab.dokter_perujuk,periksa_lab.kd_dokter,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') as lahir "+
+                    " from periksa_lab inner join reg_periksa inner join pasien inner join petugas  inner join dokter inner join kelurahan inner join kecamatan inner join kabupaten "+
+                    "on periksa_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and periksa_lab.nip=petugas.nip and periksa_lab.kd_dokter=dokter.kd_dokter "+
+                    "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where periksa_lab.kategori='MB' and "+
+                    "periksa_lab.tgl_periksa=? and periksa_lab.jam=? and periksa_lab.no_rawat=? group by concat(periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam)");
+                try {
+                    ps4.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                    ps4.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                    ps4.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                    rs=ps4.executeQuery();
+                    while(rs.next()){
+                        if(akses.getkode().equals(rs.getString("kd_dokter"))){
+                            String laporan;
+
+                            kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                            if(!kamar.equals("")){
+                                namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                        " where kamar.kd_kamar='"+kamar+"' ");
+                                kamar="Kamar";
+                            }else if(kamar.equals("")){
+                                kamar="Poli";
+                                namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                        "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                            }
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("noperiksa",rs.getString("no_rawat"));
+                            param.put("norm",rs.getString("no_rkm_medis"));
+                            param.put("namapasien",rs.getString("nm_pasien"));
+                            param.put("jkel",rs.getString("jk"));
+                            param.put("umur",rs.getString("umur"));
+                            param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                            param.put("tanggal",rs.getString("tgl_periksa"));
+                            param.put("penjab",rs.getString("nm_dokter"));
+                            param.put("petugas",rs.getString("nama"));
+                            param.put("jam",rs.getString("jam"));
+                            param.put("alamat",rs.getString("alamat"));
+                            param.put("kamar",kamar);
+                            param.put("namakamar",namakamar);
+                            param.put("finger","#1A");
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
+                            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));
+
+                            Sequel.queryu("delete from temporary_lab");
+
+                            ps2=koneksi.prepareStatement(
+                                "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                "and periksa_lab.jam=?");
+                            try {
+                                ps2.setString(1,rs.getString("no_rawat"));
+                                ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                ps2.setString(3,rs.getString("jam"));
+                                rs2=ps2.executeQuery();
+                                i=0;
+                                while(rs2.next()){
+                                    Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                    i++;
+                                    ps3=koneksi.prepareStatement(
+                                        "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                        "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                        "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                    try {
+                                        ps3.setString(1,rs.getString("no_rawat"));
+                                        ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                        ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps3.setString(4,rs.getString("jam"));
+                                        rs3=ps3.executeQuery();
+                                        while(rs3.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                    +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps3 : "+e);
+                                    } finally{
+                                        if(rs3!=null){
+                                            rs3.close();
+                                        }
+                                        if(ps3!=null){
+                                            ps3.close();
+                                        }
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif ps2 : "+e);
+                            } finally{
+                                if(rs2!=null){
+                                    rs2.close();
+                                }
+                                if(ps2!=null){
+                                    ps2.close();
+                                }
+                            }
+
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            pspermintaan=koneksi.prepareStatement(
+                                    "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                    "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                            try {
+                                pspermintaan.setString(1,rs.getString("no_rawat"));
+                                pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                pspermintaan.setString(3,rs.getString("jam"));
+                                rspermintaan=pspermintaan.executeQuery();
+                                if(rspermintaan.next()){
+                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                    laporan="rptPeriksaLab2PermintaanMB";
+                                }else{
+                                    laporan="rptPeriksaLabMB2";
+                                }
+                                if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                    File f = new File("./report/"+laporan+"TTE.pdf");
+                                    try {
+                                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                                        post.addHeader("Accept","application/json");
+                                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                            .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                                            .addTextBody("keyword","#1A")
+                                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+rs.getString("tgl_periksa"))
+                                            .addTextBody("w", "40")
+                                            .addTextBody("h", "40");
+                                        HttpEntity entity = entityBuilder.build();
+                                        post.setEntity(entity);
+                                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                            if (response.getCode() == 200) {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Respon Kirim File : " + json);
+                                                root = mapper.readTree(json);
+                                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                WindowURLSertisign.setAlwaysOnTop(true);
+                                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                                WindowURLSertisign.setVisible(true);
+                                            } else {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Notifikasi : " + json);
+                                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                            }
+                                        } catch (Exception a) {
+                                            System.out.println("Notifikasi : " + a);
+                                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notifikasi : " + e);
+                                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif : "+e);
+                            } finally{
+                                if(rspermintaan!=null){
+                                    rspermintaan.close();
+                                }
+                                if(pspermintaan!=null){
+                                    pspermintaan.close();
+                                }
+                            }
+                        }else if(akses.getkode().equals(rs.getString("nip"))){
+                            String laporan;
+
+                            kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                            if(!kamar.equals("")){
+                                namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                        " where kamar.kd_kamar='"+kamar+"' ");
+                                kamar="Kamar";
+                            }else if(kamar.equals("")){
+                                kamar="Poli";
+                                namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                        "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                            }
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("noperiksa",rs.getString("no_rawat"));
+                            param.put("norm",rs.getString("no_rkm_medis"));
+                            param.put("namapasien",rs.getString("nm_pasien"));
+                            param.put("jkel",rs.getString("jk"));
+                            param.put("umur",rs.getString("umur"));
+                            param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                            param.put("tanggal",rs.getString("tgl_periksa"));
+                            param.put("penjab",rs.getString("nm_dokter"));
+                            param.put("petugas",rs.getString("nama"));
+                            param.put("jam",rs.getString("jam"));
+                            param.put("alamat",rs.getString("alamat"));
+                            param.put("kamar",kamar);
+                            param.put("namakamar",namakamar);
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
+                            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+rs.getString("tgl_periksa"));
+                            param.put("finger2","#1A");
+
+                            Sequel.queryu("delete from temporary_lab");
+
+                            ps2=koneksi.prepareStatement(
+                                "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                "and periksa_lab.jam=?");
+                            try {
+                                ps2.setString(1,rs.getString("no_rawat"));
+                                ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                ps2.setString(3,rs.getString("jam"));
+                                rs2=ps2.executeQuery();
+                                i=0;
+                                while(rs2.next()){
+                                    Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                    i++;
+                                    ps3=koneksi.prepareStatement(
+                                        "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                        "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                        "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                    try {
+                                        ps3.setString(1,rs.getString("no_rawat"));
+                                        ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                        ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps3.setString(4,rs.getString("jam"));
+                                        rs3=ps3.executeQuery();
+                                        while(rs3.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                    +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps3 : "+e);
+                                    } finally{
+                                        if(rs3!=null){
+                                            rs3.close();
+                                        }
+                                        if(ps3!=null){
+                                            ps3.close();
+                                        }
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif ps2 : "+e);
+                            } finally{
+                                if(rs2!=null){
+                                    rs2.close();
+                                }
+                                if(ps2!=null){
+                                    ps2.close();
+                                }
+                            }
+
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            pspermintaan=koneksi.prepareStatement(
+                                    "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                    "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                            try {
+                                pspermintaan.setString(1,rs.getString("no_rawat"));
+                                pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                pspermintaan.setString(3,rs.getString("jam"));
+                                rspermintaan=pspermintaan.executeQuery();
+                                if(rspermintaan.next()){
+                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                    laporan="rptPeriksaLab2PermintaanMB";
+                                }else{
+                                    laporan="rptPeriksaLabMB2";
+                                }
+                                if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                    File f = new File("./report/"+laporan+"TTE.pdf");
+                                    try {
+                                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                                        post.addHeader("Accept","application/json");
+                                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                            .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                                            .addTextBody("keyword","#1A")
+                                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+rs.getString("tgl_periksa"))
+                                            .addTextBody("w", "40")
+                                            .addTextBody("h", "40");
+                                        HttpEntity entity = entityBuilder.build();
+                                        post.setEntity(entity);
+                                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                            if (response.getCode() == 200) {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Respon Kirim File : " + json);
+                                                root = mapper.readTree(json);
+                                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                WindowURLSertisign.setAlwaysOnTop(true);
+                                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                                WindowURLSertisign.setVisible(true);
+                                            } else {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Notifikasi : " + json);
+                                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                            }
+                                        } catch (Exception a) {
+                                            System.out.println("Notifikasi : " + a);
+                                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notifikasi : " + e);
+                                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif : "+e);
+                            } finally{
+                                if(rspermintaan!=null){
+                                    rspermintaan.close();
+                                }
+                                if(pspermintaan!=null){
+                                    pspermintaan.close();
+                                }
+                            }
+                        }else{
+                            JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif ps4 : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps4!=null){
+                        ps4.close();
+                    }
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_MnCetakHasilLab1SertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(templatetandatangan.equals("MnCetakHasilLab")){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                if(tabMode.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    TCari.requestFocus();
+                }else if(Kd2.getText().trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Gagal mencetak. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
+                }else if(!(Kd2.getText().trim().equals(""))){
+                    try {
+                        ps4=koneksi.prepareStatement(
+                            "select periksa_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,petugas.nama,DATE_FORMAT(periksa_lab.tgl_periksa,'%d-%m-%Y') as tgl_periksa,periksa_lab.jam,periksa_lab.nip,"+
+                            "periksa_lab.dokter_perujuk,periksa_lab.kd_dokter,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') as lahir "+
+                            " from periksa_lab inner join reg_periksa inner join pasien inner join petugas  inner join dokter inner join kelurahan inner join kecamatan inner join kabupaten "+
+                            "on periksa_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and periksa_lab.nip=petugas.nip and periksa_lab.kd_dokter=dokter.kd_dokter "+
+                            "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where periksa_lab.kategori='MB' and "+
+                            "periksa_lab.tgl_periksa=? and periksa_lab.jam=? and periksa_lab.no_rawat=? group by concat(periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam)");
+                        try {
+                            ps4.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                            ps4.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                            ps4.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                            rs=ps4.executeQuery();
+                            while(rs.next()){
+                                if(akses.getkode().equals(rs.getString("kd_dokter"))){
+                                    String laporan;
+                                    kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                                    if(!kamar.equals("")){
+                                        namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                                " where kamar.kd_kamar='"+kamar+"' ");
+                                        kamar="Kamar";
+                                    }else if(kamar.equals("")){
+                                        kamar="Poli";
+                                        namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                                "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                                    }
+                                    Map<String, Object> param = new HashMap<>();
+                                    param.put("noperiksa",rs.getString("no_rawat"));
+                                    param.put("norm",rs.getString("no_rkm_medis"));
+                                    param.put("namapasien",rs.getString("nm_pasien"));
+                                    param.put("jkel",rs.getString("jk"));
+                                    param.put("umur",rs.getString("umur"));
+                                    param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                                    param.put("tanggal",rs.getString("tgl_periksa"));
+                                    param.put("penjab",rs.getString("nm_dokter"));
+                                    param.put("petugas",rs.getString("nama"));
+                                    param.put("jam",rs.getString("jam"));
+                                    param.put("alamat",rs.getString("alamat"));
+                                    param.put("kamar",kamar);
+                                    param.put("namakamar",namakamar);
+                                    param.put("finger","#");
+                                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
+                                    param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));
+                                    Sequel.queryu("delete from temporary_lab");
+
+                                    ps2=koneksi.prepareStatement(
+                                        "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                        "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                        "and periksa_lab.jam=?");
+                                    try {
+                                        ps2.setString(1,rs.getString("no_rawat"));
+                                        ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps2.setString(3,rs.getString("jam"));
+                                        rs2=ps2.executeQuery();
+                                        i=0;
+                                        while(rs2.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                            ps3=koneksi.prepareStatement(
+                                                "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                                "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                                "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                            try {
+                                                ps3.setString(1,rs.getString("no_rawat"));
+                                                ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                                ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                                ps3.setString(4,rs.getString("jam"));
+                                                rs3=ps3.executeQuery();
+                                                while(rs3.next()){
+                                                    Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                            +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                                    i++;
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notif ps3 : "+e);
+                                            } finally{
+                                                if(rs3!=null){
+                                                    rs3.close();
+                                                }
+                                                if(ps3!=null){
+                                                    ps3.close();
+                                                }
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps2 : "+e);
+                                    } finally{
+                                        if(rs2!=null){
+                                            rs2.close();
+                                        }
+                                        if(ps2!=null){
+                                            ps2.close();
+                                        }
+                                    }
+
+                                    param.put("namars",akses.getnamars());
+                                    param.put("alamatrs",akses.getalamatrs());
+                                    param.put("kotars",akses.getkabupatenrs());
+                                    param.put("propinsirs",akses.getpropinsirs());
+                                    param.put("kontakrs",akses.getkontakrs());
+                                    param.put("emailrs",akses.getemailrs());
+                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    pspermintaan=koneksi.prepareStatement(
+                                            "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                            "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                                    try {
+                                        pspermintaan.setString(1,rs.getString("no_rawat"));
+                                        pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        pspermintaan.setString(3,rs.getString("jam"));
+                                        rspermintaan=pspermintaan.executeQuery();
+                                        if(rspermintaan.next()){
+                                            param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                            param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                            param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                            laporan="rptPeriksaLabPermintaanMB";
+                                        }else{
+                                            laporan="rptPeriksaLabMB";
+                                        }
+                                        if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                            File f = new File("./report/"+laporan+"TTE.pdf");
+                                            try {
+                                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                                post.setHeader("Content-Type", "application/json");
+                                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                                json="{" +
+                                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                                         "\"tampilan\":\"visible\"," +
+                                                         "\"image\":\"false\"," +
+                                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+rs.getString("nm_dokter")+" ID "+rs.getString("kd_dokter")+" Tanggal "+rs.getString("tgl_periksa"))+"," +
+                                                         "\"width\":\"55\"," +
+                                                         "\"height\":\"55\"," +
+                                                         "\"tag_koordinat\":\"#\"" +
+                                                      "}";
+
+                                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                                post.setEntity(new StringEntity(json));
+                                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                                    System.out.println("Response Status : " + response.getCode());
+                                                    json=EntityUtils.toString(response.getEntity());
+                                                    root = mapper.readTree(json);
+                                                    if (response.getCode() == 200) {
+                                                        try (FileOutputStream fos = new FileOutputStream(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf"))) {
+                                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                            fos.write(fileBytes);
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                            Desktop.getDesktop().browse(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                                        } catch (Exception e) {
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                            System.out.println("Notif : " +e);
+                                                        }
+                                                    } else {
+                                                        WindowPhrase.dispose();
+                                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                                    }
+                                                } catch (IOException a) {
+                                                    System.out.println("Notifikasi : " + a);
+                                                    WindowPhrase.dispose();
+                                                    JOptionPane.showMessageDialog(null,""+a);
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notifikasi : " + e);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,""+e);
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif : "+e);
+                                    } finally{
+                                        if(rspermintaan!=null){
+                                            rspermintaan.close();
+                                        }
+                                        if(pspermintaan!=null){
+                                            pspermintaan.close();
+                                        }
+                                    }
+                                }else if(akses.getkode().equals(rs.getString("nip"))){
+                                    String laporan;
+                                    kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                                    if(!kamar.equals("")){
+                                        namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                                " where kamar.kd_kamar='"+kamar+"' ");
+                                        kamar="Kamar";
+                                    }else if(kamar.equals("")){
+                                        kamar="Poli";
+                                        namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                                "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                                    }
+                                    Map<String, Object> param = new HashMap<>();
+                                    param.put("noperiksa",rs.getString("no_rawat"));
+                                    param.put("norm",rs.getString("no_rkm_medis"));
+                                    param.put("namapasien",rs.getString("nm_pasien"));
+                                    param.put("jkel",rs.getString("jk"));
+                                    param.put("umur",rs.getString("umur"));
+                                    param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                                    param.put("tanggal",rs.getString("tgl_periksa"));
+                                    param.put("penjab",rs.getString("nm_dokter"));
+                                    param.put("petugas",rs.getString("nama"));
+                                    param.put("jam",rs.getString("jam"));
+                                    param.put("alamat",rs.getString("alamat"));
+                                    param.put("kamar",kamar);
+                                    param.put("namakamar",namakamar);
+                                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
+                                    param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+rs.getString("tgl_periksa"));
+                                    param.put("finger2","#");
+                                    Sequel.queryu("delete from temporary_lab");
+
+                                    ps2=koneksi.prepareStatement(
+                                        "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                        "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                        "and periksa_lab.jam=?");
+                                    try {
+                                        ps2.setString(1,rs.getString("no_rawat"));
+                                        ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps2.setString(3,rs.getString("jam"));
+                                        rs2=ps2.executeQuery();
+                                        i=0;
+                                        while(rs2.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                            ps3=koneksi.prepareStatement(
+                                                "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                                "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                                "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                            try {
+                                                ps3.setString(1,rs.getString("no_rawat"));
+                                                ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                                ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                                ps3.setString(4,rs.getString("jam"));
+                                                rs3=ps3.executeQuery();
+                                                while(rs3.next()){
+                                                    Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                            +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                                    i++;
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notif ps3 : "+e);
+                                            } finally{
+                                                if(rs3!=null){
+                                                    rs3.close();
+                                                }
+                                                if(ps3!=null){
+                                                    ps3.close();
+                                                }
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps2 : "+e);
+                                    } finally{
+                                        if(rs2!=null){
+                                            rs2.close();
+                                        }
+                                        if(ps2!=null){
+                                            ps2.close();
+                                        }
+                                    }
+
+                                    param.put("namars",akses.getnamars());
+                                    param.put("alamatrs",akses.getalamatrs());
+                                    param.put("kotars",akses.getkabupatenrs());
+                                    param.put("propinsirs",akses.getpropinsirs());
+                                    param.put("kontakrs",akses.getkontakrs());
+                                    param.put("emailrs",akses.getemailrs());
+                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    pspermintaan=koneksi.prepareStatement(
+                                            "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                            "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                                    try {
+                                        pspermintaan.setString(1,rs.getString("no_rawat"));
+                                        pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        pspermintaan.setString(3,rs.getString("jam"));
+                                        rspermintaan=pspermintaan.executeQuery();
+                                        if(rspermintaan.next()){
+                                            param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                            param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                            param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                            laporan="rptPeriksaLabPermintaanMB";
+                                        }else{
+                                            laporan="rptPeriksaLabMB";
+                                        }
+                                        if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                            File f = new File("./report/"+laporan+"TTE.pdf");
+                                            try {
+                                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                                post.setHeader("Content-Type", "application/json");
+                                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                                json="{" +
+                                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                                         "\"tampilan\":\"visible\"," +
+                                                         "\"image\":\"false\"," +
+                                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+rs.getString("nama")+" ID "+rs.getString("nip")+" Tanggal "+rs.getString("tgl_periksa"))+"," +
+                                                         "\"width\":\"55\"," +
+                                                         "\"height\":\"55\"," +
+                                                         "\"tag_koordinat\":\"#\"" +
+                                                      "}";
+
+                                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                                post.setEntity(new StringEntity(json));
+                                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                                    System.out.println("Response Status : " + response.getCode());
+                                                    json=EntityUtils.toString(response.getEntity());
+                                                    root = mapper.readTree(json);
+                                                    if (response.getCode() == 200) {
+                                                        try (FileOutputStream fos = new FileOutputStream(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf"))) {
+                                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                            fos.write(fileBytes);
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                            Desktop.getDesktop().browse(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                                        } catch (Exception e) {
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                            System.out.println("Notif : " +e);
+                                                        }
+                                                    } else {
+                                                        WindowPhrase.dispose();
+                                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                                    }
+                                                } catch (IOException a) {
+                                                    System.out.println("Notifikasi : " + a);
+                                                    WindowPhrase.dispose();
+                                                    JOptionPane.showMessageDialog(null,""+a);
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notifikasi : " + e);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,""+e);
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif : "+e);
+                                    } finally{
+                                        if(rspermintaan!=null){
+                                            rspermintaan.close();
+                                        }
+                                        if(pspermintaan!=null){
+                                            pspermintaan.close();
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif ps4 : "+e);
+                        } finally{
+                            if(rs!=null){
+                                rs.close();
+                            }
+                            if(ps4!=null){
+                                ps4.close();
+                            }
+                        }
+                    } catch (SQLException ex) {
+                        System.out.println(ex);
+                    }
+                }
+                this.setCursor(Cursor.getDefaultCursor());
+            }else if(templatetandatangan.equals("MnCetakHasilLab1")){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                if(tabMode.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    TCari.requestFocus();
+                }else if(Kd2.getText().trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Gagal mencteak. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
+                }else if(!(Kd2.getText().trim().equals(""))){
+                    try {
+                        ps4=koneksi.prepareStatement(
+                            "select periksa_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,petugas.nama,DATE_FORMAT(periksa_lab.tgl_periksa,'%d-%m-%Y') as tgl_periksa,periksa_lab.jam,periksa_lab.nip,"+
+                            "periksa_lab.dokter_perujuk,periksa_lab.kd_dokter,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) as alamat,dokter.nm_dokter,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') as lahir "+
+                            " from periksa_lab inner join reg_periksa inner join pasien inner join petugas  inner join dokter inner join kelurahan inner join kecamatan inner join kabupaten "+
+                            "on periksa_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and periksa_lab.nip=petugas.nip and periksa_lab.kd_dokter=dokter.kd_dokter "+
+                            "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where periksa_lab.kategori='MB' and "+
+                            "periksa_lab.tgl_periksa=? and periksa_lab.jam=? and periksa_lab.no_rawat=? group by concat(periksa_lab.no_rawat,periksa_lab.tgl_periksa,periksa_lab.jam)");
+                        try {
+                            ps4.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
+                            ps4.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                            ps4.setString(3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                            rs=ps4.executeQuery();
+                            while(rs.next()){
+                                if(akses.getkode().equals(rs.getString("kd_dokter"))){
+                                    String laporan;
+
+                                    kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                                    if(!kamar.equals("")){
+                                        namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                                " where kamar.kd_kamar='"+kamar+"' ");
+                                        kamar="Kamar";
+                                    }else if(kamar.equals("")){
+                                        kamar="Poli";
+                                        namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                                "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                                    }
+                                    Map<String, Object> param = new HashMap<>();
+                                    param.put("noperiksa",rs.getString("no_rawat"));
+                                    param.put("norm",rs.getString("no_rkm_medis"));
+                                    param.put("namapasien",rs.getString("nm_pasien"));
+                                    param.put("jkel",rs.getString("jk"));
+                                    param.put("umur",rs.getString("umur"));
+                                    param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                                    param.put("tanggal",rs.getString("tgl_periksa"));
+                                    param.put("penjab",rs.getString("nm_dokter"));
+                                    param.put("petugas",rs.getString("nama"));
+                                    param.put("jam",rs.getString("jam"));
+                                    param.put("alamat",rs.getString("alamat"));
+                                    param.put("kamar",kamar);
+                                    param.put("namakamar",namakamar);
+                                    param.put("finger","#");
+                                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
+                                    param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+rs.getString("tgl_periksa"));
+
+                                    Sequel.queryu("delete from temporary_lab");
+
+                                    ps2=koneksi.prepareStatement(
+                                        "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                        "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                        "and periksa_lab.jam=?");
+                                    try {
+                                        ps2.setString(1,rs.getString("no_rawat"));
+                                        ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps2.setString(3,rs.getString("jam"));
+                                        rs2=ps2.executeQuery();
+                                        i=0;
+                                        while(rs2.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                            ps3=koneksi.prepareStatement(
+                                                "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                                "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                                "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                            try {
+                                                ps3.setString(1,rs.getString("no_rawat"));
+                                                ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                                ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                                ps3.setString(4,rs.getString("jam"));
+                                                rs3=ps3.executeQuery();
+                                                while(rs3.next()){
+                                                    Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                            +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                                    i++;
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notif ps3 : "+e);
+                                            } finally{
+                                                if(rs3!=null){
+                                                    rs3.close();
+                                                }
+                                                if(ps3!=null){
+                                                    ps3.close();
+                                                }
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps2 : "+e);
+                                    } finally{
+                                        if(rs2!=null){
+                                            rs2.close();
+                                        }
+                                        if(ps2!=null){
+                                            ps2.close();
+                                        }
+                                    }
+
+                                    param.put("namars",akses.getnamars());
+                                    param.put("alamatrs",akses.getalamatrs());
+                                    param.put("kotars",akses.getkabupatenrs());
+                                    param.put("propinsirs",akses.getpropinsirs());
+                                    param.put("kontakrs",akses.getkontakrs());
+                                    param.put("emailrs",akses.getemailrs());
+                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    pspermintaan=koneksi.prepareStatement(
+                                            "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                            "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                                    try {
+                                        pspermintaan.setString(1,rs.getString("no_rawat"));
+                                        pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        pspermintaan.setString(3,rs.getString("jam"));
+                                        rspermintaan=pspermintaan.executeQuery();
+                                        if(rspermintaan.next()){
+                                            param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                            param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                            param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                            laporan="rptPeriksaLab2PermintaanMB";
+                                        }else{
+                                            laporan="rptPeriksaLabMB2";
+                                        }
+                                        if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                            File f = new File("./report/"+laporan+"TTE.pdf");
+                                            try {
+                                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                                post.setHeader("Content-Type", "application/json");
+                                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                                json="{" +
+                                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                                         "\"tampilan\":\"visible\"," +
+                                                         "\"image\":\"false\"," +
+                                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+rs.getString("nm_dokter")+" ID "+rs.getString("kd_dokter")+" Tanggal "+rs.getString("tgl_periksa"))+"," +
+                                                         "\"width\":\"55\"," +
+                                                         "\"height\":\"55\"," +
+                                                         "\"tag_koordinat\":\"#\"" +
+                                                      "}";
+
+                                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                                post.setEntity(new StringEntity(json));
+                                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                                    System.out.println("Response Status : " + response.getCode());
+                                                    json=EntityUtils.toString(response.getEntity());
+                                                    root = mapper.readTree(json);
+                                                    if (response.getCode() == 200) {
+                                                        try (FileOutputStream fos = new FileOutputStream(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf"))) {
+                                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                            fos.write(fileBytes);
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                            Desktop.getDesktop().browse(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                                        } catch (Exception e) {
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                            System.out.println("Notif : " +e);
+                                                        }
+                                                    } else {
+                                                        WindowPhrase.dispose();
+                                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                                    }
+                                                } catch (IOException a) {
+                                                    System.out.println("Notifikasi : " + a);
+                                                    WindowPhrase.dispose();
+                                                    JOptionPane.showMessageDialog(null,""+a);
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notifikasi : " + e);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,""+e);
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif : "+e);
+                                    } finally{
+                                        if(rspermintaan!=null){
+                                            rspermintaan.close();
+                                        }
+                                        if(pspermintaan!=null){
+                                            pspermintaan.close();
+                                        }
+                                    }
+                                }else if(akses.getkode().equals(rs.getString("nip"))){
+                                    String laporan;
+
+                                    kamar=Sequel.cariIsi("select ifnull(kamar_inap.kd_kamar,'') from kamar_inap where kamar_inap.no_rawat='"+rs.getString("no_rawat")+"' order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
+                                    if(!kamar.equals("")){
+                                        namakamar=kamar+", "+Sequel.cariIsi("select bangsal.nm_bangsal from bangsal inner join kamar on bangsal.kd_bangsal=kamar.kd_bangsal "+
+                                                " where kamar.kd_kamar='"+kamar+"' ");
+                                        kamar="Kamar";
+                                    }else if(kamar.equals("")){
+                                        kamar="Poli";
+                                        namakamar=Sequel.cariIsi("select poliklinik.nm_poli from poliklinik inner join reg_periksa on poliklinik.kd_poli=reg_periksa.kd_poli "+
+                                                "where reg_periksa.no_rawat='"+rs.getString("no_rawat")+"'");
+                                    }
+                                    Map<String, Object> param = new HashMap<>();
+                                    param.put("noperiksa",rs.getString("no_rawat"));
+                                    param.put("norm",rs.getString("no_rkm_medis"));
+                                    param.put("namapasien",rs.getString("nm_pasien"));
+                                    param.put("jkel",rs.getString("jk"));
+                                    param.put("umur",rs.getString("umur"));
+                                    param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
+                                    param.put("tanggal",rs.getString("tgl_periksa"));
+                                    param.put("penjab",rs.getString("nm_dokter"));
+                                    param.put("petugas",rs.getString("nama"));
+                                    param.put("jam",rs.getString("jam"));
+                                    param.put("alamat",rs.getString("alamat"));
+                                    param.put("kamar",kamar);
+                                    param.put("namakamar",namakamar);
+                                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
+                                    param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+rs.getString("tgl_periksa"));
+                                    param.put("finger2","#");
+
+                                    Sequel.queryu("delete from temporary_lab");
+
+                                    ps2=koneksi.prepareStatement(
+                                        "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,periksa_lab.biaya from periksa_lab inner join jns_perawatan_lab "+
+                                        "on periksa_lab.kd_jenis_prw=jns_perawatan_lab.kd_jenis_prw where periksa_lab.kategori='MB' and periksa_lab.no_rawat=? and periksa_lab.tgl_periksa=? "+
+                                        "and periksa_lab.jam=?");
+                                    try {
+                                        ps2.setString(1,rs.getString("no_rawat"));
+                                        ps2.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        ps2.setString(3,rs.getString("jam"));
+                                        rs2=ps2.executeQuery();
+                                        i=0;
+                                        while(rs2.next()){
+                                            Sequel.menyimpan("temporary_lab","'"+i+"','"+rs2.getString("nm_perawatan")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                            i++;
+                                            ps3=koneksi.prepareStatement(
+                                                "select template_laboratorium.Pemeriksaan,template_laboratorium.method,detail_periksa_lab.nilai,template_laboratorium.satuan,detail_periksa_lab.nilai_rujukan,detail_periksa_lab.biaya_item,"+
+                                                "detail_periksa_lab.keterangan,detail_periksa_lab.kd_jenis_prw from detail_periksa_lab inner join template_laboratorium on detail_periksa_lab.id_template=template_laboratorium.id_template "+
+                                                "where detail_periksa_lab.no_rawat=? and detail_periksa_lab.kd_jenis_prw=? and detail_periksa_lab.tgl_periksa=? and detail_periksa_lab.jam=? order by template_laboratorium.urut");
+                                            try {
+                                                ps3.setString(1,rs.getString("no_rawat"));
+                                                ps3.setString(2,rs2.getString("kd_jenis_prw"));
+                                                ps3.setString(3,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                                ps3.setString(4,rs.getString("jam"));
+                                                rs3=ps3.executeQuery();
+                                                while(rs3.next()){
+                                                    Sequel.menyimpan("temporary_lab","'"+i+"','  "+rs3.getString("Pemeriksaan")+"','"+rs3.getString("nilai").replaceAll("'","`")+"','"+rs3.getString("satuan")
+                                                            +"','"+rs3.getString("nilai_rujukan")+"','"+rs3.getString("keterangan")+"','"+rs3.getString("method")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data User");
+                                                    i++;
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notif ps3 : "+e);
+                                            } finally{
+                                                if(rs3!=null){
+                                                    rs3.close();
+                                                }
+                                                if(ps3!=null){
+                                                    ps3.close();
+                                                }
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif ps2 : "+e);
+                                    } finally{
+                                        if(rs2!=null){
+                                            rs2.close();
+                                        }
+                                        if(ps2!=null){
+                                            ps2.close();
+                                        }
+                                    }
+
+                                    param.put("namars",akses.getnamars());
+                                    param.put("alamatrs",akses.getalamatrs());
+                                    param.put("kotars",akses.getkabupatenrs());
+                                    param.put("propinsirs",akses.getpropinsirs());
+                                    param.put("kontakrs",akses.getkontakrs());
+                                    param.put("emailrs",akses.getemailrs());
+                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    pspermintaan=koneksi.prepareStatement(
+                                            "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_lab where "+
+                                            "no_rawat=? and tgl_hasil=? and jam_hasil=?");
+                                    try {
+                                        pspermintaan.setString(1,rs.getString("no_rawat"));
+                                        pspermintaan.setString(2,Valid.SetTgl(rs.getString("tgl_periksa")));
+                                        pspermintaan.setString(3,rs.getString("jam"));
+                                        rspermintaan=pspermintaan.executeQuery();
+                                        if(rspermintaan.next()){
+                                            param.put("nopermintaan",rspermintaan.getString("noorder"));
+                                            param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
+                                            param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
+                                            laporan="rptPeriksaLab2PermintaanMB";
+                                        }else{
+                                            laporan="rptPeriksaLabMB2";
+                                        }
+                                        if(Valid.MyReportPDF2(laporan+"TTE.jasper","report","::[ Pemeriksaan Laboratorium ]::",param)){
+                                            File f = new File("./report/"+laporan+"TTE.pdf");
+                                            try {
+                                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                                post.setHeader("Content-Type", "application/json");
+                                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                                json="{" +
+                                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                                         "\"tampilan\":\"visible\"," +
+                                                         "\"image\":\"false\"," +
+                                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+rs.getString("nama")+" ID "+rs.getString("nip")+" Tanggal "+rs.getString("tgl_periksa"))+"," +
+                                                         "\"width\":\"55\"," +
+                                                         "\"height\":\"55\"," +
+                                                         "\"tag_koordinat\":\"#\"" +
+                                                      "}";
+
+                                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                                post.setEntity(new StringEntity(json));
+                                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                                    System.out.println("Response Status : " + response.getCode());
+                                                    json=EntityUtils.toString(response.getEntity());
+                                                    root = mapper.readTree(json);
+                                                    if (response.getCode() == 200) {
+                                                        try (FileOutputStream fos = new FileOutputStream(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf"))) {
+                                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                            fos.write(fileBytes);
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                            Desktop.getDesktop().browse(new File("DlgCariPeriksaLabMB"+Kd2.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                                        } catch (Exception e) {
+                                                            WindowPhrase.dispose();
+                                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                            System.out.println("Notif : " +e);
+                                                        }
+                                                    } else {
+                                                        WindowPhrase.dispose();
+                                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                                    }
+                                                } catch (IOException a) {
+                                                    System.out.println("Notifikasi : " + a);
+                                                    WindowPhrase.dispose();
+                                                    JOptionPane.showMessageDialog(null,""+a);
+                                                }
+                                            } catch (Exception e) {
+                                                System.out.println("Notifikasi : " + e);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,""+e);
+                                            }
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif : "+e);
+                                    } finally{
+                                        if(rspermintaan!=null){
+                                            rspermintaan.close();
+                                        }
+                                        if(pspermintaan!=null){
+                                            pspermintaan.close();
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif ps4 : "+e);
+                        } finally{
+                            if(rs!=null){
+                                rs.close();
+                            }
+                            if(ps4!=null){
+                                ps4.close();
+                            }
+                        }
+                    } catch (SQLException ex) {
+                        System.out.println(ex);
+                    }
+                }
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
     private void MnSaranKesanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSaranKesanActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -3256,14 +5137,20 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
     private widget.Button BtnCloseIn4;
     private widget.Button BtnCloseIn5;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
     private widget.Button BtnSimpan4;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.panelisi FormInput;
     private widget.TextBox Kd2;
     private widget.TextBox KdPtgUbah;
@@ -3275,6 +5162,10 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.MenuItem MnCetakHasilLab1;
     private widget.MenuItem MnCetakHasilLab11;
     private widget.MenuItem MnCetakHasilLab12;
+    private widget.MenuItem MnCetakHasilLab1ESign;
+    private widget.MenuItem MnCetakHasilLab1Sertisign;
+    private widget.MenuItem MnCetakHasilLabESign;
+    private widget.MenuItem MnCetakHasilLabSertisign;
     private widget.Menu MnCetakLab;
     private widget.MenuItem MnCetakNota;
     private widget.MenuItem MnCetakSuratCovid;
@@ -3286,6 +5177,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.TextBox NmPerujuk;
     private widget.TextBox NmPtgUbah;
     private widget.TextBox NoRawat;
+    private widget.PasswordBox Phrase;
     private widget.TextArea Saran;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll3;
@@ -3294,8 +5186,11 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.TabPane TabRawat;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
+    private widget.TextBox URLSertisign;
     private javax.swing.JDialog WindowGantiDokterParamedis;
+    private javax.swing.JDialog WindowPhrase;
     private javax.swing.JDialog WindowSaran;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.Button btnDokter;
     private widget.Button btnDokterPj;
     private widget.Button btnPasien;
@@ -3304,7 +5199,13 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame5;
     private widget.InternalFrame internalFrame6;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel12;
+    private widget.Label jLabel43;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
     private widget.Label jLabel7;
     private widget.Label jLabel9;
     private javax.swing.JPanel jPanel3;
@@ -3323,6 +5224,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.panelisi panelGlass6;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.MenuItem ppBerkasDigital;
     private widget.MenuItem ppRiwayat;
     private widget.ScrollPane scrollPane1;
@@ -3849,6 +5752,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     
     public void isCek(){
         MnCetakHasilLab.setEnabled(akses.getpemeriksaan_lab_mb());
+        MnCetakHasilLabESign.setEnabled(akses.getpemeriksaan_lab_mb());
+        MnCetakHasilLabSertisign.setEnabled(akses.getpemeriksaan_lab_mb());
         MnCetakNota.setEnabled(akses.getpemeriksaan_lab_mb());
         BtnHapus.setEnabled(akses.getpemeriksaan_lab_mb());
         BtnPrint.setEnabled(akses.getpemeriksaan_lab_mb());

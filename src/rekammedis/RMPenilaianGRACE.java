@@ -1811,7 +1811,6 @@ public final class RMPenilaianGRACE extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2(
                     "rptFormulirPenilaianGRACETTE.jasper","report","::[ Formulir Penilaian GRACE ]::",
@@ -1930,7 +1929,6 @@ public final class RMPenilaianGRACE extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2(
                     "rptFormulirPenilaianGRACETTE.jasper","report","::[ Formulir Penilaian GRACE ]::",
@@ -2516,7 +2514,7 @@ public final class RMPenilaianGRACE extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_grace_scor","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",22,new String[]{
+        if(Sequel.menyimpantf("penilaian_grace_scor","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",22,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
             Usia.getText(),SkorUsia.getText(),DenyutJantung.getText(),SkorDenyut.getText(),Sistolik.getText(),SkorSistolik.getText(),
             Kreatinin.getText(),SkorKreatinin.getText(),Killip.getSelectedItem().toString(),SkorKillip.getText(),DeviasiST.getSelectedItem().toString(),

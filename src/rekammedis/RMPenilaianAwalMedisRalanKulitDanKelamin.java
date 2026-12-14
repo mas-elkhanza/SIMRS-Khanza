@@ -2283,7 +2283,6 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                 } catch (Exception e) {
                 }
 
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanKulitKelaminTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Kulit & Kelamin ]::",
@@ -2405,7 +2404,6 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                 } catch (Exception e) {
                 }
 
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanKulitKelaminTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Kulit & Kelamin ]::",

@@ -3117,7 +3117,6 @@ public final class RMPenilaianAwalMedisRalanMata extends javax.swing.JDialog {
                     param.put("lokalis2",getClass().getResource("/picture/mata.png").openStream());
                 } catch (Exception e) {
                 }
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanMataTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Mata ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_medis_ralan_mata.tanggal,"+
@@ -3244,7 +3243,6 @@ public final class RMPenilaianAwalMedisRalanMata extends javax.swing.JDialog {
                     param.put("lokalis2",getClass().getResource("/picture/mata.png").openStream());
                 } catch (Exception e) {
                 }
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanMataTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Mata ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_medis_ralan_mata.tanggal,"+

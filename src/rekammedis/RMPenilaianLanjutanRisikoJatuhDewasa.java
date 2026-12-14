@@ -1894,7 +1894,6 @@ public final class RMPenilaianLanjutanRisikoJatuhDewasa extends javax.swing.JDia
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptFormulirPenilaianLanjutanRisikoJatuhDewasaTTE.jasper","report","::[ Formulir Pengkajian Lanjutan Risiko Jatuh Dewasa ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_lanjutan_resiko_jatuh_dewasa.tanggal,"+
@@ -2014,7 +2013,6 @@ public final class RMPenilaianLanjutanRisikoJatuhDewasa extends javax.swing.JDia
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptFormulirPenilaianLanjutanRisikoJatuhDewasaTTE.jasper","report","::[ Formulir Pengkajian Lanjutan Risiko Jatuh Dewasa ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_lanjutan_resiko_jatuh_dewasa.tanggal,"+

@@ -2907,7 +2907,6 @@ public final class RMPenilaianAwalMedisRalanBedahMulut extends javax.swing.JDial
                     param.put("gigigeligi",getClass().getResource("/picture/gigigeligi.png").openStream());
                 } catch (Exception e) {
                 }
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanBedahMulutTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Bedah Mulut ]::",
@@ -3048,7 +3047,6 @@ public final class RMPenilaianAwalMedisRalanBedahMulut extends javax.swing.JDial
                     param.put("gigigeligi",getClass().getResource("/picture/gigigeligi.png").openStream());
                 } catch (Exception e) {
                 }
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanBedahMulutTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Bedah Mulut ]::",
