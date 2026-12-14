@@ -218,7 +218,7 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
         BtnClosePhrase = new widget.Button();
         BtnSimpanTandaTangan = new widget.Button();
         jLabel46 = new widget.Label();
-        Phrase = new widget.TextBox();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -479,8 +479,9 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
         panelisi5.add(jLabel46);
         jLabel46.setBounds(0, 10, 130, 23);
 
-        Phrase.setHighlighter(null);
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
         Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
         panelisi5.add(Phrase);
         Phrase.setBounds(134, 10, 160, 23);
 
@@ -1684,47 +1685,51 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#1A");
-                Valid.MyReportqryPDF2("rptFormulirSkriningKesehatanGigiMulutLansiaTTE.jasper","report","::[ Formulir Skrining Kesehatan Gigi & Mulut Lansia ]::",
+                if(Valid.MyReportqryPDF2("rptFormulirSkriningKesehatanGigiMulutLansiaTTE.jasper","report","::[ Formulir Skrining Kesehatan Gigi & Mulut Lansia ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_kesehatan_gigi_mulut_lansia.nip,petugas.nama,skrining_kesehatan_gigi_mulut_lansia.tanggal,"+
                         "skrining_kesehatan_gigi_mulut_lansia.kontrol_gigi,skrining_kesehatan_gigi_mulut_lansia.pola_makan,skrining_kesehatan_gigi_mulut_lansia.sikat_gigi,skrining_kesehatan_gigi_mulut_lansia.gigi_palsu,"+
                         "skrining_kesehatan_gigi_mulut_lansia.gigi_berfungsi,skrining_kesehatan_gigi_mulut_lansia.mukosa_mulut,skrining_kesehatan_gigi_mulut_lansia.hasil_skrining,skrining_kesehatan_gigi_mulut_lansia.keterangan "+
                         "from skrining_kesehatan_gigi_mulut_lansia inner join reg_periksa on skrining_kesehatan_gigi_mulut_lansia.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join petugas on skrining_kesehatan_gigi_mulut_lansia.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-                File f = new File("./report/rptFormulirSkriningKesehatanGigiMulutLansiaTTE.pdf");
-                try {
-                    CloseableHttpClient httpClient = HttpClients.createDefault();
-                    HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
-                    post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
-                    post.addHeader("Accept","application/json");
-                    MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
-                        .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
-                        .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
-                        .addTextBody("keyword","#1A")
-                        .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Tanggal.getSelectedItem())
-                        .addTextBody("w", "40")
-                        .addTextBody("h", "40");
-                    HttpEntity entity = entityBuilder.build();
-                    post.setEntity(entity);
-                    System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
-                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
-                        if (response.getCode() == 200) {
-                            json=EntityUtils.toString(response.getEntity());
-                            System.out.println("Respon Kirim File : " + json);
-                            root = mapper.readTree(json);
-                            System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
-                            System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
-                            URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
-                            WindowURLSertisign.setAlwaysOnTop(true);
-                            WindowURLSertisign.setLocationRelativeTo(internalFrame1);
-                            WindowURLSertisign.setVisible(true);
-                        } else {
-                            System.out.println("Notifikasi : " + EntityUtils.toString(response.getEntity()));
+                        "inner join petugas on skrining_kesehatan_gigi_mulut_lansia.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                    File f = new File("./report/rptFormulirSkriningKesehatanGigiMulutLansiaTTE.pdf");
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Tanggal.getSelectedItem())
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
                         }
-                    } catch (Exception a) {
-                        System.out.println("Notifikasi : " + a);
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                     }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : " + e);
                 }
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
@@ -1749,11 +1754,9 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
     private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
         try {
             URL url = new URL(URLSertisign.getText());
-            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
-            FileOutputStream fileOutputStream = new FileOutputStream("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
-            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
-            fileOutputStream.close();
-            readableByteChannel.close();
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
             System.out.println("Download Selesai : " + "RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
         } catch (IOException e) {
             JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
@@ -1764,11 +1767,9 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
     private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
         try {
             URL url = new URL(URLSertisign.getText());
-            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
-            FileOutputStream fileOutputStream = new FileOutputStream("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
-            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
-            fileOutputStream.close();
-            readableByteChannel.close();
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
             System.out.println("Download Selesai : " + "RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
             Desktop.getDesktop().browse(new File("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
         } catch (IOException e) {
@@ -1797,69 +1798,71 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
                 param.put("finger","#");
-                Valid.MyReportqryPDF2("rptFormulirSkriningKesehatanGigiMulutLansiaTTE.jasper","report","::[ Formulir Skrining Kesehatan Gigi & Mulut Lansia ]::",
+                if(Valid.MyReportqryPDF2("rptFormulirSkriningKesehatanGigiMulutLansiaTTE.jasper","report","::[ Formulir Skrining Kesehatan Gigi & Mulut Lansia ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_kesehatan_gigi_mulut_lansia.nip,petugas.nama,skrining_kesehatan_gigi_mulut_lansia.tanggal,"+
                         "skrining_kesehatan_gigi_mulut_lansia.kontrol_gigi,skrining_kesehatan_gigi_mulut_lansia.pola_makan,skrining_kesehatan_gigi_mulut_lansia.sikat_gigi,skrining_kesehatan_gigi_mulut_lansia.gigi_palsu,"+
                         "skrining_kesehatan_gigi_mulut_lansia.gigi_berfungsi,skrining_kesehatan_gigi_mulut_lansia.mukosa_mulut,skrining_kesehatan_gigi_mulut_lansia.hasil_skrining,skrining_kesehatan_gigi_mulut_lansia.keterangan "+
                         "from skrining_kesehatan_gigi_mulut_lansia inner join reg_periksa on skrining_kesehatan_gigi_mulut_lansia.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join petugas on skrining_kesehatan_gigi_mulut_lansia.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-                File f = new File("./report/rptFormulirSkriningKesehatanGigiMulutLansiaTTE.pdf");
-                try {
-                    CloseableHttpClient httpClient = HttpClients.createDefault();
-                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
-                    post.setHeader("Content-Type", "application/json");
-                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
-                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
-                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+                        "inner join petugas on skrining_kesehatan_gigi_mulut_lansia.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                    File f = new File("./report/rptFormulirSkriningKesehatanGigiMulutLansiaTTE.pdf");
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                        post.setHeader("Content-Type", "application/json");
+                        post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                        post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                        post.addHeader("url", koneksiDB.URLAPIESIGN());
 
-                    byte[] fileContent = Files.readAllBytes(f.toPath());
+                        byte[] fileContent = Files.readAllBytes(f.toPath());
 
-                    json="{" +
-                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
-                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
-                             "\"passphrase\":\""+Phrase.getText()+"\"," +
-                             "\"tampilan\":\"visible\"," +
-                             "\"image\":\"false\"," +
-                             "\"linkQR\":\"Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+" Tanggal "+Tanggal.getSelectedItem()+"\"," +
-                             "\"width\":\"55\"," +
-                             "\"height\":\"55\"," +
-                             "\"tag_koordinat\":\"#\"" +
-                          "}";
+                        json="{" +
+                                 "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                 "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                 "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                 "\"tampilan\":\"visible\"," +
+                                 "\"image\":\"false\"," +
+                                 "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+" Tanggal "+Tanggal.getSelectedItem())+"," +
+                                 "\"width\":\"55\"," +
+                                 "\"height\":\"55\"," +
+                                 "\"tag_koordinat\":\"#\"" +
+                              "}";
 
-                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
-                    System.out.println("JSON Dikirim :"+json);
-                    post.setEntity(new StringEntity(json));
-                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
-                        System.out.println("Response Status : " + response.getCode());
-                        json=EntityUtils.toString(response.getEntity());
-                        root = mapper.readTree(json);
-                        if (response.getCode() == 200) {
-                            try (FileOutputStream fos = new FileOutputStream(new File("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
-                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
-                                fos.write(fileBytes);
+                        System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                        post.setEntity(new StringEntity(json));
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            System.out.println("Response Status : " + response.getCode());
+                            json=EntityUtils.toString(response.getEntity());
+                            root = mapper.readTree(json);
+                            if (response.getCode() == 200) {
+                                try (FileOutputStream fos = new FileOutputStream(new File("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                    byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                    fos.write(fileBytes);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                    Desktop.getDesktop().browse(new File("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                } catch (Exception e) {
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                    System.out.println("Notif : " +e);
+                                }
+                            } else {
                                 WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
-                                Desktop.getDesktop().browse(new File("RMSkriningKesehatanGigiMulutLansia"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
-                            } catch (Exception e) {
-                                WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
-                                System.out.println("Notif : " +e);
+                                JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
                             }
-                        } else {
+                        } catch (IOException a) {
+                            System.out.println("Notifikasi : " + a);
                             WindowPhrase.dispose();
-                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                            JOptionPane.showMessageDialog(null,""+a);
                         }
-                    } catch (IOException a) {
-                        System.out.println("Notifikasi : " + a);
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
                         WindowPhrase.dispose();
-                        JOptionPane.showMessageDialog(null,""+a);
+                        JOptionPane.showMessageDialog(null,""+e);
                     }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : " + e);
-                    WindowPhrase.dispose();
-                    JOptionPane.showMessageDialog(null,""+e);
                 }
             }
+            Phrase.setText("");
+            json="";
+            root=null;
         }
     }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
@@ -1982,7 +1985,7 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
     private widget.ComboBox MukosaMulut;
     private widget.TextBox NmPetugas;
     private javax.swing.JPanel PanelInput;
-    private widget.TextBox Phrase;
+    private widget.PasswordBox Phrase;
     private widget.ComboBox PolaMakan;
     private widget.ComboBox RutinKontrol;
     private widget.ScrollPane Scroll;

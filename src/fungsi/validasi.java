@@ -700,7 +700,8 @@ public final class validasi {
     }
     
     @SuppressWarnings("empty-statement")
-    public void MyReportPDF2(String reportName,String reportDirName,String judul,Map parameters){
+    public boolean MyReportPDF2(String reportName,String reportDirName,String judul,Map parameters){
+        boolean berhasil=false;
         Properties systemProp = System.getProperties();
 
         // Ambil current dir
@@ -728,6 +729,7 @@ public final class validasi {
                     String namafile="./"+reportDirName+"/"+reportName;
                     JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters, connect);
                     JasperExportManager.exportReportToPdfFile(jasperPrint,"./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf"));
+                    berhasil=true;
                 } catch (Exception rptexcpt) {
                     System.out.println("Report Can't view because : " + rptexcpt);
                     JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
@@ -736,6 +738,7 @@ public final class validasi {
         } catch (Exception e) {
             System.out.println(e);
         }
+        return berhasil;
     }
     
     @SuppressWarnings("empty-statement")
@@ -884,7 +887,8 @@ public final class validasi {
         }
     }
 
-    public void MyReportqryPDF2(String reportName,String reportDirName,String judul,String qry,Map parameters){
+    public boolean MyReportqryPDF2(String reportName,String reportDirName,String judul,String qry,Map parameters){
+        boolean berhasil=false;
         Properties systemProp = System.getProperties();
 
         // Ambil current dir
@@ -913,6 +917,7 @@ public final class validasi {
                 JRResultSetDataSource rsdt = new JRResultSetDataSource(rs);
                 JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters,rsdt);
                 JasperExportManager.exportReportToPdfFile(jasperPrint,"./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf"));
+                berhasil=true;
             } catch (Exception rptexcpt) {
                 System.out.println("Report Can't view because : " + rptexcpt);
                 JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
@@ -927,6 +932,7 @@ public final class validasi {
         } catch (Exception e) {
             System.out.println(e);
         }
+        return berhasil;
     }
 
     

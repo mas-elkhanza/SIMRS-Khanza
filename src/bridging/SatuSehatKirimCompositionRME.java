@@ -22686,7 +22686,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Gigi : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Gigi : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanGigi.getRowCount());
     }
@@ -22847,7 +22847,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Bayi : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Bayi : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanBayi.getRowCount());
     }
@@ -23023,7 +23023,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Kandungan : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Kandungan : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanKandungan.getRowCount());
     }
@@ -23151,7 +23151,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Psikiatri : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Pesikiatri : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanPsikiatri.getRowCount());
     }
@@ -23323,7 +23323,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Geriatri : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Geriatri : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanGeriatri.getRowCount());
     }
@@ -23833,7 +23833,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Penilaian Bayi Baru Lahir : "+e);
+            System.out.println("Notifikasi Pengkajian Bayi Baru Lahir : "+e);
         }
         LCount.setText(""+tabModeBayiBaruLahir.getRowCount());
     }
@@ -26307,7 +26307,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
         }
         LCount.setText(""+tabModeMedisRanapUmum.getRowCount());
     }
@@ -26381,7 +26381,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Kandungan : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Kebidanan : "+e);
         }
         LCount.setText(""+tabModeMedisRanapKandungan.getRowCount());
     }
@@ -26483,7 +26483,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Neonatus : "+e);
         }
         LCount.setText(""+tabModeMedisRanapNeonatus.getRowCount());
     }
@@ -26667,7 +26667,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Keperawatan Rawat Inap Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Keperawatan Rawat Inap Bayi/Anak : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanRanapBayi.getRowCount());
     }
@@ -26815,7 +26815,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Psikiatri : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Psikiatri : "+e);
         }
         LCount.setText(""+tabModeMedisRanapPsikiatrik.getRowCount());
     }
@@ -26905,7 +26905,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Medis Hemodialisa : "+e);
         }
         LCount.setText(""+tabModeMedisHemodialisa.getRowCount());
     }
@@ -26975,7 +26975,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Jantung : "+e);
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Jantung : "+e);
         }
         LCount.setText(""+tabModeMedisRanapJantung.getRowCount());
     }
@@ -27031,7 +27031,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Admisi & Skoring TOLAC : "+e);
         }
         LCount.setText(""+tabModeAdmisiTOLAC.getRowCount());
     }
@@ -27083,7 +27083,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Penilaian Skor Bishop : "+e);
         }
         LCount.setText(""+tabModePenilaianBishop.getRowCount());
     }
@@ -27147,7 +27147,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Edukasi Pasien & Keluarga Terintegrasi Rawat Jalan : "+e);
         }
         LCount.setText(""+tabModeEdukasiPasienKeluargaRJ.getRowCount());
     }
@@ -27218,7 +27218,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Perencanaan Pemulangan : "+e);
         }
         LCount.setText(""+tabModePerencanaanPemulangan.getRowCount());
     }
@@ -27267,7 +27267,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Monitoring Selama TOLAC : "+e);
         }
         LCount.setText(""+tabModeMonitoringTOLAC.getRowCount());
     }
@@ -27315,7 +27315,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Catatan Observasi IGD : "+e);
         }
         LCount.setText(""+tabModeCatatanObservasiIGD.getRowCount());
     }
@@ -27363,7 +27363,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Catatan Observasi CHBP : "+e);
         }
         LCount.setText(""+tabModeCatatanObservasiCHBP.getRowCount());
     }
@@ -27412,7 +27412,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Catatan Observasi Induksi Persalinan : "+e);
         }
         LCount.setText(""+tabModeCatatanObservasiInduksiPersalinan.getRowCount());
     }
@@ -27458,7 +27458,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Catatan Cek GDS & Pemberian Insulin / Obat Gula : "+e);
         }
         LCount.setText(""+tabModeCatatanCekGDS.getRowCount());
     }
@@ -27509,7 +27509,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Catatan Keseimbangan Cairan : "+e);
         }
         LCount.setText(""+tabModeCatatanKeseimbanganCairan.getRowCount());
     }
@@ -27560,7 +27560,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Catatan Cairan Hemodialisa : "+e);
         }
         LCount.setText(""+tabModeCatatanCairanHemodialisa.getRowCount());
     }
@@ -27608,7 +27608,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Pengkajian Ulang Nyeri : "+e);
         }
         LCount.setText(""+tabModePenilaianUlangNyeri.getRowCount());
     }
@@ -27654,7 +27654,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Intervensi Nyeri Farmakologi : "+e);
         }
         LCount.setText(""+tabModeIntervensiNyeriFarmakologi.getRowCount());
     }
@@ -27698,7 +27698,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Intervensi Nyeri Non Farmakologi : "+e);
         }
         LCount.setText(""+tabModeIntervensiNyeriNonFarmakologi.getRowCount());
     }
@@ -27756,7 +27756,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Pemeriksaan Obstetri Rawat Jalan : "+e);
         }
         LCount.setText(""+tabModePemeriksaanObstetriRalan.getRowCount());
     }
@@ -27812,7 +27812,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan : "+e);
+            System.out.println("Notifikasi Pemeriksaan Ginekologi Rawat Jalan : "+e);
         }
         LCount.setText(""+tabModePemeriksaanGinekologiRalan.getRowCount());
     }
@@ -28752,7 +28752,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Laporan Reaksi Transfusi : "+e);
         }
         LCount.setText(""+tabModeLaporanReaksiTransfusi.getRowCount());
     }
@@ -28813,7 +28813,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Risiko Jatuh Dewasa : "+e);
         }
         LCount.setText(""+tabModePenilaianLanjutanResikoJatuhDewasa.getRowCount());
     }
@@ -28877,7 +28877,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Risiko Jatuh Anak : "+e);
         }
         LCount.setText(""+tabModePenilaianLanjutanResikoJatuhAnak.getRowCount());
     }
@@ -28938,7 +28938,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Risiko Jatuh Lansia : "+e);
         }
         LCount.setText(""+tabModePenilaianLanjutanResikoJatuhLansia.getRowCount());
     }
@@ -29005,7 +29005,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Risiko Jatuh Geriatri : "+e);
         }
         LCount.setText(""+tabModePenilaianLanjutanResikoJatuhGeriatri.getRowCount());
     }
@@ -29067,7 +29067,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Risiko Jatuh Psikiatri : "+e);
         }
         LCount.setText(""+tabModePenilaianLanjutanResikoJatuhPsikiatri.getRowCount());
     }
@@ -29134,7 +29134,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Risiko Jatuh Neonatus : "+e);
         }
         LCount.setText(""+tabModePenilaianRisikoJatuhNeonatus.getRowCount());
     }
@@ -29201,7 +29201,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Lanjutan Skrining Fungsional : "+e);
         }
         LCount.setText(""+tabModePenilaianLanjutanSkriningFungsional.getRowCount());
     }
@@ -29253,7 +29253,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Risiko Dekubitus : "+e);
         }
         LCount.setText(""+tabModePenilaianRisikoDekubitus.getRowCount());
     }
@@ -29328,7 +29328,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Jalan Umum : "+e);
+            System.out.println("Notifikasi Pengkajian Tambahan Pasien Geriatri : "+e);
         }
         LCount.setText(""+tabModePenilaianTambahanGeriatri.getRowCount());
     }
