@@ -70,14 +70,6 @@ import org.apache.hc.core5.http.io.entity.StringEntity;
 
 public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
     private Timer timerJam;
-
-    @Override
-    public void dispose() {
-        if (timerJam != null) {
-            timerJam.stop();
-        }
-        super.dispose();
-    }
     private final DefaultTableModel tabMode,tabMode2,tabMode3,tabMode4,tabMode5,tabMode6,tabMode7,tabMode8;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -9057,6 +9049,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             FormMenu.setVisible(false);    
             ChkAccor.setVisible(true);
         }
+    }
+    
+    @Override
+    public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        super.dispose();
     }
     
     @Override

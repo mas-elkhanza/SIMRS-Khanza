@@ -44,14 +44,6 @@ import javax.swing.WindowConstants;
  */
 public final class RMRekonsiliasiObat extends javax.swing.JDialog {
     private Timer timerJam;
-
-    @Override
-    public void dispose() {
-        if (timerJam != null) {
-            timerJam.stop();
-        }
-        super.dispose();
-    }
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -1146,6 +1138,14 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         PerubahanAturanPakai.setText("");
         TindakLanjut.setSelectedIndex(0);
         NamaObat.requestFocus();
+    }
+    
+    @Override
+    public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        super.dispose();
     }
     
     @Override
