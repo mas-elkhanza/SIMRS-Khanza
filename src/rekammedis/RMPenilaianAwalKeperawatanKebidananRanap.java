@@ -33,6 +33,25 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 
 
 /**
@@ -52,7 +71,9 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
-    private String pilihan="",finger="";
+    private String pilihan="",finger="",json="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     private String TANGGALMUNDUR="yes";
     
     /** Creates new form DlgRujuk
@@ -61,6 +82,8 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     public RMPenilaianAwalKeperawatanKebidananRanap(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
         
         DlgRiwayatPersalinan.setSize(650,192);
         
@@ -640,6 +663,27 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         jLabel112 = new widget.Label();
         Keadaan = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnCetakESign = new widget.MenuItem();
+        MnCetakSertisign = new widget.MenuItem();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel215 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel216 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel217 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel218 = new widget.Label();
+        Phrase = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -1258,6 +1302,179 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
 
         TanggalRegistrasi.setHighlighter(null);
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
+
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnCetakESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakESign.setText("Pengkajian Awal Keperawatan Rawat Inap Kebidanan & Kandungan PDF E-Sign");
+        MnCetakESign.setName("MnCetakESign"); // NOI18N
+        MnCetakESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnCetakESign);
+
+        MnCetakSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakSertisign.setText("Pengkajian Awal Keperawatan Rawat Inap Kebidanan & Kandungan PDF Sertisign");
+        MnCetakSertisign.setName("MnCetakSertisign"); // NOI18N
+        MnCetakSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnCetakSertisign);
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel215.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel215.setText("%");
+        jLabel215.setName("jLabel215"); // NOI18N
+        internalFrame9.add(jLabel215, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel216.setText("URL :");
+        jLabel216.setName("jLabel216"); // NOI18N
+        panelisi6.add(jLabel216);
+        jLabel216.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel217.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel217.setText("%");
+        jLabel217.setName("jLabel217"); // NOI18N
+        internalFrame8.add(jLabel217, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel218.setText("Masukkan Passphrase :");
+        jLabel218.setName("jLabel218"); // NOI18N
+        panelisi5.add(jLabel218);
+        jLabel218.setBounds(0, 10, 130, 23);
+
+        Phrase.setHighlighter(null);
+        Phrase.setName("Phrase"); // NOI18N
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -4430,6 +4647,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -6178,6 +6396,430 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
             } 
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 
+    private void MnCetakESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakESignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString())){
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnCetakESignActionPerformed
+
+    private void MnCetakSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSertisignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString())){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                param.put("finger","#1A");
+                try {
+                    ps2=koneksi.prepareStatement("select riwayat_persalinan_pasien.tgl_thn,riwayat_persalinan_pasien.tempat_persalinan,riwayat_persalinan_pasien.usia_hamil,riwayat_persalinan_pasien.jenis_persalinan,riwayat_persalinan_pasien.penolong,riwayat_persalinan_pasien.penyulit,riwayat_persalinan_pasien.jk,riwayat_persalinan_pasien.bbpb,riwayat_persalinan_pasien.keadaan from riwayat_persalinan_pasien where riwayat_persalinan_pasien.no_rkm_medis=? order by riwayat_persalinan_pasien.tgl_thn");
+                    try {
+                        ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                        rs2=ps2.executeQuery();
+                        i=1;
+                        while(rs2.next()){
+                            param.put("no"+i,i+"");
+                            param.put("tgl"+i,rs2.getString("tgl_thn"));
+                            param.put("tempatpersalinan"+i,rs2.getString("tempat_persalinan"));
+                            param.put("usiahamil"+i,rs2.getString("usia_hamil"));
+                            param.put("jenispersalinan"+i,rs2.getString("jenis_persalinan"));
+                            param.put("penolong"+i,rs2.getString("penolong"));
+                            param.put("penyulit"+i,rs2.getString("penyulit"));
+                            param.put("jk"+i,rs2.getString("jk"));
+                            param.put("bbpb"+i,rs2.getString("bbpb"));
+                            param.put("keadaan"+i,rs2.getString("keadaan"));
+                            i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs2!=null){
+                            rs2.close();
+                        }
+                        if(ps2!=null){
+                            ps2.close();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                }
+                Valid.MyReportqryPDF2("rptCetakPenilaianAwalKebidananRanapTTE.jasper","report","::[ Pengkajian Awal Keperawatan Rawat Inap Kebidanan & Kandungan ]::",
+                        "select pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.gol_darah,pasien.agama,pasien.pekerjaan,pasien.pnd,bahasa_pasien.nama_bahasa,"+
+                        "penjab.png_jawab,penilaian_awal_keperawatan_kebidanan_ranap.tanggal,penilaian_awal_keperawatan_kebidanan_ranap.informasi,penilaian_awal_keperawatan_kebidanan_ranap.tiba_diruang_rawat,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.cara_masuk,penilaian_awal_keperawatan_kebidanan_ranap.keluhan,penilaian_awal_keperawatan_kebidanan_ranap.rpk,penilaian_awal_keperawatan_kebidanan_ranap.psk,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.rp,penilaian_awal_keperawatan_kebidanan_ranap.alergi,penilaian_awal_keperawatan_kebidanan_ranap.komplikasi_sebelumnya,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.keterangan_komplikasi_sebelumnya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_umur,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_lamanya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_banyaknya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_siklus,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_ket_siklus,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_dirasakan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_status,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_status,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_usia1,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_usia1,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_usia2,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_usia2,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_usia3,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_usia3,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_g,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_p,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_a,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_hidup,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_hpht,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_usiahamil,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_tp,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_imunisasi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_anc,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_ancke,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_ket_ancke,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_keluhan_hamil_muda,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_keluhan_hamil_tua,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_lamanya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_komplikasi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_ket_komplikasi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_kapaberhenti,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_alasanberhenti,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_genekologi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_obat,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_ket_obat,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_merokok,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_ket_merokok,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_alkohol,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_ket_alkohol,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_narkoba,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_mental,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_keadaan_umum,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_gcs,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_td,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_nadi,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_rr,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_suhu,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_spo2,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_bb,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_lila,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tfu,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tbj,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_letak,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_presentasi,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_penurunan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_his,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_kekuatan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_lamanya,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_djj,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_djj,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_portio,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_pembukaan,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ketuban,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_hodge,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_panggul,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_inspekulo,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_inspekulo,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_lakmus,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_lakmus,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ctg,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_ctg,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_kepala,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_muka,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_mata,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_hidung,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_telinga,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_mulut,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_leher,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_dada,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_perut,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_genitalia,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_ekstrimitas,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_kemampuan_aktifitas,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_berjalan,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_berjalan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_aktivitas,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ambulasi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ekstrimitas_atas,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_ekstrimitas_atas,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ekstrimitas_bawah,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_ekstrimitas_bawah,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_kemampuan_menggenggam,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_kemampuan_menggenggam,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_koordinasi,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_koordinasi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_gangguan_fungsi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_kondisipsiko,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_adakah_prilaku,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_adakah_prilaku,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_gangguan_jiwa,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_hubungan_pasien,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_tinggal_dengan,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_tinggal_dengan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_budaya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_budaya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_pend_pj,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_edukasi_pada,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_edukasi_pada,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_penyebab,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_ket_penyebab,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_kualitas,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_ket_kualitas,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_lokasi,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_menyebar,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_skala,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_waktu,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_hilang,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_ket_hilang,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_diberitahukan_dokter,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_jam_diberitahukan_dokter,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala1,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai1,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala2,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai2,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala3,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai3,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala4,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai4,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala5,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai5,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala6,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai6,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_totalnilai,penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi1,penilaian_awal_keperawatan_kebidanan_ranap.nilai_gizi1,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi2,penilaian_awal_keperawatan_kebidanan_ranap.nilai_gizi2,penilaian_awal_keperawatan_kebidanan_ranap.nilai_total_gizi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_diagnosa_khusus,penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_ket_diagnosa_khusus,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_jam_diketahui_dietisen,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.masalah,penilaian_awal_keperawatan_kebidanan_ranap.rencana,"+
+                        "if(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_bb regexp '^[0-9]+(\\\\.[0-9]+)?$' and penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb regexp '^[0-9]+(\\\\.[0-9]+)?$' and cast(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb as decimal(10,2))>0,round(cast(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_bb as decimal(10,2))/pow(cast(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb as decimal(10,2))/100,2),2),'') as bmi,"+
+                        "pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join penilaian_awal_keperawatan_kebidanan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_kebidanan_ranap.no_rawat "+
+                        "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_kebidanan_ranap.nip1=pengkaji1.nip "+
+                        "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_kebidanan_ranap.nip2=pengkaji2.nip "+
+                        "inner join dokter on penilaian_awal_keperawatan_kebidanan_ranap.kd_dokter=dokter.kd_dokter "+
+                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
+                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                File f = new File("./report/rptCetakPenilaianAwalKebidananRanapTTE.pdf");
+                try {
+                    CloseableHttpClient httpClient = HttpClients.createDefault();
+                    HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                    post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                    post.addHeader("Accept","application/json");
+                    MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                        .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                        .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                        .addTextBody("keyword","#1A")
+                        .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()))
+                        .addTextBody("w", "40")
+                        .addTextBody("h", "40");
+                    HttpEntity entity = entityBuilder.build();
+                    post.setEntity(entity);
+                    System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                        if (response.getCode() == 200) {
+                            json=EntityUtils.toString(response.getEntity());
+                            System.out.println("Respon Kirim File : " + json);
+                            root = mapper.readTree(json);
+                            System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                            System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                            URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                            WindowURLSertisign.setAlwaysOnTop(true);
+                            WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                            WindowURLSertisign.setVisible(true);
+                        } else {
+                            System.out.println("Notifikasi : " + EntityUtils.toString(response.getEntity()));
+                        }
+                    } catch (Exception a) {
+                        System.out.println("Notifikasi : " + a);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : " + e);
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnCetakSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
+            FileOutputStream fileOutputStream = new FileOutputStream("RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            fileOutputStream.close();
+            readableByteChannel.close();
+            System.out.println("Download Selesai : " + "RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
+            FileOutputStream fileOutputStream = new FileOutputStream("RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            fileOutputStream.close();
+            readableByteChannel.close();
+            System.out.println("Download Selesai : " + "RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(tbObat.getSelectedRow()>-1){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                param.put("finger","#");
+                try {
+                    ps2=koneksi.prepareStatement("select riwayat_persalinan_pasien.tgl_thn,riwayat_persalinan_pasien.tempat_persalinan,riwayat_persalinan_pasien.usia_hamil,riwayat_persalinan_pasien.jenis_persalinan,riwayat_persalinan_pasien.penolong,riwayat_persalinan_pasien.penyulit,riwayat_persalinan_pasien.jk,riwayat_persalinan_pasien.bbpb,riwayat_persalinan_pasien.keadaan from riwayat_persalinan_pasien where riwayat_persalinan_pasien.no_rkm_medis=? order by riwayat_persalinan_pasien.tgl_thn");
+                    try {
+                        ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
+                        rs2=ps2.executeQuery();
+                        i=1;
+                        while(rs2.next()){
+                            param.put("no"+i,i+"");
+                            param.put("tgl"+i,rs2.getString("tgl_thn"));
+                            param.put("tempatpersalinan"+i,rs2.getString("tempat_persalinan"));
+                            param.put("usiahamil"+i,rs2.getString("usia_hamil"));
+                            param.put("jenispersalinan"+i,rs2.getString("jenis_persalinan"));
+                            param.put("penolong"+i,rs2.getString("penolong"));
+                            param.put("penyulit"+i,rs2.getString("penyulit"));
+                            param.put("jk"+i,rs2.getString("jk"));
+                            param.put("bbpb"+i,rs2.getString("bbpb"));
+                            param.put("keadaan"+i,rs2.getString("keadaan"));
+                            i++;
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs2!=null){
+                            rs2.close();
+                        }
+                        if(ps2!=null){
+                            ps2.close();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                }
+                Valid.MyReportqryPDF2("rptCetakPenilaianAwalKebidananRanapTTE.jasper","report","::[ Pengkajian Awal Keperawatan Rawat Inap Kebidanan & Kandungan ]::",
+                        "select pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.gol_darah,pasien.agama,pasien.pekerjaan,pasien.pnd,bahasa_pasien.nama_bahasa,"+
+                        "penjab.png_jawab,penilaian_awal_keperawatan_kebidanan_ranap.tanggal,penilaian_awal_keperawatan_kebidanan_ranap.informasi,penilaian_awal_keperawatan_kebidanan_ranap.tiba_diruang_rawat,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.cara_masuk,penilaian_awal_keperawatan_kebidanan_ranap.keluhan,penilaian_awal_keperawatan_kebidanan_ranap.rpk,penilaian_awal_keperawatan_kebidanan_ranap.psk,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.rp,penilaian_awal_keperawatan_kebidanan_ranap.alergi,penilaian_awal_keperawatan_kebidanan_ranap.komplikasi_sebelumnya,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.keterangan_komplikasi_sebelumnya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_umur,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_lamanya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_banyaknya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_siklus,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_ket_siklus,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_mens_dirasakan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_status,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_status,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_usia1,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_usia1,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_usia2,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_usia2,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_usia3,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_perkawinan_ket_usia3,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_g,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_p,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_a,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_persalinan_hidup,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_hpht,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_usiahamil,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_tp,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_imunisasi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_anc,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_ancke,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_ket_ancke,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_keluhan_hamil_muda,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_hamil_keluhan_hamil_tua,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_lamanya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_komplikasi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_ket_komplikasi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_kapaberhenti,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kb_alasanberhenti,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_genekologi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_obat,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_ket_obat,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_merokok,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_ket_merokok,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_alkohol,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_ket_alkohol,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_kebiasaan_narkoba,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_mental,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_keadaan_umum,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_gcs,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_td,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_nadi,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_rr,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_suhu,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_spo2,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_bb,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_lila,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tfu,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tbj,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_letak,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_presentasi,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_penurunan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_his,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_kekuatan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_lamanya,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_djj,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_djj,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_portio,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_pembukaan,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ketuban,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_hodge,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_panggul,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_inspekulo,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_inspekulo,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_lakmus,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_lakmus,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ctg,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_ket_ctg,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_kepala,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_muka,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_mata,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_hidung,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_telinga,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_mulut,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_leher,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_dada,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_perut,penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_genitalia,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_umum_ekstrimitas,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_kemampuan_aktifitas,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_berjalan,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_berjalan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_aktivitas,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ambulasi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ekstrimitas_atas,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_ekstrimitas_atas,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ekstrimitas_bawah,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_ekstrimitas_bawah,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_kemampuan_menggenggam,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_kemampuan_menggenggam,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_koordinasi,penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_ket_koordinasi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.pengkajian_fungsi_gangguan_fungsi,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_kondisipsiko,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_adakah_prilaku,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_adakah_prilaku,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_gangguan_jiwa,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_hubungan_pasien,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_tinggal_dengan,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_tinggal_dengan,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_budaya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_budaya,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_pend_pj,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_edukasi_pada,penilaian_awal_keperawatan_kebidanan_ranap.riwayat_psiko_ket_edukasi_pada,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_penyebab,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_ket_penyebab,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_kualitas,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_ket_kualitas,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_lokasi,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_menyebar,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_skala,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_waktu,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_hilang,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_ket_hilang,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_diberitahukan_dokter,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_nyeri_jam_diberitahukan_dokter,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala1,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai1,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala2,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai2,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala3,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai3,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala4,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai4,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala5,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai5,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_skala6,penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_nilai6,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.penilaian_jatuh_totalnilai,penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi1,penilaian_awal_keperawatan_kebidanan_ranap.nilai_gizi1,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi2,penilaian_awal_keperawatan_kebidanan_ranap.nilai_gizi2,penilaian_awal_keperawatan_kebidanan_ranap.nilai_total_gizi,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_diagnosa_khusus,penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_ket_diagnosa_khusus,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_kebidanan_ranap.skrining_gizi_jam_diketahui_dietisen,"+
+                        "penilaian_awal_keperawatan_kebidanan_ranap.masalah,penilaian_awal_keperawatan_kebidanan_ranap.rencana,"+
+                        "if(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_bb regexp '^[0-9]+(\\\\.[0-9]+)?$' and penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb regexp '^[0-9]+(\\\\.[0-9]+)?$' and cast(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb as decimal(10,2))>0,round(cast(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_bb as decimal(10,2))/pow(cast(penilaian_awal_keperawatan_kebidanan_ranap.pemeriksaan_kebidanan_tb as decimal(10,2))/100,2),2),'') as bmi,"+
+                        "pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join penilaian_awal_keperawatan_kebidanan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_kebidanan_ranap.no_rawat "+
+                        "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_kebidanan_ranap.nip1=pengkaji1.nip "+
+                        "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_kebidanan_ranap.nip2=pengkaji2.nip "+
+                        "inner join dokter on penilaian_awal_keperawatan_kebidanan_ranap.kd_dokter=dokter.kd_dokter "+
+                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
+                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                File f = new File("./report/rptCetakPenilaianAwalKebidananRanapTTE.pdf");
+                try {
+                    CloseableHttpClient httpClient = HttpClients.createDefault();
+                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                    post.setHeader("Content-Type", "application/json");
+                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                    json="{" +
+                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                             "\"passphrase\":\""+Phrase.getText()+"\"," +
+                             "\"tampilan\":\"visible\"," +
+                             "\"image\":\"false\"," +
+                             "\"linkQR\":\"Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString())+"\"," +
+                             "\"width\":\"55\"," +
+                             "\"height\":\"55\"," +
+                             "\"tag_koordinat\":\"#\"" +
+                          "}";
+
+                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                    System.out.println("JSON Dikirim :"+json);
+                    post.setEntity(new StringEntity(json));
+                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                        System.out.println("Response Status : " + response.getCode());
+                        json=EntityUtils.toString(response.getEntity());
+                        root = mapper.readTree(json);
+                        if (response.getCode() == 200) {
+                            try (FileOutputStream fos = new FileOutputStream(new File("RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                fos.write(fileBytes);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                Desktop.getDesktop().browse(new File("RMPenilaianAwalKeperawatanKebidananRanap"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                            } catch (Exception e) {
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                System.out.println("Notif : " +e);
+                            }
+                        } else {
+                            WindowPhrase.dispose();
+                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                        }
+                    } catch (IOException a) {
+                        System.out.println("Notifikasi : " + a);
+                        WindowPhrase.dispose();
+                        JOptionPane.showMessageDialog(null,""+a);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : " + e);
+                    WindowPhrase.dispose();
+                    JOptionPane.showMessageDialog(null,""+e);
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+            }
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
+
     private void TindakanKebidananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TindakanKebidananKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_TindakanKebidananKeyPressed
@@ -7106,8 +7748,13 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.ComboBox Berjalan;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
     private widget.Button BtnDPJP;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnHapusRiwayatPersalinan;
@@ -7119,6 +7766,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.Button BtnPrint1;
     private widget.Button BtnSimpan;
     private widget.Button BtnSimpanRiwayatKehamilan;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.Button BtnTambahMasalah;
     private widget.ComboBox CTG;
     private widget.TextBox CaraBayar;
@@ -7210,6 +7858,8 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.TextArea Masalah;
     private widget.TextArea MasalahKebidanan;
     private widget.ComboBox Menyebar;
+    private widget.MenuItem MnCetakESign;
+    private widget.MenuItem MnCetakSertisign;
     private widget.TextBox Nadi;
     private widget.TextBox NilaiGizi1;
     private widget.TextBox NilaiGizi2;
@@ -7251,6 +7901,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.TextBox Penolong;
     private widget.TextBox Penurunan;
     private widget.TextBox Penyulit;
+    private widget.TextBox Phrase;
     private widget.TextBox Portio;
     private widget.TextBox Presentasi;
     private widget.ComboBox Provokes;
@@ -7302,16 +7953,21 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.TextArea TindakanKebidanan;
     private widget.ComboBox TinggalDengan;
     private widget.Label TingkatResiko;
+    private widget.TextBox URLSertisign;
     private widget.TextBox UmurMinarche;
     private widget.TextBox UsiaHamil;
     private widget.TextBox UsiaKawin1;
     private widget.TextBox UsiaKawin2;
     private widget.TextBox UsiaKawin3;
     private widget.TextBox UsiaKehamilan;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
     private widget.InternalFrame internalFrame4;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel10;
     private widget.Label jLabel100;
     private widget.Label jLabel101;
@@ -7438,6 +8094,10 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.Label jLabel212;
     private widget.Label jLabel213;
     private widget.Label jLabel214;
+    private widget.Label jLabel215;
+    private widget.Label jLabel216;
+    private widget.Label jLabel217;
+    private widget.Label jLabel218;
     private widget.Label jLabel22;
     private widget.Label jLabel23;
     private widget.Label jLabel24;
@@ -7520,6 +8180,7 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.Label jLabel97;
     private widget.Label jLabel98;
     private widget.Label jLabel99;
+    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;
@@ -7537,6 +8198,8 @@ public final class RMPenilaianAwalKeperawatanKebidananRanap extends javax.swing.
     private widget.PanelBiasa panelBiasa2;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.ScrollPane scrollInput;
     private widget.ScrollPane scrollPane1;
     private widget.ScrollPane scrollPane2;

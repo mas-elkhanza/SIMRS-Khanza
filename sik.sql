@@ -15816,6 +15816,14 @@ CREATE TABLE `laporan_reaksi_transfusi` (
   `penanganan` varchar(500) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
+  `id_observation_diagnosis` varchar(40) DEFAULT '',
+  `id_observation_indikasi` varchar(40) DEFAULT '',
+  `id_observation_komponen_darah` varchar(40) DEFAULT '',
+  `id_observation_volume` varchar(40) DEFAULT '',
+  `id_observation_nokantong` varchar(40) DEFAULT '',
+  `id_observation_jenis_reaksi` varchar(40) DEFAULT '',
+  `id_observation_penanganan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
@@ -15831,7 +15839,7 @@ CREATE TABLE `laporan_reaksi_transfusi` (
 
 LOCK TABLES `laporan_reaksi_transfusi` WRITE;
 /*!40000 ALTER TABLE `laporan_reaksi_transfusi` DISABLE KEYS */;
-INSERT INTO `laporan_reaksi_transfusi` VALUES ('2026/09/14/000001','2026-10-20 08:34:25','1	','2	','Lainnya','3','4','5','6	','7','120000134','D0000004');
+INSERT INTO `laporan_reaksi_transfusi` VALUES ('2026/09/14/000001','2026-10-20 08:34:25','1	','2	','Lainnya','3','4','5','6	','7','120000134','D0000004','','','','','','','','');
 /*!40000 ALTER TABLE `laporan_reaksi_transfusi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17492,6 +17500,16 @@ CREATE TABLE `monitoring_reaksi_tranfusi` (
   `jenis_reaksi_alergi` varchar(70) DEFAULT NULL,
   `keterangan` varchar(70) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_produk_darah` varchar(40) DEFAULT '',
+  `id_observation_no_kantong` varchar(40) DEFAULT '',
+  `id_observation_lokasi_insersi` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_jenis_reaksi` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
   KEY `no_rawat` (`no_rawat`),
   KEY `nip` (`nip`),
@@ -17506,7 +17524,7 @@ CREATE TABLE `monitoring_reaksi_tranfusi` (
 
 LOCK TABLES `monitoring_reaksi_tranfusi` WRITE;
 /*!40000 ALTER TABLE `monitoring_reaksi_tranfusi` DISABLE KEYS */;
-INSERT INTO `monitoring_reaksi_tranfusi` VALUES ('2026/07/21/000001','2026-07-21','14:51:58','asa','s','asasa','sasas','as','a','sa','sa','sa','120000134'),('2026/07/21/000001','2026-07-21','14:52:04','qw','qw','q','wq','w','qw','qw','q','w','120000134');
+INSERT INTO `monitoring_reaksi_tranfusi` VALUES ('2026/07/21/000001','2026-07-21','14:51:58','asa','s','asasa','sasas','as','a','sa','sa','sa','120000134','','','','','','','','','',''),('2026/07/21/000001','2026-07-21','14:52:04','qw','qw','q','wq','w','qw','qw','q','w','120000134','','','','','','','','','','');
 /*!40000 ALTER TABLE `monitoring_reaksi_tranfusi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25324,6 +25342,17 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_anak` (
   `hasil_skrining` varchar(200) DEFAULT NULL,
   `saran` varchar(200) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_humpty1` varchar(40) DEFAULT '',
+  `id_observation_humpty2` varchar(40) DEFAULT '',
+  `id_observation_humpty3` varchar(40) DEFAULT '',
+  `id_observation_humpty4` varchar(40) DEFAULT '',
+  `id_observation_humpty5` varchar(40) DEFAULT '',
+  `id_observation_humpty6` varchar(40) DEFAULT '',
+  `id_observation_humpty7` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil_skrining` varchar(40) DEFAULT '',
+  `id_observation_saran` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_lanjutan_resiko_jatuh_anak_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -25366,6 +25395,16 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` (
   `hasil_skrining` varchar(200) DEFAULT NULL,
   `saran` varchar(200) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_morse1` varchar(40) DEFAULT '',
+  `id_observation_morse2` varchar(40) DEFAULT '',
+  `id_observation_morse3` varchar(40) DEFAULT '',
+  `id_observation_morse4` varchar(40) DEFAULT '',
+  `id_observation_morse5` varchar(40) DEFAULT '',
+  `id_observation_morse6` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil_skrining` varchar(40) DEFAULT '',
+  `id_observation_saran` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_lanjutan_resiko_jatuh_dewasa_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -25379,7 +25418,7 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` (
 
 LOCK TABLES `penilaian_lanjutan_resiko_jatuh_dewasa` WRITE;
 /*!40000 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` DISABLE KEYS */;
-INSERT INTO `penilaian_lanjutan_resiko_jatuh_dewasa` VALUES ('2026/07/21/000001','2026-07-21 14:58:56','Ya',25,'Ya',15,'Berpegangan Pada Perabot',30,'Ya',20,'Terganggu',20,'Sering Lupa Akan Keterbatasan Yang Dimiliki',15,125,'tes','tes','123124');
+INSERT INTO `penilaian_lanjutan_resiko_jatuh_dewasa` VALUES ('2026/07/21/000001','2026-07-21 14:58:56','Ya',25,'Ya',15,'Berpegangan Pada Perabot',30,'Ya',20,'Terganggu',20,'Sering Lupa Akan Keterbatasan Yang Dimiliki',15,125,'tes','tes','123124','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25419,6 +25458,21 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` (
   `hasil_skrining` varchar(200) DEFAULT NULL,
   `saran` varchar(200) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_jatuh1` varchar(40) DEFAULT '',
+  `id_observation_jatuh2` varchar(40) DEFAULT '',
+  `id_observation_jatuh3` varchar(40) DEFAULT '',
+  `id_observation_jatuh4` varchar(40) DEFAULT '',
+  `id_observation_jatuh5` varchar(40) DEFAULT '',
+  `id_observation_jatuh6` varchar(40) DEFAULT '',
+  `id_observation_jatuh7` varchar(40) DEFAULT '',
+  `id_observation_jatuh8` varchar(40) DEFAULT '',
+  `id_observation_jatuh9` varchar(40) DEFAULT '',
+  `id_observation_jatuh10` varchar(40) DEFAULT '',
+  `id_observation_jatuh11` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil_skrining` varchar(40) DEFAULT '',
+  `id_observation_saran` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_lanjutan_resiko_jatuh_geriatri_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -25431,7 +25485,7 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` (
 
 LOCK TABLES `penilaian_lanjutan_resiko_jatuh_geriatri` WRITE;
 /*!40000 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` DISABLE KEYS */;
-INSERT INTO `penilaian_lanjutan_resiko_jatuh_geriatri` VALUES ('2023/06/10/000002','2023-07-12 10:04:46','Ya',4,'Ya',3,'Ya',3,'Ya',3,'Ya',2,'Tidak',0,'Tidak',0,'Tidak',0,'Ya',1,'Tidak',0,'Tidak',0,16,'1','2','123124');
+INSERT INTO `penilaian_lanjutan_resiko_jatuh_geriatri` VALUES ('2023/06/10/000002','2023-07-12 10:04:46','Ya',4,'Ya',3,'Ya',3,'Ya',3,'Ya',2,'Tidak',0,'Tidak',0,'Tidak',0,'Ya',1,'Tidak',0,'Tidak',0,16,'1','2','123124','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25461,6 +25515,16 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_lansia` (
   `hasil_skrining` varchar(200) DEFAULT NULL,
   `saran` varchar(200) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_morse1` varchar(40) DEFAULT '',
+  `id_observation_morse2` varchar(40) DEFAULT '',
+  `id_observation_morse3` varchar(40) DEFAULT '',
+  `id_observation_morse4` varchar(40) DEFAULT '',
+  `id_observation_morse5` varchar(40) DEFAULT '',
+  `id_observation_morse6` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil_skrining` varchar(40) DEFAULT '',
+  `id_observation_saran` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_lanjutan_resiko_jatuh_lansia_ibfk_1` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -25473,7 +25537,7 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_lansia` (
 
 LOCK TABLES `penilaian_lanjutan_resiko_jatuh_lansia` WRITE;
 /*!40000 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` DISABLE KEYS */;
-INSERT INTO `penilaian_lanjutan_resiko_jatuh_lansia` VALUES ('2023/01/27/000002','2023-03-13 19:16:42','Pasien Jatuh Dalam 2 Bulan Terakhir',6,'Pasien Disorientasi',14,'Memiliki Glukoma/Katarak/Degenerasi Makula',1,'Prilaku Berkemih/Frekuensi/Urgensi/Incontinensia/Nokturia',2,'Memerlukan Bantuan 2 Orang',3,'Berjalan Dengan Bantuan 1 Orang',2,30,'1 sasas','2 asasa sasas','12/09/1988/001'),('2023/06/10/000002','2023-08-18 21:34:34','Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Mandiri',0,'Mandiri',0,0,'1','2','123124');
+INSERT INTO `penilaian_lanjutan_resiko_jatuh_lansia` VALUES ('2023/01/27/000002','2023-03-13 19:16:42','Pasien Jatuh Dalam 2 Bulan Terakhir',6,'Pasien Disorientasi',14,'Memiliki Glukoma/Katarak/Degenerasi Makula',1,'Prilaku Berkemih/Frekuensi/Urgensi/Incontinensia/Nokturia',2,'Memerlukan Bantuan 2 Orang',3,'Berjalan Dengan Bantuan 1 Orang',2,30,'1 sasas','2 asasa sasas','12/09/1988/001','','','','','','','','','',''),('2023/06/10/000002','2023-08-18 21:34:34','Tidak',0,'Tidak',0,'Tidak',0,'Tidak',0,'Mandiri',0,'Mandiri',0,0,'1','2','123124','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25503,6 +25567,16 @@ CREATE TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` (
   `hasil_skrining` varchar(200) DEFAULT NULL,
   `saran` varchar(200) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_edmonson1` varchar(40) DEFAULT '',
+  `id_observation_edmonson2` varchar(40) DEFAULT '',
+  `id_observation_edmonson3` varchar(40) DEFAULT '',
+  `id_observation_edmonson4` varchar(40) DEFAULT '',
+  `id_observation_edmonson5` varchar(40) DEFAULT '',
+  `id_observation_edmonson6` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil_skrining` varchar(40) DEFAULT '',
+  `id_observation_saran` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`) USING BTREE,
   KEY `nip` (`nip`) USING BTREE,
   CONSTRAINT `penilaian_lanjutan_resiko_jatuh_psikiatri_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -25551,6 +25625,18 @@ CREATE TABLE `penilaian_lanjutan_skrining_fungsional` (
   `penilaian_skrining_nilai10` tinyint(4) DEFAULT NULL,
   `penilaian_skrining_totalnilai` tinyint(4) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_barthel1` varchar(40) DEFAULT '',
+  `id_observation_barthel2` varchar(40) DEFAULT '',
+  `id_observation_barthel3` varchar(40) DEFAULT '',
+  `id_observation_barthel4` varchar(40) DEFAULT '',
+  `id_observation_barthel5` varchar(40) DEFAULT '',
+  `id_observation_barthel6` varchar(40) DEFAULT '',
+  `id_observation_barthel7` varchar(40) DEFAULT '',
+  `id_observation_barthel8` varchar(40) DEFAULT '',
+  `id_observation_barthel9` varchar(40) DEFAULT '',
+  `id_observation_barthel10` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`) USING BTREE,
   KEY `nip` (`nip`) USING BTREE,
   CONSTRAINT `penilaian_lanjutan_skrining_fungsional_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -28841,6 +28927,28 @@ CREATE TABLE `penilaian_risiko_jatuh_neonatus` (
   `evaluasi2` enum('Tidak','Ya') DEFAULT NULL,
   `evaluasi3` enum('Tidak','Ya') DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_intervensi1` varchar(40) DEFAULT '',
+  `id_observation_intervensi2` varchar(40) DEFAULT '',
+  `id_observation_intervensi3` varchar(40) DEFAULT '',
+  `id_observation_intervensi4` varchar(40) DEFAULT '',
+  `id_observation_intervensi5` varchar(40) DEFAULT '',
+  `id_observation_intervensi6` varchar(40) DEFAULT '',
+  `id_observation_intervensi7` varchar(40) DEFAULT '',
+  `id_observation_intervensi8` varchar(40) DEFAULT '',
+  `id_observation_intervensi9` varchar(40) DEFAULT '',
+  `id_observation_edukasi1` varchar(40) DEFAULT '',
+  `id_observation_edukasi2` varchar(40) DEFAULT '',
+  `id_observation_edukasi3` varchar(40) DEFAULT '',
+  `id_observation_edukasi4` varchar(40) DEFAULT '',
+  `id_observation_edukasi5` varchar(40) DEFAULT '',
+  `id_observation_sasaran1` varchar(40) DEFAULT '',
+  `id_observation_sasaran2` varchar(40) DEFAULT '',
+  `id_observation_sasaran3` varchar(40) DEFAULT '',
+  `id_observation_sasaran4` varchar(40) DEFAULT '',
+  `id_observation_evaluasi1` varchar(40) DEFAULT '',
+  `id_observation_evaluasi2` varchar(40) DEFAULT '',
+  `id_observation_evaluasi3` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nip` (`nip`),
   CONSTRAINT `penilaian_risiko_jatuh_neonatus_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -47680,4 +47788,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-14  6:29:36
+-- Dump completed on 2026-12-14  9:02:05
