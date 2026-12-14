@@ -311588,7 +311588,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
                                                     "\"code\": \"787454004\"," +
                                                     "\"display\": \"Post Anesthetic Recovery score\"" +
                                                 "}" +
@@ -312106,7 +312106,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
                                                     "\"code\": \"787454004\"," +
                                                     "\"display\": \"Post Anesthetic Recovery score\"" +
                                                 "}" +

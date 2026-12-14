@@ -352,8 +352,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     public DlgKasirRalan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        WindowURLSertisign.setSize(570,100);
-        WindowPhrase.setSize(320,100);
         initKasirRalan();
 
         this.setLocation(8,1);
@@ -899,24 +897,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         BtnSeek5 = new widget.Button();
         CrDokter3 = new widget.TextBox();
         jLabel24 = new widget.Label();
-        WindowURLSertisign = new javax.swing.JDialog();
-        internalFrame9 = new widget.InternalFrame();
-        jLabel43 = new widget.Label();
-        panelisi6 = new widget.panelisi();
-        BtnCloseUrl = new widget.Button();
-        BtnBukaURL = new widget.Button();
-        jLabel44 = new widget.Label();
-        URLSertisign = new widget.TextBox();
-        BtnDownloadFile = new widget.Button();
-        BtnDownloadBukaFile = new widget.Button();
-        WindowPhrase = new javax.swing.JDialog();
-        internalFrame10 = new widget.InternalFrame();
-        jLabel45 = new widget.Label();
-        panelisi5 = new widget.panelisi();
-        BtnClosePhrase = new widget.Button();
-        BtnSimpanTandaTangan = new widget.Button();
-        jLabel46 = new widget.Label();
-        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         jPanel2 = new javax.swing.JPanel();
         panelGlass6 = new widget.panelisi();
@@ -6312,152 +6292,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         internalFrame8.add(panelBiasa4, java.awt.BorderLayout.CENTER);
 
         DlgSakit2.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
-
-        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        WindowURLSertisign.setModal(true);
-        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
-        WindowURLSertisign.setUndecorated(true);
-        WindowURLSertisign.setResizable(false);
-
-        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
-        internalFrame9.setName("internalFrame9"); // NOI18N
-        internalFrame9.setLayout(new java.awt.BorderLayout());
-
-        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel43.setText("%");
-        jLabel43.setName("jLabel43"); // NOI18N
-        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
-
-        panelisi6.setName("panelisi6"); // NOI18N
-        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
-        panelisi6.setLayout(null);
-
-        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnCloseUrl.setMnemonic('T');
-        BtnCloseUrl.setText("Tutup");
-        BtnCloseUrl.setToolTipText("Alt+T");
-        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
-        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnCloseUrlActionPerformed(evt);
-            }
-        });
-        panelisi6.add(BtnCloseUrl);
-        BtnCloseUrl.setBounds(450, 40, 100, 30);
-
-        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnBukaURL.setMnemonic('B');
-        BtnBukaURL.setText("Buka URL");
-        BtnBukaURL.setToolTipText("Alt+B");
-        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
-        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnBukaURLActionPerformed(evt);
-            }
-        });
-        panelisi6.add(BtnBukaURL);
-        BtnBukaURL.setBounds(10, 40, 105, 30);
-
-        jLabel44.setText("URL :");
-        jLabel44.setName("jLabel44"); // NOI18N
-        panelisi6.add(jLabel44);
-        jLabel44.setBounds(0, 10, 40, 23);
-
-        URLSertisign.setEditable(false);
-        URLSertisign.setHighlighter(null);
-        URLSertisign.setName("URLSertisign"); // NOI18N
-        panelisi6.add(URLSertisign);
-        URLSertisign.setBounds(44, 10, 505, 23);
-
-        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnDownloadFile.setMnemonic('D');
-        BtnDownloadFile.setText("Download File");
-        BtnDownloadFile.setToolTipText("Alt+D");
-        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
-        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnDownloadFileActionPerformed(evt);
-            }
-        });
-        panelisi6.add(BtnDownloadFile);
-        BtnDownloadFile.setBounds(125, 40, 130, 30);
-
-        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
-        BtnDownloadBukaFile.setMnemonic('F');
-        BtnDownloadBukaFile.setText("Download & Buka File");
-        BtnDownloadBukaFile.setToolTipText("Alt+F");
-        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
-        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnDownloadBukaFileActionPerformed(evt);
-            }
-        });
-        panelisi6.add(BtnDownloadBukaFile);
-        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
-
-        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
-
-        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
-
-        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        WindowPhrase.setModal(true);
-        WindowPhrase.setName("WindowPhrase"); // NOI18N
-        WindowPhrase.setUndecorated(true);
-        WindowPhrase.setResizable(false);
-
-        internalFrame10.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
-        internalFrame10.setName("internalFrame10"); // NOI18N
-        internalFrame10.setLayout(new java.awt.BorderLayout());
-
-        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel45.setText("%");
-        jLabel45.setName("jLabel45"); // NOI18N
-        internalFrame10.add(jLabel45, java.awt.BorderLayout.CENTER);
-
-        panelisi5.setName("panelisi5"); // NOI18N
-        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
-        panelisi5.setLayout(null);
-
-        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        BtnClosePhrase.setMnemonic('U');
-        BtnClosePhrase.setText("Batal");
-        BtnClosePhrase.setToolTipText("Alt+U");
-        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
-        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnClosePhraseActionPerformed(evt);
-            }
-        });
-        panelisi5.add(BtnClosePhrase);
-        BtnClosePhrase.setBounds(200, 40, 100, 30);
-
-        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        BtnSimpanTandaTangan.setMnemonic('S');
-        BtnSimpanTandaTangan.setText("Simpan");
-        BtnSimpanTandaTangan.setToolTipText("Alt+S");
-        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
-        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSimpanTandaTanganActionPerformed(evt);
-            }
-        });
-        panelisi5.add(BtnSimpanTandaTangan);
-        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
-
-        jLabel46.setText("Masukkan Passphrase :");
-        jLabel46.setName("jLabel46"); // NOI18N
-        panelisi5.add(jLabel46);
-        jLabel46.setBounds(0, 10, 130, 23);
-
-        Phrase.setForeground(new java.awt.Color(0, 0, 0));
-        Phrase.setName("Phrase"); // NOI18N
-        Phrase.setOpaque(true);
-        panelisi5.add(Phrase);
-        Phrase.setBounds(134, 10, 160, 23);
-
-        internalFrame10.add(panelisi5, java.awt.BorderLayout.CENTER);
-
-        WindowPhrase.getContentPane().add(internalFrame10, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -18912,6 +18746,150 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     }
     
     private void initKasirRalan() {
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame10 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign");
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50)));
+        internalFrame9.setName("internalFrame9");
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43");
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6");
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png")));
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl");
+        BtnCloseUrl.addActionListener(this::BtnCloseUrlActionPerformed);
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png")));
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL");
+        BtnBukaURL.addActionListener(this::BtnBukaURLActionPerformed);
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44");
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign");
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png")));
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile");
+        BtnDownloadFile.addActionListener(this::BtnDownloadFileActionPerformed);
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png")));
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile");
+        BtnDownloadBukaFile.addActionListener(this::BtnDownloadBukaFileActionPerformed);
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase");
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame10.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50)));
+        internalFrame10.setName("internalFrame10");
+        internalFrame10.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45");
+        internalFrame10.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5");
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png")));
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase");
+        BtnClosePhrase.addActionListener(this::BtnClosePhraseActionPerformed);
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png")));
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan");
+        BtnSimpanTandaTangan.addActionListener(this::BtnSimpanTandaTanganActionPerformed);
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46");
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase");
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame10.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame10, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
+
         MnPenilaianPreInduksi = new widget.MenuItem();
         MnPenilaianPreInduksi.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianPreInduksi.setFont(new java.awt.Font("Tahoma", 0, 11)); 
