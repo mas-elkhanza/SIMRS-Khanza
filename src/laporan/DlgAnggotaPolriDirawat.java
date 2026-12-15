@@ -795,9 +795,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 public void keyTyped(KeyEvent e) {}
                 @Override
                 public void keyPressed(KeyEvent e) {
-                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            satuanpolri.dispose();
-                        }
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        satuanpolri.dispose();
+                    }
                 }
                 @Override
                 public void keyReleased(KeyEvent e) {}

@@ -7641,33 +7641,33 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSeek3ActionPerformed
 
 private void BtnSeek4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek4ActionPerformed
-       if (poli == null || !poli.isDisplayable()) {
-           poli=new DlgCariPoli(null,false);
-           poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-           poli.addWindowListener(new WindowAdapter() {
-               @Override
-               public void windowClosed(WindowEvent e) {
-                    if(poli.getTable().getSelectedRow()!= -1){
-                        CrPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
-                        CrPoli.requestFocus();
-                        TabRawatMouseClicked(null);
-                    }
-                   poli=null;
-               }
-           });
+    if (poli == null || !poli.isDisplayable()) {
+        poli=new DlgCariPoli(null,false);
+        poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        poli.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(poli.getTable().getSelectedRow()!= -1){
+                    CrPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                    CrPoli.requestFocus();
+                    TabRawatMouseClicked(null);
+                }
+                poli=null;
+            }
+        });
 
-            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            poli.setLocationRelativeTo(internalFrame1);
-       }
-       if (!poli.isVisible()) {
-            poli.isCek();
-       }
+        poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        poli.setLocationRelativeTo(internalFrame1);
+    }
+    if (!poli.isVisible()) {
+        poli.isCek();
+    }
 
-       if (poli.isVisible()) {
-           poli.toFront();
-       }else{
-           poli.setVisible(true);
-       }
+    if (poli.isVisible()) {
+        poli.toFront();
+    }else{
+        poli.setVisible(true);
+    }
 }//GEN-LAST:event_BtnSeek4ActionPerformed
 
 private void MnPemberianObatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPemberianObatActionPerformed
@@ -8514,8 +8514,8 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                 @Override
                 public void keyPressed(KeyEvent e) {
                     if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            penjab.dispose();
-                        }
+                        penjab.dispose();
+                    }
                 }
                 @Override
                 public void keyReleased(KeyEvent e) {}
@@ -8999,16 +8999,15 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                 riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 riwayat.setLocationRelativeTo(internalFrame1);
             }
-            if (riwayat == null) return;
             if (!riwayat.isVisible()) {
                 riwayat.setNoRm(TNoRMCari.getText(),TPasienCari.getText());
             }
 
             if (riwayat.isVisible()) {
                 riwayat.toFront();
-                return;
+            }else{
+                riwayat.setVisible(true);
             }
-            riwayat.setVisible(true); 
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_ppRiwayatBtnPrintActionPerformed

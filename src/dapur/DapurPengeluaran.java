@@ -47,7 +47,7 @@ public class DapurPengeluaran extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private DapurCariPengeluaran form;
+    private DapurCariPengeluaran caripengeluaran;
     private DlgCariPetugas petugas;
 
     /** Creates new form DlgProgramStudi
@@ -427,29 +427,29 @@ public class DapurPengeluaran extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        if (form == null || !form.isDisplayable()) {
-            form=new DapurCariPengeluaran(null,false);
-            form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            form.addWindowListener(new WindowAdapter() {
+        if (caripengeluaran == null || !caripengeluaran.isDisplayable()) {
+            caripengeluaran=new DapurCariPengeluaran(null,false);
+            caripengeluaran.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            caripengeluaran.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     autoNomor();
-                    form=null;
+                    caripengeluaran=null;
                 }
             });
 
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
+            caripengeluaran.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            caripengeluaran.setLocationRelativeTo(internalFrame1);
         }
-        if (!form.isVisible()) {
-            form.emptTeks();
-            form.isCek();
+        if (!caripengeluaran.isVisible()) {
+            caripengeluaran.emptTeks();
+            caripengeluaran.isCek();
         }
 
-        if (form.isVisible()) {
-            form.toFront();
+        if (caripengeluaran.isVisible()) {
+            caripengeluaran.toFront();
         }else{
-            form.setVisible(true);
+            caripengeluaran.setVisible(true);
         }
 }//GEN-LAST:event_BtnCariActionPerformed
 

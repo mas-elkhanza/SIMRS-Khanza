@@ -1899,8 +1899,8 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(penyakit.getTable().getSelectedRow()!= -1){
-                            KdPenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
-                            NmPenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
+                        KdPenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
+                        NmPenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
                     }
                     KdPenyakit.requestFocus();
                     penyakit=null;
@@ -1946,8 +1946,8 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(penyakit.getTable().getSelectedRow()!= -1){
-                            KdPenyakit2.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
-                            NmPenyakit2.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
+                        KdPenyakit2.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
+                        NmPenyakit2.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
                     }
                     KdPenyakit.requestFocus();
                     penyakit=null;

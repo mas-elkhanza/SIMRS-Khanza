@@ -1654,8 +1654,8 @@ public final class RMHasilPemeriksaanUSGNeonatus extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){        
-                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     }  
                     BtnDokter.requestFocus();
                     dokter=null;
@@ -2454,7 +2454,7 @@ public final class RMHasilPemeriksaanUSGNeonatus extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_neonatus","?,?,?,?,?,?,?,?,?,?","No.Rawat",10,new String[]{
+        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_neonatus","?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","No.Rawat",10,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),VentrikalSinistra.getText(),VentrikelDextra.getText(),Kesan.getText(),Kesimpulan.getText(),
                 Saran.getText()

@@ -1883,11 +1883,11 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             barang.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                        if(barang.getTable().getSelectedRow()!= -1){
-                            Kd.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),1).toString());
-                            Nm.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),2).toString());
-                        }
-                        Kd.requestFocus();
+                    if(barang.getTable().getSelectedRow()!= -1){
+                        Kd.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),1).toString());
+                        Nm.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),2).toString());
+                    }
+                    Kd.requestFocus();
                     barang=null;
                 }
             });

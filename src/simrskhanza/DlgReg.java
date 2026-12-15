@@ -8704,7 +8704,6 @@ private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 if (!dokter2.isVisible()) {
                     dokter2.isCek();    
                     dokter2.setPoli(TPoli.getText());
-                    dokter2.isCek();                 
                     dokter2.SetHari(DTPReg.getDate());
                     dokter2.tampil3();
                     dokter2.TCari.requestFocus();
@@ -8974,7 +8973,6 @@ private void MnKamarInapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                             kamarinap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             kamarinap.setLocationRelativeTo(internalFrame1);
                         }
-                        if (kamarinap == null) return;
                         if (!kamarinap.isVisible()) {
                             kamarinap.emptTeks();
                             kamarinap.isCek();
@@ -8983,9 +8981,9 @@ private void MnKamarInapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 
                         if (kamarinap.isVisible()) {
                             kamarinap.toFront();
-                            return;
+                        }else{
+                            kamarinap.setVisible(true);
                         }
-                        kamarinap.setVisible(true); 
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }
@@ -9330,30 +9328,30 @@ private void btnKelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
 }//GEN-LAST:event_btnKelActionPerformed
 
 private void btnKecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKecActionPerformed
-   if (kec == null || !kec.isDisplayable()) {
-            kec=new DlgKecamatan(null,false);
-            kec.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            kec.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kec.getTable().getSelectedRow()!= -1){
-                        Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
-                        Kecamatan2.requestFocus();
-                    } 
-                    kec=null;
-                }
-            });
+if (kec == null || !kec.isDisplayable()) {
+    kec=new DlgKecamatan(null,false);
+    kec.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    kec.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosed(WindowEvent e) {
+            if(kec.getTable().getSelectedRow()!= -1){
+                Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
+                Kecamatan2.requestFocus();
+            } 
+            kec=null;
         }
-        
-        if (kec == null) return;
-        if (!kec.isVisible()) {
-            kec.emptTeks();
-        }  
-        if (kec.isVisible()) {
-            kec.toFront();
-            return;
-        }    
-        kec.setVisible(true);   
+    });
+}
+
+if (kec == null) return;
+if (!kec.isVisible()) {
+    kec.emptTeks();
+}
+if (kec.isVisible()) {
+    kec.toFront();
+    return;
+}
+kec.setVisible(true);
 }//GEN-LAST:event_btnKecActionPerformed
 
 private void btnKabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKabActionPerformed
@@ -10626,16 +10624,15 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     riwayat.setLocationRelativeTo(internalFrame1);
                 }
-                if (riwayat == null) return;
                 if (!riwayat.isVisible()) {
                     riwayat.setNoRm(TNoRM.getText(),TPasien.getText());
                 }
 
                 if (riwayat.isVisible()) {
                     riwayat.toFront();
-                    return;
+                }else{
+                    riwayat.setVisible(true);
                 }
-                riwayat.setVisible(true); 
                 this.setCursor(Cursor.getDefaultCursor());    
             }
         }
@@ -11380,7 +11377,6 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                             kamarinap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             kamarinap.setLocationRelativeTo(internalFrame1);
                         }
-                        if (kamarinap == null) return;
                         if (!kamarinap.isVisible()) {
                             kamarinap.emptTeks();
                             kamarinap.isCek();
@@ -11389,9 +11385,9 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
 
                         if (kamarinap.isVisible()) {
                             kamarinap.toFront();
-                            return;
+                        }else{
+                            kamarinap.setVisible(true);
                         }
-                        kamarinap.setVisible(true); 
                         this.setCursor(Cursor.getDefaultCursor());
                     } 
                 }                  
@@ -19534,7 +19530,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     THbngn.getText(),Valid.SetAngka(Double.parseDouble(TBiaya.getText())),TStatus.getText(),NoTelp.getText(),"Belum",status,kdpoli.getText(),kdpnj.getText(),"Belum Bayar"
                 });
                 LCount.setText(""+tabMode.getRowCount());
-            } 
+            }
             emptTeks();  
             ceksukses=false;
         }  

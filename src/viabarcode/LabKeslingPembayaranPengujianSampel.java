@@ -42,7 +42,7 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
     private FileWriter fileWriter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private LabKeslingBayarTagihanPengujianSampel form;
+    private LabKeslingBayarTagihanPengujianSampel bayartagihan;
     private LabKeslingPelanggan pelanggan;
     private LabKeslingCariMasterSampelBakuMutu sampel;
 
@@ -929,31 +929,33 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }finally {
                         if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
                     }
-                    if (form == null || !form.isDisplayable()) {
-                        form=new LabKeslingBayarTagihanPengujianSampel(null,false);
-                        form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                        form.addWindowListener(new WindowAdapter() {
+                    if (bayartagihan == null || !bayartagihan.isDisplayable()) {
+                        bayartagihan=new LabKeslingBayarTagihanPengujianSampel(null,false);
+                        bayartagihan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        bayartagihan.addWindowListener(new WindowAdapter() {
                             @Override
                             public void windowClosed(WindowEvent e) {
-                                if(form.berhasil==true){
-                                    tbValidasi.setValueAt("Sudah Bayar",tbValidasi.getSelectedRow(),9);
+                                if(bayartagihan.berhasil==true){
+                                    if(tbValidasi.getSelectedRow()!= -1){
+                                        tbValidasi.setValueAt("Sudah Bayar",tbValidasi.getSelectedRow(),9);
+                                    }
                                 }
-                                form=null;
+                                bayartagihan=null;
                             }
                         });
 
-                        form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                        form.setLocationRelativeTo(this);
+                        bayartagihan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        bayartagihan.setLocationRelativeTo(this);
                     }
-                    if (!form.isVisible()) {
-                        form.isCek();
-                        form.setData(tbValidasi.getValueAt(tbValidasi.getSelectedRow(),4).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),5).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),6).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),7).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),8).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),9).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),10).toString());
+                    if (!bayartagihan.isVisible()) {
+                        bayartagihan.isCek();
+                        bayartagihan.setData(tbValidasi.getValueAt(tbValidasi.getSelectedRow(),4).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),5).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),6).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),7).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),8).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),9).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),10).toString());
                     }
 
-                    if (form.isVisible()) {
-                        form.toFront();
+                    if (bayartagihan.isVisible()) {
+                        bayartagihan.toFront();
                     }else{
-                        form.setVisible(true);
+                        bayartagihan.setVisible(true);
                     }
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{

@@ -1384,16 +1384,15 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             resepiter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             resepiter.setLocationRelativeTo(internalFrame1);
                         }
-                        if (resepiter == null) return;
                         if (!resepiter.isVisible()) {
                             resepiter.setNoRm(TNoRW.getText(),TNoRM.getText(),NmPasien.getText(),DTPTgl.getDate(),KdDPJP.getText(),Iterasi.getSelectedItem().toString(),NoResep.getText());
                         }
                         
                         if (resepiter.isVisible()) {
                             resepiter.toFront();
-                            return;
+                        }else{
+                            resepiter.setVisible(true);
                         }
-                        resepiter.setVisible(true);
                     }
                     dispose();
                 }

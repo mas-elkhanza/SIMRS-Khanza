@@ -1542,7 +1542,6 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 ResepObat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                                 ResepObat.setLocationRelativeTo(internalFrame1);
                             }
-                            if (ResepObat == null) return;
                             if (!ResepObat.isVisible()) { 
                                 ResepObat.emptTeks(); 
                                 ResepObat.isCek();
@@ -1557,9 +1556,9 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
 
                             if (ResepObat.isVisible()) {
                                 ResepObat.toFront();
-                                return;
+                            }else{
+                                ResepObat.setVisible(true);
                             }
-                            ResepObat.setVisible(true);
                         }
                         dispose();
                     }

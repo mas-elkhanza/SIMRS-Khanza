@@ -651,9 +651,9 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 public void keyTyped(KeyEvent e) {}
                 @Override
                 public void keyPressed(KeyEvent e) {
-                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            satuanpolri.dispose();
-                        }
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        satuanpolri.dispose();
+                    }
                 }
                 @Override
                 public void keyReleased(KeyEvent e) {}
@@ -806,9 +806,9 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             kamar.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                        if(kamar.getTable().getSelectedRow()!= -1){
-                            Bangsal.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());
-                        }
+                    if(kamar.getTable().getSelectedRow()!= -1){
+                        Bangsal.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());
+                    }
                     kamar=null;
                 }
             });

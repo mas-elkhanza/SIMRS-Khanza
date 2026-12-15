@@ -765,8 +765,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 @Override
                 public void keyPressed(KeyEvent e) {
                     if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            barang.dispose();
-                        }
+                        barang.dispose();
+                    }
                 }
                 @Override
                 public void keyReleased(KeyEvent e) {}

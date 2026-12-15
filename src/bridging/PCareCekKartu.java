@@ -3094,30 +3094,30 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_KabupatenPjKeyPressed
 
     private void BtnKabupatenPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKabupatenPjActionPerformed
-       if (kab == null || !kab.isDisplayable()) {
-            kab=new DlgKabupaten(null,false);
-            kab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            kab.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kab.getTable().getSelectedRow()!= -1){
-                        KabupatenPj.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(),0).toString());
-                        KabupatenPj.requestFocus();
-                    } 
-                    kab=null;
-                }
-            });
-        }
-        
-        if (kab == null) return;
-        if (!kab.isVisible()) {
-            kab.emptTeks();
-        }  
-        if (kab.isVisible()) {
-            kab.toFront();
-            return;
-        }    
-        kab.setVisible(true);
+    if (kab == null || !kab.isDisplayable()) {
+        kab=new DlgKabupaten(null,false);
+        kab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        kab.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(kab.getTable().getSelectedRow()!= -1){
+                    KabupatenPj.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(),0).toString());
+                    KabupatenPj.requestFocus();
+                } 
+                kab=null;
+            }
+        });
+    }
+
+    if (kab == null) return;
+    if (!kab.isVisible()) {
+        kab.emptTeks();
+    }  
+    if (kab.isVisible()) {
+        kab.toFront();
+        return;
+    }
+    kab.setVisible(true);
     }//GEN-LAST:event_BtnKabupatenPjActionPerformed
 
     private void BtnKelurahanPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelurahanPjActionPerformed
@@ -4840,7 +4840,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(null,"BPJSe ngelu...!");
             }
         }
-    }  
+    }
     
     private void isForm(){
         if(ChkCari.isSelected()==true){

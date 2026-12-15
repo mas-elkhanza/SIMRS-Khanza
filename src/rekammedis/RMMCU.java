@@ -81,7 +81,7 @@ public final class RMMCU extends javax.swing.JDialog {
     private RMCariHasilLaborat carilaborat;
     private String TANGGALMUNDUR="yes";
     private RMCariHasilRadiologi cariradiologi;
-    private RMCariKesimpulanAnjuranMCU form;
+    private RMCariKesimpulanAnjuranMCU carikesimpulan;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -4544,8 +4544,8 @@ public final class RMMCU extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){        
-                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     }  
                     BtnDokter.requestFocus();
                     dokter=null;
@@ -5353,31 +5353,31 @@ public final class RMMCU extends javax.swing.JDialog {
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
         }else{
-            if (form == null || !form.isDisplayable()) {
-                form=new RMCariKesimpulanAnjuranMCU(null,false);
-                form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                form.addWindowListener(new WindowAdapter() {
+            if (carikesimpulan == null || !carikesimpulan.isDisplayable()) {
+                carikesimpulan=new RMCariKesimpulanAnjuranMCU(null,false);
+                carikesimpulan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                carikesimpulan.addWindowListener(new WindowAdapter() {
                     @Override
                     public void windowClosed(WindowEvent e) {
-                        if(form.getTable().getSelectedRow()!= -1){
-                            Kesimpulan.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),0).toString()+"\n");
-                            Anjuran.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),1).toString()+"\n");
+                        if(carikesimpulan.getTable().getSelectedRow()!= -1){
+                            Kesimpulan.append(carikesimpulan.getTable().getValueAt(carikesimpulan.getTable().getSelectedRow(),0).toString()+"\n");
+                            Anjuran.append(carikesimpulan.getTable().getValueAt(carikesimpulan.getTable().getSelectedRow(),1).toString()+"\n");
                             Kesimpulan.requestFocus();
                         }
-                        form=null;
+                        carikesimpulan=null;
                     }
                 });
 
-                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                form.setLocationRelativeTo(internalFrame1);
+                carikesimpulan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                carikesimpulan.setLocationRelativeTo(internalFrame1);
             }
-            if (form == null) return;
+            if (carikesimpulan == null) return;
 
-            if (form.isVisible()) {
-                form.toFront();
+            if (carikesimpulan.isVisible()) {
+                carikesimpulan.toFront();
                 return;
             }
-            form.setVisible(true);
+            carikesimpulan.setVisible(true);
         }
     }//GEN-LAST:event_BtnDokter4ActionPerformed
 

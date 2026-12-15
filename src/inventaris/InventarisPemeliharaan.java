@@ -1183,10 +1183,10 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(inventaris.getTable().getSelectedRow()!= -1){
-                       NoInventaris.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),0).toString());
-                       KodeBarang.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),1).toString());
-                       NamaBarang.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),2).toString());
-                       UraianKegiatan.requestFocus();
+                        NoInventaris.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),0).toString());
+                        KodeBarang.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),1).toString());
+                        NamaBarang.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),2).toString());
+                        UraianKegiatan.requestFocus();
                     }
                     inventaris=null;
                 }

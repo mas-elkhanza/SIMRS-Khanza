@@ -3743,14 +3743,14 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
                 personal.setSize(460,this.getHeight()-50);
                 personal.setLocationRelativeTo(internalFrame1);
-                if (personal == null) return;
-                if (!personal.isVisible()) {
-                    personal.isUser(TKd.getText(),TNmUser.getText(),TPass.getText());
-                }  
-                if (personal.isVisible()) {
-                    personal.toFront();
-                    return;
-                }    
+            }
+            if (!personal.isVisible()) {
+                personal.isUser(TKd.getText(),TNmUser.getText(),TPass.getText());
+            }
+
+            if (personal.isVisible()) {
+                personal.toFront();
+            }else{
                 personal.setVisible(true);
             }
         }else{

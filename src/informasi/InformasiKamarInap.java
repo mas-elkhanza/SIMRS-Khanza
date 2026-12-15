@@ -524,33 +524,33 @@ public class InformasiKamarInap extends javax.swing.JDialog {
 }//GEN-LAST:event_DTPCari2KeyPressed
 
 private void btnBangsalCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBangsalCariActionPerformed
-       if (bangsal == null || !bangsal.isDisplayable()) {
-           bangsal=new DlgCariBangsal(null,false);
-           bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-           bangsal.addWindowListener(new WindowAdapter() {
-               @Override
-               public void windowClosed(WindowEvent e) {
-                    if(bangsal.getTable().getSelectedRow()!= -1){
-                        BangsalCari.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
-                    }
-                    BangsalCari.requestFocus();
-                   bangsal=null;
-               }
-           });
+    if (bangsal == null || !bangsal.isDisplayable()) {
+        bangsal=new DlgCariBangsal(null,false);
+        bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        bangsal.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(bangsal.getTable().getSelectedRow()!= -1){
+                    BangsalCari.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                }
+                BangsalCari.requestFocus();
+                bangsal=null;
+            }
+        });
 
-            bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            bangsal.setLocationRelativeTo(internalFrame1);
-       }
-       if (!bangsal.isVisible()) {
-            bangsal.isCek();
-            bangsal.emptTeks();
-       }
+        bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        bangsal.setLocationRelativeTo(internalFrame1);
+    }
+    if (!bangsal.isVisible()) {
+        bangsal.isCek();
+        bangsal.emptTeks();
+    }
 
-       if (bangsal.isVisible()) {
-           bangsal.toFront();
-       }else{
-           bangsal.setVisible(true);
-       }
+    if (bangsal.isVisible()) {
+        bangsal.toFront();
+    }else{
+        bangsal.setVisible(true);
+    }
 }//GEN-LAST:event_btnBangsalCariActionPerformed
 
 private void btnBangsalCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnBangsalCariKeyPressed

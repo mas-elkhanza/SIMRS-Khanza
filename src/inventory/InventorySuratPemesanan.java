@@ -817,33 +817,33 @@ private void btnSuplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
         suplier.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
-                    if(suplier.getTable().getSelectedRow()!= -1){
-                        kdsup.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),0).toString());
-                        nmsup.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),1).toString());
-                    }
-                    kdsup.requestFocus();
+                if(suplier.getTable().getSelectedRow()!= -1){
+                    kdsup.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),0).toString());
+                    nmsup.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),1).toString());
+                }
+                kdsup.requestFocus();
                 suplier=null;
             }
         });
 
-            suplier.getTable().addKeyListener(new KeyListener() {
-                @Override
-                public void keyTyped(KeyEvent e) {}
-                @Override
-                public void keyPressed(KeyEvent e) {
-                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                        suplier.dispose();
-                    }
+        suplier.getTable().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {}
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                    suplier.dispose();
                 }
-                @Override
-                public void keyReleased(KeyEvent e) {}
-            });
-            suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            suplier.setLocationRelativeTo(internalFrame1);
+            }
+            @Override
+            public void keyReleased(KeyEvent e) {}
+        });
+        suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        suplier.setLocationRelativeTo(internalFrame1);
     }
     if (!suplier.isVisible()) {
-            suplier.emptTeks();
-            suplier.isCek();
+        suplier.emptTeks();
+        suplier.isCek();
     }
 
     if (suplier.isVisible()) {

@@ -72,7 +72,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
     private DlgCariPetugas petugas;
     private LabKeslingPelanggan pelanggan;
     private LabKeslingCariMasterSampelBakuMutu sampel;
-    private LabKeslingValidasiPengujianSampel form;
+    private LabKeslingValidasiPengujianSampel validasipengujian;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -1745,31 +1745,33 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     } finally {
                         if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
                     }
-                    if (form == null || !form.isDisplayable()) {
-                        form=new LabKeslingValidasiPengujianSampel(null,false);
-                        form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                        form.addWindowListener(new WindowAdapter() {
+                    if (validasipengujian == null || !validasipengujian.isDisplayable()) {
+                        validasipengujian=new LabKeslingValidasiPengujianSampel(null,false);
+                        validasipengujian.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        validasipengujian.addWindowListener(new WindowAdapter() {
                             @Override
                             public void windowClosed(WindowEvent e) {
-                                if(form.berhasil==true){
-                                    tbVerifikasi.setValueAt("Sudah Divalidasi",tbVerifikasi.getSelectedRow(),9);
+                                if(validasipengujian.berhasil==true){
+                                    if(tbVerifikasi.getSelectedRow()!= -1){
+                                        tbVerifikasi.setValueAt("Sudah Divalidasi",tbVerifikasi.getSelectedRow(),9);
+                                    }
                                 }
-                                form=null;
+                                validasipengujian=null;
                             }
                         });
 
-                        form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                        form.setLocationRelativeTo(this);
+                        validasipengujian.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        validasipengujian.setLocationRelativeTo(this);
                     }
-                    if (!form.isVisible()) {
-                        form.isCek();
-                        form.setData(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),4).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),5).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),6).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),7).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),8).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),2).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),3).toString(),Valid.SetTgl5(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),11).toString())+" s.d."+Valid.SetTgl5(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),12).toString()),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),1).toString());
+                    if (!validasipengujian.isVisible()) {
+                        validasipengujian.isCek();
+                        validasipengujian.setData(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),4).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),5).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),6).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),7).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),8).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),2).toString(),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),3).toString(),Valid.SetTgl5(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),11).toString())+" s.d."+Valid.SetTgl5(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),12).toString()),tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),1).toString());
                     }
 
-                    if (form.isVisible()) {
-                        form.toFront();
+                    if (validasipengujian.isVisible()) {
+                        validasipengujian.toFront();
                     }else{
-                        form.setVisible(true);
+                        validasipengujian.setVisible(true);
                     }
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{

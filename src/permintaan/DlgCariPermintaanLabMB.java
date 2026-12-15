@@ -4290,7 +4290,6 @@ private void tbLabRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
                         riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                         riwayat.setLocationRelativeTo(internalFrame1);
                     }
-                    if (riwayat == null) return;
                     if (!riwayat.isVisible()) {
                         norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                         riwayat.setNoRm(norm, Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
@@ -4298,9 +4297,9 @@ private void tbLabRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 
                     if (riwayat.isVisible()) {
                         riwayat.toFront();
-                        return;
+                    }else{
+                        riwayat.setVisible(true);
                     }
-                    riwayat.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
@@ -4326,7 +4325,6 @@ private void tbLabRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
                         riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                         riwayat.setLocationRelativeTo(internalFrame1);
                     }
-                    if (riwayat == null) return;
                     if (!riwayat.isVisible()) {
                         norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                         riwayat.setNoRm(norm, Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
@@ -4334,9 +4332,9 @@ private void tbLabRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 
                     if (riwayat.isVisible()) {
                         riwayat.toFront();
-                        return;
+                    }else{
+                        riwayat.setVisible(true);
                     }
-                    riwayat.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{

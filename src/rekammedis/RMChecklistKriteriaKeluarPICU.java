@@ -2535,7 +2535,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_keluar_picu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",19,new String[]{
+        if(Sequel.menyimpantf("checklist_kriteria_keluar_picu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','',''","Data",19,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KondisiKlinis1.getSelectedItem().toString(),
             KondisiKlinis2.getSelectedItem().toString(),KondisiKlinis3.getSelectedItem().toString(),KondisiKlinis4.getSelectedItem().toString(),KondisiKlinis5.getSelectedItem().toString(),
             KondisiKlinis6.getSelectedItem().toString(),KebutuhanPerawatan1.getSelectedItem().toString(),KebutuhanPerawatan2.getSelectedItem().toString(),KebutuhanPerawatan3.getSelectedItem().toString(),

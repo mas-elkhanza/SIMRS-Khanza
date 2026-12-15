@@ -842,6 +842,7 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
 private void btnPoliBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPoliBPJSActionPerformed
     if (barangbpjs == null || !barangbpjs.isDisplayable()) {
         barangbpjs=new ApotekBPJSCekReferensiDPHO(null,false);
+        barangbpjs.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         barangbpjs.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {

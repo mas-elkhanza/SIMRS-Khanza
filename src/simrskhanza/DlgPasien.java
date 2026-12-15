@@ -6653,33 +6653,33 @@ private void KabupatenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
 }//GEN-LAST:event_KabupatenKeyPressed
 
 private void BtnKelurahanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelurahanActionPerformed
-       if (kel == null || !kel.isDisplayable()) {
-            kel=new DlgKelurahan(null,false);
-            kel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            kel.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kel.getTable().getSelectedRow()!= -1){
-                        Kelurahan.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
-                        kdkel=kel.getTable().getValueAt(kel.getTable().getSelectedRow(),1).toString();
-                        Kelurahan.requestFocus();
-                    } 
-                    kel=null;
-                }
-            });
-            kel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            kel.setLocationRelativeTo(internalFrame1);
-        }
-        
-        if (kel == null) return;
-        if (!kel.isVisible()) {
-            kel.emptTeks();
-        }  
-        if (kel.isVisible()) {
-            kel.toFront();
-            return;
-        }    
-        kel.setVisible(true);
+    if (kel == null || !kel.isDisplayable()) {
+        kel=new DlgKelurahan(null,false);
+        kel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        kel.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(kel.getTable().getSelectedRow()!= -1){
+                    Kelurahan.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
+                    kdkel=kel.getTable().getValueAt(kel.getTable().getSelectedRow(),1).toString();
+                    Kelurahan.requestFocus();
+                } 
+                kel=null;
+            }
+        });
+        kel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        kel.setLocationRelativeTo(internalFrame1);
+    }
+
+    if (kel == null) return;
+    if (!kel.isVisible()) {
+        kel.emptTeks();
+    }
+    if (kel.isVisible()) {
+        kel.toFront();
+        return;
+    }
+    kel.setVisible(true);
 }//GEN-LAST:event_BtnKelurahanActionPerformed
 
 private void BtnKecamatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKecamatanActionPerformed
@@ -6817,32 +6817,32 @@ private void BtnSeek8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
    if(Kecamatan2.getText().equals("")){
        Valid.textKosong(Kecamatan2,"Kecamatan");
    }else{
-       if (kel == null || !kel.isDisplayable()) {
-            kel=new DlgKelurahan(null,false);
-            kel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            kel.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kel.getTable().getSelectedRow()!= -1){
-                        Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
-                        Kelurahan2.requestFocus();
-                    } 
-                    kel=null;
-                }
-            });
-            kel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            kel.setLocationRelativeTo(internalFrame1);
-        }
-        
-        if (kel == null) return;
-        if (!kel.isVisible()) {
-            kel.emptTeks();
-        }  
-        if (kel.isVisible()) {
-            kel.toFront();
-            return;
-        }    
-        kel.setVisible(true);
+    if (kel == null || !kel.isDisplayable()) {
+        kel=new DlgKelurahan(null,false);
+        kel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        kel.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(kel.getTable().getSelectedRow()!= -1){
+                    Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
+                    Kelurahan2.requestFocus();
+                } 
+                kel=null;
+            }
+        });
+        kel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        kel.setLocationRelativeTo(internalFrame1);
+    }
+
+    if (kel == null) return;
+    if (!kel.isVisible()) {
+        kel.emptTeks();
+    }
+    if (kel.isVisible()) {
+        kel.toFront();
+        return;
+    }
+    kel.setVisible(true);
    }       
 }//GEN-LAST:event_BtnSeek8ActionPerformed
 
@@ -6850,32 +6850,32 @@ private void BtnSeek9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
    if(Kabupaten2.getText().equals("")){
        Valid.textKosong(Kabupaten2,"Kabupaten");
    }else{
-       if (kec == null || !kec.isDisplayable()) {
-            kec=new DlgKecamatan(null,false);
-            kec.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            kec.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kec.getTable().getSelectedRow()!= -1){
-                        Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
-                        Kecamatan2.requestFocus();
-                    } 
-                    kec=null;
-                }
-            });
-            kec.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            kec.setLocationRelativeTo(internalFrame1);
-        }
-        
-        if (kec == null) return;
-        if (!kec.isVisible()) {
-            kec.emptTeks();
-        }  
-        if (kec.isVisible()) {
-            kec.toFront();
-            return;
-        }    
-        kec.setVisible(true);
+    if (kec == null || !kec.isDisplayable()) {
+        kec=new DlgKecamatan(null,false);
+        kec.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        kec.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(kec.getTable().getSelectedRow()!= -1){
+                    Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
+                    Kecamatan2.requestFocus();
+                } 
+                kec=null;
+            }
+        });
+        kec.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        kec.setLocationRelativeTo(internalFrame1);
+    }
+
+    if (kec == null) return;
+    if (!kec.isVisible()) {
+        kec.emptTeks();
+    }
+    if (kec.isVisible()) {
+        kec.toFront();
+        return;
+    }
+    kec.setVisible(true);
    }       
 }//GEN-LAST:event_BtnSeek9ActionPerformed
 
@@ -11254,17 +11254,17 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             case 1:
                 for(z=0;z<tbPasien.getRowCount();z++){ 
                     tbPasien.setValueAt(Sequel.cariIsi("select count(reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis=?",tbPasien.getValueAt(z,1).toString())+" X",z,21);
-                } 
+                }
                 break;
             case 2:
                 for(z=0;z<tbPasien2.getRowCount();z++){ 
                     tbPasien2.setValueAt(Sequel.cariIsi("select count(reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis=?",tbPasien2.getValueAt(z,1).toString())+" X",z,21);
-                } 
+                }
                 break;
             case 3:
                 for(z=0;z<tbPasien3.getRowCount();z++){ 
                     tbPasien3.setValueAt(Sequel.cariIsi("select count(reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis=?",tbPasien3.getValueAt(z,1).toString())+" X",z,21);
-                } 
+                }
                 break;
             default:
                 break;

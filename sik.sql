@@ -6109,6 +6109,14 @@ CREATE TABLE `checklist_kriteria_keluar_isolasi` (
   `keputusan` enum('Keluar Isolasi','Lanjut Isolasi') NOT NULL,
   `alasan` varchar(500) DEFAULT NULL,
   `nik` varchar(20) DEFAULT NULL,
+  `id_observation_gejala_membaik` varchar(40) DEFAULT '',
+  `id_observation_transmisi` varchar(40) DEFAULT '',
+  `id_observation_penunjang` varchar(40) DEFAULT '',
+  `id_observation_pedoman` varchar(40) DEFAULT '',
+  `id_observation_persetujuan_dpjp` varchar(40) DEFAULT '',
+  `id_careplan_keputusan` varchar(40) DEFAULT '',
+  `id_observation_alasan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nik` (`nik`),
   CONSTRAINT `checklist_kriteria_keluar_isolasi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -6122,7 +6130,7 @@ CREATE TABLE `checklist_kriteria_keluar_isolasi` (
 
 LOCK TABLES `checklist_kriteria_keluar_isolasi` WRITE;
 /*!40000 ALTER TABLE `checklist_kriteria_keluar_isolasi` DISABLE KEYS */;
-INSERT INTO `checklist_kriteria_keluar_isolasi` VALUES ('2026/07/28/000001','2026-08-11 08:25:54','Ya','Tidak','Tidak','Ya','Ya','Keluar Isolasi','tes','D0000004');
+INSERT INTO `checklist_kriteria_keluar_isolasi` VALUES ('2026/07/28/000001','2026-08-11 08:25:54','Ya','Tidak','Tidak','Ya','Ya','Keluar Isolasi','tes','D0000004','','','','','','','','');
 /*!40000 ALTER TABLE `checklist_kriteria_keluar_isolasi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6211,6 +6219,23 @@ CREATE TABLE `checklist_kriteria_keluar_picu` (
   `keputusan` enum('Layak Keluar Dari PICU/Pindah Ke Ruang Rawat Biasa','Tidak Layak Keluar/Tetap Dirawat Di PICU') NOT NULL,
   `keterangan` varchar(50) DEFAULT NULL,
   `nik` varchar(20) DEFAULT NULL,
+  `id_observation_klinis_1` varchar(40) DEFAULT '',
+  `id_observation_klinis_2` varchar(40) DEFAULT '',
+  `id_observation_klinis_3` varchar(40) DEFAULT '',
+  `id_observation_klinis_4` varchar(40) DEFAULT '',
+  `id_observation_klinis_5` varchar(40) DEFAULT '',
+  `id_observation_klinis_6` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_1` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_2` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_3` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_4` varchar(40) DEFAULT '',
+  `id_observation_tindak_1` varchar(40) DEFAULT '',
+  `id_observation_tindak_2` varchar(40) DEFAULT '',
+  `id_observation_tindak_3` varchar(40) DEFAULT '',
+  `id_observation_tindak_4` varchar(40) DEFAULT '',
+  `id_careplan_keputusan` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nik` (`nik`),
   CONSTRAINT `checklist_kriteria_keluar_picu_ibfk_1` FOREIGN KEY (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -6450,6 +6475,40 @@ CREATE TABLE `checklist_kriteria_masuk_isolasi` (
   `diagnosa_isolasi` varchar(100) NOT NULL,
   `keterangan` varchar(100) DEFAULT NULL,
   `nik` varchar(20) DEFAULT NULL,
+  `id_observation_airborne_tb` varchar(40) DEFAULT '',
+  `id_observation_airborne_campak` varchar(40) DEFAULT '',
+  `id_observation_airborne_varisela` varchar(40) DEFAULT '',
+  `id_observation_airborne_zoster` varchar(40) DEFAULT '',
+  `id_observation_airborne_lainnya` varchar(40) DEFAULT '',
+  `id_observation_droplet_covid19` varchar(40) DEFAULT '',
+  `id_observation_droplet_influenza` varchar(40) DEFAULT '',
+  `id_observation_droplet_difteri` varchar(40) DEFAULT '',
+  `id_observation_droplet_pertusis` varchar(40) DEFAULT '',
+  `id_observation_droplet_meningitis` varchar(40) DEFAULT '',
+  `id_observation_droplet_lainnya` varchar(40) DEFAULT '',
+  `id_observation_kontak_mdro` varchar(40) DEFAULT '',
+  `id_observation_kontak_clostridium` varchar(40) DEFAULT '',
+  `id_observation_kontak_scabies` varchar(40) DEFAULT '',
+  `id_observation_kontak_luka_drainase` varchar(40) DEFAULT '',
+  `id_observation_kontak_diare` varchar(40) DEFAULT '',
+  `id_observation_kontak_lainnya` varchar(40) DEFAULT '',
+  `id_observation_risiko_kontak_erat` varchar(40) DEFAULT '',
+  `id_observation_risiko_wabah` varchar(40) DEFAULT '',
+  `id_observation_risiko_mdro` varchar(40) DEFAULT '',
+  `id_observation_risiko_lab_rad` varchar(40) DEFAULT '',
+  `id_observation_risiko_gejala` varchar(40) DEFAULT '',
+  `id_observation_risiko_imuno` varchar(40) DEFAULT '',
+  `id_observation_siap_instruksi` varchar(40) DEFAULT '',
+  `id_observation_siap_persetujuan` varchar(40) DEFAULT '',
+  `id_observation_siap_jaminan` varchar(40) DEFAULT '',
+  `id_observation_siap_apd` varchar(40) DEFAULT '',
+  `id_observation_siap_cuci_tangan` varchar(40) DEFAULT '',
+  `id_observation_siap_tekanan_negatif` varchar(40) DEFAULT '',
+  `id_observation_siap_pintu` varchar(40) DEFAULT '',
+  `id_careplan_keputusan` varchar(40) DEFAULT '',
+  `id_condition_diagnosa_isolasi` varchar(40) DEFAULT '',
+  `id_observation_keterangan` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tanggal`),
   KEY `nik` (`nik`),
   CONSTRAINT `checklist_kriteria_masuk_isolasi_ibfk_1` FOREIGN KEY (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -6463,7 +6522,7 @@ CREATE TABLE `checklist_kriteria_masuk_isolasi` (
 
 LOCK TABLES `checklist_kriteria_masuk_isolasi` WRITE;
 /*!40000 ALTER TABLE `checklist_kriteria_masuk_isolasi` DISABLE KEYS */;
-INSERT INTO `checklist_kriteria_masuk_isolasi` VALUES ('2026/06/22/000001','2026-07-19 11:27:14','Tidak','Ya','Ya','Tidak','Tidak','Ya','Tidak','Tidak','Tidak','Ya','Ya','Tidak','Ya','Tidak','Ya','Tidak','Ya','Tidak','Tidak','Ya','Ya','Tidak','Ya','Tidak','Ya','Tidak','Ya','Tidak','Ya','Tidak','Masuk Di Ruangan Isolasi','Airborne+Kontak','1 ok','tes','D0000004'),('2026/07/28/000001','2026-08-11 11:01:33','Ya','Tidak','Tidak','Ya','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tetap Di Ruangan Biasa','Kontak','tes','ok','D0000003');
+INSERT INTO `checklist_kriteria_masuk_isolasi` VALUES ('2026/06/22/000001','2026-07-19 11:27:14','Tidak','Ya','Ya','Tidak','Tidak','Ya','Tidak','Tidak','Tidak','Ya','Ya','Tidak','Ya','Tidak','Ya','Tidak','Ya','Tidak','Tidak','Ya','Ya','Tidak','Ya','Tidak','Ya','Tidak','Ya','Tidak','Ya','Tidak','Masuk Di Ruangan Isolasi','Airborne+Kontak','1 ok','tes','D0000004','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''),('2026/07/28/000001','2026-08-11 11:01:33','Ya','Tidak','Tidak','Ya','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tetap Di Ruangan Biasa','Kontak','tes','ok','D0000003','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `checklist_kriteria_masuk_isolasi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -10708,6 +10767,26 @@ CREATE TABLE `hasil_pemeriksaan_usg` (
   `kelainan_kongenital` varchar(60) DEFAULT NULL,
   `peluang_sex` enum('Laki-laki','Perempuan','-') DEFAULT NULL,
   `kesimpulan` varchar(200) DEFAULT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_hta` varchar(40) DEFAULT '',
+  `id_observation_kantong` varchar(40) DEFAULT '',
+  `id_observation_crl` varchar(40) DEFAULT '',
+  `id_observation_prestasi` varchar(40) DEFAULT '',
+  `id_observation_bpd` varchar(40) DEFAULT '',
+  `id_observation_fl` varchar(40) DEFAULT '',
+  `id_observation_ac` varchar(40) DEFAULT '',
+  `id_observation_tbj` varchar(40) DEFAULT '',
+  `id_observation_usia` varchar(40) DEFAULT '',
+  `id_observation_plasenta` varchar(40) DEFAULT '',
+  `id_observation_maturitas` varchar(40) DEFAULT '',
+  `id_observation_air_ketuban` varchar(40) DEFAULT '',
+  `id_observation_ick` varchar(40) DEFAULT '',
+  `id_observation_kongenital` varchar(40) DEFAULT '',
+  `id_observation_sex` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -10721,7 +10800,7 @@ CREATE TABLE `hasil_pemeriksaan_usg` (
 
 LOCK TABLES `hasil_pemeriksaan_usg` WRITE;
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg` DISABLE KEYS */;
-INSERT INTO `hasil_pemeriksaan_usg` VALUES ('2026/02/25/000005','2026-05-06 08:07:09','D0000003','212','1212','21212','212','212','21212','212','21212','212','212','212','212','0','Cukup','1212','12','Laki-laki','212'),('2026/05/11/000003','2026-07-11 10:24:24','D0000004','wqw','wqw','wqwqw','wqw','qwq','qwwqw','q','wq','w','qw','qw','q','0','Cukup','qwwq','wqwq','Laki-laki','wq'),('2026/05/25/000001','2026-05-25 09:41:59','D0000004','9','9','9','0','0','9','0','0','0','0','p','0','0','Cukup','p','p','Laki-laki','o'),('2026/09/03/000001','2026-09-03 11:48:11','D0000004','wqwqw','qwqwq','wqwqw','qwwqw','wqwqw','qwqw','wqw','qwqw','wqwq','qwqw','qwqw','qwqw','0','Cukup','wqwqw','wqw','Laki-laki','wqw'),('2026/09/14/000001','2026-09-21 11:19:12','D0000004','sasas','sasas','sasas','sasas','sas','asas','as','s','as','a','sa','ssas','0','Cukup','sas','sas','Laki-laki','sas'),('2026/10/15/000001','2026-10-15 14:09:56','D0000004','1','1','1','1','1','1','1','1','1','1','1','1','1','Cukup','1','2','Laki-laki','2');
+INSERT INTO `hasil_pemeriksaan_usg` VALUES ('2026/02/25/000005','2026-05-06 08:07:09','D0000003','212','1212','21212','212','212','21212','212','21212','212','212','212','212','0','Cukup','1212','12','Laki-laki','212','','','','','','','','','','','','','','','','','','','',''),('2026/05/11/000003','2026-07-11 10:24:24','D0000004','wqw','wqw','wqwqw','wqw','qwq','qwwqw','q','wq','w','qw','qw','q','0','Cukup','qwwq','wqwq','Laki-laki','wq','','','','','','','','','','','','','','','','','','','',''),('2026/05/25/000001','2026-05-25 09:41:59','D0000004','9','9','9','0','0','9','0','0','0','0','p','0','0','Cukup','p','p','Laki-laki','o','','','','','','','','','','','','','','','','','','','',''),('2026/09/03/000001','2026-09-03 11:48:11','D0000004','wqwqw','qwqwq','wqwqw','qwwqw','wqwqw','qwqw','wqw','qwqw','wqwq','qwqw','qwqw','qwqw','0','Cukup','wqwqw','wqw','Laki-laki','wqw','','','','','','','','','','','','','','','','','','','',''),('2026/09/14/000001','2026-09-21 11:19:12','D0000004','sasas','sasas','sasas','sasas','sas','asas','as','s','as','a','sa','ssas','0','Cukup','sas','sas','Laki-laki','sas','','','','','','','','','','','','','','','','','','','',''),('2026/10/15/000001','2026-10-15 14:09:56','D0000004','1','1','1','1','1','1','1','1','1','1','1','1','1','Cukup','1','2','Laki-laki','2','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -10894,6 +10973,18 @@ CREATE TABLE `hasil_pemeriksaan_usg_kepala` (
   `ruang_ekstra_aksial` varchar(200) NOT NULL,
   `doppler_ri` varchar(200) NOT NULL,
   `kesimpulan` varchar(300) NOT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_ventrikel` varchar(40) DEFAULT '',
+  `id_observation_ivh` varchar(40) DEFAULT '',
+  `id_observation_parenkim` varchar(40) DEFAULT '',
+  `id_observation_garis_tengah` varchar(40) DEFAULT '',
+  `id_observation_fossa` varchar(40) DEFAULT '',
+  `id_observation_ekstra_aksial` varchar(40) DEFAULT '',
+  `id_observation_doppler_ri` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_kepala_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -10907,7 +10998,7 @@ CREATE TABLE `hasil_pemeriksaan_usg_kepala` (
 
 LOCK TABLES `hasil_pemeriksaan_usg_kepala` WRITE;
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_kepala` DISABLE KEYS */;
-INSERT INTO `hasil_pemeriksaan_usg_kepala` VALUES ('2026/03/14/000001','2026-11-14 00:19:53','D0000004','2','1','3','4','5','6','7','8','9','10');
+INSERT INTO `hasil_pemeriksaan_usg_kepala` VALUES ('2026/03/14/000001','2026-11-14 00:19:53','D0000004','2','1','3','4','5','6','7','8','9','10','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_kepala` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -11018,6 +11109,15 @@ CREATE TABLE `hasil_pemeriksaan_usg_neonatus` (
   `kesan` varchar(200) DEFAULT NULL,
   `kesimpulan` varchar(300) DEFAULT NULL,
   `saran` varchar(200) DEFAULT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_vent_sinistra` varchar(40) DEFAULT '',
+  `id_observation_vent_dextra` varchar(40) DEFAULT '',
+  `id_observation_kesan` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_careplan_saran` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_neonatus_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -11138,6 +11238,14 @@ CREATE TABLE `hasil_pemeriksaan_usg_urologi` (
   `ginjal_kiri` varchar(200) DEFAULT NULL,
   `vesica_urinaria` varchar(200) DEFAULT NULL,
   `tambahan` varchar(300) DEFAULT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_ginjal_kanan` varchar(40) DEFAULT '',
+  `id_observation_ginjal_kiri` varchar(40) DEFAULT '',
+  `id_observation_vesica` varchar(40) DEFAULT '',
+  `id_observation_tambahan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_urologi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -48371,4 +48479,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-15  9:09:10
+-- Dump completed on 2026-12-15  9:46:38

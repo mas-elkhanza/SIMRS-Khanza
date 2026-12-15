@@ -51,7 +51,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private InventoryCariHibahObatBHP form;
+    private InventoryCariHibahObatBHP carihibah;
     private InventarisAsalHibah suplier;
     private DlgCariPetugas petugas;
     private DlgCariBangsal bangsal;
@@ -564,29 +564,29 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        if (form == null || !form.isDisplayable()) {
-            form=new InventoryCariHibahObatBHP(null,false);
-            form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            form.addWindowListener(new WindowAdapter() {
+        if (carihibah == null || !carihibah.isDisplayable()) {
+            carihibah=new InventoryCariHibahObatBHP(null,false);
+            carihibah.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            carihibah.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     autoNomor();
-                    form=null;
+                    carihibah=null;
                 }
             });
 
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
+            carihibah.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            carihibah.setLocationRelativeTo(internalFrame1);
         }
-        if (!form.isVisible()) {
-            form.emptTeks();
-            form.isCek();
+        if (!carihibah.isVisible()) {
+            carihibah.emptTeks();
+            carihibah.isCek();
         }
 
-        if (form.isVisible()) {
-            form.toFront();
+        if (carihibah.isVisible()) {
+            carihibah.toFront();
         }else{
-            form.setVisible(true);
+            carihibah.setVisible(true);
         }
 }//GEN-LAST:event_BtnCariActionPerformed
 

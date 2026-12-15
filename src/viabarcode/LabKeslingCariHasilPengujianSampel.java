@@ -48,7 +48,7 @@ public class LabKeslingCariHasilPengujianSampel extends javax.swing.JDialog {
     private DlgCariPetugas petugas;
     private LabKeslingPelanggan pelanggan;
     private LabKeslingCariMasterSampelBakuMutu sampel;
-    private LabKeslingVerifikasiPengujianSampel form;
+    private LabKeslingVerifikasiPengujianSampel verifikasipengujian;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -1313,33 +1313,33 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         } finally {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
         }
-        if (form == null || !form.isDisplayable()) {
-            form=new LabKeslingVerifikasiPengujianSampel(null,false);
-            form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            form.addWindowListener(new WindowAdapter() {
+        if (verifikasipengujian == null || !verifikasipengujian.isDisplayable()) {
+            verifikasipengujian=new LabKeslingVerifikasiPengujianSampel(null,false);
+            verifikasipengujian.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            verifikasipengujian.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(form.berhasil==true){
+                    if(verifikasipengujian.berhasil==true){
                         for(i=0;i<tbHasilPengujian.getRowCount();i++){
                             tbHasilPengujian.setValueAt("Sudah Diverifikasi",i,5);
                         }
                     }
-                    form=null;
+                    verifikasipengujian=null;
                 }
             });
 
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(this);
+            verifikasipengujian.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            verifikasipengujian.setLocationRelativeTo(this);
         }
-        if (!form.isVisible()) {
-            form.isCek();
-            form.setData(tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),1).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),9).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),10).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),11).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),12).toString());
+        if (!verifikasipengujian.isVisible()) {
+            verifikasipengujian.isCek();
+            verifikasipengujian.setData(tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),1).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),9).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),10).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),11).toString(),tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),12).toString());
         }
 
-        if (form.isVisible()) {
-            form.toFront();
+        if (verifikasipengujian.isVisible()) {
+            verifikasipengujian.toFront();
         }else{
-            form.setVisible(true);
+            verifikasipengujian.setVisible(true);
         }
         this.setCursor(Cursor.getDefaultCursor());
     }

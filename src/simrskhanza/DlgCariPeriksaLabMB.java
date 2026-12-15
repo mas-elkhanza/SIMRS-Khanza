@@ -4843,7 +4843,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 ubahnilailab.setSize(this.getWidth()-20,this.getHeight()-20);
                 ubahnilailab.setLocationRelativeTo(this);
             }
-            if (ubahnilailab == null) return;
             if (!ubahnilailab.isVisible()) {
                 ubahnilailab.isCek();
                 ubahnilailab.setNoRm(
@@ -4855,9 +4854,9 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
             if (ubahnilailab.isVisible()) {
                 ubahnilailab.toFront();
-                return;
+            }else{
+                ubahnilailab.setVisible(true);
             }
-            ubahnilailab.setVisible(true); 
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnUbah1ActionPerformed

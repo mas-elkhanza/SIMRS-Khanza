@@ -1099,9 +1099,9 @@ public final class DlgKamar extends javax.swing.JDialog {
                 public void windowClosed(WindowEvent e) {
                     load();
                     if(bangsal.getTable().getSelectedRow()!= -1){
-                       kd_bangsal.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
-                       TBangsal.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
-                       kd_bangsal.requestFocus();
+                        kd_bangsal.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
+                        TBangsal.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                        kd_bangsal.requestFocus();
                     }
                     bangsal=null;
                 }

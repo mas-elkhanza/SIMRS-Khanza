@@ -9518,7 +9518,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     permintaanlab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     permintaanlab.setLocationRelativeTo(internalFrame1);
                 }
-                if (permintaanlab == null) return;
                 if (!permintaanlab.isVisible()) {
                     permintaanlab.emptTeks();
                     permintaanlab.isCek();
@@ -9527,9 +9526,9 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                 if (permintaanlab.isVisible()) {
                     permintaanlab.toFront();
-                    return;
+                }else{
+                    permintaanlab.setVisible(true);
                 }
-                permintaanlab.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());  
             }          
         }
@@ -9557,7 +9556,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     permintaanradiologi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     permintaanradiologi.setLocationRelativeTo(internalFrame1);
                 }
-                if (permintaanradiologi == null) return;
                 if (!permintaanradiologi.isVisible()) {
                     permintaanradiologi.emptTeks();
                     permintaanradiologi.isCek();
@@ -9566,9 +9564,9 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
                 if (permintaanradiologi.isVisible()) {
                     permintaanradiologi.toFront();
-                    return;
+                }else{
+                    permintaanradiologi.setVisible(true);
                 }
-                permintaanradiologi.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }            
         }
@@ -9864,7 +9862,6 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 resume.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 resume.setLocationRelativeTo(internalFrame1);
             }
-            if (resume == null) return;
             if (!resume.isVisible()) {
                 resume.isCek();
                 resume.setNoRm(TNoRw.getText(),DTPCari2.getDate());
@@ -9872,9 +9869,9 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
             if (resume.isVisible()) {
                 resume.toFront();
-                return;
+            }else{
+                resume.setVisible(true);
             }
-            resume.setVisible(true); 
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnResumeActionPerformed
@@ -10049,16 +10046,15 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 riwayat.setLocationRelativeTo(internalFrame1);
             }
-            if (riwayat == null) return;
             if (!riwayat.isVisible()) {
                 riwayat.setNoRm(TNoRM.getText(),TPasien.getText());
             }
 
             if (riwayat.isVisible()) {
                 riwayat.toFront();
-                return;
+            }else{
+                riwayat.setVisible(true);
             }
-            riwayat.setVisible(true); 
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_BtnRiwayatActionPerformed
