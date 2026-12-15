@@ -1129,7 +1129,7 @@ public final class RMPenilaianPasienImunitasRendah extends javax.swing.JDialog {
         }else if(DiagnosaTambahan.getText().trim().equals("")){
             Valid.textKosong(DiagnosaTambahan,"Diagnosa Tambahan");
         }else{
-           if(Sequel.menyimpantf("penilaian_pasien_imunitas_rendah","?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",14,new String[]{
+           if(Sequel.menyimpantf("penilaian_pasien_imunitas_rendah","?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","No.Rawat",14,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                     MengetahuiKondisi.getSelectedItem().toString(),KebutuhanRuangRawat.getSelectedItem().toString(),KeluhanYangDirasakan.getText(),RiwayatPenyakitKeluarga.getText(),RiwayatAlergi.getText(),RiwayatVaksin.getText(),
                     RiwayatPengobatan.getText(),DiagnosaUtama.getText(),DiagnosaTambahan.getText()

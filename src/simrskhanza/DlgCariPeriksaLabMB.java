@@ -208,14 +208,16 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         jPopupMenu1 = new widget.PopupMenu();
         MnCetakLab = new widget.Menu();
         MnCetakHasilLab = new widget.MenuItem();
-        MnCetakHasilLabESign = new widget.MenuItem();
-        MnCetakHasilLabSertisign = new widget.MenuItem();
         MnCetakHasilLab1 = new widget.MenuItem();
-        MnCetakHasilLab1ESign = new widget.MenuItem();
-        MnCetakHasilLab1Sertisign = new widget.MenuItem();
         MnPDFLab = new widget.Menu();
         MnCetakHasilLab11 = new widget.MenuItem();
         MnCetakHasilLab12 = new widget.MenuItem();
+        MnPDFLabESign = new widget.Menu();
+        MnCetakHasilLabESign = new widget.MenuItem();
+        MnCetakHasilLab1ESign = new widget.MenuItem();
+        MnPDFLabSertisign = new widget.Menu();
+        MnCetakHasilLabSertisign = new widget.MenuItem();
+        MnCetakHasilLab1Sertisign = new widget.MenuItem();
         MnCetakNota = new widget.MenuItem();
         MnUbahDokterPetugas = new widget.MenuItem();
         MnUbah1 = new widget.MenuItem();
@@ -330,34 +332,6 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         });
         MnCetakLab.add(MnCetakHasilLab);
 
-        MnCetakHasilLabESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakHasilLabESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakHasilLabESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakHasilLabESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakHasilLabESign.setText("Model 1 PDF E-Sign");
-        MnCetakHasilLabESign.setName("MnCetakHasilLabESign"); // NOI18N
-        MnCetakHasilLabESign.setPreferredSize(new java.awt.Dimension(140, 26));
-        MnCetakHasilLabESign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakHasilLabESignActionPerformed(evt);
-            }
-        });
-        MnCetakLab.add(MnCetakHasilLabESign);
-
-        MnCetakHasilLabSertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakHasilLabSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakHasilLabSertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakHasilLabSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakHasilLabSertisign.setText("Model 1 PDF Sertisign");
-        MnCetakHasilLabSertisign.setName("MnCetakHasilLabSertisign"); // NOI18N
-        MnCetakHasilLabSertisign.setPreferredSize(new java.awt.Dimension(160, 26));
-        MnCetakHasilLabSertisign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakHasilLabSertisignActionPerformed(evt);
-            }
-        });
-        MnCetakLab.add(MnCetakHasilLabSertisign);
-
         MnCetakHasilLab1.setBackground(new java.awt.Color(255, 255, 254));
         MnCetakHasilLab1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnCetakHasilLab1.setForeground(new java.awt.Color(50, 50, 50));
@@ -371,34 +345,6 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
             }
         });
         MnCetakLab.add(MnCetakHasilLab1);
-
-        MnCetakHasilLab1ESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakHasilLab1ESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakHasilLab1ESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakHasilLab1ESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakHasilLab1ESign.setText("Model 2 PDF E-Sign");
-        MnCetakHasilLab1ESign.setName("MnCetakHasilLab1ESign"); // NOI18N
-        MnCetakHasilLab1ESign.setPreferredSize(new java.awt.Dimension(140, 26));
-        MnCetakHasilLab1ESign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakHasilLab1ESignActionPerformed(evt);
-            }
-        });
-        MnCetakLab.add(MnCetakHasilLab1ESign);
-
-        MnCetakHasilLab1Sertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakHasilLab1Sertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakHasilLab1Sertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakHasilLab1Sertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakHasilLab1Sertisign.setText("Model 2 PDF Sertisign");
-        MnCetakHasilLab1Sertisign.setName("MnCetakHasilLab1Sertisign"); // NOI18N
-        MnCetakHasilLab1Sertisign.setPreferredSize(new java.awt.Dimension(160, 26));
-        MnCetakHasilLab1Sertisign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakHasilLab1SertisignActionPerformed(evt);
-            }
-        });
-        MnCetakLab.add(MnCetakHasilLab1Sertisign);
 
         jPopupMenu1.add(MnCetakLab);
 
@@ -441,6 +387,86 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         MnPDFLab.add(MnCetakHasilLab12);
 
         jPopupMenu1.add(MnPDFLab);
+
+        MnPDFLabESign.setBackground(new java.awt.Color(250, 255, 245));
+        MnPDFLabESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnPDFLabESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnPDFLabESign.setText("PDF Hasil Lab E-Sign");
+        MnPDFLabESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnPDFLabESign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPDFLabESign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPDFLabESign.setName("MnPDFLabESign"); // NOI18N
+        MnPDFLabESign.setPreferredSize(new java.awt.Dimension(190, 26));
+
+        MnCetakHasilLabESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLabESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLabESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLabESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLabESign.setText("Model 1");
+        MnCetakHasilLabESign.setName("MnCetakHasilLabESign"); // NOI18N
+        MnCetakHasilLabESign.setPreferredSize(new java.awt.Dimension(100, 26));
+        MnCetakHasilLabESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLabESignActionPerformed(evt);
+            }
+        });
+        MnPDFLabESign.add(MnCetakHasilLabESign);
+
+        MnCetakHasilLab1ESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLab1ESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLab1ESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLab1ESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLab1ESign.setText("Model 2");
+        MnCetakHasilLab1ESign.setName("MnCetakHasilLab1ESign"); // NOI18N
+        MnCetakHasilLab1ESign.setPreferredSize(new java.awt.Dimension(100, 26));
+        MnCetakHasilLab1ESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLab1ESignActionPerformed(evt);
+            }
+        });
+        MnPDFLabESign.add(MnCetakHasilLab1ESign);
+
+        jPopupMenu1.add(MnPDFLabESign);
+
+        MnPDFLabSertisign.setBackground(new java.awt.Color(250, 255, 245));
+        MnPDFLabSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnPDFLabSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnPDFLabSertisign.setText("PDF Hasil Lab Sertisign");
+        MnPDFLabSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnPDFLabSertisign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPDFLabSertisign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPDFLabSertisign.setName("MnPDFLabSertisign"); // NOI18N
+        MnPDFLabSertisign.setPreferredSize(new java.awt.Dimension(190, 26));
+
+        MnCetakHasilLabSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLabSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLabSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLabSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLabSertisign.setText("Model 1");
+        MnCetakHasilLabSertisign.setName("MnCetakHasilLabSertisign"); // NOI18N
+        MnCetakHasilLabSertisign.setPreferredSize(new java.awt.Dimension(100, 26));
+        MnCetakHasilLabSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLabSertisignActionPerformed(evt);
+            }
+        });
+        MnPDFLabSertisign.add(MnCetakHasilLabSertisign);
+
+        MnCetakHasilLab1Sertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakHasilLab1Sertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakHasilLab1Sertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakHasilLab1Sertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakHasilLab1Sertisign.setText("Model 2");
+        MnCetakHasilLab1Sertisign.setName("MnCetakHasilLab1Sertisign"); // NOI18N
+        MnCetakHasilLab1Sertisign.setPreferredSize(new java.awt.Dimension(100, 26));
+        MnCetakHasilLab1Sertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakHasilLab1SertisignActionPerformed(evt);
+            }
+        });
+        MnPDFLabSertisign.add(MnCetakHasilLab1Sertisign);
+
+        jPopupMenu1.add(MnPDFLabSertisign);
 
         MnCetakNota.setBackground(new java.awt.Color(255, 255, 254));
         MnCetakNota.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -5169,6 +5195,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.MenuItem MnCetakNota;
     private widget.MenuItem MnCetakSuratCovid;
     private widget.Menu MnPDFLab;
+    private widget.Menu MnPDFLabESign;
+    private widget.Menu MnPDFLabSertisign;
     private widget.MenuItem MnSaranKesan;
     private widget.MenuItem MnUbah1;
     private widget.MenuItem MnUbahDokterPetugas;

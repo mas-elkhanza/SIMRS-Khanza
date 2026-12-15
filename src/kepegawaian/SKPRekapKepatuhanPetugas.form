@@ -43,6 +43,30 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnRiwayatPengkajianActionPerformed"/>
           </Events>
         </MenuItem>
+        <MenuItem class="widget.MenuItem" name="MnRaporKepatuhan">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="fe" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="32" green="32" red="32" type="rgb"/>
+            </Property>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/picture/category.png"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Rapor Kepatuhan Petugas"/>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Tahoma" size="11" style="0"/>
+            </Property>
+            <Property name="name" type="java.lang.String" value="MnRaporKepatuhan" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[200, 26]"/>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnRaporKepatuhanActionPerformed"/>
+          </Events>
+        </MenuItem>
       </SubComponents>
     </Container>
   </NonVisualComponents>
@@ -325,15 +349,12 @@
                   <SubComponents>
                     <Component class="widget.Table" name="tbRincianPetugas">
                       <Properties>
-                        <Property name="toolTipText" type="java.lang.String" value="Silahkan klik 2 kali untuk melihat riwayat pengkajian petugas"/>
+                        <Property name="toolTipText" type="java.lang.String" value="Silahkan klik kanan untuk melihat riwayat pengkajian atau rapor kepatuhan petugas"/>
                         <Property name="componentPopupMenu" type="javax.swing.JPopupMenu" editor="org.netbeans.modules.form.ComponentChooserEditor">
                           <ComponentRef name="jPopupMenu1"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="tbRincianPetugas" noResource="true"/>
                       </Properties>
-                      <Events>
-                        <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tbRincianPetugasMouseClicked"/>
-                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>
@@ -361,6 +382,35 @@
                     <Component class="widget.Table" name="tbRincianBelum">
                       <Properties>
                         <Property name="name" type="java.lang.String" value="tbRincianBelum" noResource="true"/>
+                      </Properties>
+                    </Component>
+                  </SubComponents>
+                </Container>
+                <Container class="widget.ScrollPane" name="ScrollINM">
+                  <Properties>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                        <LineBorder>
+                          <Color PropertyName="color" blue="ff" green="ff" red="ff" type="rgb"/>
+                        </LineBorder>
+                      </Border>
+                    </Property>
+                    <Property name="name" type="java.lang.String" value="ScrollINM" noResource="true"/>
+                  </Properties>
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+                      <JTabbedPaneConstraints tabName="INM">
+                        <Property name="tabTitle" type="java.lang.String" value="INM"/>
+                      </JTabbedPaneConstraints>
+                    </Constraint>
+                  </Constraints>
+
+                  <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                  <SubComponents>
+                    <Component class="widget.Table" name="tbRincianINM">
+                      <Properties>
+                        <Property name="toolTipText" type="java.lang.String" value="Pembilang : jumlah observasi yang patuh, Penyebut : jumlah observasi yang menilai sasaran tersebut (data Pengkajian SKP Petugas/Dokter)"/>
+                        <Property name="name" type="java.lang.String" value="tbRincianINM" noResource="true"/>
                       </Properties>
                     </Component>
                   </SubComponents>
@@ -400,7 +450,7 @@
               <Properties>
                 <Property name="name" type="java.lang.String" value="ThnCari" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[80, 23]"/>
+                  <Dimension value="[70, 23]"/>
                 </Property>
               </Properties>
             </Component>

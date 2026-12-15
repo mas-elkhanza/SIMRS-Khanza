@@ -544,7 +544,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         panelGlass5.add(label11);
 
         ThnCari.setName("ThnCari"); // NOI18N
-        ThnCari.setPreferredSize(new java.awt.Dimension(80, 23));
+        ThnCari.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -1641,26 +1641,26 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
     private widget.Button BtnGrafik;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
-    private widget.CekBox ChkAccorKepatuhan;
     private widget.CekBox ChkAccorFasilitas;
+    private widget.CekBox ChkAccorKepatuhan;
     private widget.ComboBox CmbPeriode;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
-    private widget.PanelBiasa PanelAccorKepatuhan;
     private widget.PanelBiasa PanelAccorFasilitas;
-    private widget.ScrollPane ScrollKepatuhan;
-    private widget.ScrollPane ScrollFasilitas;
-    private widget.ScrollPane ScrollRuang;
+    private widget.PanelBiasa PanelAccorKepatuhan;
     private widget.ScrollPane ScrollDepartemen;
+    private widget.ScrollPane ScrollFasilitas;
     private widget.ScrollPane ScrollJabatan;
+    private widget.ScrollPane ScrollKepatuhan;
     private widget.ScrollPane ScrollPetugas;
+    private widget.ScrollPane ScrollRuang;
     private widget.TextBox TCari;
     private widget.TabPane TabRawat;
     private widget.TabPane TabRincian;
     private widget.ComboBox ThnCari;
     private widget.InternalFrame internalFrame1;
-    private widget.InternalFrame internalFrameKepatuhan;
     private widget.InternalFrame internalFrameFasilitas;
+    private widget.InternalFrame internalFrameKepatuhan;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
@@ -1669,9 +1669,9 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
     private widget.Table tbFasilitas;
     private widget.Table tbKepatuhan;
     private widget.Table tbRincianDepartemen;
-    private widget.Table tbRincianRuang;
     private widget.Table tbRincianJabatan;
     private widget.Table tbRincianPetugas;
+    private widget.Table tbRincianRuang;
     // End of variables declaration//GEN-END:variables
 
     private void tampilKepatuhan(){
