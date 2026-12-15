@@ -1889,7 +1889,6 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         param.put("emailrs",akses.getemailrs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim())));
-                        param.put("propinsirs",akses.getpropinsirs());
                         param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                         mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                         param.put("norm",mem);
@@ -2055,7 +2054,6 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             param.put("emailrs",akses.getemailrs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim())));
-                            param.put("propinsirs",akses.getpropinsirs());
                             param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                             mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                             param.put("norm",mem);

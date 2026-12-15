@@ -2212,7 +2212,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("laporan_tindakan","?,?,?,?,?,?,?,?,?,?","No.Rawat",10,new String[]{
+        if(Sequel.menyimpantf("laporan_tindakan","?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","No.Rawat",10,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),
                 KdDokter.getText(),KdPetugas.getText(),DiagnosaPraTindakan.getText(),DIagnosaPaskaTindakan.getText(),TindakanMedis.getText(), 
                 UraianTindakan.getText(),HasilTindakan.getText(),Kesimpulan.getText()

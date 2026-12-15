@@ -574,6 +574,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             Valid.textKosong(btnPenilai,"Yang Menilai");
         }else if(KdDInilai.getText().trim().equals("")||NmDinilai.getText().trim().equals("")){
             Valid.textKosong(btnDinilai,"Yang Dinilai");
+        }else if(KdPenilai.getText().trim().equals(KdDInilai.getText().trim())){
+            JOptionPane.showMessageDialog(null,"Maaf, petugas yang menilai tidak boleh sama dengan petugas yang dinilai..!!");
+            btnDinilai.requestFocus();
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
         }else if(jml==0){

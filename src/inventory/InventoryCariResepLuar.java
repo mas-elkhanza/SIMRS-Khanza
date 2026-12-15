@@ -1779,7 +1779,6 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                                     param.put("emailrs",akses.getemailrs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",rs.getString("kd_pj")));
-                                    param.put("propinsirs",akses.getpropinsirs());
                                     param.put("tanggal",Valid.SetTgl(rs.getString("tgl_perawatan")+""));
                                     param.put("norawat",rs.getString("no_rawat"));
                                     param.put("pasien",rs.getString("nm_pasien"));

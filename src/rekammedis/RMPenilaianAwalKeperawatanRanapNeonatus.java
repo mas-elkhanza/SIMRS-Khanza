@@ -8282,7 +8282,6 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                    param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                     param.put("finger","#1A");
 
                     try {
@@ -8510,7 +8509,6 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                 param.put("finger","#");
 
                 try {

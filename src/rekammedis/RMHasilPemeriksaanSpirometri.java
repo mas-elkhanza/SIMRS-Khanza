@@ -4339,7 +4339,7 @@ public final class RMHasilPemeriksaanSpirometri extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_spirometri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",66,new String[]{
+        if(Sequel.menyimpantf("hasil_pemeriksaan_spirometri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",66,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),DiagnosaKlinis.getText(),KirimanDari.getText(),TinggiBadan.getText(),
                 BeratBadan.getText(),Etnis.getSelectedItem().toString(),PersamaanReferensi.getText(),SuhuRuangan.getText(),TekananBarometrik.getText(),ObatDikonsumsi.getText(),Bronkodilator.getText(),FVCPre.getText(),
                 FVCPred.getText(),FVCLLN.getText(),FVCPersen.getText(),FVCZ.getText(),FVCPost.getText(),FVCPostPersen.getText(),FVCPerubahan.getText(),FEV1Pre.getText(),FEV1Pred.getText(),FEV1LLN.getText(),FEV1Persen.getText(),

@@ -1958,7 +1958,6 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         if(tbObat.getSelectedRow()>-1){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString())){
                 Map<String, Object> param = new HashMap<>();
-                param.put("nm_dokterrs",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
@@ -2074,7 +2073,6 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         }else{
             if(tbObat.getSelectedRow()>-1){
                 Map<String, Object> param = new HashMap<>();
-                param.put("nm_dokterrs",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());

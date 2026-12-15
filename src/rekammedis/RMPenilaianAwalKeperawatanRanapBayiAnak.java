@@ -8397,7 +8397,6 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                    param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                     param.put("finger","#1A");
                     try {
                         masalahkeperawatan="";
@@ -8649,7 +8648,6 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                 param.put("finger","#");
                 try {
                     masalahkeperawatan="";

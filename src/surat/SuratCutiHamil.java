@@ -1294,7 +1294,6 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());
                 param.put("finger","#1A");
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 if(Valid.MyReportqryPDF2("rptSuratCutiHamilTTE.jasper","report","::[ Surat Cuti Hamil ]::",
@@ -1412,7 +1411,6 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());
                 param.put("finger","#");
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 if(Valid.MyReportqryPDF2("rptSuratCutiHamilTTE.jasper","report","::[ Surat Cuti Hamil ]::",

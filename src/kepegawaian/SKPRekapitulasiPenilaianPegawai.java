@@ -1345,6 +1345,9 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
             Valid.textKosong(BtnPenilai,"Yang Menilai");
         }else if(KdDinilai.getText().trim().equals("")||NmDinilai.getText().trim().equals("")){
             Valid.textKosong(BtnDinilai,"Yang Dinilai");
+        }else if(KdPenilai.getText().trim().equals(KdDinilai.getText().trim())){
+            JOptionPane.showMessageDialog(null,"Maaf, petugas yang menilai tidak boleh sama dengan petugas yang dinilai..!!");
+            BtnDinilai.requestFocus();
         }else if(jml==0){
             JOptionPane.showMessageDialog(null,"Silahkan centang minimal satu pengkajian yang akan direkap..!!");
         }else if(Kesimpulan.getText().trim().equals("")){
@@ -1444,6 +1447,9 @@ public final class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
             Valid.textKosong(BtnPenilai,"Yang Menilai");
         }else if(KdDinilai.getText().trim().equals("")||NmDinilai.getText().trim().equals("")){
             Valid.textKosong(BtnDinilai,"Yang Dinilai");
+        }else if(KdPenilai.getText().trim().equals(KdDinilai.getText().trim())){
+            JOptionPane.showMessageDialog(null,"Maaf, petugas yang menilai tidak boleh sama dengan petugas yang dinilai..!!");
+            BtnDinilai.requestFocus();
         }else if(jml==0){
             JOptionPane.showMessageDialog(null,"Silahkan centang minimal satu pengkajian yang akan direkap..!!");
         }else if(Kesimpulan.getText().trim().equals("")){

@@ -1388,7 +1388,7 @@ public final class RMPenilaianKorbanKekerasan extends javax.swing.JDialog {
         }else if(TandaYangDidapatkan.getText().trim().equals("")){
             Valid.textKosong(TandaYangDidapatkan,"Tanda-tanda Yang Didapatkan Pada Korban Kekerasan");
         }else{
-            if(Sequel.menyimpantf("penilaian_korban_kekerasan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",27,new String[]{
+            if(Sequel.menyimpantf("penilaian_korban_kekerasan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",27,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Anamnesis.getSelectedItem().toString(),
                     Hubungan.getText(),JumlahSaudara.getText(),KondisiKeluargaInti.getSelectedItem().toString(),HubunganOrangTerdekat.getSelectedItem().toString(),KekerasanYangDialami.getText(), 
                     TempatKejadian.getText(),LamaKekerasan.getText(),PeriodeKekerasan.getSelectedItem().toString(),SeberapaSeringPenganiayaan.getText(),PemicuKekerasan.getText(), 

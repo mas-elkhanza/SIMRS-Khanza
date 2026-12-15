@@ -2055,7 +2055,6 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("alamat",AlamatLengkap.getText());
                 param.put("logo",Sequel.cariGambar("select logo from setting"));
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptCetakSkriningMPPTTE.jasper","report","::[ Laporan Skrining Manager Pelayanan Pasien ]::",
@@ -2176,7 +2175,6 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("alamat",AlamatLengkap.getText());
                 param.put("logo",Sequel.cariGambar("select logo from setting"));
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptCetakSkriningMPPTTE.jasper","report","::[ Laporan Skrining Manager Pelayanan Pasien ]::",

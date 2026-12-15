@@ -1552,7 +1552,6 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("tagihan",LCountDipilih2.getText());
                         param.put("terbilang",Valid.terbilang(total)+" rupiah");
                         param.put("bagianpenagihan",nmptg.getText());
-                        param.put("catatan",Catatan.getText());
                         param.put("menyetujui",nmmenyetujui.getText());
                         param.put("finger","#1A");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
@@ -1794,7 +1793,6 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("terbilang",Valid.terbilang(total)+" rupiah");
                         param.put("bagianpenagihan",nmptg.getText());
                         param.put("menyetujui",nmmenyetujui.getText());
-                        param.put("catatan",Catatan.getText());
                         param.put("finger","#1A");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
@@ -2105,7 +2103,6 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("tagihan",LCountDipilih2.getText());
                         param.put("terbilang",Valid.terbilang(total)+" rupiah");
                         param.put("bagianpenagihan",nmptg.getText());
-                        param.put("catatan",Catatan.getText());
                         param.put("menyetujui",nmmenyetujui.getText());
                         param.put("finger","#");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
@@ -2378,7 +2375,6 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         param.put("terbilang",Valid.terbilang(total)+" rupiah");
                         param.put("bagianpenagihan",nmptg.getText());
                         param.put("menyetujui",nmmenyetujui.getText());
-                        param.put("catatan",Catatan.getText());
                         param.put("finger","#");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());

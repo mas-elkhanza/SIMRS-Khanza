@@ -1271,12 +1271,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1284,7 +1281,6 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("alamat",Alamat.getText());
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
-                    param.put("diagnosa",diagnosa);
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1420,12 +1416,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1433,7 +1426,6 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("alamat",Alamat.getText());
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
-                    param.put("diagnosa",diagnosa);
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1659,12 +1651,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1672,7 +1661,6 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("alamat",Alamat.getText());
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
-                    param.put("diagnosa",diagnosa);
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1838,12 +1826,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoRw.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("penjab",NmDokterPj.getText());
@@ -1851,7 +1836,6 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("alamat",Alamat.getText());
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
-                    param.put("diagnosa",diagnosa);
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());

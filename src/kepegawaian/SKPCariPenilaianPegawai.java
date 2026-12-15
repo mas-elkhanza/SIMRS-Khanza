@@ -27,6 +27,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -1028,22 +1029,26 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_StatusKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        htmlContent = new StringBuilder();
-        htmlContent.append("<tr class='head'>").
-                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='95px'>No.Pengkajian</td>").
-                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Dinilai</td>").
-                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Menilai</td>").
-                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='105px'>Tanggal</td>").
-                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='300px'>Keterangan</td>").
-                        append("<td valign='top' bgcolor='#FFFAFA' align='center' width='100px'>Status</td>").
-                    append("</tr>");
-        LoadHTML2.setText(
-                    "<html>"+
-                      "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                       htmlContent.toString()+
-                      "</table>"+
-                    "</html>");
-        htmlContent=null;
+        if(KdDInilai.getText().equals("")){
+            htmlContent = new StringBuilder();
+            htmlContent.append("<tr class='head'>").
+                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='95px'>No.Pengkajian</td>").
+                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Dinilai</td>").
+                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='200px'>Yang Menilai</td>").
+                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='105px'>Tanggal</td>").
+                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='300px'>Keterangan</td>").
+                            append("<td valign='top' bgcolor='#FFFAFA' align='center' width='100px'>Status</td>").
+                        append("</tr>");
+            LoadHTML2.setText(
+                        "<html>"+
+                          "<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                           htmlContent.toString()+
+                          "</table>"+
+                        "</html>");
+            htmlContent=null;
+        }else{
+            runBackground(() ->tampil());
+        }
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -1869,6 +1874,15 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
 
     public void isCek(){
         TCari.requestFocus();
+    }
+
+    public void setDinilai(String nik,String nama,Date tanggal1,Date tanggal2){
+        KdDInilai.setText(nik);
+        NmDinilai.setText(nama);
+        Tanggal1.setDate(tanggal1);
+        Tanggal2.setDate(tanggal2);
+        ChkInput.setSelected(true);
+        isForm();
     }
 
     private void isForm(){

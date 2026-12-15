@@ -8,6 +8,8 @@ import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -25,6 +27,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -39,6 +42,7 @@ import org.jfree.data.category.DefaultCategoryDataset;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
+import java.sql.Date;
 import java.text.DecimalFormat;
 import org.jfree.chart.axis.AxisLocation;
 import org.jfree.chart.axis.NumberAxis;
@@ -54,7 +58,7 @@ import org.jfree.chart.title.TextTitle;
  * @author perpustakaan
  */
 public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
-    private final DefaultTableModel tabModeKepatuhan,tabModeKriteria,tabModeJabatan,tabModeDepartemen,tabModePetugas;
+    private final DefaultTableModel tabModeKepatuhan,tabModeKriteria,tabModeJabatan,tabModeDepartemen,tabModePetugas,tabModeBelum;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
     private PreparedStatement ps;
@@ -66,6 +70,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private SKPCariPenilaianPegawai caripengkajian;
 
     /** Creates new form SKPRekapKepatuhanPetugas
      * @param parent
@@ -277,6 +282,31 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         }
         tbRincianPetugas.setDefaultRenderer(Object.class, new WarnaTable());
 
+        tabModeBelum=new DefaultTableModel(null,new Object[]{
+                "NIK","Nama","Jabatan","Departemen","Pengkajian Terakhir"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+        };
+        tbRincianBelum.setModel(tabModeBelum);
+        tbRincianBelum.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbRincianBelum.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 5; i++) {
+            TableColumn column = tbRincianBelum.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(90);
+            }else if(i==1){
+                column.setPreferredWidth(170);
+            }else if(i==2){
+                column.setPreferredWidth(130);
+            }else if(i==3){
+                column.setPreferredWidth(130);
+            }else if(i==4){
+                column.setPreferredWidth(115);
+            }
+        }
+        tbRincianBelum.setDefaultRenderer(Object.class, new WarnaTable());
+
         Valid.LoadTahun(ThnCari);
 
         ChkAccor.setSelected(false);
@@ -311,6 +341,8 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
+        jPopupMenu1 = new widget.PopupMenu();
+        MnRiwayatPengkajian = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         ScrollKepatuhan = new widget.ScrollPane();
         tbKepatuhan = new widget.Table();
@@ -325,6 +357,8 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         tbRincianDepartemen = new widget.Table();
         ScrollPetugas = new widget.ScrollPane();
         tbRincianPetugas = new widget.Table();
+        ScrollBelum = new widget.ScrollPane();
+        tbRincianBelum = new widget.Table();
         panelGlass5 = new widget.panelisi();
         label11 = new widget.Label();
         ThnCari = new widget.ComboBox();
@@ -342,6 +376,22 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
+
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnRiwayatPengkajian.setBackground(new java.awt.Color(255, 255, 254));
+        MnRiwayatPengkajian.setForeground(new java.awt.Color(50, 50, 50));
+        MnRiwayatPengkajian.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnRiwayatPengkajian.setText("Riwayat Pengkajian Petugas");
+        MnRiwayatPengkajian.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnRiwayatPengkajian.setName("MnRiwayatPengkajian"); // NOI18N
+        MnRiwayatPengkajian.setPreferredSize(new java.awt.Dimension(200, 26));
+        MnRiwayatPengkajian.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnRiwayatPengkajianActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnRiwayatPengkajian);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -435,10 +485,25 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         ScrollPetugas.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         ScrollPetugas.setName("ScrollPetugas"); // NOI18N
 
+        tbRincianPetugas.setToolTipText("Silahkan klik 2 kali untuk melihat riwayat pengkajian petugas");
+        tbRincianPetugas.setComponentPopupMenu(jPopupMenu1);
         tbRincianPetugas.setName("tbRincianPetugas"); // NOI18N
+        tbRincianPetugas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbRincianPetugasMouseClicked(evt);
+            }
+        });
         ScrollPetugas.setViewportView(tbRincianPetugas);
 
         TabRincian.addTab("Per Petugas", ScrollPetugas);
+
+        ScrollBelum.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
+        ScrollBelum.setName("ScrollBelum"); // NOI18N
+
+        tbRincianBelum.setName("tbRincianBelum"); // NOI18N
+        ScrollBelum.setViewportView(tbRincianBelum);
+
+        TabRincian.addTab("Belum Dikaji", ScrollBelum);
 
         PanelAccor.add(TabRincian, java.awt.BorderLayout.CENTER);
 
@@ -1186,6 +1251,49 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TabRincianMouseClicked
 
+    private void tbRincianPetugasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRincianPetugasMouseClicked
+        if(tabModePetugas.getRowCount()!=0){
+            if(evt.getClickCount()==2){
+                MnRiwayatPengkajianActionPerformed(null);
+            }
+        }
+    }//GEN-LAST:event_tbRincianPetugasMouseClicked
+
+    private void MnRiwayatPengkajianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRiwayatPengkajianActionPerformed
+        if(tbRincianPetugas.getSelectedRow()== -1||tbRincianPetugas.getValueAt(tbRincianPetugas.getSelectedRow(),0).toString().equals("Total :")){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih petugas terlebih dahulu..!!");
+        }else{
+            if (caripengkajian == null || !caripengkajian.isDisplayable()) {
+                caripengkajian=new SKPCariPenilaianPegawai(null,false);
+                caripengkajian.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                caripengkajian.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        caripengkajian=null;
+                    }
+                });
+
+                caripengkajian.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                caripengkajian.setLocationRelativeTo(internalFrame1);
+            }
+            if (caripengkajian == null) return;
+            if (!caripengkajian.isVisible()) {
+                caripengkajian.isCek();
+                caripengkajian.setDinilai(
+                    tbRincianPetugas.getValueAt(tbRincianPetugas.getSelectedRow(),0).toString().substring(0,tbRincianPetugas.getValueAt(tbRincianPetugas.getSelectedRow(),0).toString().indexOf(" ")),
+                    tbRincianPetugas.getValueAt(tbRincianPetugas.getSelectedRow(),0).toString().substring(tbRincianPetugas.getValueAt(tbRincianPetugas.getSelectedRow(),0).toString().indexOf(" ")+1),
+                    Date.valueOf(periodeawal.substring(0,10)),Date.valueOf(periodeakhir.substring(0,10))
+                );
+            }
+
+            if (caripengkajian.isVisible()) {
+                caripengkajian.toFront();
+                return;
+            }
+            caripengkajian.setVisible(true);
+        }
+    }//GEN-LAST:event_MnRiwayatPengkajianActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1212,8 +1320,10 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private widget.ComboBox CmbPeriode;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
+    private widget.MenuItem MnRiwayatPengkajian;
     private widget.PanelBiasa PanelAccor;
     private widget.ScrollPane ScrollKepatuhan;
+    private widget.ScrollPane ScrollBelum;
     private widget.ScrollPane ScrollDepartemen;
     private widget.ScrollPane ScrollJabatan;
     private widget.ScrollPane ScrollKriteria;
@@ -1225,9 +1335,11 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
+    private widget.PopupMenu jPopupMenu1;
     private widget.Label label11;
     private widget.panelisi panelGlass5;
     private widget.Table tbKepatuhan;
+    private widget.Table tbRincianBelum;
     private widget.Table tbRincianDepartemen;
     private widget.Table tbRincianJabatan;
     private widget.Table tbRincianKriteria;
@@ -1240,6 +1352,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         Valid.tabelKosong(tabModeJabatan);
         Valid.tabelKosong(tabModeDepartemen);
         Valid.tabelKosong(tabModePetugas);
+        Valid.tabelKosong(tabModeBelum);
         try{
             ps=koneksi.prepareStatement(
                 "select rekap.periode,rekap.observasi,rekap.petugas,"+
@@ -1373,6 +1486,50 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         while(rs.next()){
                             tabModeKriteria.addRow(new Object[]{
                                 rs.getString("sasaran"),rs.getString("nama_kriteria"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("tidak"),rs.getString("persen")
+                            });
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }
+            }else if(TabRincian.getSelectedIndex()==4){
+                Valid.tabelKosong(tabModeBelum);
+                try{
+                    ps=koneksi.prepareStatement(
+                        "select pegawai.nik,pegawai.nama,pegawai.jbtn,departemen.nama as departemen,"+
+                        "ifnull((select max(skp_penilaian.tanggal) from skp_penilaian where skp_penilaian.nik_dinilai=pegawai.nik),'-') as terakhir "+
+                        "from pegawai inner join departemen on departemen.dep_id=pegawai.departemen "+
+                        "where pegawai.stts_aktif='AKTIF' and not exists(select skp_penilaian.nomor_penilaian from skp_penilaian where skp_penilaian.nik_dinilai=pegawai.nik and skp_penilaian.tanggal between ? and ?) "+
+                        (TCari.getText().trim().equals("")?"":"and (pegawai.nik like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
+                        "order by departemen.nama,pegawai.jbtn,pegawai.nama"
+                    );
+                    try {
+                        ps.setString(1,periodeawal);
+                        ps.setString(2,periodeakhir);
+                        if(!TCari.getText().trim().equals("")){
+                            ps.setString(3,"%"+TCari.getText().trim()+"%");
+                            ps.setString(4,"%"+TCari.getText().trim()+"%");
+                            ps.setString(5,"%"+TCari.getText().trim()+"%");
+                            ps.setString(6,"%"+TCari.getText().trim()+"%");
+                        }
+                        rs=ps.executeQuery();
+                        while(rs.next()){
+                            tabModeBelum.addRow(new Object[]{
+                                rs.getString("nik"),rs.getString("nama"),rs.getString("jbtn"),rs.getString("departemen"),rs.getString("terakhir")
+                            });
+                        }
+                        if(tabModeBelum.getRowCount()>0){
+                            tabModeBelum.addRow(new Object[]{
+                                "Total :",tabModeBelum.getRowCount()+" petugas","","",""
                             });
                         }
                     } catch (Exception e) {
@@ -1533,6 +1690,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             Valid.tabelKosong(tabModeJabatan);
             Valid.tabelKosong(tabModeDepartemen);
             Valid.tabelKosong(tabModePetugas);
+            Valid.tabelKosong(tabModeBelum);
             ChkAccor.setVisible(true);
         }
     }

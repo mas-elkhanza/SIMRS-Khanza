@@ -6062,7 +6062,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("emailrs",akses.getemailrs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",NoRawat)));
-                            param.put("propinsirs",akses.getpropinsirs());
                             param.put("tanggal",TglPeresepan);
                             param.put("norawat",NoRawat);
                             param.put("pasien",Pasien);
@@ -6234,7 +6233,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("emailrs",akses.getemailrs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",NoRawat)));
-                            param.put("propinsirs",akses.getpropinsirs());
                             param.put("tanggal",TglPeresepan);
                             param.put("norawat",NoRawat);
                             param.put("pasien",Pasien);

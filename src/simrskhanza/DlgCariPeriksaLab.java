@@ -5026,7 +5026,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -5184,7 +5183,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -5601,7 +5599,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -5759,7 +5756,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -6174,7 +6170,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -6331,7 +6326,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -6755,7 +6749,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("jkel",rs.getString("jk"));
                             param.put("diagnosa",diagnosa);
                             param.put("umur",rs.getString("umur"));
-                            param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
                             param.put("penjab",rs.getString("nm_dokter"));
@@ -6917,7 +6910,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("jkel",rs.getString("jk"));
                             param.put("diagnosa",diagnosa);
                             param.put("umur",rs.getString("umur"));
-                            param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
                             param.put("penjab",rs.getString("nm_dokter"));
@@ -7336,7 +7328,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("lahir",rs.getString("lahir"));
@@ -7420,9 +7411,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 pspermintaan.setString(3,rs.getString("jam"));
                                 rspermintaan=pspermintaan.executeQuery();
                                 if(rspermintaan.next()){
-                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
-                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
-                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
                                     laporan="rptPeriksaLab8Permintaan";
                                 }else{
                                     laporan="rptPeriksaLab8";
@@ -7497,7 +7485,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("lahir",rs.getString("lahir"));
@@ -7581,9 +7568,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 pspermintaan.setString(3,rs.getString("jam"));
                                 rspermintaan=pspermintaan.executeQuery();
                                 if(rspermintaan.next()){
-                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
-                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
-                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
                                     laporan="rptPeriksaLab8Permintaan";
                                 }else{
                                     laporan="rptPeriksaLab8";
@@ -14289,7 +14273,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -14462,7 +14445,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -14678,7 +14660,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -14851,7 +14832,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -15067,7 +15047,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -15239,7 +15218,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
@@ -15458,7 +15436,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("jkel",rs.getString("jk"));
                             param.put("diagnosa",diagnosa);
                             param.put("umur",rs.getString("umur"));
-                            param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
                             param.put("penjab",rs.getString("nm_dokter"));
@@ -15635,7 +15612,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("jkel",rs.getString("jk"));
                             param.put("diagnosa",diagnosa);
                             param.put("umur",rs.getString("umur"));
-                            param.put("lahir",rs.getString("lahir"));
                             param.put("pengirim",Sequel.cariIsi("select dokter.nm_dokter from dokter where dokter.kd_dokter=?",rs.getString("dokter_perujuk")));
                             param.put("tanggal",rs.getString("tgl_periksa"));
                             param.put("penjab",rs.getString("nm_dokter"));
@@ -15851,7 +15827,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("lahir",rs.getString("lahir"));
@@ -15935,9 +15910,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 pspermintaan.setString(3,rs.getString("jam"));
                                 rspermintaan=pspermintaan.executeQuery();
                                 if(rspermintaan.next()){
-                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
-                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
-                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
                                     laporan="rptPeriksaLab8Permintaan";
                                 }else{
                                     laporan="rptPeriksaLab8";
@@ -16027,7 +15999,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             param.put("norm",rs.getString("no_rkm_medis"));
                             param.put("namapasien",rs.getString("nm_pasien"));
                             param.put("jkel",rs.getString("jk"));
-                            param.put("umur",rs.getString("umur"));
                             param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",rs.getString("no_rkm_medis")));
                             param.put("lahir",rs.getString("lahir"));
@@ -16111,9 +16082,6 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                 pspermintaan.setString(3,rs.getString("jam"));
                                 rspermintaan=pspermintaan.executeQuery();
                                 if(rspermintaan.next()){
-                                    param.put("nopermintaan",rspermintaan.getString("noorder"));
-                                    param.put("tanggalpermintaan",rspermintaan.getString("tgl_permintaan"));
-                                    param.put("jampermintaan",rspermintaan.getString("jam_permintaan"));
                                     laporan="rptPeriksaLab8Permintaan";
                                 }else{
                                     laporan="rptPeriksaLab8";
