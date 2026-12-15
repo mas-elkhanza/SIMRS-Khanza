@@ -10408,6 +10408,19 @@ CREATE TABLE `hasil_pemeriksaan_ekg` (
   `segmenst` enum('Normal','Tidak Normal') DEFAULT NULL,
   `gelombangt` enum('Normal','Tidak Normal') DEFAULT NULL,
   `kesimpulan` varchar(200) DEFAULT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_irama` varchar(40) DEFAULT '',
+  `id_observation_laju_jantung` varchar(40) DEFAULT '',
+  `id_observation_gelombang_p` varchar(40) DEFAULT '',
+  `id_observation_interval_pr` varchar(40) DEFAULT '',
+  `id_observation_axis` varchar(40) DEFAULT '',
+  `id_observation_kompleks_qrs` varchar(40) DEFAULT '',
+  `id_observation_segmen_st` varchar(40) DEFAULT '',
+  `id_observation_gelombang_t` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`) USING BTREE,
   KEY `kd_dokter` (`kd_dokter`) USING BTREE,
   CONSTRAINT `hasil_pemeriksaan_ekg_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -10421,7 +10434,7 @@ CREATE TABLE `hasil_pemeriksaan_ekg` (
 
 LOCK TABLES `hasil_pemeriksaan_ekg` WRITE;
 /*!40000 ALTER TABLE `hasil_pemeriksaan_ekg` DISABLE KEYS */;
-INSERT INTO `hasil_pemeriksaan_ekg` VALUES ('2026/04/21/000002','2026-04-21 14:20:46','D0000002','-','-','-','-','-','-','-','-','Normal','Normal','TES'),('2026/05/08/000001','2026-05-08 14:53:27','D0000003','wqwqw','wqwqw','qwqwqw','qwqw','wqwqw','qwqw','wqwqw','wqwqw','Normal','Normal','wqwqw'),('2026/05/11/000001','2026-05-24 21:27:45','D0000004','2','1','3','4','5','6','7','7','Normal','Normal','4'),('2026/07/21/000001','2026-07-21 11:10:58','D0000004','tes','tes','tes','tes','tes','tes','tes','tes','Normal','Normal','tes'),('2026/09/14/000001','2026-10-16 14:12:53','D0000004','qw','wqw','q','wq','w','qw','qw','qw','Normal','Normal','wqwqw'),('2026/09/19/000001','2026-09-19 11:28:50','D0000004','wq','qwq','w','qw','qw','q','wqw','','Normal','Normal','wqw');
+INSERT INTO `hasil_pemeriksaan_ekg` VALUES ('2026/04/21/000002','2026-04-21 14:20:46','D0000002','-','-','-','-','-','-','-','-','Normal','Normal','TES','','','','','','','','','','','','',''),('2026/05/08/000001','2026-05-08 14:53:27','D0000003','wqwqw','wqwqw','qwqwqw','qwqw','wqwqw','qwqw','wqwqw','wqwqw','Normal','Normal','wqwqw','','','','','','','','','','','','',''),('2026/05/11/000001','2026-05-24 21:27:45','D0000004','2','1','3','4','5','6','7','7','Normal','Normal','4','','','','','','','','','','','','',''),('2026/07/21/000001','2026-07-21 11:10:58','D0000004','tes','tes','tes','tes','tes','tes','tes','tes','Normal','Normal','tes','','','','','','','','','','','','',''),('2026/09/14/000001','2026-10-16 14:12:53','D0000004','qw','wqw','q','wq','w','qw','qw','qw','Normal','Normal','wqwqw','','','','','','','','','','','','',''),('2026/09/19/000001','2026-09-19 11:28:50','D0000004','wq','qwq','w','qw','qw','q','wqw','','Normal','Normal','wqw','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `hasil_pemeriksaan_ekg` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -10827,6 +10840,20 @@ CREATE TABLE `hasil_pemeriksaan_usg_abdomen` (
   `ginjal_dextra` varchar(200) DEFAULT NULL,
   `ginjal_sinistra` varchar(200) DEFAULT NULL,
   `kesimpulan` varchar(300) DEFAULT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_esofagus` varchar(40) DEFAULT '',
+  `id_observation_colon` varchar(40) DEFAULT '',
+  `id_observation_gaster` varchar(40) DEFAULT '',
+  `id_observation_hepar` varchar(40) DEFAULT '',
+  `id_observation_gall_bladder` varchar(40) DEFAULT '',
+  `id_observation_lien` varchar(40) DEFAULT '',
+  `id_observation_pancreas` varchar(40) DEFAULT '',
+  `id_observation_ginjal_dextra` varchar(40) DEFAULT '',
+  `id_observation_ginjal_sinistra` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_abdomen_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -10840,7 +10867,7 @@ CREATE TABLE `hasil_pemeriksaan_usg_abdomen` (
 
 LOCK TABLES `hasil_pemeriksaan_usg_abdomen` WRITE;
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_abdomen` DISABLE KEYS */;
-INSERT INTO `hasil_pemeriksaan_usg_abdomen` VALUES ('2026/06/22/000001','2026-06-23 00:09:22','D0000004','2','1','3','4','5','6','7','8','9','10','11','12'),('2026/06/22/000002','2026-06-22 22:23:20','D0000004','2','1','3	','4	','5 ok','6	','7	','8','9	','10	','11	','12	'),('2026/09/04/000001','2026-09-04 10:37:24','D0000004','21212','1212','1212','21212','21212','1212','21212','1212','1212','1212','212','1212');
+INSERT INTO `hasil_pemeriksaan_usg_abdomen` VALUES ('2026/06/22/000001','2026-06-23 00:09:22','D0000004','2','1','3','4','5','6','7','8','9','10','11','12','','','','','','','','','','','','','',''),('2026/06/22/000002','2026-06-22 22:23:20','D0000004','2','1','3	','4	','5 ok','6	','7	','8','9	','10	','11	','12	','','','','','','','','','','','','','',''),('2026/09/04/000001','2026-09-04 10:37:24','D0000004','21212','1212','1212','21212','21212','1212','21212','1212','1212','1212','212','1212','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_abdomen` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -10912,6 +10939,15 @@ CREATE TABLE `hasil_pemeriksaan_usg_gynecologi` (
   `ovarium` varchar(200) DEFAULT NULL,
   `doppler` varchar(200) DEFAULT NULL,
   `kesimpulan` varchar(300) DEFAULT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_uterus` varchar(40) DEFAULT '',
+  `id_observation_parametrium` varchar(40) DEFAULT '',
+  `id_observation_ovarium` varchar(40) DEFAULT '',
+  `id_observation_doppler` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_gynecologi_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -11049,6 +11085,19 @@ CREATE TABLE `hasil_pemeriksaan_usg_mammae` (
   `kesimpulan` varchar(300) NOT NULL,
   `kategori_birads` enum('0','1','2','3','4A','4B','4C','5','6') NOT NULL,
   `rekomendasi` varchar(200) NOT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_komposisi` varchar(40) DEFAULT '',
+  `id_observation_mammae_kanan` varchar(40) DEFAULT '',
+  `id_observation_mammae_kiri` varchar(40) DEFAULT '',
+  `id_observation_kulit_puting` varchar(40) DEFAULT '',
+  `id_observation_aksila_kanan` varchar(40) DEFAULT '',
+  `id_observation_aksila_kiri` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_birads` varchar(40) DEFAULT '',
+  `id_careplan_rekomendasi` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_mammae_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -11062,7 +11111,7 @@ CREATE TABLE `hasil_pemeriksaan_usg_mammae` (
 
 LOCK TABLES `hasil_pemeriksaan_usg_mammae` WRITE;
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_mammae` DISABLE KEYS */;
-INSERT INTO `hasil_pemeriksaan_usg_mammae` VALUES ('2026/03/14/000001','2026-11-14 00:20:37','D0000004','2','1','3','4	','5	','6	','7	','8	','9','4B','10');
+INSERT INTO `hasil_pemeriksaan_usg_mammae` VALUES ('2026/03/14/000001','2026-11-14 00:20:37','D0000004','2','1','3','4	','5	','6	','7	','8	','9','4B','10','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_mammae` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -11179,6 +11228,18 @@ CREATE TABLE `hasil_pemeriksaan_usg_testis` (
   `varikokel` varchar(200) NOT NULL,
   `dinding_skrotum` varchar(200) NOT NULL,
   `kesimpulan` varchar(300) NOT NULL,
+  `id_condition_diagnosa_klinis` varchar(40) DEFAULT '',
+  `id_observation_kiriman` varchar(40) DEFAULT '',
+  `id_observation_testis_kanan` varchar(40) DEFAULT '',
+  `id_observation_testis_kiri` varchar(40) DEFAULT '',
+  `id_observation_epididimis_kanan` varchar(40) DEFAULT '',
+  `id_observation_epididimis_kiri` varchar(40) DEFAULT '',
+  `id_observation_hidrokel` varchar(40) DEFAULT '',
+  `id_observation_varikokel` varchar(40) DEFAULT '',
+  `id_observation_dinding_skrotum` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_dokter` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kd_dokter` (`kd_dokter`),
   CONSTRAINT `hasil_pemeriksaan_usg_testis_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -11192,7 +11253,7 @@ CREATE TABLE `hasil_pemeriksaan_usg_testis` (
 
 LOCK TABLES `hasil_pemeriksaan_usg_testis` WRITE;
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_testis` DISABLE KEYS */;
-INSERT INTO `hasil_pemeriksaan_usg_testis` VALUES ('2026/03/14/000001','2026-11-13 23:54:36','D0000004','2','1','3	','4	','5	','6	','7	','8	','9	','10	');
+INSERT INTO `hasil_pemeriksaan_usg_testis` VALUES ('2026/03/14/000001','2026-11-13 23:54:36','D0000004','2','1','3	','4	','5	','6	','7	','8	','9	','10	','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `hasil_pemeriksaan_usg_testis` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -48479,4 +48540,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-15  9:46:38
+-- Dump completed on 2026-12-15 10:24:37

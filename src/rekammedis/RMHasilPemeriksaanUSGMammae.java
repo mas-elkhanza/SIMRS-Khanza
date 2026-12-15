@@ -2595,7 +2595,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_mammae","?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",14,new String[]{
+        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_mammae","?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","No.Rawat",14,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),KomposisiJaringan.getText(),MammaeKanan.getText(),MammaeKiri.getText(),KulitPuting.getText(),
                 AksilaKanan.getText(),AksilaKiri.getText(),Kesimpulan.getText(),KategoriBirads.getSelectedItem().toString(),Rekomendasi.getText()

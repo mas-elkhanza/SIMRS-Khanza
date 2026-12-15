@@ -7212,7 +7212,7 @@ if (kec == null || !kec.isDisplayable()) {
             if(kec.getTable().getSelectedRow()!= -1){
                 Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
                 Kecamatan2.requestFocus();
-            } 
+            }
             kec=null;
         }
     });

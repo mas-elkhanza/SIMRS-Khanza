@@ -1673,7 +1673,7 @@ private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 return;
             }
             dokter2.setVisible(true);
-        }                
+        }
     }else{
         if (dokter == null || !dokter.isDisplayable()) {
             dokter=new DlgCariDokter(null,false);
@@ -1950,7 +1950,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     return;
                 }
                 poli2.setVisible(true);
-            }                
+            }
         }else{
             if (poli == null || !poli.isDisplayable()) {
                 poli=new DlgCariPoli(null,false);
