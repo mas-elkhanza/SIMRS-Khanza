@@ -24,7 +24,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -42,6 +41,8 @@ import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 
 /**
@@ -65,6 +66,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
                 ttlsetiap_injeksi_needle_langsung_dimasukkan_safety_box=0,saftey_box_tertutup_setelah_digunakan=0,ttlsetiap_pemasangan_iv_canula_langsung_dimasukkan_safety_box=0,
                 ttlsetiap_benda_tajam_jarum_dimasukkan_safety_box=0,ttlsafety_box_tigaperempat_diganti=0,ttlsafety_box_keadaan_bersih=0,
                 ttlsaftey_box_tertutup_setelah_digunakan=0,ttlpenilaian=0,pembagi=0;
+    private DlgCariRuangAuditKepatuhan ruang;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -1110,32 +1112,33 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
     }//GEN-LAST:event_KdRuangKeyPressed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariRuangAuditKepatuhan ruang=new DlgCariRuangAuditKepatuhan(null,false);
-        ruang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ruang.getTable().getSelectedRow()!= -1){                   
-                    KdRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
-                    NmRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
-                }  
-                KdRuang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        ruang.emptTeks();
-        ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ruang.setLocationRelativeTo(internalFrame1);
+        if (ruang == null || !ruang.isDisplayable()) {
+            ruang=new DlgCariRuangAuditKepatuhan(null,false);
+            ruang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ruang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ruang.getTable().getSelectedRow()!= -1){
+                        KdRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
+                        NmRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
+                    }
+                    KdRuang.requestFocus();
+                    ruang=null;
+                }
+            });
+
+            ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ruang.setLocationRelativeTo(internalFrame1);
+        }
+        if (ruang == null) return;
+        if (!ruang.isVisible()) {
+            ruang.emptTeks();
+        }
+
+        if (ruang.isVisible()) {
+            ruang.toFront();
+            return;
+        }
         ruang.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 

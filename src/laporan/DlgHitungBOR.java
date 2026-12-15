@@ -27,7 +27,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -42,6 +41,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import simrskhanza.DlgCariBangsal;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -59,6 +60,7 @@ public final class DlgHitungBOR extends javax.swing.JDialog {
     private String filter="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariBangsal ruang;
     /** Creates new form DlgLhtBiaya
      * @param parent
      * @param modal */
@@ -1032,33 +1034,34 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     }//GEN-LAST:event_Tabel2KeyPressed
 
     private void BtnSeek6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek6ActionPerformed
-        DlgCariBangsal ruang=new DlgCariBangsal(null,false);
-        ruang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ruang.getTable().getSelectedRow()!= -1){   
-                    TKd.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());  
-                    Kamar.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());  
-                    Kamar.requestFocus();
-                }                      
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        ruang.isCek();
-        ruang.emptTeks();
-        ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ruang.setLocationRelativeTo(internalFrame1);
+        if (ruang == null || !ruang.isDisplayable()) {
+            ruang=new DlgCariBangsal(null,false);
+            ruang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ruang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ruang.getTable().getSelectedRow()!= -1){
+                        TKd.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
+                        Kamar.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
+                        Kamar.requestFocus();
+                    }
+                    ruang=null;
+                }
+            });
+
+            ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ruang.setLocationRelativeTo(internalFrame1);
+        }
+        if (ruang == null) return;
+        if (!ruang.isVisible()) {
+            ruang.isCek();
+            ruang.emptTeks();
+        }
+
+        if (ruang.isVisible()) {
+            ruang.toFront();
+            return;
+        }
         ruang.setVisible(true);
     }//GEN-LAST:event_BtnSeek6ActionPerformed
 

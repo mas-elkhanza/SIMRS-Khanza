@@ -303,6 +303,7 @@ public final class DlgIGD extends javax.swing.JDialog {
     private DlgKelurahan kel;
     private DlgCariDokter dokter;
     private DlgRawatJalan dlgrwjl;
+    private DlgRujukMasuk perujuk;
     private RMRiwayatPerawatan riwayat;
     private DlgKamarInap kamarinap;
     private ResultSet rs;
@@ -7689,36 +7690,37 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
 
     private void btnPenjab1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenjab1ActionPerformed
         akses.setform("DlgReg");
-        DlgRujukMasuk rujukmasuk=new DlgRujukMasuk(null,false);
-        rujukmasuk.WindowPerujuk.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(akses.getform().equals("DlgReg")){
-                    if(rujukmasuk.tbPerujuk.getSelectedRow()!= -1){
-                        AsalRujukan.setText(rujukmasuk.tbPerujuk.getValueAt(rujukmasuk.tbPerujuk.getSelectedRow(),0).toString());
-                        alamatperujuk=rujukmasuk.tbPerujuk.getValueAt(rujukmasuk.tbPerujuk.getSelectedRow(),1).toString();
-                    }    
-                    AsalRujukan.requestFocus();
+        if (perujuk == null || !perujuk.WindowPerujuk.isDisplayable()) {
+            perujuk=new DlgRujukMasuk(null,false);
+            perujuk.WindowPerujuk.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(akses.getform().equals("DlgReg")){
+                        if(perujuk.tbPerujuk.getSelectedRow()!= -1){
+                            AsalRujukan.setText(perujuk.tbPerujuk.getValueAt(perujuk.tbPerujuk.getSelectedRow(),0).toString());
+                            alamatperujuk=perujuk.tbPerujuk.getValueAt(perujuk.tbPerujuk.getSelectedRow(),1).toString();
+                        }
+                        AsalRujukan.requestFocus();
+                    }
+                    perujuk.dispose();
+                    perujuk=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        rujukmasuk.tampil4();
-        rujukmasuk.TCariPerujuk.requestFocus();
-        rujukmasuk.WindowPerujuk.setSize(this.getWidth()-20,this.getHeight()-20);
-        rujukmasuk.WindowPerujuk.setLocationRelativeTo(internalFrame1);
-        rujukmasuk.WindowPerujuk.setVisible(true);
+            });
+
+            perujuk.WindowPerujuk.setSize(this.getWidth()-20,this.getHeight()-20);
+            perujuk.WindowPerujuk.setLocationRelativeTo(internalFrame1);
+        }
+        if (perujuk == null) return;
+        if (!perujuk.WindowPerujuk.isVisible()) {
+            perujuk.tampil4();
+            perujuk.TCariPerujuk.requestFocus();
+        }
+
+        if (perujuk.WindowPerujuk.isVisible()) {
+            perujuk.WindowPerujuk.toFront();
+            return;
+        }
+        perujuk.WindowPerujuk.setVisible(true);
     }//GEN-LAST:event_btnPenjab1ActionPerformed
 
     private void MnCetakSuratSakit2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratSakit2ActionPerformed
@@ -16075,7 +16077,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
         super.dispose();
     }
-    
+
     @Override
     public void addNotify() {
         super.addNotify();

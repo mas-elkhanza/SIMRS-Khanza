@@ -16,7 +16,6 @@ import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -58,6 +57,8 @@ import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.io.entity.StringEntity;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 
 /**
@@ -78,6 +79,7 @@ public final class RMPenilaianKorbanKekerasan extends javax.swing.JDialog {
     private JsonNode root;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariPegawai pemeriksa;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -1926,32 +1928,30 @@ public final class RMPenilaianKorbanKekerasan extends javax.swing.JDialog {
     }//GEN-LAST:event_KdDokterKeyPressed
 
     private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
-        DlgCariPegawai pemeriksa=new DlgCariPegawai(null,false);
-        pemeriksa.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pemeriksa.getTable().getSelectedRow()!= -1){
-                    KdDokter.setText(pemeriksa.getTable().getValueAt(pemeriksa.getTable().getSelectedRow(),0).toString());
-                    NmDokter.setText(pemeriksa.getTable().getValueAt(pemeriksa.getTable().getSelectedRow(),1).toString());
-                    BtnDokter.requestFocus();
+        if (pemeriksa == null || !pemeriksa.isDisplayable()) {
+            pemeriksa=new DlgCariPegawai(null,false);
+            pemeriksa.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pemeriksa.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pemeriksa.getTable().getSelectedRow()!= -1){
+                        KdDokter.setText(pemeriksa.getTable().getValueAt(pemeriksa.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(pemeriksa.getTable().getValueAt(pemeriksa.getTable().getSelectedRow(),1).toString());
+                        BtnDokter.requestFocus();
+                    }
+                    pemeriksa=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        pemeriksa.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pemeriksa.setLocationRelativeTo(internalFrame1);
-        pemeriksa.setAlwaysOnTop(false);
+            });
+
+            pemeriksa.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pemeriksa.setLocationRelativeTo(internalFrame1);
+        }
+        if (pemeriksa == null) return;
+
+        if (pemeriksa.isVisible()) {
+            pemeriksa.toFront();
+            return;
+        }
         pemeriksa.setVisible(true);
     }//GEN-LAST:event_BtnDokterActionPerformed
 

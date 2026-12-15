@@ -32,7 +32,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -79,6 +78,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
     private DlgCariPetugas petugas;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgInsidenKeselamatan insiden;
     /** Creates new form DlgRujuk
      * @param parent
      * @param modal */
@@ -1613,48 +1613,48 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
     }//GEN-LAST:event_AkibatKeyPressed
 
     private void btnInsidenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInsidenActionPerformed
-        DlgInsidenKeselamatan insiden=new DlgInsidenKeselamatan(null,false);
-        insiden.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(insiden.getTabel().getSelectedRow()!= -1){  
-                    KodeInsiden.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),1).toString());
-                    NmInsiden.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),2).toString());
-                    Jenis.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),3).toString());
-                    Dampak.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),4).toString());
-                }  
-                KodeInsiden.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        insiden.getTabel().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    insiden.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        insiden.emptTeks();
-        insiden.isCek();
-        insiden.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        insiden.setLocationRelativeTo(internalFrame1);
+        if (insiden == null || !insiden.isDisplayable()) {
+            insiden=new DlgInsidenKeselamatan(null,false);
+            insiden.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            insiden.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(insiden.getTabel().getSelectedRow()!= -1){
+                        KodeInsiden.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),1).toString());
+                        NmInsiden.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),2).toString());
+                        Jenis.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),3).toString());
+                        Dampak.setText(insiden.getTabel().getValueAt(insiden.getTabel().getSelectedRow(),4).toString());
+                    }
+                    KodeInsiden.requestFocus();
+                    insiden=null;
+                }
+            });
+
+            insiden.getTabel().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        insiden.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            insiden.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            insiden.setLocationRelativeTo(internalFrame1);
+        }
+        if (insiden == null) return;
+        if (!insiden.isVisible()) {
+            insiden.emptTeks();
+            insiden.isCek();
+        }
+
+        if (insiden.isVisible()) {
+            insiden.toFront();
+            return;
+        }
         insiden.setVisible(true);
     }//GEN-LAST:event_btnInsidenActionPerformed
 

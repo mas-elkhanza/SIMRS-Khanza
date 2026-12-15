@@ -17,7 +17,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -80,6 +79,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
     private JsonNode root;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariMasterMenolakAnjuranMedis penolakan;
     
     public SuratPenolakanAnjuranMedis(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -1751,32 +1751,33 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
     }//GEN-LAST:event_btnPetugasKeyPressed
 
     private void btnPenolakanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenolakanActionPerformed
-        DlgCariMasterMenolakAnjuranMedis penolakan=new DlgCariMasterMenolakAnjuranMedis(null,false);
-        penolakan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penolakan.getTable().getSelectedRow()!= -1){                   
-                    KodePenolakan.setText(penolakan.getTable().getValueAt(penolakan.getTable().getSelectedRow(),0).toString());
-                    NamaPenolakan.setText(penolakan.getTable().getValueAt(penolakan.getTable().getSelectedRow(),1).toString());
-                }  
-                KodePenolakan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        penolakan.emptTeks();
-        penolakan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penolakan.setLocationRelativeTo(internalFrame1);
+        if (penolakan == null || !penolakan.isDisplayable()) {
+            penolakan=new DlgCariMasterMenolakAnjuranMedis(null,false);
+            penolakan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penolakan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penolakan.getTable().getSelectedRow()!= -1){
+                        KodePenolakan.setText(penolakan.getTable().getValueAt(penolakan.getTable().getSelectedRow(),0).toString());
+                        NamaPenolakan.setText(penolakan.getTable().getValueAt(penolakan.getTable().getSelectedRow(),1).toString());
+                    }
+                    KodePenolakan.requestFocus();
+                    penolakan=null;
+                }
+            });
+
+            penolakan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penolakan.setLocationRelativeTo(internalFrame1);
+        }
+        if (penolakan == null) return;
+        if (!penolakan.isVisible()) {
+            penolakan.emptTeks();
+        }
+
+        if (penolakan.isVisible()) {
+            penolakan.toFront();
+            return;
+        }
         penolakan.setVisible(true);
     }//GEN-LAST:event_btnPenolakanActionPerformed
 

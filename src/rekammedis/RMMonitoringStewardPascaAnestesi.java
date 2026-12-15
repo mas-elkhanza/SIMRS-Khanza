@@ -2711,7 +2711,7 @@ public final class RMMonitoringStewardPascaAnestesi extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skor_steward_pasca_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",13,new String[]{
+        if(Sequel.menyimpantf("skor_steward_pasca_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','',''","Data",13,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             SkalaKriteria1.getSelectedItem().toString(),NilaiKriteria1.getText(),SkalaKriteria2.getSelectedItem().toString(),NilaiKriteria2.getText(),SkalaKriteria3.getSelectedItem().toString(),NilaiKriteria3.getText(),
             NilaiKriteriaTotal.getText(),Keluar.getText(),Instruksi.getText(),KdDokter.getText(),KdPetugas.getText()

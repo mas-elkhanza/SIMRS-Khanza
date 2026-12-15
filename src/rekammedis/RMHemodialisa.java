@@ -31,7 +31,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -72,6 +71,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String TANGGALMUNDUR="yes";
+    private DlgCariPenyakit penyakit;
     /** Creates new form DlgRujuk
      * @param parent
      * @param modal */
@@ -1721,33 +1721,34 @@ public final class RMHemodialisa extends javax.swing.JDialog {
     }//GEN-LAST:event_NmDiagnosaKeyPressed
 
     private void btnDiagnosaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDiagnosaActionPerformed
-        DlgCariPenyakit penyakit=new DlgCariPenyakit(null,false);
-        penyakit.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if( penyakit.getTable().getSelectedRow()!= -1){                   
-                    kdDiagnosa.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
-                    NmDiagnosa.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
-                }  
-                kdDiagnosa.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        penyakit.isCek();
-        penyakit.emptTeks();
-        penyakit.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penyakit.setLocationRelativeTo(internalFrame1);
+        if (penyakit == null || !penyakit.isDisplayable()) {
+            penyakit=new DlgCariPenyakit(null,false);
+            penyakit.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penyakit.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if( penyakit.getTable().getSelectedRow()!= -1){
+                        kdDiagnosa.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
+                        NmDiagnosa.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
+                    }
+                    kdDiagnosa.requestFocus();
+                    penyakit=null;
+                }
+            });
+
+            penyakit.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penyakit.setLocationRelativeTo(internalFrame1);
+        }
+        if (penyakit == null) return;
+        if (!penyakit.isVisible()) {
+            penyakit.isCek();
+            penyakit.emptTeks();
+        }
+
+        if (penyakit.isVisible()) {
+            penyakit.toFront();
+            return;
+        }
         penyakit.setVisible(true);
     }//GEN-LAST:event_btnDiagnosaActionPerformed
 

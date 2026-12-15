@@ -11,7 +11,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -30,6 +29,8 @@ import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import simrskhanza.DlgCariBangsal;
 import simrskhanza.DlgCariPasien;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class DlgReturPiutang extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -46,6 +47,10 @@ public class DlgReturPiutang extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariPetugas petugas;
+    private DlgCariPasien member;
+    private DlgCariBangsal bangsal;
+    private DlgBarang barang;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -792,34 +797,34 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 */
 
     private void BtnPtgActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPtgActionPerformed
-        DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(petugas.getTable().getSelectedRow()!= -1){                   
-                    Kdptg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                    Nmptg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                }  
-                Kdptg.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        petugas.emptTeks();
-        petugas.isCek();
-        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(petugas.getTable().getSelectedRow()!= -1){
+                        Kdptg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                        Nmptg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                    }
+                    Kdptg.requestFocus();
+                    petugas=null;
+                }
+            });
+
+            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            petugas.setLocationRelativeTo(internalFrame1);
+        }
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.emptTeks();
+            petugas.isCek();
+        }
+
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
         petugas.setVisible(true);
     }//GEN-LAST:event_BtnPtgActionPerformed
 
@@ -982,48 +987,46 @@ private void kdmemKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdm
 }//GEN-LAST:event_kdmemKeyPressed
 
 private void BtnMmbActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMmbActionPerformed
-        DlgCariPasien member=new DlgCariPasien(null,false);
-        member.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(member.getTable().getSelectedRow()!= -1){                   
-                    kdmem.setText(member.getTable().getValueAt(member.getTable().getSelectedRow(),1).toString());
-                    nmmem.setText(member.getTable().getValueAt(member.getTable().getSelectedRow(),2).toString());
-                } 
-                kdmem.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        member.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    member.dispose();
+        if (member == null || !member.isDisplayable()) {
+            member=new DlgCariPasien(null,false);
+            member.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            member.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(member.getTable().getSelectedRow()!= -1){
+                        kdmem.setText(member.getTable().getValueAt(member.getTable().getSelectedRow(),1).toString());
+                        nmmem.setText(member.getTable().getValueAt(member.getTable().getSelectedRow(),2).toString());
+                    }
+                    kdmem.requestFocus();
+                    member=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        }); 
-        member.emptTeks();
-        member.isCek();
-        member.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        member.setLocationRelativeTo(internalFrame1);
-        member.setAlwaysOnTop(false);
-        member.setVisible(true);
+            });
+
+            member.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        member.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            member.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            member.setLocationRelativeTo(internalFrame1);
+        }
+        if (!member.isVisible()) {
+            member.emptTeks();
+            member.isCek();
+        }
+
+        if (member.isVisible()) {
+            member.toFront();
+        }else{
+            member.setVisible(true);
+        }
 }//GEN-LAST:event_BtnMmbActionPerformed
 
 private void JenisjualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisjualItemStateChanged
@@ -1062,35 +1065,34 @@ private void kdgudangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 }//GEN-LAST:event_kdgudangKeyPressed
 
 private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGudangActionPerformed
-    DlgCariBangsal bangsal=new DlgCariBangsal(null,false);
-    bangsal.addWindowListener(new WindowListener() {
-        @Override
-        public void windowOpened(WindowEvent e) {}
-        @Override
-        public void windowClosing(WindowEvent e) {}
-        @Override
-        public void windowClosed(WindowEvent e) {
-            if(bangsal.getTable().getSelectedRow()!= -1){                   
-                kdgudang.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
-                nmgudang.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
-            } 
-            kdgudang.requestFocus();
-        }
-        @Override
-        public void windowIconified(WindowEvent e) {}
-        @Override
-        public void windowDeiconified(WindowEvent e) {}
-        @Override
-        public void windowActivated(WindowEvent e) {}
-        @Override
-        public void windowDeactivated(WindowEvent e) {}
-    });
-    bangsal.isCek();
-    bangsal.emptTeks();
-    bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-    bangsal.setLocationRelativeTo(internalFrame1);
-    bangsal.setAlwaysOnTop(false);
-    bangsal.setVisible(true);
+    if (bangsal == null || !bangsal.isDisplayable()) {
+        bangsal=new DlgCariBangsal(null,false);
+        bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        bangsal.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(bangsal.getTable().getSelectedRow()!= -1){
+                    kdgudang.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
+                    nmgudang.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                }
+                kdgudang.requestFocus();
+                bangsal=null;
+            }
+        });
+
+        bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        bangsal.setLocationRelativeTo(internalFrame1);
+    }
+    if (!bangsal.isVisible()) {
+        bangsal.isCek();
+        bangsal.emptTeks();
+    }
+
+    if (bangsal.isVisible()) {
+        bangsal.toFront();
+    }else{
+        bangsal.setVisible(true);
+    }
 }//GEN-LAST:event_BtnGudangActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
@@ -1116,67 +1118,67 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     }//GEN-LAST:event_KdbarKeyPressed
 
     private void BtnBrgActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBrgActionPerformed
-        DlgBarang barang=new DlgBarang(null,false);
-        barang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(barang.getTable().getSelectedRow()!= -1){                   
-                    Kdbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),1).toString());                    
-                    nmbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),2).toString());
-                    Satuanbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),6).toString());
-                    if(Jenisjual.getSelectedItem().equals("Jual Bebas")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),20).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Karyawan")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),21).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Beli Luar")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),19).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Rawat Jalan")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),12).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Kelas 1")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),13).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Kelas 2")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),14).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),15).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),16).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("VIP")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),17).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("VVIP")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),18).toString()); 
-                    }else if(Jenisjual.getSelectedItem().equals("Harga Beli")){
-                           Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),11).toString()); 
-                    }        
+        if (barang == null || !barang.isDisplayable()) {
+            barang=new DlgBarang(null,false);
+            barang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            barang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(barang.getTable().getSelectedRow()!= -1){
+                        Kdbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),1).toString());
+                        nmbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),2).toString());
+                        Satuanbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),6).toString());
+                        if(Jenisjual.getSelectedItem().equals("Jual Bebas")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),20).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Karyawan")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),21).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Beli Luar")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),19).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Rawat Jalan")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),12).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Kelas 1")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),13).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Kelas 2")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),14).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),15).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),16).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("VIP")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),17).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("VVIP")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),18).toString());
+                        }else if(Jenisjual.getSelectedItem().equals("Harga Beli")){
+                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),11).toString());
+                        }
 
-                    if(aktifkanbatch.equals("yes")){
-                        NoBatch.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),32).toString());
-                        NoFaktur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),33).toString());
+                        if(aktifkanbatch.equals("yes")){
+                            NoBatch.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),32).toString());
+                            NoFaktur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),33).toString());
+                        }
                     }
-                }                
-                Kdbar.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        if(aktifkanbatch.equals("yes")){
-            barang.aktifkanbatch="yes";
-            barang.isBatch();
+                    Kdbar.requestFocus();
+                    barang=null;
+                }
+            });
+
+            barang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            barang.setLocationRelativeTo(internalFrame1);
         }
-        barang.emptTeks();
-        barang.isCek();
-        barang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        barang.setLocationRelativeTo(internalFrame1);
-        barang.setAlwaysOnTop(false);
+        if (barang == null) return;
+        if (!barang.isVisible()) {
+            if(aktifkanbatch.equals("yes")){
+                barang.aktifkanbatch="yes";
+                barang.isBatch();
+            }
+            barang.emptTeks();
+            barang.isCek();
+        }
+
+        if (barang.isVisible()) {
+            barang.toFront();
+            return;
+        }
         barang.setVisible(true);
     }//GEN-LAST:event_BtnBrgActionPerformed
 

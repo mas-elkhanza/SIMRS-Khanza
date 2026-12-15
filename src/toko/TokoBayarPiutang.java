@@ -30,7 +30,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -51,6 +50,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -75,6 +76,7 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode response;
     private FileReader myObj;
+    private TokoMember tokomember;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -1206,55 +1208,53 @@ private void ppNotaPiutangBtnPrintActionPerformed(java.awt.event.ActionEvent evt
 }//GEN-LAST:event_ppNotaPiutangBtnPrintActionPerformed
 
 private void BtnSeekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeekActionPerformed
-        TokoMember tokomember=new TokoMember(null,false);
-        tokomember.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(tokomember.getTable().getSelectedRow()!= -1){                   
-                    Kdmem.setText(tokomember.getTable().getValueAt(tokomember.getTable().getSelectedRow(),1).toString());
-                    Nmmem.setText(tokomember.getTable().getValueAt(tokomember.getTable().getSelectedRow(),2).toString());
-                    sisapiutang=Sequel.cariIsiAngka("SELECT ifnull(SUM(tokopiutang.sisapiutang),0) FROM tokopiutang where tokopiutang.no_member=?",Kdmem.getText())
-                               - 
-                               Sequel.cariIsiAngka("SELECT ifnull(SUM(toko_bayar_piutang.besar_cicilan),0) FROM toko_bayar_piutang where toko_bayar_piutang.no_member=?",Kdmem.getText());
-                    Sisa.setText(Valid.SetAngka(sisapiutang));
-                    if(!Cicilan.getText().equals("")){                           
-                           Sisa.setText(Valid.SetAngka(sisapiutang-Double.parseDouble(Cicilan.getText())));                           
+        if (tokomember == null || !tokomember.isDisplayable()) {
+            tokomember=new TokoMember(null,false);
+            tokomember.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            tokomember.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(tokomember.getTable().getSelectedRow()!= -1){
+                        Kdmem.setText(tokomember.getTable().getValueAt(tokomember.getTable().getSelectedRow(),1).toString());
+                        Nmmem.setText(tokomember.getTable().getValueAt(tokomember.getTable().getSelectedRow(),2).toString());
+                        sisapiutang=Sequel.cariIsiAngka("SELECT ifnull(SUM(tokopiutang.sisapiutang),0) FROM tokopiutang where tokopiutang.no_member=?",Kdmem.getText())
+                                   -
+                                   Sequel.cariIsiAngka("SELECT ifnull(SUM(toko_bayar_piutang.besar_cicilan),0) FROM toko_bayar_piutang where toko_bayar_piutang.no_member=?",Kdmem.getText());
+                        Sisa.setText(Valid.SetAngka(sisapiutang));
+                        if(!Cicilan.getText().equals("")){
+                               Sisa.setText(Valid.SetAngka(sisapiutang-Double.parseDouble(Cicilan.getText())));
+                        }
+                        Sequel.cariIsi("select tokopiutang.nota_piutang from tokopiutang where tokopiutang.no_member=? order by tokopiutang.tgl_piutang desc limit 1", NoNota,Kdmem.getText());
                     }
-                    Sequel.cariIsi("select tokopiutang.nota_piutang from tokopiutang where tokopiutang.no_member=? order by tokopiutang.tgl_piutang desc limit 1", NoNota,Kdmem.getText());
-                }  
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        tokomember.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    tokomember.dispose();
+                    tokomember=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        tokomember.emptTeks();
-        tokomember.isCek();
-        tokomember.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        tokomember.setLocationRelativeTo(internalFrame1);
-        tokomember.setAlwaysOnTop(false);
-        tokomember.setVisible(true);
+            });
+
+            tokomember.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        tokomember.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            tokomember.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            tokomember.setLocationRelativeTo(internalFrame1);
+        }
+        if (!tokomember.isVisible()) {
+            tokomember.emptTeks();
+            tokomember.isCek();
+        }
+
+        if (tokomember.isVisible()) {
+            tokomember.toFront();
+        }else{
+            tokomember.setVisible(true);
+        }
 }//GEN-LAST:event_BtnSeekActionPerformed
 
     private void AkunBayarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AkunBayarKeyPressed

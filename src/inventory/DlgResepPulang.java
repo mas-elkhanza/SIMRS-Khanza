@@ -28,7 +28,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -46,6 +45,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import simrskhanza.DlgInputResepPulang;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 
 /**
@@ -66,6 +67,7 @@ public final class DlgResepPulang extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgInputResepPulang inputresep;
 
     /** Creates new form DlgResepObat 
      *@param parent
@@ -982,35 +984,36 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 }
             }
             akses.setkdbangsal(lokasistok);
-            DlgInputResepPulang inputresep=new DlgInputResepPulang(null,false);
-            inputresep.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(inputresep.getTable().getSelectedRow()!= -1){                   
-                        KdBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),1).toString());
-                        NmBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),2).toString());
-                        Satuan.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),3).toString());
-                        runBackground(() ->tampil());
-                    }    
-                    KdBarang.requestFocus();
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            inputresep.setNoRm(TNoRw.getText(),TNoRM.getText(),TPasien.getText(),"-",DTPCari1.getSelectedItem().toString(),Sequel.cariIsi("select current_time()"));
-            inputresep.tampil();
-            inputresep.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            inputresep.setLocationRelativeTo(internalFrame1);
+            if (inputresep == null || !inputresep.isDisplayable()) {
+                inputresep=new DlgInputResepPulang(null,false);
+                inputresep.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                inputresep.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(inputresep.getTable().getSelectedRow()!= -1){
+                            KdBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),1).toString());
+                            NmBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),2).toString());
+                            Satuan.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),3).toString());
+                            runBackground(() ->tampil());
+                        }
+                        KdBarang.requestFocus();
+                        inputresep=null;
+                    }
+                });
+
+                inputresep.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                inputresep.setLocationRelativeTo(internalFrame1);
+            }
+            if (inputresep == null) return;
+            if (!inputresep.isVisible()) {
+                inputresep.setNoRm(TNoRw.getText(),TNoRM.getText(),TPasien.getText(),"-",DTPCari1.getSelectedItem().toString(),Sequel.cariIsi("select current_time()"));
+                inputresep.tampil();
+            }
+
+            if (inputresep.isVisible()) {
+                inputresep.toFront();
+                return;
+            }
             inputresep.setVisible(true);
         }
     }//GEN-LAST:event_btnBarangActionPerformed

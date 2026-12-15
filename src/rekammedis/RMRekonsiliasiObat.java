@@ -1147,7 +1147,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         }
         super.dispose();
     }
-    
+
     @Override
     public void addNotify() {
         super.addNotify();

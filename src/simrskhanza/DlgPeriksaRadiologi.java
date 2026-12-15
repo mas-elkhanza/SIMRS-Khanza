@@ -30,7 +30,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -103,6 +102,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private double ttljmdokter=0,ttljmpetugas=0,ttlkso=0,ttlpendapatan=0,ttlbhp=0,ttljasasarana=0,ttljmperujuk=0,ttlmenejemen=0;
     private String norawatibu="",proyeksi="",kV="",mAS="",FFD="",BSF="",inak="",jml_penyinaran="",dosis="",finger="";
+    private MasterCariTemplateHasilRadiologi templatehasil;
 
     /** Creates new form DlgPerawatan
      * @param parent
@@ -2113,34 +2113,35 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
 
     private void btnAmbilPhotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilPhotoActionPerformed
         akses.setform("DlgPeriksaRadiologi");
-        MasterCariTemplateHasilRadiologi templatehasil=new MasterCariTemplateHasilRadiologi(null,false);
-        templatehasil.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(akses.getform().equals("DlgPeriksaRadiologi")){
-                    if(templatehasil.getTable().getSelectedRow()!= -1){                   
-                        HasilPeriksa.setText(templatehasil.getTable().getValueAt(templatehasil.getTable().getSelectedRow(),2).toString());
-                    } 
-                    HasilPeriksa.requestFocus();
+        if (templatehasil == null || !templatehasil.isDisplayable()) {
+            templatehasil=new MasterCariTemplateHasilRadiologi(null,false);
+            templatehasil.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            templatehasil.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(akses.getform().equals("DlgPeriksaRadiologi")){
+                        if(templatehasil.getTable().getSelectedRow()!= -1){
+                            HasilPeriksa.setText(templatehasil.getTable().getValueAt(templatehasil.getTable().getSelectedRow(),2).toString());
+                        }
+                        HasilPeriksa.requestFocus();
+                    }
+                    templatehasil=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        templatehasil.emptTeks();
-        templatehasil.isCek();
-        templatehasil.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        templatehasil.setLocationRelativeTo(internalFrame1);
+            });
+
+            templatehasil.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            templatehasil.setLocationRelativeTo(internalFrame1);
+        }
+        if (templatehasil == null) return;
+        if (!templatehasil.isVisible()) {
+            templatehasil.emptTeks();
+            templatehasil.isCek();
+        }
+
+        if (templatehasil.isVisible()) {
+            templatehasil.toFront();
+            return;
+        }
         templatehasil.setVisible(true);
     }//GEN-LAST:event_btnAmbilPhotoActionPerformed
 

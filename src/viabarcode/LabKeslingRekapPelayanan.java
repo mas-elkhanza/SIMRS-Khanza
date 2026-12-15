@@ -10,7 +10,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -29,6 +28,8 @@ import javax.swing.table.TableColumn;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
     private final DefaultTableModel tabModeRekapPelayanan;
@@ -41,6 +42,9 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
     private String tanggalpencarian="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private LabKeslingCariParameterPengujian form;
+    private LabKeslingPelanggan pelanggan;
+    private LabKeslingCariMasterSampelBakuMutu sampel;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -571,33 +575,34 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 */
 
     private void btnParameterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnParameterActionPerformed
-        LabKeslingCariParameterPengujian form=new LabKeslingCariParameterPengujian(null,false);
-        form.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(form.getTable().getSelectedRow()!= -1){                   
-                    KodeParameter.setText(form.getTable().getValueAt(form.getTable().getSelectedRow(),0).toString());
-                    NamaParameter.setText(form.getTable().getValueAt(form.getTable().getSelectedRow(),1).toString());
-                }  
-                btnParameter.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        form.emptTeks();
-        form.isCek();
-        form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        form.setLocationRelativeTo(internalFrame1);
+        if (form == null || !form.isDisplayable()) {
+            form=new LabKeslingCariParameterPengujian(null,false);
+            form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            form.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(form.getTable().getSelectedRow()!= -1){
+                        KodeParameter.setText(form.getTable().getValueAt(form.getTable().getSelectedRow(),0).toString());
+                        NamaParameter.setText(form.getTable().getValueAt(form.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnParameter.requestFocus();
+                    form=null;
+                }
+            });
+
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+        }
+        if (form == null) return;
+        if (!form.isVisible()) {
+            form.emptTeks();
+            form.isCek();
+        }
+
+        if (form.isVisible()) {
+            form.toFront();
+            return;
+        }
         form.setVisible(true);
     }//GEN-LAST:event_btnParameterActionPerformed
 
@@ -606,45 +611,45 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_Tanggal1KeyPressed
 
     private void btnPelangganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPelangganActionPerformed
-        LabKeslingPelanggan pelanggan=new LabKeslingPelanggan(null,false);
-        pelanggan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pelanggan.getTable().getSelectedRow()!= -1){
-                    KodePelanggan.setText(pelanggan.getTable().getValueAt(pelanggan.getTable().getSelectedRow(),0).toString());
-                    NamaPelanggan.setText(pelanggan.getTable().getValueAt(pelanggan.getTable().getSelectedRow(),1).toString());
-                }  
-                btnPelanggan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pelanggan.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pelanggan.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pelanggan.isCek();
-        pelanggan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pelanggan.setLocationRelativeTo(internalFrame1);
+        if (pelanggan == null || !pelanggan.isDisplayable()) {
+            pelanggan=new LabKeslingPelanggan(null,false);
+            pelanggan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pelanggan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pelanggan.getTable().getSelectedRow()!= -1){
+                        KodePelanggan.setText(pelanggan.getTable().getValueAt(pelanggan.getTable().getSelectedRow(),0).toString());
+                        NamaPelanggan.setText(pelanggan.getTable().getValueAt(pelanggan.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnPelanggan.requestFocus();
+                    pelanggan=null;
+                }
+            });
+
+            pelanggan.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pelanggan.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pelanggan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pelanggan.setLocationRelativeTo(internalFrame1);
+        }
+        if (pelanggan == null) return;
+        if (!pelanggan.isVisible()) {
+            pelanggan.isCek();
+        }
+
+        if (pelanggan.isVisible()) {
+            pelanggan.toFront();
+            return;
+        }
         pelanggan.setVisible(true);
     }//GEN-LAST:event_btnPelangganActionPerformed
 
@@ -1215,45 +1220,45 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_BtnPrintKeyPressed
 
     private void btnSampelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSampelActionPerformed
-        LabKeslingCariMasterSampelBakuMutu sampel=new LabKeslingCariMasterSampelBakuMutu(null,false);
-        sampel.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(sampel.getTable().getSelectedRow()!= -1){
-                    KodeSampel.setText(sampel.getTable().getValueAt(sampel.getTable().getSelectedRow(),0).toString());
-                    NamaSampel.setText(sampel.getTable().getValueAt(sampel.getTable().getSelectedRow(),1).toString());
-                }  
-                btnSampel.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        sampel.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    sampel.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        sampel.isCek();
-        sampel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        sampel.setLocationRelativeTo(internalFrame1);
+        if (sampel == null || !sampel.isDisplayable()) {
+            sampel=new LabKeslingCariMasterSampelBakuMutu(null,false);
+            sampel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            sampel.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(sampel.getTable().getSelectedRow()!= -1){
+                        KodeSampel.setText(sampel.getTable().getValueAt(sampel.getTable().getSelectedRow(),0).toString());
+                        NamaSampel.setText(sampel.getTable().getValueAt(sampel.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnSampel.requestFocus();
+                    sampel=null;
+                }
+            });
+
+            sampel.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        sampel.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            sampel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            sampel.setLocationRelativeTo(internalFrame1);
+        }
+        if (sampel == null) return;
+        if (!sampel.isVisible()) {
+            sampel.isCek();
+        }
+
+        if (sampel.isVisible()) {
+            sampel.toFront();
+            return;
+        }
         sampel.setVisible(true);
     }//GEN-LAST:event_btnSampelActionPerformed
 

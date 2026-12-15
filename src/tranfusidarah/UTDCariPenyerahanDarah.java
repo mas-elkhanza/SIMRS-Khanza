@@ -59,6 +59,7 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
             sqlpsceknonmedis="select utd_penggunaan_penunjang_penyerahan_darah.kode_brng,ipsrsbarang.nama_brng,utd_penggunaan_penunjang_penyerahan_darah.jml,utd_penggunaan_penunjang_penyerahan_darah.harga,"+
                             "utd_penggunaan_penunjang_penyerahan_darah.total,ipsrsbarang.kode_sat from utd_penggunaan_penunjang_penyerahan_darah inner join ipsrsbarang "+
                             "on utd_penggunaan_penunjang_penyerahan_darah.kode_brng=ipsrsbarang.kode_brng where utd_penggunaan_penunjang_penyerahan_darah.no_penyerahan=?";
+    private UTDKomponenDarah komponen;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -757,30 +758,42 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_kdkomponenKeyPressed
 
     private void btnKomponenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKomponenActionPerformed
-        UTDKomponenDarah komponen=new UTDKomponenDarah(null,true);
-        komponen.addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(komponen.getTable().getSelectedRow()!= -1){ 
-                    kdkomponen.setText(komponen.getTable().getValueAt(komponen.getTable().getSelectedRow(),0).toString());
-                    nmkomponen.setText(komponen.getTable().getValueAt(komponen.getTable().getSelectedRow(),1).toString());
-                    kdkomponen.requestFocus();
-                } 
-            }
-        });
-        
-        komponen.getTable().addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    komponen.dispose();
+        if (komponen == null || !komponen.isDisplayable()) {
+            komponen=new UTDKomponenDarah(null,true);
+            komponen.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            komponen.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(komponen.getTable().getSelectedRow()!= -1){
+                        kdkomponen.setText(komponen.getTable().getValueAt(komponen.getTable().getSelectedRow(),0).toString());
+                        nmkomponen.setText(komponen.getTable().getValueAt(komponen.getTable().getSelectedRow(),1).toString());
+                        kdkomponen.requestFocus();
+                    }
+                    komponen=null;
                 }
-            }
-        });  
-        komponen.emptTeks();
-        komponen.isCek();
-        komponen.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
-        komponen.setLocationRelativeTo(internalFrame1);        
+            });
+
+            komponen.getTable().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        komponen.dispose();
+                    }
+                }
+            });
+            komponen.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+            komponen.setLocationRelativeTo(internalFrame1);
+        }
+        if (komponen == null) return;
+        if (!komponen.isVisible()) {
+            komponen.emptTeks();
+            komponen.isCek();
+        }
+
+        if (komponen.isVisible()) {
+            komponen.toFront();
+            return;
+        }
         komponen.setVisible(true);
     }//GEN-LAST:event_btnKomponenActionPerformed
 

@@ -10,7 +10,6 @@ import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -32,6 +31,8 @@ import simrskhanza.DlgGolonganPolri;
 import simrskhanza.DlgJabatanPolri;
 import simrskhanza.DlgPangkatPolri;
 import simrskhanza.DlgSatuanPolri;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class DlgSOAPRanapAggotaPolri extends javax.swing.JDialog {
     private final sekuel Sequel=new sekuel();
@@ -42,6 +43,12 @@ public class DlgSOAPRanapAggotaPolri extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String dokterdpjp="",ruang="";
+    private DlgSatuanPolri satuanpolri;
+    private DlgGolonganPolri golonganpolri;
+    private DlgJabatanPolri jabatanpolri;
+    private DlgPangkatPolri pangkatpolri;
+    private DlgCariBangsal kamar;
+    private DlgCariCaraBayar penjab;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -625,239 +632,244 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgSatuanPolri satuanpolri=new DlgSatuanPolri(null,false);
-        satuanpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(satuanpolri.getTable().getSelectedRow()!= -1){
-                    Satuan.setText(satuanpolri.getTable().getValueAt(satuanpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Satuan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        satuanpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                        satuanpolri.dispose();
-                    }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        satuanpolri.isCek();
-        satuanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        satuanpolri.setLocationRelativeTo(internalFrame1);
+        if (satuanpolri == null || !satuanpolri.isDisplayable()) {
+            satuanpolri=new DlgSatuanPolri(null,false);
+            satuanpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            satuanpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(satuanpolri.getTable().getSelectedRow()!= -1){
+                        Satuan.setText(satuanpolri.getTable().getValueAt(satuanpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Satuan.requestFocus();
+                    satuanpolri=null;
+                }
+            });
+
+            satuanpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                            satuanpolri.dispose();
+                        }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            satuanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            satuanpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (satuanpolri == null) return;
+        if (!satuanpolri.isVisible()) {
+            satuanpolri.isCek();
+        }
+
+        if (satuanpolri.isVisible()) {
+            satuanpolri.toFront();
+            return;
+        }
         satuanpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
     private void BtnSeek4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek4ActionPerformed
-        DlgGolonganPolri golonganpolri=new DlgGolonganPolri(null,false);
-        golonganpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(golonganpolri.getTable().getSelectedRow()!= -1){
-                    Golongan.setText(golonganpolri.getTable().getValueAt(golonganpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Golongan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        golonganpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    golonganpolri.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        golonganpolri.isCek();
-        golonganpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        golonganpolri.setLocationRelativeTo(internalFrame1);
+        if (golonganpolri == null || !golonganpolri.isDisplayable()) {
+            golonganpolri=new DlgGolonganPolri(null,false);
+            golonganpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            golonganpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(golonganpolri.getTable().getSelectedRow()!= -1){
+                        Golongan.setText(golonganpolri.getTable().getValueAt(golonganpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Golongan.requestFocus();
+                    golonganpolri=null;
+                }
+            });
+
+            golonganpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        golonganpolri.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            golonganpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            golonganpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (golonganpolri == null) return;
+        if (!golonganpolri.isVisible()) {
+            golonganpolri.isCek();
+        }
+
+        if (golonganpolri.isVisible()) {
+            golonganpolri.toFront();
+            return;
+        }
         golonganpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek4ActionPerformed
 
     private void BtnSeek5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek5ActionPerformed
-        DlgJabatanPolri jabatanpolri=new DlgJabatanPolri(null,false);
-        jabatanpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(jabatanpolri.getTable().getSelectedRow()!= -1){
-                    Jabatan.setText(jabatanpolri.getTable().getValueAt(jabatanpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Jabatan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        jabatanpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    jabatanpolri.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        jabatanpolri.isCek();
-        jabatanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        jabatanpolri.setLocationRelativeTo(internalFrame1);
+        if (jabatanpolri == null || !jabatanpolri.isDisplayable()) {
+            jabatanpolri=new DlgJabatanPolri(null,false);
+            jabatanpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jabatanpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(jabatanpolri.getTable().getSelectedRow()!= -1){
+                        Jabatan.setText(jabatanpolri.getTable().getValueAt(jabatanpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Jabatan.requestFocus();
+                    jabatanpolri=null;
+                }
+            });
+
+            jabatanpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        jabatanpolri.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            jabatanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            jabatanpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (jabatanpolri == null) return;
+        if (!jabatanpolri.isVisible()) {
+            jabatanpolri.isCek();
+        }
+
+        if (jabatanpolri.isVisible()) {
+            jabatanpolri.toFront();
+            return;
+        }
         jabatanpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 
     private void BtnSeek6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek6ActionPerformed
-        DlgPangkatPolri pangkatpolri=new DlgPangkatPolri(null,false);
-        pangkatpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pangkatpolri.getTable().getSelectedRow()!= -1){
-                    Pangkat.setText(pangkatpolri.getTable().getValueAt(pangkatpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Pangkat.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pangkatpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pangkatpolri.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pangkatpolri.isCek();
-        pangkatpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pangkatpolri.setLocationRelativeTo(internalFrame1);
+        if (pangkatpolri == null || !pangkatpolri.isDisplayable()) {
+            pangkatpolri=new DlgPangkatPolri(null,false);
+            pangkatpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pangkatpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pangkatpolri.getTable().getSelectedRow()!= -1){
+                        Pangkat.setText(pangkatpolri.getTable().getValueAt(pangkatpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Pangkat.requestFocus();
+                    pangkatpolri=null;
+                }
+            });
+
+            pangkatpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pangkatpolri.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pangkatpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pangkatpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (pangkatpolri == null) return;
+        if (!pangkatpolri.isVisible()) {
+            pangkatpolri.isCek();
+        }
+
+        if (pangkatpolri.isVisible()) {
+            pangkatpolri.toFront();
+            return;
+        }
         pangkatpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek6ActionPerformed
 
     private void BtnSeek7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek7ActionPerformed
-        DlgCariBangsal kamar=new DlgCariBangsal(null,false);
-        kamar.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                    if(kamar.getTable().getSelectedRow()!= -1){   
-                        Bangsal.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());  
-                    }                  
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        kamar.isCek();
-        kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kamar.setLocationRelativeTo(internalFrame1);
+        if (kamar == null || !kamar.isDisplayable()) {
+            kamar=new DlgCariBangsal(null,false);
+            kamar.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kamar.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                        if(kamar.getTable().getSelectedRow()!= -1){
+                            Bangsal.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());
+                        }
+                    kamar=null;
+                }
+            });
+
+            kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kamar.setLocationRelativeTo(internalFrame1);
+        }
+        if (kamar == null) return;
+        if (!kamar.isVisible()) {
+            kamar.isCek();
+        }
+
+        if (kamar.isVisible()) {
+            kamar.toFront();
+            return;
+        }
         kamar.setVisible(true);
     }//GEN-LAST:event_BtnSeek7ActionPerformed
 
     private void BtnSeek8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek8ActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    CaraBayar.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                }      
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        CaraBayar.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                    }
+                    penjab=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_BtnSeek8ActionPerformed
 

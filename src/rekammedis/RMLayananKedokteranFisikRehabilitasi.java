@@ -17,7 +17,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -81,6 +80,10 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
     private ObjectMapper mapper= new ObjectMapper();
     private JsonNode root;
     private String TANGGALMUNDUR="yes";
+    private RMCariKeluhan carikeluhan;
+    private RMCariPemeriksaan caripemeriksaan;
+    private RMUjiFungsiKFR form;
+    private RMCari5SOAPTerakhir soapterakhir;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -2136,31 +2139,32 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
         }else{
-            RMCariKeluhan carikeluhan=new RMCariKeluhan(null,false);
-            carikeluhan.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(carikeluhan.getTable().getSelectedRow()!= -1){
-                        Anamnesa.append(carikeluhan.getTable().getValueAt(carikeluhan.getTable().getSelectedRow(),2).toString()+", ");
-                        Anamnesa.requestFocus();
+            if (carikeluhan == null || !carikeluhan.isDisplayable()) {
+                carikeluhan=new RMCariKeluhan(null,false);
+                carikeluhan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                carikeluhan.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(carikeluhan.getTable().getSelectedRow()!= -1){
+                            Anamnesa.append(carikeluhan.getTable().getValueAt(carikeluhan.getTable().getSelectedRow(),2).toString()+", ");
+                            Anamnesa.requestFocus();
+                        }
+                        carikeluhan=null;
                     }
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            carikeluhan.setNoRawat(TNoRw.getText());
-            carikeluhan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            carikeluhan.setLocationRelativeTo(internalFrame1);
+                });
+
+                carikeluhan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                carikeluhan.setLocationRelativeTo(internalFrame1);
+            }
+            if (carikeluhan == null) return;
+            if (!carikeluhan.isVisible()) {
+                carikeluhan.setNoRawat(TNoRw.getText());
+            }
+
+            if (carikeluhan.isVisible()) {
+                carikeluhan.toFront();
+                return;
+            }
             carikeluhan.setVisible(true);
         }
     }//GEN-LAST:event_BtnDokter1ActionPerformed
@@ -2169,31 +2173,32 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
         }else{
-            RMCariPemeriksaan caripemeriksaan=new RMCariPemeriksaan(null,false);
-            caripemeriksaan.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(caripemeriksaan.getTable().getSelectedRow()!= -1){
-                        Anamnesa.append(caripemeriksaan.getTable().getValueAt(caripemeriksaan.getTable().getSelectedRow(),2).toString()+", ");
-                        Anamnesa.requestFocus();
+            if (caripemeriksaan == null || !caripemeriksaan.isDisplayable()) {
+                caripemeriksaan=new RMCariPemeriksaan(null,false);
+                caripemeriksaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                caripemeriksaan.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(caripemeriksaan.getTable().getSelectedRow()!= -1){
+                            Anamnesa.append(caripemeriksaan.getTable().getValueAt(caripemeriksaan.getTable().getSelectedRow(),2).toString()+", ");
+                            Anamnesa.requestFocus();
+                        }
+                        caripemeriksaan=null;
                     }
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            caripemeriksaan.setNoRawat(TNoRw.getText());
-            caripemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            caripemeriksaan.setLocationRelativeTo(internalFrame1);
+                });
+
+                caripemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                caripemeriksaan.setLocationRelativeTo(internalFrame1);
+            }
+            if (caripemeriksaan == null) return;
+            if (!caripemeriksaan.isVisible()) {
+                caripemeriksaan.setNoRawat(TNoRw.getText());
+            }
+
+            if (caripemeriksaan.isVisible()) {
+                caripemeriksaan.toFront();
+                return;
+            }
             caripemeriksaan.setVisible(true);
         }
     }//GEN-LAST:event_BtnDokter5ActionPerformed
@@ -2202,34 +2207,35 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
         }else{
-            RMUjiFungsiKFR form=new RMUjiFungsiKFR(null,false);
-            form.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(form.getTable().getSelectedRow()!= -1){
-                        PemeriksaanFisik.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),9).toString()+", ");
-                        DiagnosisFungsi.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),7).toString()+", ");
-                        DiagnosisMedis.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),8).toString()+", ");
-                        Anjuran.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),11).toString()+", ");
-                        PemeriksaanFisik.requestFocus();
+            if (form == null || !form.isDisplayable()) {
+                form=new RMUjiFungsiKFR(null,false);
+                form.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                form.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(form.getTable().getSelectedRow()!= -1){
+                            PemeriksaanFisik.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),9).toString()+", ");
+                            DiagnosisFungsi.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),7).toString()+", ");
+                            DiagnosisMedis.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),8).toString()+", ");
+                            Anjuran.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),11).toString()+", ");
+                            PemeriksaanFisik.requestFocus();
+                        }
+                        form=null;
                     }
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
-            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            form.setLocationRelativeTo(internalFrame1);
+                });
+
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+            }
+            if (form == null) return;
+            if (!form.isVisible()) {
+                form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+            }
+
+            if (form.isVisible()) {
+                form.toFront();
+                return;
+            }
             form.setVisible(true);
         }
     }//GEN-LAST:event_BtnDokter6ActionPerformed
@@ -2238,37 +2244,37 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
         }else{
-            RMCari5SOAPTerakhir soapterakhir=new RMCari5SOAPTerakhir(null,false);
-            soapterakhir.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(soapterakhir.getTable().getSelectedRow()!= -1){   
-                        Anamnesa.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),2).toString());
-                        PemeriksaanFisik.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),3).toString());
-                        DiagnosisMedis.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),4).toString());
-                        TatalaksanaKFR.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),5).toString());
-                        Anjuran.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),6).toString());
-                        Evaluasi.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),7).toString());
-                        Anamnesa.requestFocus();                    
-                    }        
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            
-            soapterakhir.setNoRM(TNoRM.getText(),KdDokter.getText(),"Ralan");
-            soapterakhir.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            soapterakhir.setLocationRelativeTo(internalFrame1);
+            if (soapterakhir == null || !soapterakhir.isDisplayable()) {
+                soapterakhir=new RMCari5SOAPTerakhir(null,false);
+                soapterakhir.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                soapterakhir.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(soapterakhir.getTable().getSelectedRow()!= -1){
+                            Anamnesa.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),2).toString());
+                            PemeriksaanFisik.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),3).toString());
+                            DiagnosisMedis.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),4).toString());
+                            TatalaksanaKFR.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),5).toString());
+                            Anjuran.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),6).toString());
+                            Evaluasi.setText(soapterakhir.getTable().getValueAt(soapterakhir.getTable().getSelectedRow(),7).toString());
+                            Anamnesa.requestFocus();
+                        }
+                        soapterakhir=null;
+                    }
+                });
+
+                soapterakhir.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                soapterakhir.setLocationRelativeTo(internalFrame1);
+            }
+            if (soapterakhir == null) return;
+            if (!soapterakhir.isVisible()) {
+                soapterakhir.setNoRM(TNoRM.getText(),KdDokter.getText(),"Ralan");
+            }
+
+            if (soapterakhir.isVisible()) {
+                soapterakhir.toFront();
+                return;
+            }
             soapterakhir.setVisible(true);
         }
     }//GEN-LAST:event_BtnDokter7ActionPerformed

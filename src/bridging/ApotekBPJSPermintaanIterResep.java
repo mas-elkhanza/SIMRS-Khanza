@@ -1009,7 +1009,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         }
         super.dispose();
     }
-    
+
     @Override
     public void addNotify() {
         super.addNotify();

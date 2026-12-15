@@ -15,7 +15,6 @@ import fungsi.koneksiDB;
 import fungsi.validasi;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import javax.swing.ImageIcon;
@@ -28,6 +27,8 @@ import org.jfree.data.general.DefaultPieDataset;
 import simrskhanza.DlgKabupaten;
 import simrskhanza.DlgKecamatan;
 import simrskhanza.DlgKelurahan;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -37,6 +38,9 @@ public class GrafikDemografiRegistrasi extends javax.swing.JDialog {
     private final Connection koneksi=koneksiDB.condb();
     private final validasi Valid=new validasi();
     private ResultSet rs;
+    private DlgKelurahan kel;
+    private DlgKecamatan kec;
+    private DlgKabupaten kab;
     /** Creates new form DlgSpesialis
      * @param parent
      * @param modal */
@@ -570,31 +574,32 @@ public class GrafikDemografiRegistrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPrint5KeyPressed
 
     private void btnKelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKelActionPerformed
-        DlgKelurahan kel=new DlgKelurahan(null,true);
-        kel.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kel.getTable().getSelectedRow()!= -1){                   
-                    Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
-                }  
-                Kelurahan2.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        kel.emptTeks();
-        kel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kel.setLocationRelativeTo(internalFrame1);
+        if (kel == null || !kel.isDisplayable()) {
+            kel=new DlgKelurahan(null,true);
+            kel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kel.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kel.getTable().getSelectedRow()!= -1){
+                        Kelurahan2.setText(kel.getTable().getValueAt(kel.getTable().getSelectedRow(),0).toString());
+                    }
+                    Kelurahan2.requestFocus();
+                    kel=null;
+                }
+            });
+
+            kel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kel.setLocationRelativeTo(internalFrame1);
+        }
+        if (kel == null) return;
+        if (!kel.isVisible()) {
+            kel.emptTeks();
+        }
+
+        if (kel.isVisible()) {
+            kel.toFront();
+            return;
+        }
         kel.setVisible(true);
     }//GEN-LAST:event_btnKelActionPerformed
 
@@ -611,62 +616,62 @@ public class GrafikDemografiRegistrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_Kecamatan2KeyPressed
 
     private void btnKecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKecActionPerformed
-        DlgKecamatan kec=new DlgKecamatan(null,true);
-        kec.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kec.getTable().getSelectedRow()!= -1){                   
-                    Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
-                }                
-                Kecamatan2.requestFocus();
+        if (kec == null || !kec.isDisplayable()) {
+            kec=new DlgKecamatan(null,true);
+            kec.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kec.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kec.getTable().getSelectedRow()!= -1){
+                        Kecamatan2.setText(kec.getTable().getValueAt(kec.getTable().getSelectedRow(),0).toString());
+                    }
+                    Kecamatan2.requestFocus();
+                    kec=null;
+                }
+            });
 
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        kec.emptTeks();
-        kec.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kec.setLocationRelativeTo(internalFrame1);
+            kec.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kec.setLocationRelativeTo(internalFrame1);
+        }
+        if (kec == null) return;
+        if (!kec.isVisible()) {
+            kec.emptTeks();
+        }
+
+        if (kec.isVisible()) {
+            kec.toFront();
+            return;
+        }
         kec.setVisible(true);
     }//GEN-LAST:event_btnKecActionPerformed
 
     private void btnKabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKabActionPerformed
-        DlgKabupaten kab=new DlgKabupaten(null,true);
-        kab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kab.getTable().getSelectedRow()!= -1){                   
-                    Kabupaten2.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(),0).toString());
-                }     
-                Kabupaten2.requestFocus();
+        if (kab == null || !kab.isDisplayable()) {
+            kab=new DlgKabupaten(null,true);
+            kab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kab.getTable().getSelectedRow()!= -1){
+                        Kabupaten2.setText(kab.getTable().getValueAt(kab.getTable().getSelectedRow(),0).toString());
+                    }
+                    Kabupaten2.requestFocus();
+                    kab=null;
+                }
+            });
 
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        kab.emptTeks();
-        kab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kab.setLocationRelativeTo(internalFrame1);
+            kab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kab.setLocationRelativeTo(internalFrame1);
+        }
+        if (kab == null) return;
+        if (!kab.isVisible()) {
+            kab.emptTeks();
+        }
+
+        if (kab.isVisible()) {
+            kab.toFront();
+            return;
+        }
         kab.setVisible(true);
     }//GEN-LAST:event_btnKabActionPerformed
 

@@ -2254,7 +2254,7 @@ public final class RMCatatanPengkajianPaskaOperasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_pengkajian_paska_operasi","?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","No.Rawat",12,new String[]{
+        if(Sequel.menyimpantf("catatan_pengkajian_paska_operasi","?,?,?,?,?,?,?,?,?,?,?,?,'','','','',''","No.Rawat",12,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 RawatPaskaOperasi.getText(),Cairan.getText(),Antibiotika.getText(),Analgetika.getText(),MedikamentosaLain.getText(),Diet.getText(),
                 PemeriksaanLaborat.getText(),Transfusi.getText(),Lainlain.getText()

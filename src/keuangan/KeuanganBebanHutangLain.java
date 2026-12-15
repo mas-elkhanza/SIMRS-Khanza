@@ -32,7 +32,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -76,6 +75,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
     private double total=0,sisahutang=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariPemberiHutang peminjam;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -1134,50 +1134,52 @@ private void KeteranganKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 private void BtnPemberiHutangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPemberiHutangActionPerformed
         kontraakun="";
         namakontraakun="";
-        DlgCariPemberiHutang peminjam=new DlgCariPemberiHutang(null,false);
-        peminjam.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(peminjam.getTable().getSelectedRow()!= -1){
-                    KdPemberiHutang.setText(peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),0).toString());
-                    NmPemberiHutang.setText(peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),1).toString());
-                    kontraakun=peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),4).toString();
-                    namakontraakun=peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),5).toString();
-                    BtnPemberiHutang.requestFocus();
-                }      
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {peminjam.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        peminjam.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    peminjam.dispose();
+        if (peminjam == null || !peminjam.isDisplayable()) {
+            peminjam=new DlgCariPemberiHutang(null,false);
+            peminjam.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            peminjam.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(peminjam.getTable().getSelectedRow()!= -1){
+                        KdPemberiHutang.setText(peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),0).toString());
+                        NmPemberiHutang.setText(peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),1).toString());
+                        kontraakun=peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),4).toString();
+                        namakontraakun=peminjam.getTable().getValueAt(peminjam.getTable().getSelectedRow(),5).toString();
+                        BtnPemberiHutang.requestFocus();
+                    }
+                    peminjam=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        peminjam.emptTeks();
-        peminjam.isCek();
-        peminjam.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        peminjam.setLocationRelativeTo(internalFrame1);
-        peminjam.setAlwaysOnTop(false);
-        peminjam.setVisible(true);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    peminjam.emptTeks();
+                }
+            });
+
+            peminjam.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        peminjam.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            peminjam.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            peminjam.setLocationRelativeTo(internalFrame1);
+        }
+        if (!peminjam.isVisible()) {
+            peminjam.emptTeks();
+            peminjam.isCek();
+        }
+
+        if (peminjam.isVisible()) {
+            peminjam.toFront();
+        }else{
+            peminjam.setVisible(true);
+        }
 }//GEN-LAST:event_BtnPemberiHutangActionPerformed
 
     private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkInputActionPerformed

@@ -20,7 +20,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -88,6 +87,7 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     private JsonNode root;
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
+    private MasterCariSekolah sekolah;
     /** Creates new form DlgRujuk
      * @param parent
      * @param modal */
@@ -2534,32 +2534,33 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void btnAsalSekolahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAsalSekolahActionPerformed
-        MasterCariSekolah sekolah=new MasterCariSekolah(null,false);
-        sekolah.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(sekolah.getTable().getSelectedRow()!= -1){                   
-                    KdAsalSekolah.setText(sekolah.getTable().getValueAt(sekolah.getTable().getSelectedRow(),0).toString());
-                    NmAsalSekolah.setText(sekolah.getTable().getValueAt(sekolah.getTable().getSelectedRow(),1).toString());
-                }  
-                btnAsalSekolah.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        sekolah.emptTeks();
-        sekolah.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        sekolah.setLocationRelativeTo(internalFrame1);
+        if (sekolah == null || !sekolah.isDisplayable()) {
+            sekolah=new MasterCariSekolah(null,false);
+            sekolah.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            sekolah.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(sekolah.getTable().getSelectedRow()!= -1){
+                        KdAsalSekolah.setText(sekolah.getTable().getValueAt(sekolah.getTable().getSelectedRow(),0).toString());
+                        NmAsalSekolah.setText(sekolah.getTable().getValueAt(sekolah.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnAsalSekolah.requestFocus();
+                    sekolah=null;
+                }
+            });
+
+            sekolah.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            sekolah.setLocationRelativeTo(internalFrame1);
+        }
+        if (sekolah == null) return;
+        if (!sekolah.isVisible()) {
+            sekolah.emptTeks();
+        }
+
+        if (sekolah.isVisible()) {
+            sekolah.toFront();
+            return;
+        }
         sekolah.setVisible(true);
     }//GEN-LAST:event_btnAsalSekolahActionPerformed
 

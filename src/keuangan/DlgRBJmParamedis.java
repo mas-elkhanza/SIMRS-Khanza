@@ -17,7 +17,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -53,6 +52,7 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
             rsdetaillab,rsomloop,rsomloop2,rsomloop3,rsomloop4,rsomloop5;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariDepartemen departemen;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -895,32 +895,30 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_kdptgKeyPressed
 
     private void BtnDepartemenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDepartemenActionPerformed
-        DlgCariDepartemen departemen=new DlgCariDepartemen(null,false);
-        departemen.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(departemen.getTable().getSelectedRow()!= -1){
-                    kdDepartemen.setText(departemen.getTable().getValueAt(departemen.getTable().getSelectedRow(),0).toString());
-                    NmDepartemen.setText(departemen.getTable().getValueAt(departemen.getTable().getSelectedRow(),1).toString());
-                    BtnDepartemen.requestFocus();
-                }     
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        departemen.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        departemen.setLocationRelativeTo(internalFrame1);
-        departemen.setAlwaysOnTop(false);
+        if (departemen == null || !departemen.isDisplayable()) {
+            departemen=new DlgCariDepartemen(null,false);
+            departemen.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            departemen.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(departemen.getTable().getSelectedRow()!= -1){
+                        kdDepartemen.setText(departemen.getTable().getValueAt(departemen.getTable().getSelectedRow(),0).toString());
+                        NmDepartemen.setText(departemen.getTable().getValueAt(departemen.getTable().getSelectedRow(),1).toString());
+                        BtnDepartemen.requestFocus();
+                    }
+                    departemen=null;
+                }
+            });
+
+            departemen.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            departemen.setLocationRelativeTo(internalFrame1);
+        }
+        if (departemen == null) return;
+
+        if (departemen.isVisible()) {
+            departemen.toFront();
+            return;
+        }
         departemen.setVisible(true);
     }//GEN-LAST:event_BtnDepartemenActionPerformed
 

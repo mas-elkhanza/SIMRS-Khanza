@@ -21,7 +21,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -43,6 +42,8 @@ import javax.swing.JFileChooser;
 import javax.swing.SwingUtilities;
 import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -73,6 +74,7 @@ public final class KeuanganPiutangBelumLunas extends javax.swing.JDialog {
     private FileFilter excelFilter = new FileNameExtensionFilter("File CSV", "csv");
     private Scanner sc;
     private StringBuffer data;
+    private DlgAkunPiutang penjab;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -1112,48 +1114,51 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
     }//GEN-LAST:event_kdpenjabKeyPressed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgAkunPiutang penjab=new DlgAkunPiutang(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                    nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
-                    carabayar=penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),4).toString();
-                    runBackground(() ->tampilperakun());
-                }      
-                kdpenjab.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgAkunPiutang(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                        nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
+                        carabayar=penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),4).toString();
+                        runBackground(() ->tampilperakun());
+                    }
+                    kdpenjab.requestFocus();
+                    penjab=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
-        penjab.setAlwaysOnTop(false);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
@@ -1720,131 +1725,134 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
     }//GEN-LAST:event_ppUmbalActionPerformed
 
     private void ppUmbalAsuransiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppUmbalAsuransiActionPerformed
-        DlgAkunPiutang penjab=new DlgAkunPiutang(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                    nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
-                    carabayar=penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),4).toString();
-                    try{
-                        jfc.setAcceptAllFileFilterUsed(false);
-                        jfc.addChoosableFileFilter(excelFilter);
-                        if (jfc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
-                            f = jfc.getSelectedFile().toString();
-                            sc = new Scanner(new File(f));
-                            sc.useDelimiter(";");
-                            data=new StringBuffer();
-                            while (sc.hasNext()){
-                                data.append(sc.nextLine()).append("},{\"norawat\":\"");
-                            }
-                            json="{\"norawat\":\""+data.toString().replaceAll(";","\",\"dibayar\":");
-                            json="{\"data\":["+json.substring(0,json.length()-13)+"]}";
-                            sc.close();
-                            System.out.println(json);
-                            if(!json.equals("")){
-                                String pilihan = (String)JOptionPane.showInputDialog(null,"Jadikan kurang bayar sebagai..!","Pilihan Kurang Bayar",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Tidak Terbayar","Diskon"},"Tidak Terbayar");
-                                root = mapper.readTree(json);
-                                if(root.path("data").isArray()){
-                                    Valid.tabelKosong(tabMode);
-                                    sisapiutang=0;
-                                    lebihbayar=0;
-                                    for(JsonNode list:root.path("data")){
-                                        ps=koneksi.prepareStatement(
-                                            "select piutang_pasien.no_rawat, piutang_pasien.tgl_piutang, concat(piutang_pasien.no_rkm_medis,' ',pasien.nm_pasien), "+
-                                            "piutang_pasien.status,detail_piutang_pasien.totalpiutang,0, detail_piutang_pasien.sisapiutang, piutang_pasien.tgltempo,detail_piutang_pasien.nama_bayar "+
-                                            "from piutang_pasien inner join pasien on piutang_pasien.no_rkm_medis=pasien.no_rkm_medis "+
-                                            "inner join reg_periksa on piutang_pasien.no_rawat=reg_periksa.no_rawat "+
-                                            "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
-                                            "inner join detail_piutang_pasien on piutang_pasien.no_rawat=detail_piutang_pasien.no_rawat "+
-                                            "where detail_piutang_pasien.sisapiutang>=1 and detail_piutang_pasien.nama_bayar=? and detail_piutang_pasien.no_rawat=?");
-                                        try {
-                                            ps.setString(1,nmpenjab.getText());
-                                            ps.setString(2,list.path("norawat").asText());
-                                            rs=ps.executeQuery();
-                                            if(rs.next()){
-                                                cicilan=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan)+SUM(bayar_piutang.diskon_piutang)+SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat='"+rs.getString(1)+"' and bayar_piutang.kd_rek_kontra='"+kdpenjab.getText()+"'");
-                                                sisapiutang=sisapiutang+list.path("dibayar").asDouble()-cicilan;
-                                                Double tidakterbayar=rs.getDouble(7)-list.path("dibayar").asDouble();
-                                                if(pilihan.equals("Tidak Terbayar")){
-                                                    if(tidakterbayar>=0){
-                                                        tabMode.addRow(new Object[]{
-                                                            false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
-                                                            cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),list.path("dibayar").asDouble(),0,tidakterbayar
-                                                        });
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgAkunPiutang(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                        nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
+                        carabayar=penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),4).toString();
+                        try{
+                            jfc.setAcceptAllFileFilterUsed(false);
+                            jfc.addChoosableFileFilter(excelFilter);
+                            if (jfc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
+                                f = jfc.getSelectedFile().toString();
+                                sc = new Scanner(new File(f));
+                                sc.useDelimiter(";");
+                                data=new StringBuffer();
+                                while (sc.hasNext()){
+                                    data.append(sc.nextLine()).append("},{\"norawat\":\"");
+                                }
+                                json="{\"norawat\":\""+data.toString().replaceAll(";","\",\"dibayar\":");
+                                json="{\"data\":["+json.substring(0,json.length()-13)+"]}";
+                                sc.close();
+                                System.out.println(json);
+                                if(!json.equals("")){
+                                    String pilihan = (String)JOptionPane.showInputDialog(null,"Jadikan kurang bayar sebagai..!","Pilihan Kurang Bayar",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Tidak Terbayar","Diskon"},"Tidak Terbayar");
+                                    root = mapper.readTree(json);
+                                    if(root.path("data").isArray()){
+                                        Valid.tabelKosong(tabMode);
+                                        sisapiutang=0;
+                                        lebihbayar=0;
+                                        for(JsonNode list:root.path("data")){
+                                            ps=koneksi.prepareStatement(
+                                                "select piutang_pasien.no_rawat, piutang_pasien.tgl_piutang, concat(piutang_pasien.no_rkm_medis,' ',pasien.nm_pasien), "+
+                                                "piutang_pasien.status,detail_piutang_pasien.totalpiutang,0, detail_piutang_pasien.sisapiutang, piutang_pasien.tgltempo,detail_piutang_pasien.nama_bayar "+
+                                                "from piutang_pasien inner join pasien on piutang_pasien.no_rkm_medis=pasien.no_rkm_medis "+
+                                                "inner join reg_periksa on piutang_pasien.no_rawat=reg_periksa.no_rawat "+
+                                                "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
+                                                "inner join detail_piutang_pasien on piutang_pasien.no_rawat=detail_piutang_pasien.no_rawat "+
+                                                "where detail_piutang_pasien.sisapiutang>=1 and detail_piutang_pasien.nama_bayar=? and detail_piutang_pasien.no_rawat=?");
+                                            try {
+                                                ps.setString(1,nmpenjab.getText());
+                                                ps.setString(2,list.path("norawat").asText());
+                                                rs=ps.executeQuery();
+                                                if(rs.next()){
+                                                    cicilan=Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan)+SUM(bayar_piutang.diskon_piutang)+SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat='"+rs.getString(1)+"' and bayar_piutang.kd_rek_kontra='"+kdpenjab.getText()+"'");
+                                                    sisapiutang=sisapiutang+list.path("dibayar").asDouble()-cicilan;
+                                                    Double tidakterbayar=rs.getDouble(7)-list.path("dibayar").asDouble();
+                                                    if(pilihan.equals("Tidak Terbayar")){
+                                                        if(tidakterbayar>=0){
+                                                            tabMode.addRow(new Object[]{
+                                                                false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
+                                                                cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),list.path("dibayar").asDouble(),0,tidakterbayar
+                                                            });
+                                                        }else{
+                                                            lebihbayar=lebihbayar+(tidakterbayar*-1);
+                                                            tabMode.addRow(new Object[]{
+                                                                false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
+                                                                cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),rs.getDouble(7),0,0
+                                                            });
+                                                        }
                                                     }else{
-                                                        lebihbayar=lebihbayar+(tidakterbayar*-1);
-                                                        tabMode.addRow(new Object[]{
-                                                            false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
-                                                            cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),rs.getDouble(7),0,0
-                                                        });
-                                                    } 
-                                                }else{
-                                                    if(tidakterbayar>=0){
-                                                        tabMode.addRow(new Object[]{
-                                                            false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
-                                                            cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),list.path("dibayar").asDouble(),tidakterbayar,0
-                                                        });
-                                                    }else{
-                                                        lebihbayar=lebihbayar+(tidakterbayar*-1);
-                                                        tabMode.addRow(new Object[]{
-                                                            false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
-                                                            cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),rs.getDouble(7),0,0
-                                                        });
-                                                    } 
+                                                        if(tidakterbayar>=0){
+                                                            tabMode.addRow(new Object[]{
+                                                                false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
+                                                                cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),list.path("dibayar").asDouble(),tidakterbayar,0
+                                                            });
+                                                        }else{
+                                                            lebihbayar=lebihbayar+(tidakterbayar*-1);
+                                                            tabMode.addRow(new Object[]{
+                                                                false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getDouble(5),rs.getDouble(6),
+                                                                cicilan,rs.getDouble(7),rs.getString(8),rs.getString(9),rs.getDouble(7),0,0
+                                                            });
+                                                        }
+                                                    }
                                                 }
-                                            }
-                                        } catch (Exception ex) {
-                                            System.out.println("Notif : "+ex);
-                                        } finally {
-                                            if(rs!=null){
-                                                rs.close();
-                                            }
-                                            if(ps!=null){
-                                                ps.close();
+                                            } catch (Exception ex) {
+                                                System.out.println("Notif : "+ex);
+                                            } finally {
+                                                if(rs!=null){
+                                                    rs.close();
+                                                }
+                                                if(ps!=null){
+                                                    ps.close();
+                                                }
                                             }
                                         }
                                     }
                                 }
                             }
+                        } catch (Exception ez) {
+                            System.out.println("Notif : "+ez);
                         }
-                    } catch (Exception ez) {
-                        System.out.println("Notif : "+ez);
                     }
-                }      
-                kdpenjab.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+                    kdpenjab.requestFocus();
+                    penjab=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
-        penjab.setAlwaysOnTop(false);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_ppUmbalAsuransiActionPerformed
 

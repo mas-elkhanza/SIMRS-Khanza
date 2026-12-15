@@ -10,7 +10,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -41,6 +40,8 @@ import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -57,6 +58,9 @@ public final class SuratMasuk extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private SuratRuang ruang;
+    private SuratStatus status;
+    private SuratBalas balas;
     /** Creates new form DlgLhtBiaya
      * @param parent
      * @param modal */
@@ -674,131 +678,131 @@ public final class SuratMasuk extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnSeek3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek3ActionPerformed
-        SuratRuang ruang=new SuratRuang(null,false);
-        ruang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ruang.getTable().getSelectedRow()!= -1){  
-                    Ruang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),2).toString());
-                }  
-                Ruang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        ruang.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    ruang.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        }); 
-        ruang.emptTeks();
-        ruang.isCek();
-        ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ruang.setLocationRelativeTo(internalFrame1);
+        if (ruang == null || !ruang.isDisplayable()) {
+            ruang=new SuratRuang(null,false);
+            ruang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ruang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ruang.getTable().getSelectedRow()!= -1){
+                        Ruang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),2).toString());
+                    }
+                    Ruang.requestFocus();
+                    ruang=null;
+                }
+            });
+
+            ruang.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        ruang.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ruang.setLocationRelativeTo(internalFrame1);
+        }
+        if (ruang == null) return;
+        if (!ruang.isVisible()) {
+            ruang.emptTeks();
+            ruang.isCek();
+        }
+
+        if (ruang.isVisible()) {
+            ruang.toFront();
+            return;
+        }
         ruang.setVisible(true);
     }//GEN-LAST:event_BtnSeek3ActionPerformed
 
     private void BtnSeek4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek4ActionPerformed
-        SuratStatus status=new SuratStatus(null,false);
-        status.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(status.getTable().getSelectedRow()!= -1){  
-                    StatusSurat.setText(status.getTable().getValueAt(status.getTable().getSelectedRow(),2).toString());
-                }  
-                StatusSurat.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        status.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    status.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });  
-        status.emptTeks();
-        status.isCek();
-        status.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        status.setLocationRelativeTo(internalFrame1);
+        if (status == null || !status.isDisplayable()) {
+            status=new SuratStatus(null,false);
+            status.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            status.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(status.getTable().getSelectedRow()!= -1){
+                        StatusSurat.setText(status.getTable().getValueAt(status.getTable().getSelectedRow(),2).toString());
+                    }
+                    StatusSurat.requestFocus();
+                    status=null;
+                }
+            });
+
+            status.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        status.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            status.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            status.setLocationRelativeTo(internalFrame1);
+        }
+        if (status == null) return;
+        if (!status.isVisible()) {
+            status.emptTeks();
+            status.isCek();
+        }
+
+        if (status.isVisible()) {
+            status.toFront();
+            return;
+        }
         status.setVisible(true);
     }//GEN-LAST:event_BtnSeek4ActionPerformed
 
     private void BtnSeek5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek5ActionPerformed
-        SuratBalas balas=new SuratBalas(null,false);
-        balas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(balas.getTable().getSelectedRow()!= -1){  
-                    StatusBalas.setText(balas.getTable().getValueAt(balas.getTable().getSelectedRow(),2).toString());
-                }  
-                StatusBalas.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        balas.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    balas.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        balas.emptTeks();
-        balas.isCek();
-        balas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        balas.setLocationRelativeTo(internalFrame1);
+        if (balas == null || !balas.isDisplayable()) {
+            balas=new SuratBalas(null,false);
+            balas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            balas.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(balas.getTable().getSelectedRow()!= -1){
+                        StatusBalas.setText(balas.getTable().getValueAt(balas.getTable().getSelectedRow(),2).toString());
+                    }
+                    StatusBalas.requestFocus();
+                    balas=null;
+                }
+            });
+
+            balas.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        balas.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            balas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            balas.setLocationRelativeTo(internalFrame1);
+        }
+        if (balas == null) return;
+        if (!balas.isVisible()) {
+            balas.emptTeks();
+            balas.isCek();
+        }
+
+        if (balas.isVisible()) {
+            balas.toFront();
+            return;
+        }
         balas.setVisible(true);
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 

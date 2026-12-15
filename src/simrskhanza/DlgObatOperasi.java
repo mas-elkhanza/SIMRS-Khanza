@@ -20,7 +20,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -33,6 +32,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -47,6 +48,7 @@ public final class DlgObatOperasi extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariSatuan satuan;
 
     /** Creates new form DlgBangsal
      * @param parent
@@ -651,34 +653,34 @@ private void kdsatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kds
 }//GEN-LAST:event_kdsatKeyPressed
 
 private void BtnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSatuanActionPerformed
-        DlgCariSatuan satuan=new DlgCariSatuan(null,false);
-        satuan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(satuan.getTable().getSelectedRow()!= -1){                   
-                    kdsat.setText(satuan.getTable().getValueAt(satuan.getTable().getSelectedRow(),0).toString());                    
-                    nmsat.setText(satuan.getTable().getValueAt(satuan.getTable().getSelectedRow(),1).toString());
-                } 
-                kdsat.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        satuan.emptTeks();
-        satuan.isCek();
-        satuan.setSize(656,350);
-        satuan.setLocationRelativeTo(internalFrame1);
-        satuan.setVisible(true);
+        if (satuan == null || !satuan.isDisplayable()) {
+            satuan=new DlgCariSatuan(null,false);
+            satuan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            satuan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(satuan.getTable().getSelectedRow()!= -1){
+                        kdsat.setText(satuan.getTable().getValueAt(satuan.getTable().getSelectedRow(),0).toString());
+                        nmsat.setText(satuan.getTable().getValueAt(satuan.getTable().getSelectedRow(),1).toString());
+                    }
+                    kdsat.requestFocus();
+                    satuan=null;
+                }
+            });
+
+            satuan.setSize(656,350);
+            satuan.setLocationRelativeTo(internalFrame1);
+        }
+        if (!satuan.isVisible()) {
+            satuan.emptTeks();
+            satuan.isCek();
+        }
+
+        if (satuan.isVisible()) {
+            satuan.toFront();
+        }else{
+            satuan.setVisible(true);
+        }
 }//GEN-LAST:event_BtnSatuanActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

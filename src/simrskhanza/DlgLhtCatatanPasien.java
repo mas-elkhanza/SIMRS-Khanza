@@ -19,7 +19,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -35,6 +34,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -50,6 +51,7 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
     private int kolom=0,i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCatatan catatan;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -507,29 +509,29 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
             if(evt.getClickCount()==2){
                 kolom=tbBangsal.getSelectedColumn();
                 if((kolom==0)||(kolom==1)||(kolom==2)){
-                    DlgCatatan catatan=new DlgCatatan(null,true);
-                    catatan.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            runBackground(() ->tampil());
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-                    catatan.setSize(720,330);
-                    catatan.setLocationRelativeTo(internalFrame1);
-                    catatan.setVisible(true);
+                    if (catatan == null || !catatan.isDisplayable()) {
+                        catatan=new DlgCatatan(null,true);
+                        catatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        catatan.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                runBackground(() ->tampil());
+                                catatan=null;
+                            }
+                        });
+
+                        catatan.setSize(720,330);
+                        catatan.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!catatan.isVisible()) {
+                        catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
+                    }
+
+                    if (catatan.isVisible()) {
+                        catatan.toFront();
+                    }else{
+                        catatan.setVisible(true);
+                    }
                 }
             }
         }
@@ -539,29 +541,29 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
         if(tabMode.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_SPACE){
                 if((kolom==1)||(kolom==2)||(kolom==0)){
-                    DlgCatatan catatan=new DlgCatatan(null,true);
-                    catatan.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            runBackground(() ->tampil());
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-                    catatan.setSize(720,330);
-                    catatan.setLocationRelativeTo(internalFrame1);
-                    catatan.setVisible(true);                                       
+                    if (catatan == null || !catatan.isDisplayable()) {
+                        catatan=new DlgCatatan(null,true);
+                        catatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        catatan.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                runBackground(() ->tampil());
+                                catatan=null;
+                            }
+                        });
+
+                        catatan.setSize(720,330);
+                        catatan.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!catatan.isVisible()) {
+                        catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
+                    }
+
+                    if (catatan.isVisible()) {
+                        catatan.toFront();
+                    }else{
+                        catatan.setVisible(true);
+                    }
                 }             
             }
         }
@@ -594,28 +596,29 @@ private void MnCatatanPasienActionPerformed(java.awt.event.ActionEvent evt) {//G
         JOptionPane.showMessageDialog(null,"Maaf, data pasien sudah habis...!!!!");
         TCari.requestFocus();
     }else if(tbBangsal.getSelectedRow()!= -1){
-        DlgCatatan catatan=new DlgCatatan(null,true);
-        catatan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                runBackground(() ->tampil());
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-        catatan.setSize(720,330);
-        catatan.setLocationRelativeTo(internalFrame1);
+        if (catatan == null || !catatan.isDisplayable()) {
+            catatan=new DlgCatatan(null,true);
+            catatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            catatan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    runBackground(() ->tampil());
+                    catatan=null;
+                }
+            });
+
+            catatan.setSize(720,330);
+            catatan.setLocationRelativeTo(internalFrame1);
+        }
+        if (catatan == null) return;
+        if (!catatan.isVisible()) {
+            catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
+        }
+
+        if (catatan.isVisible()) {
+            catatan.toFront();
+            return;
+        }
         catatan.setVisible(true);
     }
 }//GEN-LAST:event_MnCatatanPasienActionPerformed

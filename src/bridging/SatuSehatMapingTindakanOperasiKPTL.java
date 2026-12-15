@@ -22,7 +22,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -38,6 +37,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import keuangan.DlgJnsPerawatanOperasi;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -53,6 +54,8 @@ public final class SatuSehatMapingTindakanOperasiKPTL extends javax.swing.JDialo
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgJnsPerawatanOperasi pemeriksaan;
+    private SatuSehatReferensiKPTL referensi;
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -509,47 +512,46 @@ public final class SatuSehatMapingTindakanOperasiKPTL extends javax.swing.JDialo
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangActionPerformed
-        DlgJnsPerawatanOperasi pemeriksaan=new DlgJnsPerawatanOperasi(null,false);
-        pemeriksaan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pemeriksaan.getTable().getSelectedRow()!= -1){                    
-                    KodeTindakan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),1).toString());
-                    NamaTindakan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),2).toString());
+        if (pemeriksaan == null || !pemeriksaan.isDisplayable()) {
+            pemeriksaan=new DlgJnsPerawatanOperasi(null,false);
+            pemeriksaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pemeriksaan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pemeriksaan.getTable().getSelectedRow()!= -1){
+                        KodeTindakan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),1).toString());
+                        NamaTindakan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),2).toString());
+                    }
+                    btnBarang.requestFocus();
+                    pemeriksaan=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        
-        pemeriksaan.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pemeriksaan.dispose();
-                }  
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pemeriksaan.isCek();
-        pemeriksaan.setTabData();
-        pemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pemeriksaan.setLocationRelativeTo(internalFrame1);
-        pemeriksaan.setVisible(true);
+            });
+
+            pemeriksaan.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pemeriksaan.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pemeriksaan.setLocationRelativeTo(internalFrame1);
+        }
+        if (!pemeriksaan.isVisible()) {
+            pemeriksaan.isCek();
+            pemeriksaan.setTabData();
+        }
+
+        if (pemeriksaan.isVisible()) {
+            pemeriksaan.toFront();
+        }else{
+            pemeriksaan.setVisible(true);
+        }
 }//GEN-LAST:event_btnBarangActionPerformed
 
     private void btnBarangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnBarangKeyPressed
@@ -953,45 +955,43 @@ public final class SatuSehatMapingTindakanOperasiKPTL extends javax.swing.JDialo
     }//GEN-LAST:event_formWindowOpened
 
     private void btnBarang1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarang1ActionPerformed
-        SatuSehatReferensiKPTL referensi=new SatuSehatReferensiKPTL(null,false);
-        referensi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(referensi.getTable().getSelectedRow()!= -1){                    
-                    Code.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),0).toString());
-                    Display.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),1).toString());
-                    TindakanSystem.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),2).toString());
+        if (referensi == null || !referensi.isDisplayable()) {
+            referensi=new SatuSehatReferensiKPTL(null,false);
+            referensi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            referensi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(referensi.getTable().getSelectedRow()!= -1){
+                        Code.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),0).toString());
+                        Display.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),1).toString());
+                        TindakanSystem.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),2).toString());
+                    }
+                    btnBarang.requestFocus();
+                    referensi=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        
-        referensi.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    referensi.dispose();
-                }  
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        referensi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        referensi.setLocationRelativeTo(internalFrame1);
+            });
+
+            referensi.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        referensi.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            referensi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            referensi.setLocationRelativeTo(internalFrame1);
+        }
+        if (referensi == null) return;
+
+        if (referensi.isVisible()) {
+            referensi.toFront();
+            return;
+        }
         referensi.setVisible(true);
     }//GEN-LAST:event_btnBarang1ActionPerformed
 

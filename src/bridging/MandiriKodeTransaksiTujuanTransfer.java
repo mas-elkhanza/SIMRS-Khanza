@@ -29,7 +29,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -44,6 +43,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -59,6 +60,8 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private MandiriCariMetodePembayaran metodepembayaran;
+    private MandiriCariBankTujuanTransfer banktujuan;
     
 
     /** Creates new form DlgJnsPerawatanRalan
@@ -472,46 +475,45 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnMetodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMetodeActionPerformed
-        MandiriCariMetodePembayaran metodepembayaran=new MandiriCariMetodePembayaran(null,false);
-        metodepembayaran.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(metodepembayaran.getTable().getSelectedRow()!= -1){                    
-                    KodeMetode.setText(metodepembayaran.getTable().getValueAt(metodepembayaran.getTable().getSelectedRow(),0).toString());
-                    MetodePembayaran.setText(metodepembayaran.getTable().getValueAt(metodepembayaran.getTable().getSelectedRow(),1).toString());
-                    btnMetode.requestFocus();
+        if (metodepembayaran == null || !metodepembayaran.isDisplayable()) {
+            metodepembayaran=new MandiriCariMetodePembayaran(null,false);
+            metodepembayaran.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            metodepembayaran.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(metodepembayaran.getTable().getSelectedRow()!= -1){
+                        KodeMetode.setText(metodepembayaran.getTable().getValueAt(metodepembayaran.getTable().getSelectedRow(),0).toString());
+                        MetodePembayaran.setText(metodepembayaran.getTable().getValueAt(metodepembayaran.getTable().getSelectedRow(),1).toString());
+                        btnMetode.requestFocus();
+                    }
+                    metodepembayaran=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        
-        metodepembayaran.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    metodepembayaran.dispose();
+            });
+
+            metodepembayaran.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        metodepembayaran.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        metodepembayaran.isCek();        
-        metodepembayaran.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        metodepembayaran.setLocationRelativeTo(internalFrame1);
-        metodepembayaran.setVisible(true);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            metodepembayaran.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            metodepembayaran.setLocationRelativeTo(internalFrame1);
+        }
+        if (!metodepembayaran.isVisible()) {
+            metodepembayaran.isCek();
+        }
+
+        if (metodepembayaran.isVisible()) {
+            metodepembayaran.toFront();
+        }else{
+            metodepembayaran.setVisible(true);
+        }
 }//GEN-LAST:event_btnMetodeActionPerformed
 
     private void btnMetodeKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnMetodeKeyPressed
@@ -880,46 +882,45 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
 }//GEN-LAST:event_tbJnsPerawatanKeyPressed
 
 private void btnBankActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBankActionPerformed
-    MandiriCariBankTujuanTransfer banktujuan=new MandiriCariBankTujuanTransfer(null,false);
-    banktujuan.addWindowListener(new WindowListener() {
-        @Override
-        public void windowOpened(WindowEvent e) {}
-        @Override
-        public void windowClosing(WindowEvent e) {}
-        @Override
-        public void windowClosed(WindowEvent e) {
-            if(banktujuan.getTable().getSelectedRow()!= -1){                   
-                KodeBank.setText(banktujuan.getTable().getValueAt(banktujuan.getTable().getSelectedRow(),0).toString());
-                BankTujuan.setText(banktujuan.getTable().getValueAt(banktujuan.getTable().getSelectedRow(),1).toString());
-                btnBank.requestFocus();
-            }                  
-        }
-        @Override
-        public void windowIconified(WindowEvent e) {}
-        @Override
-        public void windowDeiconified(WindowEvent e) {}
-        @Override
-        public void windowActivated(WindowEvent e) {}
-        @Override
-        public void windowDeactivated(WindowEvent e) {}
-    });
-
-    banktujuan.getTable().addKeyListener(new KeyListener() {
-        @Override
-        public void keyTyped(KeyEvent e) {}
-        @Override
-        public void keyPressed(KeyEvent e) {
-            if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                banktujuan.dispose();
+    if (banktujuan == null || !banktujuan.isDisplayable()) {
+        banktujuan=new MandiriCariBankTujuanTransfer(null,false);
+        banktujuan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        banktujuan.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(banktujuan.getTable().getSelectedRow()!= -1){
+                    KodeBank.setText(banktujuan.getTable().getValueAt(banktujuan.getTable().getSelectedRow(),0).toString());
+                    BankTujuan.setText(banktujuan.getTable().getValueAt(banktujuan.getTable().getSelectedRow(),1).toString());
+                    btnBank.requestFocus();
+                }
+                banktujuan=null;
             }
-        }
-        @Override
-        public void keyReleased(KeyEvent e) {}
-    });  
-    banktujuan.isCek();
-    banktujuan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-    banktujuan.setLocationRelativeTo(internalFrame1);
-    banktujuan.setVisible(true);
+        });
+
+        banktujuan.getTable().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {}
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                    banktujuan.dispose();
+                }
+            }
+            @Override
+            public void keyReleased(KeyEvent e) {}
+        });
+        banktujuan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        banktujuan.setLocationRelativeTo(internalFrame1);
+    }
+    if (!banktujuan.isVisible()) {
+        banktujuan.isCek();
+    }
+
+    if (banktujuan.isVisible()) {
+        banktujuan.toFront();
+    }else{
+        banktujuan.setVisible(true);
+    }
 }//GEN-LAST:event_btnBankActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

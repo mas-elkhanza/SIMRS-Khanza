@@ -22,7 +22,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -34,6 +33,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -48,6 +49,7 @@ public class MasterRencanaKeperawatan extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private MasterMasalahKeperawatan masalah;
 
     /** Creates new form DlgSpesialis
      * @param parent
@@ -620,45 +622,45 @@ public class MasterRencanaKeperawatan extends javax.swing.JDialog {
     }//GEN-LAST:event_nmmasalahKeyPressed
 
     private void btnPemeriksaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPemeriksaanActionPerformed
-        MasterMasalahKeperawatan masalah=new MasterMasalahKeperawatan(null,false);
-        masalah.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(masalah.getTable().getSelectedRow()!= -1){
-                    kdmasalah.setText(masalah.getTable().getValueAt(masalah.getTable().getSelectedRow(),0).toString());
-                    nmmasalah.setText(masalah.getTable().getValueAt(masalah.getTable().getSelectedRow(),1).toString());
-                }  
-                btnPemeriksaan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        masalah.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    masalah.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        masalah.isCek();
-        masalah.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        masalah.setLocationRelativeTo(internalFrame1);
+        if (masalah == null || !masalah.isDisplayable()) {
+            masalah=new MasterMasalahKeperawatan(null,false);
+            masalah.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            masalah.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(masalah.getTable().getSelectedRow()!= -1){
+                        kdmasalah.setText(masalah.getTable().getValueAt(masalah.getTable().getSelectedRow(),0).toString());
+                        nmmasalah.setText(masalah.getTable().getValueAt(masalah.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnPemeriksaan.requestFocus();
+                    masalah=null;
+                }
+            });
+
+            masalah.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        masalah.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            masalah.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            masalah.setLocationRelativeTo(internalFrame1);
+        }
+        if (masalah == null) return;
+        if (!masalah.isVisible()) {
+            masalah.isCek();
+        }
+
+        if (masalah.isVisible()) {
+            masalah.toFront();
+            return;
+        }
         masalah.setVisible(true);
     }//GEN-LAST:event_btnPemeriksaanActionPerformed
 

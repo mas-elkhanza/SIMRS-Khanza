@@ -12,7 +12,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import static java.awt.image.ImageObserver.HEIGHT;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -80,6 +79,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private RMRiwayatPerawatan riwayat;
+    private RMLayananProgramKFR layananprogramkfr;
     
 
     /** Creates new form DlgPemberianInfus
@@ -904,37 +904,39 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
             if(tbObat.getSelectedRow()!= -1){
                 if(R1.isSelected()==true){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    RMLayananProgramKFR form=new RMLayananProgramKFR(null,false);
-                    form.isCek();
-                    form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setVisible(true);
-                    form.emptTeks();
-                    form.setNoRm(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),new Date());
-                    form.Diagnosa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-                    form.NoPermintaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-                    form.PermintaanTerapi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-                    form.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            if(form.status==true){
-                                tabMode.removeRow(tbObat.getSelectedRow());
-                                LCount.setText(""+tabMode.getRowCount());
+                    if (layananprogramkfr == null || !layananprogramkfr.isDisplayable()) {
+                        layananprogramkfr=new RMLayananProgramKFR(null,false);
+                        layananprogramkfr.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        layananprogramkfr.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if(layananprogramkfr.status==true){
+                                    if(tbObat.getSelectedRow()!= -1){
+                                        tabMode.removeRow(tbObat.getSelectedRow());
+                                        LCount.setText(""+tabMode.getRowCount());
+                                    }
+                                }
+                                layananprogramkfr=null;
                             }
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
+                        });
+
+                        layananprogramkfr.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        layananprogramkfr.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!layananprogramkfr.isVisible()) {
+                        layananprogramkfr.isCek();
+                        layananprogramkfr.emptTeks();
+                        layananprogramkfr.setNoRm(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),new Date());
+                        layananprogramkfr.Diagnosa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
+                        layananprogramkfr.NoPermintaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                        layananprogramkfr.PermintaanTerapi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+                    }
+
+                    if (layananprogramkfr.isVisible()) {
+                        layananprogramkfr.toFront();
+                    }else{
+                        layananprogramkfr.setVisible(true);
+                    }
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
                     JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang belum terlayani...!!!!");

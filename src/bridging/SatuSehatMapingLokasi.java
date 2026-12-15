@@ -24,7 +24,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -46,6 +45,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
 import simrskhanza.DlgCariPoli;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -68,6 +69,10 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     private JsonNode response;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private SatuSehatCariOrganisasi organisasi;
+    private DlgCariPoli poli;
+    private DlgKamar kamar;
+    private DlgCariBangsal bangsal;
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -1783,33 +1788,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDepartemenRSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRSActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemen.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemen.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
-        organisasi.setVisible(true);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+        }else{
+            organisasi.setVisible(true);
+        }
 }//GEN-LAST:event_btnDepartemenRSActionPerformed
 
     private void btnDepartemenRSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnDepartemenRSKeyPressed
@@ -6598,32 +6601,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbJnsPerawatanKeyReleased
 
     private void btnPoliRSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPoliRSActionPerformed
-        DlgCariPoli poli=new DlgCariPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(poli.getTable().getSelectedRow()!= -1){                    
-                    KodePoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
-                    NamaPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+        if (poli == null || !poli.isDisplayable()) {
+            poli=new DlgCariPoli(null,false);
+            poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            poli.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(poli.getTable().getSelectedRow()!= -1){
+                        KodePoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
+                        NamaPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                    }
+                    KodePoli.requestFocus();
+                    poli=null;
                 }
-                KodePoli.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        poli.isCek();
-        poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        poli.setLocationRelativeTo(internalFrame1);
+            });
+
+            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            poli.setLocationRelativeTo(internalFrame1);
+        }
+        if (poli == null) return;
+        if (!poli.isVisible()) {
+            poli.isCek();
+        }
+
+        if (poli.isVisible()) {
+            poli.toFront();
+            return;
+        }
         poli.setVisible(true);
     }//GEN-LAST:event_btnPoliRSActionPerformed
 
@@ -6652,32 +6656,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void btnDepartemenKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenKamarActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenKamar.requestFocus();     
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenKamar.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenKamarActionPerformed
 
@@ -6686,48 +6689,48 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_btnDepartemenKamarKeyPressed
 
     private void btnKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKamarActionPerformed
-        DlgKamar kamar=new DlgKamar(null,false);
-        kamar.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kamar.getTable().getSelectedRow()!= -1){   
-                    KodeKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());  
-                    NamaKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),3).toString()); 
-                }  
-                KodeKamar.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        kamar.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    kamar.dispose();
+        if (kamar == null || !kamar.isDisplayable()) {
+            kamar=new DlgKamar(null,false);
+            kamar.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kamar.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kamar.getTable().getSelectedRow()!= -1){
+                        KodeKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());
+                        NamaKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),3).toString());
+                    }
+                    KodeKamar.requestFocus();
+                    kamar=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        kamar.load();
-        kamar.isCek();
-        kamar.emptTeks();
-        kamar.tampil2();
-        kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kamar.setLocationRelativeTo(internalFrame1);
+            });
+
+            kamar.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        kamar.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kamar.setLocationRelativeTo(internalFrame1);
+        }
+        if (kamar == null) return;
+        if (!kamar.isVisible()) {
+            kamar.load();
+            kamar.isCek();
+            kamar.emptTeks();
+            kamar.tampil2();
+        }
+
+        if (kamar.isVisible()) {
+            kamar.toFront();
+            return;
+        }
         kamar.setVisible(true);
     }//GEN-LAST:event_btnKamarActionPerformed
 
@@ -6780,32 +6783,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_AltitudeKamarKeyPressed
 
     private void btnDepartemenRuangOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangOKActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){    
-                    KodeDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangOK.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangOK.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangOKActionPerformed
 
@@ -6846,32 +6848,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangOKKeyReleased
 
     private void btnDepartemenRuangLabPKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangLabPKActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){ 
-                    KodeDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangLabPK.requestFocus();         
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangLabPK.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangLabPKActionPerformed
 
@@ -6912,32 +6913,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangLabPKKeyReleased
 
     private void btnDepartemenRuangLabPAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangLabPAActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){ 
-                    KodeDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangLabPA.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangLabPA.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangLabPAActionPerformed
 
@@ -6978,32 +6978,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangLabPAKeyReleased
 
     private void btnDepartemenRuangLabMBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangLabMBActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangLabMB.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangLabMB.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangLabMBActionPerformed
 
@@ -7044,32 +7043,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangLabMBKeyReleased
 
     private void btnDepartemenRuangRadiologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangRadiologiActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangRadiologi.requestFocus();    
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangRadiologi.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangRadiologiActionPerformed
 
@@ -7110,32 +7108,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangRadiologiKeyReleased
 
     private void btnDepartemenFarmasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenFarmasiActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){ 
-                    KodeDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenFarmasi.requestFocus();
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenFarmasi.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenFarmasiActionPerformed
 
@@ -7144,32 +7141,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_btnDepartemenFarmasiKeyPressed
 
     private void btnFarmasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFarmasiActionPerformed
-        DlgCariBangsal bangsal=new DlgCariBangsal(null,false);
-        bangsal.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(bangsal.getTable().getSelectedRow()!= -1){                    
-                    KodeFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
-                    NamaFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+        if (bangsal == null || !bangsal.isDisplayable()) {
+            bangsal=new DlgCariBangsal(null,false);
+            bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bangsal.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(bangsal.getTable().getSelectedRow()!= -1){
+                        KodeFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
+                        NamaFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                    }
+                    KodeFarmasi.requestFocus();
+                    bangsal=null;
                 }
-                KodeFarmasi.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        bangsal.isCek();
-        bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        bangsal.setLocationRelativeTo(internalFrame1);
+            });
+
+            bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            bangsal.setLocationRelativeTo(internalFrame1);
+        }
+        if (bangsal == null) return;
+        if (!bangsal.isVisible()) {
+            bangsal.isCek();
+        }
+
+        if (bangsal.isVisible()) {
+            bangsal.toFront();
+            return;
+        }
         bangsal.setVisible(true);
     }//GEN-LAST:event_btnFarmasiActionPerformed
 

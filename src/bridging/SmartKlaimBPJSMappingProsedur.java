@@ -22,7 +22,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -38,6 +37,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import laporan.DlgCariICD9;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -53,6 +54,7 @@ public final class SmartKlaimBPJSMappingProsedur extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariICD9 prosedur;
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -503,45 +505,42 @@ public final class SmartKlaimBPJSMappingProsedur extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnProsedurActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProsedurActionPerformed
-        DlgCariICD9 prosedur=new DlgCariICD9(null,false);
-        prosedur.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(prosedur.getTable().getSelectedRow()!= -1){                    
-                    KodeProsedur.setText(prosedur.getTable().getValueAt(prosedur.getTable().getSelectedRow(),0).toString());
-                    NamaProsedur.setText(prosedur.getTable().getValueAt(prosedur.getTable().getSelectedRow(),1).toString());
+        if (prosedur == null || !prosedur.isDisplayable()) {
+            prosedur=new DlgCariICD9(null,false);
+            prosedur.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            prosedur.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(prosedur.getTable().getSelectedRow()!= -1){
+                        KodeProsedur.setText(prosedur.getTable().getValueAt(prosedur.getTable().getSelectedRow(),0).toString());
+                        NamaProsedur.setText(prosedur.getTable().getValueAt(prosedur.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnProsedur.requestFocus();
+                    prosedur=null;
                 }
-                btnProsedur.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        
-        prosedur.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    prosedur.dispose();
-                }  
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        prosedur.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        prosedur.setLocationRelativeTo(internalFrame1);
-        prosedur.setVisible(true);
+            });
+
+            prosedur.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        prosedur.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            prosedur.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            prosedur.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (prosedur.isVisible()) {
+            prosedur.toFront();
+        }else{
+            prosedur.setVisible(true);
+        }
 }//GEN-LAST:event_btnProsedurActionPerformed
 
     private void btnProsedurKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnProsedurKeyPressed

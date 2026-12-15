@@ -21,7 +21,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.util.HashMap;
@@ -81,6 +80,7 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
     private double ttljmdokter=0,ttljmpetugas=0,ttlpendapatan=0,ttlbhp=0;
     private String status="",tanggal="",mem="",norawat="",sql="",diagnosa_preop="",diagnosa_postop="",jaringan_dieksekusi="",selesaioperasi="",permintaan_pa="",
             laporan_operasi="",finger="",kodeoperator="",nomor_implan;
+    private MasterCariTemplateLaporanOperasi template;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -4547,36 +4547,37 @@ private void MnHapusObatOperasiActionPerformed(java.awt.event.ActionEvent evt) {
     }//GEN-LAST:event_ppBerkasDigitalBtnPrintActionPerformed
 
     private void btnAmbilPhoto1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilPhoto1ActionPerformed
-        MasterCariTemplateLaporanOperasi template=new MasterCariTemplateLaporanOperasi(null,false);
-        template.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(template.getTable().getSelectedRow()!= -1){  
-                    PreOp.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),2).toString());
-                    PostOp.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),3).toString());
-                    Jaringan.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),4).toString());
-                    DikirimPA.setSelectedItem(template.getTable().getValueAt(template.getTable().getSelectedRow(),5).toString());
-                    Laporan.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),6).toString());
-                    Laporan.requestFocus();
-                }            
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        template.emptTeks();
-        template.isCek();
-        template.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        template.setLocationRelativeTo(internalFrame1);
+        if (template == null || !template.isDisplayable()) {
+            template=new MasterCariTemplateLaporanOperasi(null,false);
+            template.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            template.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(template.getTable().getSelectedRow()!= -1){
+                        PreOp.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),2).toString());
+                        PostOp.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),3).toString());
+                        Jaringan.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),4).toString());
+                        DikirimPA.setSelectedItem(template.getTable().getValueAt(template.getTable().getSelectedRow(),5).toString());
+                        Laporan.setText(template.getTable().getValueAt(template.getTable().getSelectedRow(),6).toString());
+                        Laporan.requestFocus();
+                    }
+                    template=null;
+                }
+            });
+
+            template.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            template.setLocationRelativeTo(internalFrame1);
+        }
+        if (template == null) return;
+        if (!template.isVisible()) {
+            template.emptTeks();
+            template.isCek();
+        }
+
+        if (template.isVisible()) {
+            template.toFront();
+            return;
+        }
         template.setVisible(true);
     }//GEN-LAST:event_btnAmbilPhoto1ActionPerformed
 

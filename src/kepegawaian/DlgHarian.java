@@ -28,7 +28,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -48,6 +47,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -67,6 +68,7 @@ public final class DlgHarian extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     
     int no=0,i=0,toleransi=0,terlambat1=0,terlambat2=0;
+    private DlgBarcode bar;
     /** Creates new form DlgBangsal
      * @param parent
      * @param modal */
@@ -1278,48 +1280,47 @@ public final class DlgHarian extends javax.swing.JDialog {
     }//GEN-LAST:event_NmKeyPressed
 
     private void CariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CariActionPerformed
-        DlgBarcode bar=new DlgBarcode(null,false);
-        bar.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(bar.getTable().getSelectedRow()!= -1){                   
-                    Idpresensi.setText(bar.getTable().getValueAt(bar.getTable().getSelectedRow(),0).toString());                        
-                    Nik.setText(bar.getTable().getValueAt(bar.getTable().getSelectedRow(),1).toString());                        
-                    Nm.setText(bar.getTable().getValueAt(bar.getTable().getSelectedRow(),2).toString());                        
-                }  
-                catatan.requestFocus();
-                
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}            
-        });
-        
-        bar.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    bar.dispose();                    
+        if (bar == null || !bar.isDisplayable()) {
+            bar=new DlgBarcode(null,false);
+            bar.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bar.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(bar.getTable().getSelectedRow()!= -1){
+                        Idpresensi.setText(bar.getTable().getValueAt(bar.getTable().getSelectedRow(),0).toString());
+                        Nik.setText(bar.getTable().getValueAt(bar.getTable().getSelectedRow(),1).toString());
+                        Nm.setText(bar.getTable().getValueAt(bar.getTable().getSelectedRow(),2).toString());
+                    }
+                    catatan.requestFocus();
+                    bar=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        }); 
-        bar.emptTeks();
-        bar.isCek();
-        bar.setSize(internalFrame1.getWidth()-20, internalFrame1.getHeight()-20);
-        bar.setLocationRelativeTo(internalFrame1);
+            });
+
+            bar.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        bar.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            bar.setSize(internalFrame1.getWidth()-20, internalFrame1.getHeight()-20);
+            bar.setLocationRelativeTo(internalFrame1);
+        }
+        if (bar == null) return;
+        if (!bar.isVisible()) {
+            bar.emptTeks();
+            bar.isCek();
+        }
+
+        if (bar.isVisible()) {
+            bar.toFront();
+            return;
+        }
         bar.setVisible(true);
     }//GEN-LAST:event_CariActionPerformed
 

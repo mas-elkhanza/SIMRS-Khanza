@@ -19,7 +19,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -85,6 +84,7 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
+    private DlgCariPasien ibubayi;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -4178,52 +4178,50 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
     }//GEN-LAST:event_tbAPGARPropertyChange
 
     private void BtnIbuBayiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnIbuBayiActionPerformed
-        DlgCariPasien ibubayi=new DlgCariPasien(null,false);
-        ibubayi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ibubayi.getTable().getSelectedRow()!= -1){                   
-                    NoRMIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),0).toString());
-                    NmIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),1).toString());
-                    TglLahirIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),5).toString());
-                    NIKIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),2).toString());
-                    StatusPerkawinanIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),10).toString());
-                    tampilPersalinan();
-                }  
-                BtnIbuBayi.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-            
-        });
-        
-        ibubayi.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    ibubayi.dispose();
+        if (ibubayi == null || !ibubayi.isDisplayable()) {
+            ibubayi=new DlgCariPasien(null,false);
+            ibubayi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ibubayi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ibubayi.getTable().getSelectedRow()!= -1){
+                        NoRMIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),0).toString());
+                        NmIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),1).toString());
+                        TglLahirIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),5).toString());
+                        NIKIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),2).toString());
+                        StatusPerkawinanIbu.setText(ibubayi.getTable().getValueAt(ibubayi.getTable().getSelectedRow(),10).toString());
+                        tampilPersalinan();
+                    }
+                    BtnIbuBayi.requestFocus();
+                    ibubayi=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        ibubayi.emptTeks();
-        ibubayi.isCek();
-        ibubayi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ibubayi.setLocationRelativeTo(internalFrame1);
-        ibubayi.setAlwaysOnTop(false);
+            });
+
+            ibubayi.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        ibubayi.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            ibubayi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ibubayi.setLocationRelativeTo(internalFrame1);
+        }
+        if (ibubayi == null) return;
+        if (!ibubayi.isVisible()) {
+            ibubayi.emptTeks();
+            ibubayi.isCek();
+        }
+
+        if (ibubayi.isVisible()) {
+            ibubayi.toFront();
+            return;
+        }
         ibubayi.setVisible(true);
     }//GEN-LAST:event_BtnIbuBayiActionPerformed
 
