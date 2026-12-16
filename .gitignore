@@ -6,3 +6,4 @@ ss_temp/
 build/
 dist/
 *.class
+/nbproject/private/

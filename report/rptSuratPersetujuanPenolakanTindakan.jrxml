@@ -24,6 +24,8 @@
 	<parameter name="photo_penerima" class="java.lang.String"/>
 	<parameter name="photo_saksi" class="java.lang.String"/>
 	<parameter name="finger2" class="java.lang.String"/>
+	<parameter name="waktu_penerima" class="java.lang.String"/>
+	<parameter name="waktu_saksi" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select persetujuan_penolakan_tindakan.no_pernyataan,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,
 				pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,
@@ -36,7 +38,8 @@
 				persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,reg_periksa.sttsumur,
 				persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,
 				persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,
-				persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga 
+				persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,
+					persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi 
 				from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat 
 				inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis 
 				inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter 
@@ -93,6 +96,8 @@
 	<field name="hubungan_penerima_informasi" class="java.lang.String"/>
 	<field name="pernyataan" class="java.lang.String"/>
 	<field name="saksi_keluarga" class="java.lang.String"/>
+	<field name="pemberi_informasi" class="java.lang.String"/>
+	<field name="jenis_pemberi_informasi" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -310,7 +315,27 @@
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{kotars}+", "+$F{tanggal}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{kotars}+", "+$F{tanggal}+(($P{waktu_penerima}==null||$P{waktu_penerima}.trim().length()<19)?"":" Jam "+$P{waktu_penerima}.trim().substring(11,19))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="147" y="939" width="172" height="9" uuid="52a167e3-c68d-4cbb-9c45-20e9f329c4eb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($P{waktu_saksi}==null||$P{waktu_saksi}.trim().length()<19)?"":"Tgl/Jam : "+$P{waktu_saksi}.trim()]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="330" y="939" width="184" height="9" uuid="90aa105f-8dfb-44a2-ac08-88b9e95daf0f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($P{waktu_penerima}==null||$P{waktu_penerima}.trim().length()<19)?"":"Tgl/Jam : "+$P{waktu_penerima}.trim()]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="428" y="683" width="90" height="10" uuid="51f08870-37b2-4a71-b7ec-8f4d51db3bfd">
@@ -1477,7 +1502,7 @@
 					<font fontName="Tahoma" size="8" isBold="false" isItalic="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{pemberi_informasi}==null||$F{pemberi_informasi}.trim().equals(""))?$F{nm_dokter}:$F{pemberi_informasi}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement x="192" y="157" width="349" height="10" uuid="9eac8fbc-8b0f-4733-af91-6e553116a82c">
