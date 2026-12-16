@@ -2809,7 +2809,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
       
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_puma","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",21,new String[]{
+        if(Sequel.menyimpantf("skrining_puma","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",21,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             JK.getSelectedItem().toString(),skorJk.getText(),Usia.getSelectedItem().toString(),skorUsia.getText(),PernahMerokok.getSelectedItem().toString(),skorPernahMerokok.getText(),
             JumlahRokok.getText(),LamaMerokok.getText(),NafasPendek.getSelectedItem().toString(),skorNafas.getText(),Dahak.getSelectedItem().toString(),skordahak.getText(),

@@ -2640,7 +2640,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
       
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_adiksi_nikotin","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",18,new String[]{
+        if(Sequel.menyimpantf("skrining_adiksi_nikotin","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",18,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),RokokDihisab.getSelectedItem().toString(),NilaiRokokDihisab.getText(),
             MenyalakanRokok.getSelectedItem().toString(),NilaiMenyalakanRokok.getText(),TidakRela.getSelectedItem().toString(),NilaiTidakRela.getText(),JamPertama.getSelectedItem().toString(),NilaiJamPertama.getText(),
             RasaIngin.getSelectedItem().toString(),NilaiRasaIngin.getText(),SakitBerat.getSelectedItem().toString(),NilaiSakitBerat.getText(),TotalNilai.getText(),Kesimpulan.getText(),SkalaMotivasi.getSelectedItem().toString(),

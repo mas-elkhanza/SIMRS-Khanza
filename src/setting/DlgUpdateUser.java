@@ -238,7 +238,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,
             pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,
             pcra_icra_rekap_kinerja_kontraktor=false,pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,
-            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false;
+            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -918,7 +918,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         pcra_icra_monitoring_konstruksi=false;pcra_icra_item_evaluasi_konstruksi=false;pcra_icra_evaluasi_konstruksi=false;pcra_icra_rekap_status_proyek=false;pcra_icra_jadwal_monitoring_konstruksi=false;
         pcra_icra_jadwal_monitoring_infeksi=false;pcra_icra_pengingat_monitoring_konstruksi=false;pcra_icra_pengingat_monitoring_infeksi=false;pcra_icra_analisis_temuan_konstruksi=false;pcra_icra_analisis_temuan_infeksi=false;
         pcra_icra_rekap_kinerja_kontraktor=false;pcra_icra_rekap_kepatuhan_konstruksi=false;pcra_icra_rekap_kepatuhan_infeksi=false;rekap_kepatuhan_kebersihan_tangan=false;skp_rekap_kepatuhan_petugas=false;
-        rekap_kepatuhan_bundle_hais=false;rekap_kepatuhan_audit_ppi=false;
+        rekap_kepatuhan_bundle_hais=false;rekap_kepatuhan_audit_ppi=false;rekap_pasien_isolasi=false;
         try{    
             jml=0;
             for(i=0;i<tbUser.getRowCount();i++){
@@ -1197,7 +1197,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.pcra_icra_item_evaluasi_konstruksi,user.pcra_icra_evaluasi_konstruksi,user.pcra_icra_rekap_status_proyek,user.pcra_icra_jadwal_monitoring_konstruksi,"+
                 "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                 "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
-                "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();
@@ -1343,7 +1343,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     penilaian_awal_medis_gigi_mulut=rs.getBoolean("penilaian_awal_medis_gigi_mulut");laporan_meso=rs.getBoolean("laporan_meso");pcra_icra_kelas_kewaspadaan=rs.getBoolean("pcra_icra_kelas_kewaspadaan");pcra_icra_matriks_kelas_kewaspadaan=rs.getBoolean("pcra_icra_matriks_kelas_kewaspadaan");pcra_icra_pengkajian_risiko_infeksi=rs.getBoolean("pcra_icra_pengkajian_risiko_infeksi");pcra_icra_item_monitoring_infeksi=rs.getBoolean("pcra_icra_item_monitoring_infeksi");pcra_icra_monitoring_infeksi=rs.getBoolean("pcra_icra_monitoring_infeksi");pcra_icra_item_evaluasi=rs.getBoolean("pcra_icra_item_evaluasi");
                     pcra_icra_evaluasi_akhir=rs.getBoolean("pcra_icra_evaluasi_akhir");pcra_icra_item_monitoring_konstruksi=rs.getBoolean("pcra_icra_item_monitoring_konstruksi");pcra_icra_monitoring_konstruksi=rs.getBoolean("pcra_icra_monitoring_konstruksi");pcra_icra_item_evaluasi_konstruksi=rs.getBoolean("pcra_icra_item_evaluasi_konstruksi");pcra_icra_evaluasi_konstruksi=rs.getBoolean("pcra_icra_evaluasi_konstruksi");pcra_icra_rekap_status_proyek=rs.getBoolean("pcra_icra_rekap_status_proyek");pcra_icra_jadwal_monitoring_konstruksi=rs.getBoolean("pcra_icra_jadwal_monitoring_konstruksi");
                     pcra_icra_jadwal_monitoring_infeksi=rs.getBoolean("pcra_icra_jadwal_monitoring_infeksi");pcra_icra_pengingat_monitoring_konstruksi=rs.getBoolean("pcra_icra_pengingat_monitoring_konstruksi");pcra_icra_pengingat_monitoring_infeksi=rs.getBoolean("pcra_icra_pengingat_monitoring_infeksi");pcra_icra_analisis_temuan_konstruksi=rs.getBoolean("pcra_icra_analisis_temuan_konstruksi");pcra_icra_analisis_temuan_infeksi=rs.getBoolean("pcra_icra_analisis_temuan_infeksi");pcra_icra_rekap_kinerja_kontraktor=rs.getBoolean("pcra_icra_rekap_kinerja_kontraktor");pcra_icra_rekap_kepatuhan_konstruksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_konstruksi");
-                    pcra_icra_rekap_kepatuhan_infeksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi");rekap_kepatuhan_kebersihan_tangan=rs.getBoolean("rekap_kepatuhan_kebersihan_tangan");skp_rekap_kepatuhan_petugas=rs.getBoolean("skp_rekap_kepatuhan_petugas");rekap_kepatuhan_bundle_hais=rs.getBoolean("rekap_kepatuhan_bundle_hais");rekap_kepatuhan_audit_ppi=rs.getBoolean("rekap_kepatuhan_audit_ppi");
+                    pcra_icra_rekap_kepatuhan_infeksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi");rekap_kepatuhan_kebersihan_tangan=rs.getBoolean("rekap_kepatuhan_kebersihan_tangan");skp_rekap_kepatuhan_petugas=rs.getBoolean("skp_rekap_kepatuhan_petugas");rekap_kepatuhan_bundle_hais=rs.getBoolean("rekap_kepatuhan_bundle_hais");rekap_kepatuhan_audit_ppi=rs.getBoolean("rekap_kepatuhan_audit_ppi");rekap_pasien_isolasi=rs.getBoolean("rekap_pasien_isolasi");
                     setTampil();setTampil2();
                 }       
                 LCount.setText(""+tabMode.getRowCount());
@@ -6128,6 +6128,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         if("[C]Rekap Kepatuhan Audit PPI".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[C]Rekap Kepatuhan Audit PPI",rekap_kepatuhan_audit_ppi});
+        }
+
+        if("[J]Rekap Pasien Isolasi".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[J]Rekap Pasien Isolasi",rekap_pasien_isolasi});
         }
                 
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -11175,6 +11179,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
             if("[C]Rekap Kepatuhan Audit PPI".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","rekap_kepatuhan_audit_ppi='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[J]Rekap Pasien Isolasi".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","rekap_pasien_isolasi='"+tbUser.getValueAt(i,2).toString()+"'");
             }
                     
             if("[S]Suplier Toko".equals(tbUser.getValueAt(i,1).toString())){

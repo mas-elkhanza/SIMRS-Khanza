@@ -2836,7 +2836,7 @@ public final class RMSkriningInstrumenAMT extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_instrumen_amt","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",25,new String[]{
+        if(Sequel.menyimpantf("skrining_instrumen_amt","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",25,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             AMT1.getSelectedItem().toString(),NilaiAMT1.getText(),AMT2.getSelectedItem().toString(),NilaiAMT2.getText(),AMT3.getSelectedItem().toString(),NilaiAMT3.getText(),AMT4.getSelectedItem().toString(),NilaiAMT4.getText(), 
             AMT5.getSelectedItem().toString(),NilaiAMT5.getText(),AMT6.getSelectedItem().toString(),NilaiAMT6.getText(),AMT7.getSelectedItem().toString(),NilaiAMT7.getText(),AMT8.getSelectedItem().toString(),NilaiAMT8.getText(), 
