@@ -1007,11 +1007,6 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
 
         ThnCari.setName("ThnCari"); // NOI18N
         ThnCari.setPreferredSize(new java.awt.Dimension(70, 23));
-        ThnCari.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ThnCariItemStateChanged(evt);
-            }
-        });
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -2905,12 +2900,6 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
             });
         }
     }//GEN-LAST:event_formWindowOpened
-
-    private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
-        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
-            TabRawatMouseClicked(null);
-        }
-    }//GEN-LAST:event_ThnCariItemStateChanged
 
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
         if(TabRawat.getSelectedIndex()==0){

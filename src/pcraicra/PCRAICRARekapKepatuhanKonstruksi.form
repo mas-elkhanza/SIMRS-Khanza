@@ -217,9 +217,6 @@
                   <Dimension value="[80, 23]"/>
                 </Property>
               </Properties>
-              <Events>
-                <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="ThnCariItemStateChanged"/>
-              </Events>
             </Component>
             <Component class="widget.Label" name="jLabel8">
               <Properties>

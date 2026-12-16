@@ -48,7 +48,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -539,6 +539,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelSkriningPenglihatan();
         siapkanTabelSkriningPendengaran();
         siapkanTabelSkriningRisikoKankerPayudara();
+        siapkanTabelSkriningRisikoKankerParu();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -27511,6 +27512,138 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbSkriningRisikoKankerPayudara.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelSkriningRisikoKankerParu() {
+        tabModeSkriningRisikoKankerParu=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Jenis Kelamin","Nilai Jenis Kelamin","ID Observation Jenis Kelamin","Umur","Nilai Umur","ID Observation Usia","Pernah Kanker","Nilai Pernah Kanker",
+                "ID Observation Pernah Didiagnosis Kanker","Ada Keluarga Kanker","Nilai Ada Keluarga Kanker","ID Observation Keluarga Menderita Kanker","Riwayat Rokok","Nilai Riwayat Rokok","ID Observation Riwayat Merokok Atau Paparan Asap Rokok",
+                "Riwayat Bekerja Mengandung Karsinogen","Nilai Riwayat Bekerja Mengandung Karsinogen","ID Observation Riwayat Bekerja Di Lingkungan Karsinogen","Lingkungan Tinggal Polusi Tinggi","Nilai Lingkungan Tinggal Polusi Tinggi",
+                "ID Observation Lingkungan Tempat Tinggal Berpolusi Tinggi","Lingkungan Rumah Tidak Sehat","Nilai Lingkungan Rumah Tidak Sehat","ID Observation Lingkungan Dalam Rumah Tidak Sehat","Pernah Paru Kronik","Nilai Pernah Paru Kronik",
+                "ID Observation Pernah Didiagnosis/Diobati Penyakit Paru Kronik","Total Skor","ID Observation Total Skor","Hasil Skrining","Keterangan","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningRisikoKankerParu.setModel(tabModeSkriningRisikoKankerParu);
+        tbSkriningRisikoKankerParu.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningRisikoKankerParu.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 44; i++) {
+            TableColumn column = tbSkriningRisikoKankerParu.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(215);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(215);
+            }else if(i==41){
+                column.setPreferredWidth(180);
+            }else if(i==42){
+                column.setPreferredWidth(215);
+            }else if(i==43){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningRisikoKankerParu.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -28109,6 +28242,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalSkriningRisikoKankerPayudara = new widget.InternalFrame();
         ScrollSkriningRisikoKankerPayudara = new widget.ScrollPane();
         tbSkriningRisikoKankerPayudara = new widget.Table();
+        internalSkriningRisikoKankerParu = new widget.InternalFrame();
+        ScrollSkriningRisikoKankerParu = new widget.ScrollPane();
+        tbSkriningRisikoKankerParu = new widget.Table();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -31664,6 +31800,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Skrining Risiko Kanker Payudara", internalSkriningRisikoKankerPayudara);
 
+        internalSkriningRisikoKankerParu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningRisikoKankerParu.setName("internalSkriningRisikoKankerParu"); // NOI18N
+        internalSkriningRisikoKankerParu.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningRisikoKankerParu.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningRisikoKankerParu.setName("ScrollSkriningRisikoKankerParu"); // NOI18N
+        ScrollSkriningRisikoKankerParu.setOpaque(true);
+
+        tbSkriningRisikoKankerParu.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningRisikoKankerParu.setName("tbSkriningRisikoKankerParu"); // NOI18N
+        ScrollSkriningRisikoKankerParu.setViewportView(tbSkriningRisikoKankerParu);
+
+        internalSkriningRisikoKankerParu.add(ScrollSkriningRisikoKankerParu, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Risiko Kanker Paru", internalSkriningRisikoKankerParu);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -32541,6 +32693,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="SKRINING RISIKO KANKER PAYUDARA";
                 namaFile="DataSatuSehatCompositionRMESkriningRisikoKankerPayudara";
                 break;
+            case 171:
+                tabel=tbSkriningRisikoKankerParu;
+                judul="SKRINING RISIKO KANKER PARU";
+                namaFile="DataSatuSehatCompositionRMESkriningRisikoKankerParu";
+                break;
             default:
                 break;
         }
@@ -33045,6 +33202,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimSkriningPendengaran();
         }else if(TabRawat.getSelectedIndex()==170){
             KirimSkriningRisikoKankerPayudara();
+        }else if(TabRawat.getSelectedIndex()==171){
+            KirimSkriningRisikoKankerParu();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -33733,6 +33892,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 170:
                 for(i=0;i<tbSkriningRisikoKankerPayudara.getRowCount();i++){
                     tbSkriningRisikoKankerPayudara.setValueAt(true,i,0);
+                }   break;
+            case 171:
+                for(i=0;i<tbSkriningRisikoKankerParu.getRowCount();i++){
+                    tbSkriningRisikoKankerParu.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -34425,6 +34588,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbSkriningRisikoKankerPayudara.getRowCount();i++){
                     tbSkriningRisikoKankerPayudara.setValueAt(false,i,0);
                 }   break;
+            case 171:
+                for(i=0;i<tbSkriningRisikoKankerParu.getRowCount();i++){
+                    tbSkriningRisikoKankerParu.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -34958,6 +35125,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 170:
                 runBackground(() ->tampilSkriningRisikoKankerPayudara());
                 break;
+            case 171:
+                runBackground(() ->tampilSkriningRisikoKankerParu());
+                break;
             default:
                 break;
         }
@@ -35401,6 +35571,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateSkriningPendengaran();
         }else if(TabRawat.getSelectedIndex()==170){
             UpdateSkriningRisikoKankerPayudara();
+        }else if(TabRawat.getSelectedIndex()==171){
+            UpdateSkriningRisikoKankerParu();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -35906,6 +36078,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollSkriningPenglihatan;
     private widget.ScrollPane ScrollSkriningPendengaran;
     private widget.ScrollPane ScrollSkriningRisikoKankerPayudara;
+    private widget.ScrollPane ScrollSkriningRisikoKankerParu;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -36079,6 +36252,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalSkriningPenglihatan;
     private widget.InternalFrame internalSkriningPendengaran;
     private widget.InternalFrame internalSkriningRisikoKankerPayudara;
+    private widget.InternalFrame internalSkriningRisikoKankerParu;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -36262,6 +36436,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbSkriningPenglihatan;
     private widget.Table tbSkriningPendengaran;
     private widget.Table tbSkriningRisikoKankerPayudara;
+    private widget.Table tbSkriningRisikoKankerParu;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -48890,6 +49065,68 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         LCount.setText(""+tabModeSkriningRisikoKankerPayudara.getRowCount());
     }
 
+    private void tampilSkriningRisikoKankerParu() {
+        Valid.tabelKosong(tabModeSkriningRisikoKankerParu);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_risiko_kanker_paru.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_risiko_kanker_paru.jenis_kelamin,skrining_risiko_kanker_paru.nilai_jenis_kelamin,skrining_risiko_kanker_paru.id_observation_jenis_kelamin,skrining_risiko_kanker_paru.umur,"+
+               "skrining_risiko_kanker_paru.nilai_umur,skrining_risiko_kanker_paru.id_observation_umur,skrining_risiko_kanker_paru.pernah_kanker,skrining_risiko_kanker_paru.nilai_pernah_kanker,"+
+               "skrining_risiko_kanker_paru.id_observation_pernah_kanker,skrining_risiko_kanker_paru.ada_keluarga_kanker,skrining_risiko_kanker_paru.nilai_ada_keluarga_kanker,"+
+               "skrining_risiko_kanker_paru.id_observation_keluarga_kanker,skrining_risiko_kanker_paru.riwayat_rokok,skrining_risiko_kanker_paru.nilai_riwayat_rokok,"+
+               "skrining_risiko_kanker_paru.id_observation_riwayat_rokok,skrining_risiko_kanker_paru.riwayat_bekerja_mengandung_karsinogen,"+
+               "skrining_risiko_kanker_paru.nilai_riwayat_bekerja_mengandung_karsinogen,skrining_risiko_kanker_paru.id_observation_karsinogen,skrining_risiko_kanker_paru.lingkungan_tinggal_polusi_tinggi,"+
+               "skrining_risiko_kanker_paru.nilai_lingkungan_tinggal_polusi_tinggi,skrining_risiko_kanker_paru.id_observation_polusi,skrining_risiko_kanker_paru.lingkungan_rumah_tidak_sehat,"+
+               "skrining_risiko_kanker_paru.nilai_lingkungan_rumah_tidak_sehat,skrining_risiko_kanker_paru.id_observation_rumah_tidak_sehat,skrining_risiko_kanker_paru.pernah_paru_kronik,"+
+               "skrining_risiko_kanker_paru.nilai_pernah_paru_kronik,skrining_risiko_kanker_paru.id_observation_paru_kronik,skrining_risiko_kanker_paru.total_skor,"+
+               "skrining_risiko_kanker_paru.id_observation_total,skrining_risiko_kanker_paru.hasil_skrining,skrining_risiko_kanker_paru.keterangan,skrining_risiko_kanker_paru.id_observation_hasil,"+
+               "ifnull((select petugas.nama from petugas where petugas.nip=skrining_risiko_kanker_paru.nip),'') as nip,skrining_risiko_kanker_paru.id_observation_petugas,skrining_risiko_kanker_paru.id_composition "+
+               "from reg_periksa inner join skrining_risiko_kanker_paru on reg_periksa.no_rawat=skrining_risiko_kanker_paru.no_rawat inner join pegawai on skrining_risiko_kanker_paru.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_risiko_kanker_paru.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningRisikoKankerParu.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("jenis_kelamin"),rs.getString("nilai_jenis_kelamin"),rs.getString("id_observation_jenis_kelamin"),
+                        rs.getString("umur"),rs.getString("nilai_umur"),rs.getString("id_observation_umur"),rs.getString("pernah_kanker"),rs.getString("nilai_pernah_kanker"),
+                        rs.getString("id_observation_pernah_kanker"),rs.getString("ada_keluarga_kanker"),rs.getString("nilai_ada_keluarga_kanker"),rs.getString("id_observation_keluarga_kanker"),
+                        rs.getString("riwayat_rokok"),rs.getString("nilai_riwayat_rokok"),rs.getString("id_observation_riwayat_rokok"),rs.getString("riwayat_bekerja_mengandung_karsinogen"),
+                        rs.getString("nilai_riwayat_bekerja_mengandung_karsinogen"),rs.getString("id_observation_karsinogen"),rs.getString("lingkungan_tinggal_polusi_tinggi"),
+                        rs.getString("nilai_lingkungan_tinggal_polusi_tinggi"),rs.getString("id_observation_polusi"),rs.getString("lingkungan_rumah_tidak_sehat"),
+                        rs.getString("nilai_lingkungan_rumah_tidak_sehat"),rs.getString("id_observation_rumah_tidak_sehat"),rs.getString("pernah_paru_kronik"),rs.getString("nilai_pernah_paru_kronik"),
+                        rs.getString("id_observation_paru_kronik"),rs.getString("total_skor"),rs.getString("id_observation_total"),rs.getString("hasil_skrining"),rs.getString("keterangan"),
+                        rs.getString("id_observation_hasil"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeSkriningRisikoKankerParu.getRowCount());
+    }
+
     private void KirimTriaseIGDPrimer() {
         for(i=0;i<tbIGDPrimer.getRowCount();i++){
             if(tbIGDPrimer.getValueAt(i,0).toString().equals("true")&&(!tbIGDPrimer.getValueAt(i,4).toString().equals(""))&&(!tbIGDPrimer.getValueAt(i,7).toString().equals(""))){
@@ -50360,7 +50597,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("ata_triase_igd","no_rawat=?","id_composition=?",2,new String[]{
+                                if(Sequel.mengedittf("data_triase_igd","no_rawat=?","id_composition=?",2,new String[]{
                                     response.asText(),tbIGDPrimer.getValueAt(i,1).toString()
                                 })==true){
                                     tbIGDPrimer.setValueAt(response.asText(),i,39);
@@ -445449,6 +445686,1654 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Skrining Risiko Kanker Payudara : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningRisikoKankerParu() {
+        for(i=0;i<tbSkriningRisikoKankerParu.getRowCount();i++){
+            if(tbSkriningRisikoKankerParu.getValueAt(i,0).toString().equals("true")&&(!tbSkriningRisikoKankerParu.getValueAt(i,4).toString().equals(""))&&(!tbSkriningRisikoKankerParu.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningRisikoKankerParu.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningRisikoKankerParu.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Jenis Kelamin
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"76689-9\"," +
+                                                    "\"display\": \"Sex assigned at birth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Jenis Kelamin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,9).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_jenis_kelamin=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Jenis Kelamin : "+e);
+                        }
+                    }
+
+                    //Usia
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30525-0\"," +
+                                                    "\"display\": \"Age\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Usia\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,12).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_umur=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Usia : "+e);
+                        }
+                    }
+
+                    //Pernah Didiagnosis Kanker
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"266987004\"," +
+                                                    "\"display\": \"H/O: malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Pernah Didiagnosis Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,15).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_pernah_kanker=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernah Didiagnosis Kanker : "+e);
+                        }
+                    }
+
+                    //Keluarga Menderita Kanker
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"275937001\"," +
+                                                    "\"display\": \"Family history of malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Keluarga Menderita Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,18).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_keluarga_kanker=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keluarga Menderita Kanker : "+e);
+                        }
+                    }
+
+                    //Riwayat Merokok Atau Paparan Asap Rokok
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72166-2\"," +
+                                                    "\"display\": \"Tobacco smoking status\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Riwayat Merokok Atau Paparan Asap Rokok\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,21).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_riwayat_rokok=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Merokok Atau Paparan Asap Rokok : "+e);
+                        }
+                    }
+
+                    //Riwayat Bekerja Di Lingkungan Karsinogen
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1365731002\"," +
+                                                    "\"display\": \"Occupational exposure to carcinogenic substance\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Riwayat Bekerja Di Lingkungan Karsinogen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,24).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_karsinogen=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Bekerja Di Lingkungan Karsinogen : "+e);
+                        }
+                    }
+
+                    //Lingkungan Tempat Tinggal Berpolusi Tinggi
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"102426005\"," +
+                                                    "\"display\": \"Exposure to polluted air, non-occupational\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Lingkungan Tempat Tinggal Berpolusi Tinggi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,27).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_polusi=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,29);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Lingkungan Tempat Tinggal Berpolusi Tinggi : "+e);
+                        }
+                    }
+
+                    //Lingkungan Dalam Rumah Tidak Sehat
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Lingkungan Dalam Rumah Tidak Sehat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,30).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_rumah_tidak_sehat=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Lingkungan Dalam Rumah Tidak Sehat : "+e);
+                        }
+                    }
+
+                    //Pernah Didiagnosis/Diobati Penyakit Paru Kronik
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414415007\"," +
+                                                    "\"display\": \"History of chronic lung disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Pernah Didiagnosis/Diobati Penyakit Paru Kronik\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,33).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_paru_kronik=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,35);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernah Didiagnosis/Diobati Penyakit Paru Kronik : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,37).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningRisikoKankerParu.getValueAt(i,36).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_total=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,37);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tbSkriningRisikoKankerParu.getValueAt(i,38).toString()+"; Keterangan : "+tbSkriningRisikoKankerParu.getValueAt(i,39).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_hasil=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,40);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningRisikoKankerParu.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerParu.getValueAt(i,41).toString().equals("")?"-":tbSkriningRisikoKankerParu.getValueAt(i,41).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(), i,42);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Risiko Kanker Paru
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,11).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,14).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,17).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,20).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,23).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,26).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,29).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,32).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,35).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,37).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,40).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,42).toString().equals("")&&tbSkriningRisikoKankerParu.getValueAt(i,43).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Risiko Kanker Paru\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,35).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,37).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,40).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,42).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_paru","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbSkriningRisikoKankerParu.getValueAt(i,1).toString()
+                                })==true){
+                                    tbSkriningRisikoKankerParu.setValueAt(response.asText(),i,43);
+                                    tbSkriningRisikoKankerParu.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Risiko Kanker Paru : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningRisikoKankerParu() {
+        for(i=0;i<tbSkriningRisikoKankerParu.getRowCount();i++){
+            if(tbSkriningRisikoKankerParu.getValueAt(i,0).toString().equals("true")&&(!tbSkriningRisikoKankerParu.getValueAt(i,4).toString().equals(""))&&(!tbSkriningRisikoKankerParu.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningRisikoKankerParu.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningRisikoKankerParu.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Jenis Kelamin
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"76689-9\"," +
+                                                    "\"display\": \"Sex assigned at birth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Jenis Kelamin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,9).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Jenis Kelamin : "+e);
+                        }
+                    }
+
+                    //Usia
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30525-0\"," +
+                                                    "\"display\": \"Age\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Usia\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,12).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Usia : "+e);
+                        }
+                    }
+
+                    //Pernah Didiagnosis Kanker
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"266987004\"," +
+                                                    "\"display\": \"H/O: malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Pernah Didiagnosis Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,15).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernah Didiagnosis Kanker : "+e);
+                        }
+                    }
+
+                    //Keluarga Menderita Kanker
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"275937001\"," +
+                                                    "\"display\": \"Family history of malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Keluarga Menderita Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,18).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keluarga Menderita Kanker : "+e);
+                        }
+                    }
+
+                    //Riwayat Merokok Atau Paparan Asap Rokok
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72166-2\"," +
+                                                    "\"display\": \"Tobacco smoking status\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Riwayat Merokok Atau Paparan Asap Rokok\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,21).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Merokok Atau Paparan Asap Rokok : "+e);
+                        }
+                    }
+
+                    //Riwayat Bekerja Di Lingkungan Karsinogen
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1365731002\"," +
+                                                    "\"display\": \"Occupational exposure to carcinogenic substance\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Riwayat Bekerja Di Lingkungan Karsinogen\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,24).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Bekerja Di Lingkungan Karsinogen : "+e);
+                        }
+                    }
+
+                    //Lingkungan Tempat Tinggal Berpolusi Tinggi
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"102426005\"," +
+                                                    "\"display\": \"Exposure to polluted air, non-occupational\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Lingkungan Tempat Tinggal Berpolusi Tinggi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,27).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,29).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,29).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Lingkungan Tempat Tinggal Berpolusi Tinggi : "+e);
+                        }
+                    }
+
+                    //Lingkungan Dalam Rumah Tidak Sehat
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Lingkungan Dalam Rumah Tidak Sehat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,30).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Lingkungan Dalam Rumah Tidak Sehat : "+e);
+                        }
+                    }
+
+                    //Pernah Didiagnosis/Diobati Penyakit Paru Kronik
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414415007\"," +
+                                                    "\"display\": \"History of chronic lung disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Pernah Didiagnosis/Diobati Penyakit Paru Kronik\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerParu.getValueAt(i,33).toString()+"; Nilai : "+tbSkriningRisikoKankerParu.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,35).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,35).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pernah Didiagnosis/Diobati Penyakit Paru Kronik : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,37).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,37).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningRisikoKankerParu.getValueAt(i,36).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,37).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,37).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,40).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tbSkriningRisikoKankerParu.getValueAt(i,38).toString()+"; Keterangan : "+tbSkriningRisikoKankerParu.getValueAt(i,39).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,40).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,40).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,42).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Paru - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerParu.getValueAt(i,41).toString().equals("")?"-":tbSkriningRisikoKankerParu.getValueAt(i,41).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,42).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,42).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Risiko Kanker Paru
+                    if(!tbSkriningRisikoKankerParu.getValueAt(i,11).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,14).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,17).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,20).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,23).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,26).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,29).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,32).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,35).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,37).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,40).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,42).toString().equals("")&&!tbSkriningRisikoKankerParu.getValueAt(i,43).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerParu.getValueAt(i,43).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerParu.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningRisikoKankerParu.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Risiko Kanker Paru\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Anamnesis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,35).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,37).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,40).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerParu.getValueAt(i,42).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningRisikoKankerParu.getValueAt(i,43).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningRisikoKankerParu.getValueAt(i,43).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningRisikoKankerParu.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Risiko Kanker Paru : "+e);
                         }
                     }
                     masalahbuilder=null;

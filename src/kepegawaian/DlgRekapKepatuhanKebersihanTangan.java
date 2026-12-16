@@ -563,11 +563,6 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
 
         ThnCari.setName("ThnCari"); // NOI18N
         ThnCari.setPreferredSize(new java.awt.Dimension(70, 23));
-        ThnCari.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ThnCariItemStateChanged(evt);
-            }
-        });
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -1622,12 +1617,6 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         }
     }//GEN-LAST:event_formWindowOpened
 
-    private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
-        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
-            TabRawatMouseClicked(null);
-        }
-    }//GEN-LAST:event_ThnCariItemStateChanged
-
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
         if(TabRawat.getSelectedIndex()==0){
             if(new File("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem")<=60)){
@@ -2216,7 +2205,6 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                         jabatanpegawai[i]=Arrays.binarySearch(daftarjabatan,0,jumlahjabatan,datapegawai.get(i).path("Jabatan").asText(),String.CASE_INSENSITIVE_ORDER);
                     }
                     jumlah=new int[jumlahjabatan];
-                    audit=new int[jumlahjabatan];
                     ya=new int[jumlahjabatan][6];
                     dinilai=new int[jumlahjabatan][6];
                     sudahdihitung=new boolean[datapegawai.size()];
@@ -2325,7 +2313,6 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                     myObj.close();
                     root = null;
                     jumlah=new int[datadepartemen.size()];
-                    audit=new int[datadepartemen.size()];
                     ya=new int[datadepartemen.size()][6];
                     dinilai=new int[datadepartemen.size()][6];
                     sudahdihitung=new boolean[datapegawai.size()];
@@ -2434,7 +2421,6 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                     myObj.close();
                     root = null;
                     jumlah=new int[datapegawai.size()];
-                    audit=new int[datapegawai.size()];
                     ya=new int[datapegawai.size()][6];
                     dinilai=new int[datapegawai.size()][6];
                     sudahdihitung=new boolean[datapegawai.size()];

@@ -274,11 +274,6 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
 
         ThnCari.setName("ThnCari"); // NOI18N
         ThnCari.setPreferredSize(new java.awt.Dimension(80, 23));
-        ThnCari.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ThnCariItemStateChanged(evt);
-            }
-        });
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -737,19 +732,6 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
             });
         }
     }//GEN-LAST:event_formWindowOpened
-
-    private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
-        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
-            if(new File("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                runBackground(() ->tampil());
-            }else{
-                runBackground(() ->{
-                    unduhData();
-                    tampil();
-                });
-            }
-        }
-    }//GEN-LAST:event_ThnCariItemStateChanged
 
     /**
     * @param args the command line arguments
