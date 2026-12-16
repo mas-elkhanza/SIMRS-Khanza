@@ -293,6 +293,7 @@ public final class SuratPernyataanPasienUmum extends javax.swing.JDialog {
         MnSuratESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnSuratESign.setText("Surat Pernyataan Pasien Umum PDF E-Sign");
         MnSuratESign.setName("MnSuratESign"); // NOI18N
+        MnSuratESign.setPreferredSize(new java.awt.Dimension(265, 26));
         MnSuratESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnSuratESignActionPerformed(evt);
@@ -306,6 +307,7 @@ public final class SuratPernyataanPasienUmum extends javax.swing.JDialog {
         MnSuratSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnSuratSertisign.setText("Surat Pernyataan Pasien Umum PDF Sertisign");
         MnSuratSertisign.setName("MnSuratSertisign"); // NOI18N
+        MnSuratSertisign.setPreferredSize(new java.awt.Dimension(285, 26));
         MnSuratSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnSuratSertisignActionPerformed(evt);

@@ -228,7 +228,7 @@ public final class SuratButaWarna extends javax.swing.JDialog {
         MnCetakSuratButaWarna.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratButaWarna.setText("Cetak Surat Keterangan Buta Warna/ Tidak Buta Warna");
         MnCetakSuratButaWarna.setName("MnCetakSuratButaWarna"); // NOI18N
-        MnCetakSuratButaWarna.setPreferredSize(new java.awt.Dimension(346, 18));
+        MnCetakSuratButaWarna.setPreferredSize(new java.awt.Dimension(346, 26));
         MnCetakSuratButaWarna.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratButaWarnaActionPerformed(evt);
@@ -242,7 +242,7 @@ public final class SuratButaWarna extends javax.swing.JDialog {
         MnCetakSuratButaWarnaESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratButaWarnaESign.setText("Cetak Surat Keterangan Buta Warna/ Tidak Buta Warna PDF E-Sign");
         MnCetakSuratButaWarnaESign.setName("MnCetakSuratButaWarnaESign"); // NOI18N
-        MnCetakSuratButaWarnaESign.setPreferredSize(new java.awt.Dimension(385, 18));
+        MnCetakSuratButaWarnaESign.setPreferredSize(new java.awt.Dimension(385, 26));
         MnCetakSuratButaWarnaESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratButaWarnaESignActionPerformed(evt);
@@ -256,7 +256,7 @@ public final class SuratButaWarna extends javax.swing.JDialog {
         MnCetakSuratButaWarnaSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratButaWarnaSertisign.setText("Cetak Surat Keterangan Buta Warna/ Tidak Buta Warna PDF Sertisign");
         MnCetakSuratButaWarnaSertisign.setName("MnCetakSuratButaWarnaSertisign"); // NOI18N
-        MnCetakSuratButaWarnaSertisign.setPreferredSize(new java.awt.Dimension(405, 18));
+        MnCetakSuratButaWarnaSertisign.setPreferredSize(new java.awt.Dimension(405, 26));
         MnCetakSuratButaWarnaSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratButaWarnaSertisignActionPerformed(evt);

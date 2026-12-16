@@ -255,6 +255,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         MnSuratESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnSuratESign.setText("Surat Persetujuan Pemeriksaan HIV PDF E-Sign");
         MnSuratESign.setName("MnSuratESign"); // NOI18N
+        MnSuratESign.setPreferredSize(new java.awt.Dimension(295, 26));
         MnSuratESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnSuratESignActionPerformed(evt);
@@ -268,6 +269,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         MnSuratSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnSuratSertisign.setText("Surat Persetujuan Pemeriksaan HIV PDF Sertisign");
         MnSuratSertisign.setName("MnSuratSertisign"); // NOI18N
+        MnSuratSertisign.setPreferredSize(new java.awt.Dimension(315, 26));
         MnSuratSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnSuratSertisignActionPerformed(evt);

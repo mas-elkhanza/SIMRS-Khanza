@@ -1,5 +1,7 @@
 package kepegawaian;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -13,12 +15,14 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -71,10 +75,24 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private String namaperiode="",periodeawal="",periodeakhir="";
     private YearMonth bulanawal;
     private final DateTimeFormatter formatbulan=DateTimeFormatter.ofPattern("MMMM yyyy",Locale.forLanguageTag("id"));
-    private StringBuilder htmlContent;
+    private StringBuilder htmlContent,iyembuilder;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private SKPCariPenilaianPegawai caripengkajian;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private File file;
+    private JsonNode datapenilaian,datadetail,datakriteria,datakategori,datapegawai,datadepartemen;
+    private int j=0,jumlahjabatan=0,jumlahbelum=0,indekspenilaian=0,indekspegawai=-1,periode=0,kelompok=0,awal=0,akhir=0,tengah=0,banding=0;
+    private int[] observasi,petugas,tidaksasaran,sasarankriteria,departemenpegawai,jabatanpegawai;
+    private int[][] dinilai,patuh,nilaikelompok;
+    private boolean[] adasasaran,cocokpegawai,sudahdikaji;
+    private boolean[][] sudahdinilai;
+    private String nomor="",cari="";
+    private String[] daftarjabatan,terakhir;
+    private Integer[] urutan;
 
     /** Creates new form SKPRekapKepatuhanPetugas
      * @param parent
@@ -572,6 +590,11 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
 
         ThnCari.setName("ThnCari"); // NOI18N
         ThnCari.setPreferredSize(new java.awt.Dimension(70, 23));
+        ThnCari.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                ThnCariItemStateChanged(evt);
+            }
+        });
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -2251,7 +2274,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
+        if((new File("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem")>60)){
+            JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+            BtnAll.requestFocus();
+        }else{
+            runBackground(() ->tampil());
+        }
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -2276,7 +2304,10 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        BtnCariActionPerformed(null);
+        runBackground(() ->{
+            unduhData();
+            tampil();
+        });
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -2347,6 +2378,19 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             });
         }
     }//GEN-LAST:event_formWindowOpened
+
+    private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
+            if(new File("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampil());
+            }else{
+                runBackground(() ->{
+                    unduhData();
+                    tampil();
+                });
+            }
+        }
+    }//GEN-LAST:event_ThnCariItemStateChanged
 
     private void TabRincianMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRincianMouseClicked
         if(tbKepatuhan.getSelectedRow()!= -1){
@@ -2515,6 +2559,305 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private widget.Table tbRincianPetugas;
     // End of variables declaration//GEN-END:variables
 
+    private void unduhData(){
+        try{
+            file=new File("./cache/skprekappenilaian"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select skp_penilaian.nomor_penilaian,skp_penilaian.nik_dinilai,skp_penilaian.tanggal from skp_penilaian where skp_penilaian.tanggal between ? and ? order by binary skp_penilaian.nomor_penilaian");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NomorPenilaian\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NIKDinilai\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(3)).substring(0,19)).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekappenilaian\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select skp_detail_penilaian.nomor_penilaian,skp_detail_penilaian.kode_kriteria,skp_detail_penilaian.skala_penilaian from skp_detail_penilaian where skp_detail_penilaian.nomor_penilaian in (select skp_penilaian.nomor_penilaian from skp_penilaian where skp_penilaian.tanggal between ? and ?) order by binary skp_detail_penilaian.nomor_penilaian");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NomorPenilaian\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeKriteria\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SkalaPenilaian\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekapdetailpenilaian\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/skprekapkriteriapenilaian.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select skp_kriteria_penilaian.kode_kriteria,skp_kriteria_penilaian.nama_kriteria,skp_kriteria_penilaian.kode_kategori from skp_kriteria_penilaian order by binary skp_kriteria_penilaian.kode_kriteria");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodeKriteria\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaKriteria\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeKategori\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekapkriteriapenilaian\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/skprekapkategoripenilaian.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select skp_kategori_penilaian.kode_kategori,skp_kategori_penilaian.sasaran from skp_kategori_penilaian");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodeKategori\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Sasaran\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekapkategoripenilaian\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/skprekappegawai.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.departemen,pegawai.stts_aktif from pegawai order by binary pegawai.nik");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NIK\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Jabatan\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Departemen\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"StatusAktif\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekappegawai\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/skprekapdepartemen.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select departemen.dep_id,departemen.nama from departemen order by departemen.nama");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodeDepartemen\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaDepartemen\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekapdepartemen\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/skprekapriwayatpenilaian.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select skp_penilaian.nik_dinilai,skp_penilaian.tanggal from skp_penilaian where skp_penilaian.tanggal is not null");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NIKDinilai\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(2)).substring(0,19)).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"skprekapriwayatpenilaian\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void bacaData() throws Exception{
+        myObj = new FileReader("./cache/skprekappegawai.iyem");
+        root = mapper.readTree(myObj);
+        datapegawai = root.path("skprekappegawai");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/skprekapdepartemen.iyem");
+        root = mapper.readTree(myObj);
+        datadepartemen = root.path("skprekapdepartemen");
+        myObj.close();
+        root = null;
+
+        cari=TCari.getText().trim().toLowerCase();
+        departemenpegawai=new int[datapegawai.size()];
+        cocokpegawai=new boolean[datapegawai.size()];
+        for(i=0;i<datapegawai.size();i++){
+            departemenpegawai[i]=-1;
+            for(j=0;j<datadepartemen.size();j++){
+                if(datadepartemen.get(j).path("KodeDepartemen").asText().equals(datapegawai.get(i).path("Departemen").asText())){
+                    departemenpegawai[i]=j;
+                    break;
+                }
+            }
+            if(departemenpegawai[i]>=0){
+                cocokpegawai[i]=cari.equals("")||datapegawai.get(i).path("NIK").asText().toLowerCase().contains(cari)||datapegawai.get(i).path("Nama").asText().toLowerCase().contains(cari)||
+                        datapegawai.get(i).path("Jabatan").asText().toLowerCase().contains(cari)||datadepartemen.get(departemenpegawai[i]).path("NamaDepartemen").asText().toLowerCase().contains(cari);
+            }
+        }
+    }
+
+    private void bacaDetail() throws Exception{
+        myObj = new FileReader("./cache/skprekappenilaian"+ThnCari.getSelectedItem()+".iyem");
+        root = mapper.readTree(myObj);
+        datapenilaian = root.path("skprekappenilaian");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem");
+        root = mapper.readTree(myObj);
+        datadetail = root.path("skprekapdetailpenilaian");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/skprekapkriteriapenilaian.iyem");
+        root = mapper.readTree(myObj);
+        datakriteria = root.path("skprekapkriteriapenilaian");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/skprekapkategoripenilaian.iyem");
+        root = mapper.readTree(myObj);
+        datakategori = root.path("skprekapkategoripenilaian");
+        myObj.close();
+        root = null;
+
+        sasarankriteria=new int[datakriteria.size()];
+        for(i=0;i<datakriteria.size();i++){
+            for(JsonNode list:datakategori){
+                if(list.path("KodeKategori").asText().equals(datakriteria.get(i).path("KodeKategori").asText())){
+                    if(list.path("Sasaran").asText().matches("[1-6]")){
+                        sasarankriteria[i]=Integer.parseInt(list.path("Sasaran").asText());
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    private void kosongkanData(){
+        datapenilaian=null;
+        datadetail=null;
+        datakriteria=null;
+        datakategori=null;
+        datapegawai=null;
+        datadepartemen=null;
+        sasarankriteria=null;
+        daftarjabatan=null;
+        departemenpegawai=null;
+        jabatanpegawai=null;
+        cocokpegawai=null;
+        observasi=null;
+        petugas=null;
+        dinilai=null;
+        patuh=null;
+        sudahdinilai=null;
+        adasasaran=null;
+        tidaksasaran=null;
+        nilaikelompok=null;
+        sudahdikaji=null;
+        terakhir=null;
+        urutan=null;
+    }
+
     private void tampil(){
         Valid.tabelKosong(tabModeKepatuhan);
         Valid.tabelKosong(tabModeKriteria);
@@ -2524,90 +2867,230 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         Valid.tabelKosong(tabModeBelum);
         Valid.tabelKosong(tabModeINM);
         try{
-            ps=koneksi.prepareStatement(
-                "select rekap.periode,rekap.observasi,rekap.petugas,"+
-                "concat(rekap.patuh1,'/',rekap.dinilai1) as skp1,ifnull(round(rekap.patuh1*100/rekap.dinilai1,1),'-') as persen1,"+
-                "concat(rekap.patuh2,'/',rekap.dinilai2) as skp2,ifnull(round(rekap.patuh2*100/rekap.dinilai2,1),'-') as persen2,"+
-                "concat(rekap.patuh3,'/',rekap.dinilai3) as skp3,ifnull(round(rekap.patuh3*100/rekap.dinilai3,1),'-') as persen3,"+
-                "concat(rekap.patuh4,'/',rekap.dinilai4) as skp4,ifnull(round(rekap.patuh4*100/rekap.dinilai4,1),'-') as persen4,"+
-                "concat(rekap.patuh5,'/',rekap.dinilai5) as skp5,ifnull(round(rekap.patuh5*100/rekap.dinilai5,1),'-') as persen5,"+
-                "concat(rekap.patuh6,'/',rekap.dinilai6) as skp6,ifnull(round(rekap.patuh6*100/rekap.dinilai6,1),'-') as persen6 from ("+
-                "select penilaian.periode,count(distinct penilaian.nomor_penilaian) as observasi,count(distinct penilaian.nik_dinilai) as petugas,"+
-                "sum(if(penilaian.sasaran='1',1,0)) as dinilai1,sum(if(penilaian.sasaran='1' and penilaian.tidak=0,1,0)) as patuh1,"+
-                "sum(if(penilaian.sasaran='2',1,0)) as dinilai2,sum(if(penilaian.sasaran='2' and penilaian.tidak=0,1,0)) as patuh2,"+
-                "sum(if(penilaian.sasaran='3',1,0)) as dinilai3,sum(if(penilaian.sasaran='3' and penilaian.tidak=0,1,0)) as patuh3,"+
-                "sum(if(penilaian.sasaran='4',1,0)) as dinilai4,sum(if(penilaian.sasaran='4' and penilaian.tidak=0,1,0)) as patuh4,"+
-                "sum(if(penilaian.sasaran='5',1,0)) as dinilai5,sum(if(penilaian.sasaran='5' and penilaian.tidak=0,1,0)) as patuh5,"+
-                "sum(if(penilaian.sasaran='6',1,0)) as dinilai6,sum(if(penilaian.sasaran='6' and penilaian.tidak=0,1,0)) as patuh6 from ("+
-                "select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(skp_penilaian.tanggal,'%Y-%m')":
-                "concat(year(skp_penilaian.tanggal),'-',elt(quarter(skp_penilaian.tanggal),'I','II','III','IV'))")+" as periode,"+
-                "skp_penilaian.nomor_penilaian,skp_penilaian.nik_dinilai,skp_kategori_penilaian.sasaran,"+
-                "sum(if(skp_detail_penilaian.skala_penilaian='Tidak',1,0)) as tidak "+
-                "from skp_penilaian inner join pegawai on pegawai.nik=skp_penilaian.nik_dinilai inner join departemen on departemen.dep_id=pegawai.departemen "+
-                "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
-                "inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
-                "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori "+
-                "where skp_penilaian.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (skp_penilaian.nik_dinilai like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
-                "group by skp_penilaian.nomor_penilaian,periode,skp_penilaian.nik_dinilai,skp_kategori_penilaian.sasaran) as penilaian "+
-                "group by penilaian.periode with rollup) as rekap order by rekap.periode is null,rekap.periode"
-            );
-            try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps.setString(6,"%"+TCari.getText().trim()+"%");
-                }
-                rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
+            bacaData();
+            bacaDetail();
+            observasi=new int[13];
+            petugas=new int[13];
+            dinilai=new int[13][7];
+            patuh=new int[13][7];
+            sudahdinilai=new boolean[datapegawai.size()][13];
+            adasasaran=new boolean[7];
+            tidaksasaran=new int[7];
+            indekspenilaian=0;
+            indekspegawai=-1;
+            periode=0;
+            nomor="";
+            for(JsonNode list:datadetail){
+                if(!list.path("NomorPenilaian").asText().equals(nomor)){
+                    if(indekspegawai>=0){
+                        if(adasasaran[1]==true){
+                            dinilai[periode][1]++;
+                            dinilai[0][1]++;
+                            if(tidaksasaran[1]==0){
+                                patuh[periode][1]++;
+                                patuh[0][1]++;
+                            }
                         }
+                        if(adasasaran[2]==true){
+                            dinilai[periode][2]++;
+                            dinilai[0][2]++;
+                            if(tidaksasaran[2]==0){
+                                patuh[periode][2]++;
+                                patuh[0][2]++;
+                            }
+                        }
+                        if(adasasaran[3]==true){
+                            dinilai[periode][3]++;
+                            dinilai[0][3]++;
+                            if(tidaksasaran[3]==0){
+                                patuh[periode][3]++;
+                                patuh[0][3]++;
+                            }
+                        }
+                        if(adasasaran[4]==true){
+                            dinilai[periode][4]++;
+                            dinilai[0][4]++;
+                            if(tidaksasaran[4]==0){
+                                patuh[periode][4]++;
+                                patuh[0][4]++;
+                            }
+                        }
+                        if(adasasaran[5]==true){
+                            dinilai[periode][5]++;
+                            dinilai[0][5]++;
+                            if(tidaksasaran[5]==0){
+                                patuh[periode][5]++;
+                                patuh[0][5]++;
+                            }
+                        }
+                        if(adasasaran[6]==true){
+                            dinilai[periode][6]++;
+                            dinilai[0][6]++;
+                            if(tidaksasaran[6]==0){
+                                patuh[periode][6]++;
+                                patuh[0][6]++;
+                            }
+                        }
+                    }
+                    nomor=list.path("NomorPenilaian").asText();
+                    adasasaran=new boolean[7];
+                    tidaksasaran=new int[7];
+                    while((indekspenilaian<datapenilaian.size())&&(datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().compareTo(nomor)<0)){
+                        indekspenilaian++;
+                    }
+                    indekspegawai=-1;
+                    if((indekspenilaian<datapenilaian.size())&&datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().equals(nomor)){
+                        awal=0;
+                        akhir=datapegawai.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=datapegawai.get(tengah).path("NIK").asText().compareTo(datapenilaian.get(indekspenilaian).path("NIKDinilai").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if(cocokpegawai[tengah]==true){
+                                    indekspegawai=tengah;
+                                }
+                                break;
+                            }
+                        }
+                        if(indekspegawai>=0){
+                            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                                periode=Integer.parseInt(datapenilaian.get(indekspenilaian).path("Tanggal").asText().substring(5,7));
+                            }else{
+                                periode=(Integer.parseInt(datapenilaian.get(indekspenilaian).path("Tanggal").asText().substring(5,7))+2)/3;
+                            }
+                            observasi[periode]++;
+                            observasi[0]++;
+                            if(sudahdinilai[indekspegawai][periode]==false){
+                                petugas[periode]++;
+                                sudahdinilai[indekspegawai][periode]=true;
+                            }
+                            if(sudahdinilai[indekspegawai][0]==false){
+                                petugas[0]++;
+                                sudahdinilai[indekspegawai][0]=true;
+                            }
+                        }
+                    }
+                }
+                if(indekspegawai>=0){
+                    awal=0;
+                    akhir=datakriteria.size()-1;
+                    while(awal<=akhir){
+                        tengah=(awal+akhir)/2;
+                        banding=datakriteria.get(tengah).path("KodeKriteria").asText().compareTo(list.path("KodeKriteria").asText());
+                        if(banding<0){
+                            awal=tengah+1;
+                        }else if(banding>0){
+                            akhir=tengah-1;
+                        }else{
+                            adasasaran[sasarankriteria[tengah]]=true;
+                            if(list.path("SkalaPenilaian").asText().equals("Tidak")){
+                                tidaksasaran[sasarankriteria[tengah]]++;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            if(indekspegawai>=0){
+                if(adasasaran[1]==true){
+                    dinilai[periode][1]++;
+                    dinilai[0][1]++;
+                    if(tidaksasaran[1]==0){
+                        patuh[periode][1]++;
+                        patuh[0][1]++;
+                    }
+                }
+                if(adasasaran[2]==true){
+                    dinilai[periode][2]++;
+                    dinilai[0][2]++;
+                    if(tidaksasaran[2]==0){
+                        patuh[periode][2]++;
+                        patuh[0][2]++;
+                    }
+                }
+                if(adasasaran[3]==true){
+                    dinilai[periode][3]++;
+                    dinilai[0][3]++;
+                    if(tidaksasaran[3]==0){
+                        patuh[periode][3]++;
+                        patuh[0][3]++;
+                    }
+                }
+                if(adasasaran[4]==true){
+                    dinilai[periode][4]++;
+                    dinilai[0][4]++;
+                    if(tidaksasaran[4]==0){
+                        patuh[periode][4]++;
+                        patuh[0][4]++;
+                    }
+                }
+                if(adasasaran[5]==true){
+                    dinilai[periode][5]++;
+                    dinilai[0][5]++;
+                    if(tidaksasaran[5]==0){
+                        patuh[periode][5]++;
+                        patuh[0][5]++;
+                    }
+                }
+                if(adasasaran[6]==true){
+                    dinilai[periode][6]++;
+                    dinilai[0][6]++;
+                    if(tidaksasaran[6]==0){
+                        patuh[periode][6]++;
+                        patuh[0][6]++;
+                    }
+                }
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(observasi[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            namaperiode,rs.getString("observasi"),rs.getString("petugas"),
-                            rs.getString("skp1"),rs.getString("persen1"),
-                            rs.getString("skp2"),rs.getString("persen2"),
-                            rs.getString("skp3"),rs.getString("persen3"),
-                            rs.getString("skp4"),rs.getString("persen4"),
-                            rs.getString("skp5"),rs.getString("persen5"),
-                            rs.getString("skp6"),rs.getString("persen6")
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+observasi[i],""+petugas[i],
+                            patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+Valid.SetAngka8(patuh[i][1]*100.0/dinilai[i][1],1)),
+                            patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+Valid.SetAngka8(patuh[i][2]*100.0/dinilai[i][2],1)),
+                            patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+Valid.SetAngka8(patuh[i][3]*100.0/dinilai[i][3],1)),
+                            patuh[i][4]+"/"+dinilai[i][4],(dinilai[i][4]==0?"-":""+Valid.SetAngka8(patuh[i][4]*100.0/dinilai[i][4],1)),
+                            patuh[i][5]+"/"+dinilai[i][5],(dinilai[i][5]==0?"-":""+Valid.SetAngka8(patuh[i][5]*100.0/dinilai[i][5],1)),
+                            patuh[i][6]+"/"+dinilai[i][6],(dinilai[i][6]==0?"-":""+Valid.SetAngka8(patuh[i][6]*100.0/dinilai[i][6],1))
                         });
                     }
-                }else{
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
-                        }
+                }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(observasi[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            namaperiode,rs.getString("observasi"),rs.getString("petugas"),
-                            rs.getString("skp1"),rs.getString("persen1"),
-                            rs.getString("skp2"),rs.getString("persen2"),
-                            rs.getString("skp3"),rs.getString("persen3"),
-                            rs.getString("skp4"),rs.getString("persen4"),
-                            rs.getString("skp5"),rs.getString("persen5"),
-                            rs.getString("skp6"),rs.getString("persen6")
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+observasi[i],""+petugas[i],
+                            patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+Valid.SetAngka8(patuh[i][1]*100.0/dinilai[i][1],1)),
+                            patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+Valid.SetAngka8(patuh[i][2]*100.0/dinilai[i][2],1)),
+                            patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+Valid.SetAngka8(patuh[i][3]*100.0/dinilai[i][3],1)),
+                            patuh[i][4]+"/"+dinilai[i][4],(dinilai[i][4]==0?"-":""+Valid.SetAngka8(patuh[i][4]*100.0/dinilai[i][4],1)),
+                            patuh[i][5]+"/"+dinilai[i][5],(dinilai[i][5]==0?"-":""+Valid.SetAngka8(patuh[i][5]*100.0/dinilai[i][5],1)),
+                            patuh[i][6]+"/"+dinilai[i][6],(dinilai[i][6]==0?"-":""+Valid.SetAngka8(patuh[i][6]*100.0/dinilai[i][6],1))
                         });
                     }
                 }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
-                }
+            }
+            if(observasi[0]>0){
+                tabModeKepatuhan.addRow(new Object[]{
+                    "Total :",""+observasi[0],""+petugas[0],
+                    patuh[0][1]+"/"+dinilai[0][1],(dinilai[0][1]==0?"-":""+Valid.SetAngka8(patuh[0][1]*100.0/dinilai[0][1],1)),
+                    patuh[0][2]+"/"+dinilai[0][2],(dinilai[0][2]==0?"-":""+Valid.SetAngka8(patuh[0][2]*100.0/dinilai[0][2],1)),
+                    patuh[0][3]+"/"+dinilai[0][3],(dinilai[0][3]==0?"-":""+Valid.SetAngka8(patuh[0][3]*100.0/dinilai[0][3],1)),
+                    patuh[0][4]+"/"+dinilai[0][4],(dinilai[0][4]==0?"-":""+Valid.SetAngka8(patuh[0][4]*100.0/dinilai[0][4],1)),
+                    patuh[0][5]+"/"+dinilai[0][5],(dinilai[0][5]==0?"-":""+Valid.SetAngka8(patuh[0][5]*100.0/dinilai[0][5],1)),
+                    patuh[0][6]+"/"+dinilai[0][6],(dinilai[0][6]==0?"-":""+Valid.SetAngka8(patuh[0][6]*100.0/dinilai[0][6],1))
+                });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModeKepatuhan.getRowCount()>0?tabModeKepatuhan.getRowCount()-1:0));
     }
@@ -2631,88 +3114,690 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             if(TabRincian.getSelectedIndex()==0){
                 Valid.tabelKosong(tabModeKriteria);
                 try{
-                    ps=koneksi.prepareStatement(
-                        "select skp_kategori_penilaian.sasaran,skp_kriteria_penilaian.nama_kriteria,count(skp_detail_penilaian.skala_penilaian) as dinilai,"+
-                        "sum(if(skp_detail_penilaian.skala_penilaian='Ya',1,0)) as ya,sum(if(skp_detail_penilaian.skala_penilaian='Tidak',1,0)) as tidak,"+
-                        "ifnull(round(sum(if(skp_detail_penilaian.skala_penilaian='Ya',1,0))*100/count(skp_detail_penilaian.skala_penilaian),1),'-') as persen "+
-                        "from skp_penilaian inner join pegawai on pegawai.nik=skp_penilaian.nik_dinilai inner join departemen on departemen.dep_id=pegawai.departemen "+
-                        "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
-                        "inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
-                        "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori "+
-                        "where skp_penilaian.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (skp_penilaian.nik_dinilai like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
-                        "group by skp_kriteria_penilaian.kode_kriteria,skp_kategori_penilaian.sasaran,skp_kriteria_penilaian.nama_kriteria "+
-                        "order by tidak desc,skp_kategori_penilaian.sasaran,skp_kriteria_penilaian.kode_kriteria"
-                    );
-                    try {
-                        ps.setString(1,periodeawal);
-                        ps.setString(2,periodeakhir);
-                        if(!TCari.getText().trim().equals("")){
-                            ps.setString(3,"%"+TCari.getText().trim()+"%");
-                            ps.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps.setString(6,"%"+TCari.getText().trim()+"%");
+                    bacaData();
+                    bacaDetail();
+                    nilaikelompok=new int[datakriteria.size()][4];
+                    indekspenilaian=0;
+                    indekspegawai=-1;
+                    nomor="";
+                    for(JsonNode list:datadetail){
+                        if(!list.path("NomorPenilaian").asText().equals(nomor)){
+                            nomor=list.path("NomorPenilaian").asText();
+                            while((indekspenilaian<datapenilaian.size())&&(datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().compareTo(nomor)<0)){
+                                indekspenilaian++;
+                            }
+                            indekspegawai=-1;
+                            if((indekspenilaian<datapenilaian.size())&&datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().equals(nomor)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeawal)>=0)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                                awal=0;
+                                akhir=datapegawai.size()-1;
+                                while(awal<=akhir){
+                                    tengah=(awal+akhir)/2;
+                                    banding=datapegawai.get(tengah).path("NIK").asText().compareTo(datapenilaian.get(indekspenilaian).path("NIKDinilai").asText());
+                                    if(banding<0){
+                                        awal=tengah+1;
+                                    }else if(banding>0){
+                                        akhir=tengah-1;
+                                    }else{
+                                        if(cocokpegawai[tengah]==true){
+                                            indekspegawai=tengah;
+                                        }
+                                        break;
+                                    }
+                                }
+                            }
                         }
-                        rs=ps.executeQuery();
-                        while(rs.next()){
+                        if(indekspegawai>=0){
+                            awal=0;
+                            akhir=datakriteria.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datakriteria.get(tengah).path("KodeKriteria").asText().compareTo(list.path("KodeKriteria").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    nilaikelompok[tengah][3]++;
+                                    if(list.path("SkalaPenilaian").asText().equals("Ya")){
+                                        nilaikelompok[tengah][0]++;
+                                        nilaikelompok[tengah][1]++;
+                                    }else if(list.path("SkalaPenilaian").asText().equals("Tidak")){
+                                        nilaikelompok[tengah][0]++;
+                                        nilaikelompok[tengah][2]++;
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    urutan=new Integer[datakriteria.size()];
+                    for(i=0;i<datakriteria.size();i++){
+                        urutan[i]=i;
+                    }
+                    Arrays.sort(urutan,(kriteria1,kriteria2)->{
+                        banding=nilaikelompok[kriteria2][2]-nilaikelompok[kriteria1][2];
+                        if(banding==0){
+                            banding=sasarankriteria[kriteria1]-sasarankriteria[kriteria2];
+                            if(banding==0){
+                                banding=kriteria1-kriteria2;
+                            }
+                        }
+                        return banding;
+                    });
+                    for(i=0;i<datakriteria.size();i++){
+                        if(nilaikelompok[urutan[i]][3]>0){
                             tabModeKriteria.addRow(new Object[]{
-                                rs.getString("sasaran"),rs.getString("nama_kriteria"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("tidak"),rs.getString("persen")
+                                ""+sasarankriteria[urutan[i]],datakriteria.get(urutan[i]).path("NamaKriteria").asText(),""+nilaikelompok[urutan[i]][0],""+nilaikelompok[urutan[i]][1],""+nilaikelompok[urutan[i]][2],
+                                (nilaikelompok[urutan[i]][0]==0?"-":""+Valid.SetAngka8(nilaikelompok[urutan[i]][1]*100.0/nilaikelompok[urutan[i]][0],1))
                             });
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif : "+e);
-                    } finally{
-                        if(rs!=null){
-                            rs.close();
-                        }
-                        if(ps!=null){
-                            ps.close();
                         }
                     }
                 }catch(Exception e){
                     System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
+                }
+            }else if(TabRincian.getSelectedIndex()==1){
+                Valid.tabelKosong(tabModeJabatan);
+                try{
+                    bacaData();
+                    bacaDetail();
+                    daftarjabatan=new String[datapegawai.size()];
+                    for(i=0;i<datapegawai.size();i++){
+                        daftarjabatan[i]=datapegawai.get(i).path("Jabatan").asText();
+                    }
+                    Arrays.sort(daftarjabatan,String.CASE_INSENSITIVE_ORDER);
+                    jumlahjabatan=0;
+                    for(i=0;i<daftarjabatan.length;i++){
+                        if((jumlahjabatan==0)||(daftarjabatan[i].equalsIgnoreCase(daftarjabatan[jumlahjabatan-1])==false)){
+                            daftarjabatan[jumlahjabatan]=daftarjabatan[i];
+                            jumlahjabatan++;
+                        }
+                    }
+                    jabatanpegawai=new int[datapegawai.size()];
+                    for(i=0;i<datapegawai.size();i++){
+                        jabatanpegawai[i]=Arrays.binarySearch(daftarjabatan,0,jumlahjabatan,datapegawai.get(i).path("Jabatan").asText(),String.CASE_INSENSITIVE_ORDER);
+                    }
+                    nilaikelompok=new int[jumlahjabatan][13];
+                    adasasaran=new boolean[7];
+                    tidaksasaran=new int[7];
+                    indekspenilaian=0;
+                    indekspegawai=-1;
+                    kelompok=0;
+                    nomor="";
+                    for(JsonNode list:datadetail){
+                        if(!list.path("NomorPenilaian").asText().equals(nomor)){
+                            if(indekspegawai>=0){
+                                if(adasasaran[1]==true){
+                                    nilaikelompok[kelompok][1]++;
+                                    if(tidaksasaran[1]==0){
+                                        nilaikelompok[kelompok][7]++;
+                                    }
+                                }
+                                if(adasasaran[2]==true){
+                                    nilaikelompok[kelompok][2]++;
+                                    if(tidaksasaran[2]==0){
+                                        nilaikelompok[kelompok][8]++;
+                                    }
+                                }
+                                if(adasasaran[3]==true){
+                                    nilaikelompok[kelompok][3]++;
+                                    if(tidaksasaran[3]==0){
+                                        nilaikelompok[kelompok][9]++;
+                                    }
+                                }
+                                if(adasasaran[4]==true){
+                                    nilaikelompok[kelompok][4]++;
+                                    if(tidaksasaran[4]==0){
+                                        nilaikelompok[kelompok][10]++;
+                                    }
+                                }
+                                if(adasasaran[5]==true){
+                                    nilaikelompok[kelompok][5]++;
+                                    if(tidaksasaran[5]==0){
+                                        nilaikelompok[kelompok][11]++;
+                                    }
+                                }
+                                if(adasasaran[6]==true){
+                                    nilaikelompok[kelompok][6]++;
+                                    if(tidaksasaran[6]==0){
+                                        nilaikelompok[kelompok][12]++;
+                                    }
+                                }
+                            }
+                            nomor=list.path("NomorPenilaian").asText();
+                            adasasaran=new boolean[7];
+                            tidaksasaran=new int[7];
+                            while((indekspenilaian<datapenilaian.size())&&(datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().compareTo(nomor)<0)){
+                                indekspenilaian++;
+                            }
+                            indekspegawai=-1;
+                            if((indekspenilaian<datapenilaian.size())&&datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().equals(nomor)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeawal)>=0)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                                awal=0;
+                                akhir=datapegawai.size()-1;
+                                while(awal<=akhir){
+                                    tengah=(awal+akhir)/2;
+                                    banding=datapegawai.get(tengah).path("NIK").asText().compareTo(datapenilaian.get(indekspenilaian).path("NIKDinilai").asText());
+                                    if(banding<0){
+                                        awal=tengah+1;
+                                    }else if(banding>0){
+                                        akhir=tengah-1;
+                                    }else{
+                                        if(cocokpegawai[tengah]==true){
+                                            indekspegawai=tengah;
+                                        }
+                                        break;
+                                    }
+                                }
+                                if(indekspegawai>=0){
+                                    kelompok=jabatanpegawai[indekspegawai];
+                                    nilaikelompok[kelompok][0]++;
+                                }
+                            }
+                        }
+                        if(indekspegawai>=0){
+                            awal=0;
+                            akhir=datakriteria.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datakriteria.get(tengah).path("KodeKriteria").asText().compareTo(list.path("KodeKriteria").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    adasasaran[sasarankriteria[tengah]]=true;
+                                    if(list.path("SkalaPenilaian").asText().equals("Tidak")){
+                                        tidaksasaran[sasarankriteria[tengah]]++;
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if(indekspegawai>=0){
+                        if(adasasaran[1]==true){
+                            nilaikelompok[kelompok][1]++;
+                            if(tidaksasaran[1]==0){
+                                nilaikelompok[kelompok][7]++;
+                            }
+                        }
+                        if(adasasaran[2]==true){
+                            nilaikelompok[kelompok][2]++;
+                            if(tidaksasaran[2]==0){
+                                nilaikelompok[kelompok][8]++;
+                            }
+                        }
+                        if(adasasaran[3]==true){
+                            nilaikelompok[kelompok][3]++;
+                            if(tidaksasaran[3]==0){
+                                nilaikelompok[kelompok][9]++;
+                            }
+                        }
+                        if(adasasaran[4]==true){
+                            nilaikelompok[kelompok][4]++;
+                            if(tidaksasaran[4]==0){
+                                nilaikelompok[kelompok][10]++;
+                            }
+                        }
+                        if(adasasaran[5]==true){
+                            nilaikelompok[kelompok][5]++;
+                            if(tidaksasaran[5]==0){
+                                nilaikelompok[kelompok][11]++;
+                            }
+                        }
+                        if(adasasaran[6]==true){
+                            nilaikelompok[kelompok][6]++;
+                            if(tidaksasaran[6]==0){
+                                nilaikelompok[kelompok][12]++;
+                            }
+                        }
+                    }
+                    for(i=0;i<jumlahjabatan;i++){
+                        if(nilaikelompok[i][0]>0){
+                            tabModeJabatan.addRow(new Object[]{
+                                daftarjabatan[i],""+nilaikelompok[i][0],
+                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][7]*100.0/nilaikelompok[i][1],1)),
+                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][8]*100.0/nilaikelompok[i][2],1)),
+                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][9]*100.0/nilaikelompok[i][3],1)),
+                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][10]*100.0/nilaikelompok[i][4],1)),
+                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][11]*100.0/nilaikelompok[i][5],1)),
+                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][12]*100.0/nilaikelompok[i][6],1))
+                            });
+                        }
+                    }
+                    if(tabModeJabatan.getRowCount()>0){
+                        i=tbKepatuhan.getSelectedRow();
+                        tabModeJabatan.addRow(new Object[]{
+                            "Total :",tbKepatuhan.getValueAt(i,1),
+                            tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
+                            tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
+                            tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
+                            tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
+                            tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
+                            tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
+                        });
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
+                }
+            }else if(TabRincian.getSelectedIndex()==2){
+                Valid.tabelKosong(tabModeDepartemen);
+                try{
+                    bacaData();
+                    bacaDetail();
+                    nilaikelompok=new int[datadepartemen.size()][13];
+                    adasasaran=new boolean[7];
+                    tidaksasaran=new int[7];
+                    indekspenilaian=0;
+                    indekspegawai=-1;
+                    kelompok=0;
+                    nomor="";
+                    for(JsonNode list:datadetail){
+                        if(!list.path("NomorPenilaian").asText().equals(nomor)){
+                            if(indekspegawai>=0){
+                                if(adasasaran[1]==true){
+                                    nilaikelompok[kelompok][1]++;
+                                    if(tidaksasaran[1]==0){
+                                        nilaikelompok[kelompok][7]++;
+                                    }
+                                }
+                                if(adasasaran[2]==true){
+                                    nilaikelompok[kelompok][2]++;
+                                    if(tidaksasaran[2]==0){
+                                        nilaikelompok[kelompok][8]++;
+                                    }
+                                }
+                                if(adasasaran[3]==true){
+                                    nilaikelompok[kelompok][3]++;
+                                    if(tidaksasaran[3]==0){
+                                        nilaikelompok[kelompok][9]++;
+                                    }
+                                }
+                                if(adasasaran[4]==true){
+                                    nilaikelompok[kelompok][4]++;
+                                    if(tidaksasaran[4]==0){
+                                        nilaikelompok[kelompok][10]++;
+                                    }
+                                }
+                                if(adasasaran[5]==true){
+                                    nilaikelompok[kelompok][5]++;
+                                    if(tidaksasaran[5]==0){
+                                        nilaikelompok[kelompok][11]++;
+                                    }
+                                }
+                                if(adasasaran[6]==true){
+                                    nilaikelompok[kelompok][6]++;
+                                    if(tidaksasaran[6]==0){
+                                        nilaikelompok[kelompok][12]++;
+                                    }
+                                }
+                            }
+                            nomor=list.path("NomorPenilaian").asText();
+                            adasasaran=new boolean[7];
+                            tidaksasaran=new int[7];
+                            while((indekspenilaian<datapenilaian.size())&&(datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().compareTo(nomor)<0)){
+                                indekspenilaian++;
+                            }
+                            indekspegawai=-1;
+                            if((indekspenilaian<datapenilaian.size())&&datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().equals(nomor)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeawal)>=0)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                                awal=0;
+                                akhir=datapegawai.size()-1;
+                                while(awal<=akhir){
+                                    tengah=(awal+akhir)/2;
+                                    banding=datapegawai.get(tengah).path("NIK").asText().compareTo(datapenilaian.get(indekspenilaian).path("NIKDinilai").asText());
+                                    if(banding<0){
+                                        awal=tengah+1;
+                                    }else if(banding>0){
+                                        akhir=tengah-1;
+                                    }else{
+                                        if(cocokpegawai[tengah]==true){
+                                            indekspegawai=tengah;
+                                        }
+                                        break;
+                                    }
+                                }
+                                if(indekspegawai>=0){
+                                    kelompok=departemenpegawai[indekspegawai];
+                                    nilaikelompok[kelompok][0]++;
+                                }
+                            }
+                        }
+                        if(indekspegawai>=0){
+                            awal=0;
+                            akhir=datakriteria.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datakriteria.get(tengah).path("KodeKriteria").asText().compareTo(list.path("KodeKriteria").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    adasasaran[sasarankriteria[tengah]]=true;
+                                    if(list.path("SkalaPenilaian").asText().equals("Tidak")){
+                                        tidaksasaran[sasarankriteria[tengah]]++;
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if(indekspegawai>=0){
+                        if(adasasaran[1]==true){
+                            nilaikelompok[kelompok][1]++;
+                            if(tidaksasaran[1]==0){
+                                nilaikelompok[kelompok][7]++;
+                            }
+                        }
+                        if(adasasaran[2]==true){
+                            nilaikelompok[kelompok][2]++;
+                            if(tidaksasaran[2]==0){
+                                nilaikelompok[kelompok][8]++;
+                            }
+                        }
+                        if(adasasaran[3]==true){
+                            nilaikelompok[kelompok][3]++;
+                            if(tidaksasaran[3]==0){
+                                nilaikelompok[kelompok][9]++;
+                            }
+                        }
+                        if(adasasaran[4]==true){
+                            nilaikelompok[kelompok][4]++;
+                            if(tidaksasaran[4]==0){
+                                nilaikelompok[kelompok][10]++;
+                            }
+                        }
+                        if(adasasaran[5]==true){
+                            nilaikelompok[kelompok][5]++;
+                            if(tidaksasaran[5]==0){
+                                nilaikelompok[kelompok][11]++;
+                            }
+                        }
+                        if(adasasaran[6]==true){
+                            nilaikelompok[kelompok][6]++;
+                            if(tidaksasaran[6]==0){
+                                nilaikelompok[kelompok][12]++;
+                            }
+                        }
+                    }
+                    for(i=0;i<datadepartemen.size();i++){
+                        if(nilaikelompok[i][0]>0){
+                            tabModeDepartemen.addRow(new Object[]{
+                                datadepartemen.get(i).path("NamaDepartemen").asText(),""+nilaikelompok[i][0],
+                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][7]*100.0/nilaikelompok[i][1],1)),
+                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][8]*100.0/nilaikelompok[i][2],1)),
+                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][9]*100.0/nilaikelompok[i][3],1)),
+                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][10]*100.0/nilaikelompok[i][4],1)),
+                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][11]*100.0/nilaikelompok[i][5],1)),
+                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][12]*100.0/nilaikelompok[i][6],1))
+                            });
+                        }
+                    }
+                    if(tabModeDepartemen.getRowCount()>0){
+                        i=tbKepatuhan.getSelectedRow();
+                        tabModeDepartemen.addRow(new Object[]{
+                            "Total :",tbKepatuhan.getValueAt(i,1),
+                            tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
+                            tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
+                            tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
+                            tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
+                            tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
+                            tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
+                        });
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
+                }
+            }else if(TabRincian.getSelectedIndex()==3){
+                Valid.tabelKosong(tabModePetugas);
+                try{
+                    bacaData();
+                    bacaDetail();
+                    nilaikelompok=new int[datapegawai.size()][13];
+                    adasasaran=new boolean[7];
+                    tidaksasaran=new int[7];
+                    indekspenilaian=0;
+                    indekspegawai=-1;
+                    kelompok=0;
+                    nomor="";
+                    for(JsonNode list:datadetail){
+                        if(!list.path("NomorPenilaian").asText().equals(nomor)){
+                            if(indekspegawai>=0){
+                                if(adasasaran[1]==true){
+                                    nilaikelompok[kelompok][1]++;
+                                    if(tidaksasaran[1]==0){
+                                        nilaikelompok[kelompok][7]++;
+                                    }
+                                }
+                                if(adasasaran[2]==true){
+                                    nilaikelompok[kelompok][2]++;
+                                    if(tidaksasaran[2]==0){
+                                        nilaikelompok[kelompok][8]++;
+                                    }
+                                }
+                                if(adasasaran[3]==true){
+                                    nilaikelompok[kelompok][3]++;
+                                    if(tidaksasaran[3]==0){
+                                        nilaikelompok[kelompok][9]++;
+                                    }
+                                }
+                                if(adasasaran[4]==true){
+                                    nilaikelompok[kelompok][4]++;
+                                    if(tidaksasaran[4]==0){
+                                        nilaikelompok[kelompok][10]++;
+                                    }
+                                }
+                                if(adasasaran[5]==true){
+                                    nilaikelompok[kelompok][5]++;
+                                    if(tidaksasaran[5]==0){
+                                        nilaikelompok[kelompok][11]++;
+                                    }
+                                }
+                                if(adasasaran[6]==true){
+                                    nilaikelompok[kelompok][6]++;
+                                    if(tidaksasaran[6]==0){
+                                        nilaikelompok[kelompok][12]++;
+                                    }
+                                }
+                            }
+                            nomor=list.path("NomorPenilaian").asText();
+                            adasasaran=new boolean[7];
+                            tidaksasaran=new int[7];
+                            while((indekspenilaian<datapenilaian.size())&&(datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().compareTo(nomor)<0)){
+                                indekspenilaian++;
+                            }
+                            indekspegawai=-1;
+                            if((indekspenilaian<datapenilaian.size())&&datapenilaian.get(indekspenilaian).path("NomorPenilaian").asText().equals(nomor)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeawal)>=0)&&(datapenilaian.get(indekspenilaian).path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                                awal=0;
+                                akhir=datapegawai.size()-1;
+                                while(awal<=akhir){
+                                    tengah=(awal+akhir)/2;
+                                    banding=datapegawai.get(tengah).path("NIK").asText().compareTo(datapenilaian.get(indekspenilaian).path("NIKDinilai").asText());
+                                    if(banding<0){
+                                        awal=tengah+1;
+                                    }else if(banding>0){
+                                        akhir=tengah-1;
+                                    }else{
+                                        if(cocokpegawai[tengah]==true){
+                                            indekspegawai=tengah;
+                                        }
+                                        break;
+                                    }
+                                }
+                                if(indekspegawai>=0){
+                                    kelompok=indekspegawai;
+                                    nilaikelompok[kelompok][0]++;
+                                }
+                            }
+                        }
+                        if(indekspegawai>=0){
+                            awal=0;
+                            akhir=datakriteria.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datakriteria.get(tengah).path("KodeKriteria").asText().compareTo(list.path("KodeKriteria").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    adasasaran[sasarankriteria[tengah]]=true;
+                                    if(list.path("SkalaPenilaian").asText().equals("Tidak")){
+                                        tidaksasaran[sasarankriteria[tengah]]++;
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if(indekspegawai>=0){
+                        if(adasasaran[1]==true){
+                            nilaikelompok[kelompok][1]++;
+                            if(tidaksasaran[1]==0){
+                                nilaikelompok[kelompok][7]++;
+                            }
+                        }
+                        if(adasasaran[2]==true){
+                            nilaikelompok[kelompok][2]++;
+                            if(tidaksasaran[2]==0){
+                                nilaikelompok[kelompok][8]++;
+                            }
+                        }
+                        if(adasasaran[3]==true){
+                            nilaikelompok[kelompok][3]++;
+                            if(tidaksasaran[3]==0){
+                                nilaikelompok[kelompok][9]++;
+                            }
+                        }
+                        if(adasasaran[4]==true){
+                            nilaikelompok[kelompok][4]++;
+                            if(tidaksasaran[4]==0){
+                                nilaikelompok[kelompok][10]++;
+                            }
+                        }
+                        if(adasasaran[5]==true){
+                            nilaikelompok[kelompok][5]++;
+                            if(tidaksasaran[5]==0){
+                                nilaikelompok[kelompok][11]++;
+                            }
+                        }
+                        if(adasasaran[6]==true){
+                            nilaikelompok[kelompok][6]++;
+                            if(tidaksasaran[6]==0){
+                                nilaikelompok[kelompok][12]++;
+                            }
+                        }
+                    }
+                    for(i=0;i<datapegawai.size();i++){
+                        if(nilaikelompok[i][0]>0){
+                            tabModePetugas.addRow(new Object[]{
+                                datapegawai.get(i).path("NIK").asText()+" "+datapegawai.get(i).path("Nama").asText(),""+nilaikelompok[i][0],
+                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][7]*100.0/nilaikelompok[i][1],1)),
+                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][8]*100.0/nilaikelompok[i][2],1)),
+                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][9]*100.0/nilaikelompok[i][3],1)),
+                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][10]*100.0/nilaikelompok[i][4],1)),
+                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][11]*100.0/nilaikelompok[i][5],1)),
+                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][12]*100.0/nilaikelompok[i][6],1))
+                            });
+                        }
+                    }
+                    if(tabModePetugas.getRowCount()>0){
+                        i=tbKepatuhan.getSelectedRow();
+                        tabModePetugas.addRow(new Object[]{
+                            "Total :",tbKepatuhan.getValueAt(i,1),
+                            tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
+                            tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
+                            tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
+                            tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
+                            tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
+                            tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
+                        });
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
                 }
             }else if(TabRincian.getSelectedIndex()==4){
                 Valid.tabelKosong(tabModeBelum);
                 try{
-                    ps=koneksi.prepareStatement(
-                        "select pegawai.nik,pegawai.nama,pegawai.jbtn,departemen.nama as departemen,ifnull((select max(skp_penilaian.tanggal) from skp_penilaian where skp_penilaian.nik_dinilai=pegawai.nik),'-') as terakhir "+
-                        "from pegawai inner join departemen on departemen.dep_id=pegawai.departemen "+
-                        "where pegawai.stts_aktif='AKTIF' and not exists(select skp_penilaian.nomor_penilaian from skp_penilaian where skp_penilaian.nik_dinilai=pegawai.nik and skp_penilaian.tanggal between ? and ?) "+
-                        (TCari.getText().trim().equals("")?"":"and (pegawai.nik like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
-                        "order by departemen.nama,pegawai.jbtn,pegawai.nama"
-                    );
-                    try {
-                        ps.setString(1,periodeawal);
-                        ps.setString(2,periodeakhir);
-                        if(!TCari.getText().trim().equals("")){
-                            ps.setString(3,"%"+TCari.getText().trim()+"%");
-                            ps.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps.setString(6,"%"+TCari.getText().trim()+"%");
+                    bacaData();
+                    myObj = new FileReader("./cache/skprekapriwayatpenilaian.iyem");
+                    root = mapper.readTree(myObj);
+                    datapenilaian = root.path("skprekapriwayatpenilaian");
+                    myObj.close();
+                    root = null;
+                    sudahdikaji=new boolean[datapegawai.size()];
+                    terakhir=new String[datapegawai.size()];
+                    for(JsonNode list:datapenilaian){
+                        awal=0;
+                        akhir=datapegawai.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=datapegawai.get(tengah).path("NIK").asText().compareTo(list.path("NIKDinilai").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if((terakhir[tengah]==null)||(list.path("Tanggal").asText().compareTo(terakhir[tengah])>0)){
+                                    terakhir[tengah]=list.path("Tanggal").asText();
+                                }
+                                if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                                    sudahdikaji[tengah]=true;
+                                }
+                                break;
+                            }
                         }
-                        rs=ps.executeQuery();
-                        while(rs.next()){
-                            tabModeBelum.addRow(new Object[]{
-                                rs.getString("nik"),rs.getString("nama"),rs.getString("jbtn"),rs.getString("departemen"),rs.getString("terakhir")
-                            });
+                    }
+                    urutan=new Integer[datapegawai.size()];
+                    jumlahbelum=0;
+                    for(i=0;i<datapegawai.size();i++){
+                        if((cocokpegawai[i]==true)&&(sudahdikaji[i]==false)&&datapegawai.get(i).path("StatusAktif").asText().equals("AKTIF")){
+                            urutan[jumlahbelum]=i;
+                            jumlahbelum++;
                         }
-                        if(tabModeBelum.getRowCount()>0){
-                            tabModeBelum.addRow(new Object[]{
-                                "Total :",tabModeBelum.getRowCount()+" petugas","","",""
-                            });
+                    }
+                    Arrays.sort(urutan,0,jumlahbelum,(pegawai1,pegawai2)->{
+                        banding=departemenpegawai[pegawai1]-departemenpegawai[pegawai2];
+                        if(banding==0){
+                            banding=datapegawai.get(pegawai1).path("Jabatan").asText().compareToIgnoreCase(datapegawai.get(pegawai2).path("Jabatan").asText());
+                            if(banding==0){
+                                banding=datapegawai.get(pegawai1).path("Nama").asText().compareToIgnoreCase(datapegawai.get(pegawai2).path("Nama").asText());
+                            }
                         }
-                    } catch (Exception e) {
-                        System.out.println("Notif : "+e);
-                    } finally{
-                        if(rs!=null){
-                            rs.close();
-                        }
-                        if(ps!=null){
-                            ps.close();
-                        }
+                        return banding;
+                    });
+                    for(i=0;i<jumlahbelum;i++){
+                        tabModeBelum.addRow(new Object[]{
+                            datapegawai.get(urutan[i]).path("NIK").asText(),datapegawai.get(urutan[i]).path("Nama").asText(),datapegawai.get(urutan[i]).path("Jabatan").asText(),
+                            datadepartemen.get(departemenpegawai[urutan[i]]).path("NamaDepartemen").asText(),(terakhir[urutan[i]]==null?"-":terakhir[urutan[i]])
+                        });
+                    }
+                    if(jumlahbelum>0){
+                        tabModeBelum.addRow(new Object[]{
+                            "Total :",jumlahbelum+" petugas","","",""
+                        });
                     }
                 }catch(Exception e){
                     System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
                 }
             }else if(TabRincian.getSelectedIndex()==5){
                 Valid.tabelKosong(tabModeINM);
@@ -2782,133 +3867,6 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         tbKepatuhan.getValueAt(i,13).toString().substring(tbKepatuhan.getValueAt(i,13).toString().indexOf("/")+1),
                         tbKepatuhan.getValueAt(i,14).toString()+" %","100 %","Di bawah standar"
                     });
-                }
-            }else{
-                Valid.tabelKosong(tabModeJabatan);
-                Valid.tabelKosong(tabModeDepartemen);
-                Valid.tabelKosong(tabModePetugas);
-                try{
-                    ps=koneksi.prepareStatement(
-                        "select rekap.kelompok,rekap.observasi,"+
-                        "concat(rekap.patuh1,'/',rekap.dinilai1) as skp1,ifnull(round(rekap.patuh1*100/rekap.dinilai1,1),'-') as persen1,"+
-                        "concat(rekap.patuh2,'/',rekap.dinilai2) as skp2,ifnull(round(rekap.patuh2*100/rekap.dinilai2,1),'-') as persen2,"+
-                        "concat(rekap.patuh3,'/',rekap.dinilai3) as skp3,ifnull(round(rekap.patuh3*100/rekap.dinilai3,1),'-') as persen3,"+
-                        "concat(rekap.patuh4,'/',rekap.dinilai4) as skp4,ifnull(round(rekap.patuh4*100/rekap.dinilai4,1),'-') as persen4,"+
-                        "concat(rekap.patuh5,'/',rekap.dinilai5) as skp5,ifnull(round(rekap.patuh5*100/rekap.dinilai5,1),'-') as persen5,"+
-                        "concat(rekap.patuh6,'/',rekap.dinilai6) as skp6,ifnull(round(rekap.patuh6*100/rekap.dinilai6,1),'-') as persen6 from ("+
-                        "select penilaian.kelompok,count(distinct penilaian.nomor_penilaian) as observasi,"+
-                        "sum(if(penilaian.sasaran='1',1,0)) as dinilai1,sum(if(penilaian.sasaran='1' and penilaian.tidak=0,1,0)) as patuh1,"+
-                        "sum(if(penilaian.sasaran='2',1,0)) as dinilai2,sum(if(penilaian.sasaran='2' and penilaian.tidak=0,1,0)) as patuh2,"+
-                        "sum(if(penilaian.sasaran='3',1,0)) as dinilai3,sum(if(penilaian.sasaran='3' and penilaian.tidak=0,1,0)) as patuh3,"+
-                        "sum(if(penilaian.sasaran='4',1,0)) as dinilai4,sum(if(penilaian.sasaran='4' and penilaian.tidak=0,1,0)) as patuh4,"+
-                        "sum(if(penilaian.sasaran='5',1,0)) as dinilai5,sum(if(penilaian.sasaran='5' and penilaian.tidak=0,1,0)) as patuh5,"+
-                        "sum(if(penilaian.sasaran='6',1,0)) as dinilai6,sum(if(penilaian.sasaran='6' and penilaian.tidak=0,1,0)) as patuh6 from ("+
-                        "select "+(TabRincian.getSelectedIndex()==1?"pegawai.jbtn":(TabRincian.getSelectedIndex()==2?"departemen.nama":"concat(pegawai.nik,' ',pegawai.nama)"))+" as kelompok,"+
-                        "skp_penilaian.nomor_penilaian,skp_kategori_penilaian.sasaran,"+
-                        "sum(if(skp_detail_penilaian.skala_penilaian='Tidak',1,0)) as tidak "+
-                        "from skp_penilaian inner join pegawai on pegawai.nik=skp_penilaian.nik_dinilai inner join departemen on departemen.dep_id=pegawai.departemen "+
-                        "inner join skp_detail_penilaian on skp_detail_penilaian.nomor_penilaian=skp_penilaian.nomor_penilaian "+
-                        "inner join skp_kriteria_penilaian on skp_kriteria_penilaian.kode_kriteria=skp_detail_penilaian.kode_kriteria "+
-                        "inner join skp_kategori_penilaian on skp_kategori_penilaian.kode_kategori=skp_kriteria_penilaian.kode_kategori "+
-                        "where skp_penilaian.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (skp_penilaian.nik_dinilai like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
-                        "group by skp_penilaian.nomor_penilaian,kelompok,skp_kategori_penilaian.sasaran) as penilaian "+
-                        "group by penilaian.kelompok) as rekap order by rekap.kelompok"
-                    );
-                    try {
-                        ps.setString(1,periodeawal);
-                        ps.setString(2,periodeakhir);
-                        if(!TCari.getText().trim().equals("")){
-                            ps.setString(3,"%"+TCari.getText().trim()+"%");
-                            ps.setString(4,"%"+TCari.getText().trim()+"%");
-                            ps.setString(5,"%"+TCari.getText().trim()+"%");
-                            ps.setString(6,"%"+TCari.getText().trim()+"%");
-                        }
-                        rs=ps.executeQuery();
-                        if(TabRincian.getSelectedIndex()==1){
-                            while(rs.next()){
-                                tabModeJabatan.addRow(new Object[]{
-                                    rs.getString("kelompok"),rs.getString("observasi"),
-                                    rs.getString("skp1"),rs.getString("persen1"),
-                                    rs.getString("skp2"),rs.getString("persen2"),
-                                    rs.getString("skp3"),rs.getString("persen3"),
-                                    rs.getString("skp4"),rs.getString("persen4"),
-                                    rs.getString("skp5"),rs.getString("persen5"),
-                                    rs.getString("skp6"),rs.getString("persen6")
-                                });
-                            }
-                            if(tabModeJabatan.getRowCount()>0){
-                                i=tbKepatuhan.getSelectedRow();
-                                tabModeJabatan.addRow(new Object[]{
-                                    "Total :",tbKepatuhan.getValueAt(i,1),
-                                    tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
-                                    tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
-                                    tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
-                                    tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
-                                    tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
-                                    tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
-                                });
-                            }
-                        }else if(TabRincian.getSelectedIndex()==2){
-                            while(rs.next()){
-                                tabModeDepartemen.addRow(new Object[]{
-                                    rs.getString("kelompok"),rs.getString("observasi"),
-                                    rs.getString("skp1"),rs.getString("persen1"),
-                                    rs.getString("skp2"),rs.getString("persen2"),
-                                    rs.getString("skp3"),rs.getString("persen3"),
-                                    rs.getString("skp4"),rs.getString("persen4"),
-                                    rs.getString("skp5"),rs.getString("persen5"),
-                                    rs.getString("skp6"),rs.getString("persen6")
-                                });
-                            }
-                            if(tabModeDepartemen.getRowCount()>0){
-                                i=tbKepatuhan.getSelectedRow();
-                                tabModeDepartemen.addRow(new Object[]{
-                                    "Total :",tbKepatuhan.getValueAt(i,1),
-                                    tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
-                                    tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
-                                    tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
-                                    tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
-                                    tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
-                                    tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
-                                });
-                            }
-                        }else{
-                            while(rs.next()){
-                                tabModePetugas.addRow(new Object[]{
-                                    rs.getString("kelompok"),rs.getString("observasi"),
-                                    rs.getString("skp1"),rs.getString("persen1"),
-                                    rs.getString("skp2"),rs.getString("persen2"),
-                                    rs.getString("skp3"),rs.getString("persen3"),
-                                    rs.getString("skp4"),rs.getString("persen4"),
-                                    rs.getString("skp5"),rs.getString("persen5"),
-                                    rs.getString("skp6"),rs.getString("persen6")
-                                });
-                            }
-                            if(tabModePetugas.getRowCount()>0){
-                                i=tbKepatuhan.getSelectedRow();
-                                tabModePetugas.addRow(new Object[]{
-                                    "Total :",tbKepatuhan.getValueAt(i,1),
-                                    tbKepatuhan.getValueAt(i,3),tbKepatuhan.getValueAt(i,4),
-                                    tbKepatuhan.getValueAt(i,5),tbKepatuhan.getValueAt(i,6),
-                                    tbKepatuhan.getValueAt(i,7),tbKepatuhan.getValueAt(i,8),
-                                    tbKepatuhan.getValueAt(i,9),tbKepatuhan.getValueAt(i,10),
-                                    tbKepatuhan.getValueAt(i,11),tbKepatuhan.getValueAt(i,12),
-                                    tbKepatuhan.getValueAt(i,13),tbKepatuhan.getValueAt(i,14)
-                                });
-                            }
-                        }
-                    } catch (Exception e) {
-                        System.out.println("Notif : "+e);
-                    } finally{
-                        if(rs!=null){
-                            rs.close();
-                        }
-                        if(ps!=null){
-                            ps.close();
-                        }
-                    }
-                }catch(Exception e){
-                    System.out.println("Notifikasi : "+e);
                 }
             }
         }

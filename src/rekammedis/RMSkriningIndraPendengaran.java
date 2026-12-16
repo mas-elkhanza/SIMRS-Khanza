@@ -2600,7 +2600,7 @@ public final class RMSkriningIndraPendengaran extends javax.swing.JDialog {
     }
     
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_indra_pendengaran","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",18,new String[]{
+        if(Sequel.menyimpantf("skrining_indra_pendengaran","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",18,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             CurigaTuliTelingaKiri.getSelectedItem().toString(),CurigaTuliTelingaKanan.getSelectedItem().toString(),CurigaTuliTelingaRujuk.getSelectedItem().toString(),PenurunanPendengaranTelingaKiri.getSelectedItem().toString(), 
             PenurunanPendengaranTelingaKanan.getSelectedItem().toString(),MendengarBisikanTelingaKiri.getSelectedItem().toString(),MendengarBisikanTelingaKanan.getSelectedItem().toString(),CongekTelingaKiri.getSelectedItem().toString(), 

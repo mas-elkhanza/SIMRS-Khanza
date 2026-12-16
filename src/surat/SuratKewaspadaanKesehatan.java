@@ -232,7 +232,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
         MnCetakSuratKewaspadaanKesehatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratKewaspadaanKesehatan.setText("Cetak Surat Keterangan Kewaspadaan Kesehatan");
         MnCetakSuratKewaspadaanKesehatan.setName("MnCetakSuratKewaspadaanKesehatan"); // NOI18N
-        MnCetakSuratKewaspadaanKesehatan.setPreferredSize(new java.awt.Dimension(316, 18));
+        MnCetakSuratKewaspadaanKesehatan.setPreferredSize(new java.awt.Dimension(316, 26));
         MnCetakSuratKewaspadaanKesehatan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratKewaspadaanKesehatanActionPerformed(evt);
@@ -246,7 +246,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
         MnCetakSuratKewaspadaanKesehatanESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratKewaspadaanKesehatanESign.setText("Cetak Surat Keterangan Kewaspadaan Kesehatan PDF E-Sign");
         MnCetakSuratKewaspadaanKesehatanESign.setName("MnCetakSuratKewaspadaanKesehatanESign"); // NOI18N
-        MnCetakSuratKewaspadaanKesehatanESign.setPreferredSize(new java.awt.Dimension(350, 18));
+        MnCetakSuratKewaspadaanKesehatanESign.setPreferredSize(new java.awt.Dimension(350, 26));
         MnCetakSuratKewaspadaanKesehatanESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratKewaspadaanKesehatanESignActionPerformed(evt);
@@ -260,7 +260,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
         MnCetakSuratKewaspadaanKesehatanSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratKewaspadaanKesehatanSertisign.setText("Cetak Surat Keterangan Kewaspadaan Kesehatan PDF Sertisign");
         MnCetakSuratKewaspadaanKesehatanSertisign.setName("MnCetakSuratKewaspadaanKesehatanSertisign"); // NOI18N
-        MnCetakSuratKewaspadaanKesehatanSertisign.setPreferredSize(new java.awt.Dimension(365, 18));
+        MnCetakSuratKewaspadaanKesehatanSertisign.setPreferredSize(new java.awt.Dimension(365, 26));
         MnCetakSuratKewaspadaanKesehatanSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratKewaspadaanKesehatanSertisignActionPerformed(evt);

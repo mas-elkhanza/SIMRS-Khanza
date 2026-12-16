@@ -850,7 +850,7 @@ public class DlgCariPeriksaLab extends javax.swing.JDialog {
         MnCetakHasilLab9ESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakHasilLab9ESign.setText("Model 10");
         MnCetakHasilLab9ESign.setName("MnCetakHasilLab9ESign"); // NOI18N
-        MnCetakHasilLab9ESign.setPreferredSize(new java.awt.Dimension(145, 26));
+        MnCetakHasilLab9ESign.setPreferredSize(new java.awt.Dimension(100, 26));
         MnCetakHasilLab9ESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakHasilLab9ESignActionPerformed(evt);
@@ -864,7 +864,7 @@ public class DlgCariPeriksaLab extends javax.swing.JDialog {
         MnCetakHasilLab10ESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakHasilLab10ESign.setText("Model 11");
         MnCetakHasilLab10ESign.setName("MnCetakHasilLab10ESign"); // NOI18N
-        MnCetakHasilLab10ESign.setPreferredSize(new java.awt.Dimension(145, 26));
+        MnCetakHasilLab10ESign.setPreferredSize(new java.awt.Dimension(100, 26));
         MnCetakHasilLab10ESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakHasilLab10ESignActionPerformed(evt);
@@ -1016,7 +1016,7 @@ public class DlgCariPeriksaLab extends javax.swing.JDialog {
         MnCetakHasilLab9Sertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakHasilLab9Sertisign.setText("Model 10");
         MnCetakHasilLab9Sertisign.setName("MnCetakHasilLab9Sertisign"); // NOI18N
-        MnCetakHasilLab9Sertisign.setPreferredSize(new java.awt.Dimension(165, 26));
+        MnCetakHasilLab9Sertisign.setPreferredSize(new java.awt.Dimension(100, 26));
         MnCetakHasilLab9Sertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakHasilLab9SertisignActionPerformed(evt);
@@ -1030,7 +1030,7 @@ public class DlgCariPeriksaLab extends javax.swing.JDialog {
         MnCetakHasilLab10Sertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakHasilLab10Sertisign.setText("Model 11");
         MnCetakHasilLab10Sertisign.setName("MnCetakHasilLab10Sertisign"); // NOI18N
-        MnCetakHasilLab10Sertisign.setPreferredSize(new java.awt.Dimension(165, 26));
+        MnCetakHasilLab10Sertisign.setPreferredSize(new java.awt.Dimension(100, 26));
         MnCetakHasilLab10Sertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakHasilLab10SertisignActionPerformed(evt);

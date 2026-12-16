@@ -343,6 +343,7 @@ public final class SuratPersetujuanPenundaanPelayanan extends javax.swing.JDialo
         MnSuratESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnSuratESign.setText("Surat Penundaan Pelayanan PDF E-Sign");
         MnSuratESign.setName("MnSuratESign"); // NOI18N
+        MnSuratESign.setPreferredSize(new java.awt.Dimension(250, 26));
         MnSuratESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnSuratESignActionPerformed(evt);
@@ -356,6 +357,7 @@ public final class SuratPersetujuanPenundaanPelayanan extends javax.swing.JDialo
         MnSuratSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnSuratSertisign.setText("Surat Penundaan Pelayanan PDF Sertisign");
         MnSuratSertisign.setName("MnSuratSertisign"); // NOI18N
+        MnSuratSertisign.setPreferredSize(new java.awt.Dimension(265, 26));
         MnSuratSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnSuratSertisignActionPerformed(evt);

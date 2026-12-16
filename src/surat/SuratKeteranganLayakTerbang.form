@@ -36,7 +36,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Surat Keterangan Layak Terbang"/>
             <Property name="name" type="java.lang.String" value="MnCetakSuratKeterangan" noResource="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[260, 18]"/>
+              <Dimension value="[260, 26]"/>
             </Property>
           </Properties>
           <Events>
@@ -60,7 +60,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Surat Keterangan Layak Terbang PDF E-Sign"/>
             <Property name="name" type="java.lang.String" value="MnCetakSuratKeteranganESign" noResource="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[305, 18]"/>
+              <Dimension value="[305, 26]"/>
             </Property>
           </Properties>
           <Events>
@@ -84,7 +84,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Surat Keterangan Layak Terbang PDF Sertisign"/>
             <Property name="name" type="java.lang.String" value="MnCetakSuratKeteranganSertisign" noResource="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[320, 18]"/>
+              <Dimension value="[320, 26]"/>
             </Property>
           </Properties>
           <Events>

@@ -238,7 +238,7 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
         MnCetakSuratHamil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratHamil.setText("Cetak Surat Cuti Hamil");
         MnCetakSuratHamil.setName("MnCetakSuratHamil"); // NOI18N
-        MnCetakSuratHamil.setPreferredSize(new java.awt.Dimension(170, 18));
+        MnCetakSuratHamil.setPreferredSize(new java.awt.Dimension(170, 26));
         MnCetakSuratHamil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratHamilActionPerformed(evt);
@@ -252,7 +252,7 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
         MnCetakSuratHamilESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratHamilESign.setText("Cetak Surat Cuti Hamil PDF E-Sign");
         MnCetakSuratHamilESign.setName("MnCetakSuratHamilESign"); // NOI18N
-        MnCetakSuratHamilESign.setPreferredSize(new java.awt.Dimension(225, 18));
+        MnCetakSuratHamilESign.setPreferredSize(new java.awt.Dimension(225, 26));
         MnCetakSuratHamilESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratHamilESignActionPerformed(evt);
@@ -266,7 +266,7 @@ public final class SuratCutiHamil extends javax.swing.JDialog {
         MnCetakSuratHamilSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratHamilSertisign.setText("Cetak Surat Cuti Hamil PDF Sertisign");
         MnCetakSuratHamilSertisign.setName("MnCetakSuratHamilSertisign"); // NOI18N
-        MnCetakSuratHamilSertisign.setPreferredSize(new java.awt.Dimension(240, 18));
+        MnCetakSuratHamilSertisign.setPreferredSize(new java.awt.Dimension(240, 26));
         MnCetakSuratHamilSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratHamilSertisignActionPerformed(evt);

@@ -901,7 +901,7 @@
                 <Property name="text" type="java.lang.String" value="Model 10"/>
                 <Property name="name" type="java.lang.String" value="MnCetakHasilLab9ESign" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[145, 26]"/>
+                  <Dimension value="[100, 26]"/>
                 </Property>
               </Properties>
               <Events>
@@ -925,7 +925,7 @@
                 <Property name="text" type="java.lang.String" value="Model 11"/>
                 <Property name="name" type="java.lang.String" value="MnCetakHasilLab10ESign" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[145, 26]"/>
+                  <Dimension value="[100, 26]"/>
                 </Property>
               </Properties>
               <Events>
@@ -1190,7 +1190,7 @@
                 <Property name="text" type="java.lang.String" value="Model 10"/>
                 <Property name="name" type="java.lang.String" value="MnCetakHasilLab9Sertisign" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[165, 26]"/>
+                  <Dimension value="[100, 26]"/>
                 </Property>
               </Properties>
               <Events>
@@ -1214,7 +1214,7 @@
                 <Property name="text" type="java.lang.String" value="Model 11"/>
                 <Property name="name" type="java.lang.String" value="MnCetakHasilLab10Sertisign" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[165, 26]"/>
+                  <Dimension value="[100, 26]"/>
                 </Property>
               </Properties>
               <Events>

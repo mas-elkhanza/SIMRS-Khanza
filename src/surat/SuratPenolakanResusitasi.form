@@ -35,6 +35,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Surat Penolakan Resusitasi PDF E-Sign"/>
             <Property name="name" type="java.lang.String" value="MnSuratESign" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[255, 26]"/>
+            </Property>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnSuratESignActionPerformed"/>
@@ -56,6 +59,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Surat Penolakan Resusitasi PDF Sertisign"/>
             <Property name="name" type="java.lang.String" value="MnSuratSertisign" noResource="true"/>
+            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+              <Dimension value="[270, 26]"/>
+            </Property>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="MnSuratSertisignActionPerformed"/>

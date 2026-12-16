@@ -231,7 +231,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         MnCetakSuratBebasTato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratBebasTato.setText("Cetak Surat Keterangan Bertato/ Tidak Bertato");
         MnCetakSuratBebasTato.setName("MnCetakSuratBebasTato"); // NOI18N
-        MnCetakSuratBebasTato.setPreferredSize(new java.awt.Dimension(316, 18));
+        MnCetakSuratBebasTato.setPreferredSize(new java.awt.Dimension(316, 26));
         MnCetakSuratBebasTato.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratBebasTatoActionPerformed(evt);
@@ -245,7 +245,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         MnCetakSuratBebasTatoESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratBebasTatoESign.setText("Cetak Surat Keterangan Bertato/ Tidak Bertato PDF E-Sign");
         MnCetakSuratBebasTatoESign.setName("MnCetakSuratBebasTatoESign"); // NOI18N
-        MnCetakSuratBebasTatoESign.setPreferredSize(new java.awt.Dimension(355, 18));
+        MnCetakSuratBebasTatoESign.setPreferredSize(new java.awt.Dimension(355, 26));
         MnCetakSuratBebasTatoESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratBebasTatoESignActionPerformed(evt);
@@ -259,7 +259,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         MnCetakSuratBebasTatoSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratBebasTatoSertisign.setText("Cetak Surat Keterangan Bertato/ Tidak Bertato PDF Sertisign");
         MnCetakSuratBebasTatoSertisign.setName("MnCetakSuratBebasTatoSertisign"); // NOI18N
-        MnCetakSuratBebasTatoSertisign.setPreferredSize(new java.awt.Dimension(370, 18));
+        MnCetakSuratBebasTatoSertisign.setPreferredSize(new java.awt.Dimension(370, 26));
         MnCetakSuratBebasTatoSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratBebasTatoSertisignActionPerformed(evt);

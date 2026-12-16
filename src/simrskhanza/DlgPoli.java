@@ -188,6 +188,7 @@ public final class DlgPoli extends javax.swing.JDialog {
         ppOrder.setText("Urutkan Berdasar");
         ppOrder.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         ppOrder.setName("ppOrder"); // NOI18N
+        ppOrder.setPreferredSize(new java.awt.Dimension(150, 28));
 
         ppOrderKode.setBackground(new java.awt.Color(254, 254, 254));
         ppOrderKode.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N

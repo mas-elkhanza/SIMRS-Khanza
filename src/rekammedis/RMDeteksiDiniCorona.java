@@ -331,6 +331,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         MnCetakDeteksiDini.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakDeteksiDini.setText("Cetak Form Deteksi Dini");
         MnCetakDeteksiDini.setName("MnCetakDeteksiDini"); // NOI18N
+        MnCetakDeteksiDini.setPreferredSize(new java.awt.Dimension(170, 26));
         MnCetakDeteksiDini.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakDeteksiDiniActionPerformed(evt);
@@ -344,6 +345,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         MnCetakDeteksiDiniESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakDeteksiDiniESign.setText("Cetak Form Deteksi Dini PDF E-Sign");
         MnCetakDeteksiDiniESign.setName("MnCetakDeteksiDiniESign"); // NOI18N
+        MnCetakDeteksiDiniESign.setPreferredSize(new java.awt.Dimension(235, 26));
         MnCetakDeteksiDiniESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakDeteksiDiniESignActionPerformed(evt);
@@ -357,6 +359,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         MnCetakDeteksiDiniSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakDeteksiDiniSertisign.setText("Cetak Form Deteksi Dini PDF Sertisign");
         MnCetakDeteksiDiniSertisign.setName("MnCetakDeteksiDiniSertisign"); // NOI18N
+        MnCetakDeteksiDiniSertisign.setPreferredSize(new java.awt.Dimension(255, 26));
         MnCetakDeteksiDiniSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakDeteksiDiniSertisignActionPerformed(evt);

@@ -36,7 +36,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Surat Keterangan Buta Warna/ Tidak Buta Warna"/>
             <Property name="name" type="java.lang.String" value="MnCetakSuratButaWarna" noResource="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[346, 18]"/>
+              <Dimension value="[346, 26]"/>
             </Property>
           </Properties>
           <Events>
@@ -60,7 +60,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Surat Keterangan Buta Warna/ Tidak Buta Warna PDF E-Sign"/>
             <Property name="name" type="java.lang.String" value="MnCetakSuratButaWarnaESign" noResource="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[385, 18]"/>
+              <Dimension value="[385, 26]"/>
             </Property>
           </Properties>
           <Events>
@@ -84,7 +84,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Surat Keterangan Buta Warna/ Tidak Buta Warna PDF Sertisign"/>
             <Property name="name" type="java.lang.String" value="MnCetakSuratButaWarnaSertisign" noResource="true"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-              <Dimension value="[405, 18]"/>
+              <Dimension value="[405, 26]"/>
             </Property>
           </Properties>
           <Events>
