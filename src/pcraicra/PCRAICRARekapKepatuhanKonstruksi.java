@@ -1,5 +1,7 @@
 package pcraicra;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.koneksiDB;
 import fungsi.validasi;
@@ -10,12 +12,14 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
@@ -39,16 +43,27 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     private final DefaultTableModel tabModeKepatuhan,tabModeRincianItem;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
-    private PreparedStatement ps,ps2;
-    private ResultSet rs,rs2;
-    private int i=0,triwulan=0,itemsesuai=0,itemtidaksesuai=0,rinciansesuai=0,rinciantidaksesuai=0;
-    private int totalproyek=0,totalmonitoring=0,totalsesuai=0,totalperluperbaikan=0,totaltidakaman=0,totalhentikan=0,totalitemsesuai=0,totalitemtidaksesuai=0;
+    private PreparedStatement ps;
+    private ResultSet rs;
+    private int i=0,triwulan=0,rinciansesuai=0,rinciantidaksesuai=0;
     private String namaperiode="",periodeawal="",periodeakhir="";
-    private YearMonth bulanawal,bulanakhir;
+    private YearMonth bulanawal;
     private final DateTimeFormatter formatbulan=DateTimeFormatter.ofPattern("MMMM yyyy",Locale.forLanguageTag("id"));
-    private StringBuilder htmlContent;
+    private StringBuilder htmlContent,iyembuilder;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private File file;
+    private JsonNode datamonitoring,dataitemmonitoring,dataproyek,dataitem;
+    private int indeksmonitoring=0,indeksinduk=-1,indeksitem=-1,periode=0,jumlahurutan=0,awal=0,akhir=0,tengah=0,banding=0;
+    private int[] jumlahproyek,jumlahmonitoring,jumlahsesuai,jumlahperluperbaikan,jumlahtidakaman,jumlahhentikan,jumlahitemsesuai,jumlahitemtidaksesuai,periodemonitoring;
+    private boolean[] cocokinduk;
+    private boolean[][] sudahdihitungperiode;
+    private String cari="";
+    private Integer[] urutan;
 
     /** Creates new form PCRAICRARekapKepatuhanKonstruksi
      * @param parent
@@ -259,6 +274,11 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
 
         ThnCari.setName("ThnCari"); // NOI18N
         ThnCari.setPreferredSize(new java.awt.Dimension(80, 23));
+        ThnCari.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                ThnCariItemStateChanged(evt);
+            }
+        });
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -613,7 +633,12 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
+        if((new File("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem")>60)){
+            JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+            BtnAll.requestFocus();
+        }else{
+            runBackground(() ->tampil());
+        }
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -638,7 +663,10 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        runBackground(() ->tampil());
+        runBackground(() ->{
+            unduhData();
+            tampil();
+        });
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -691,24 +719,37 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        BtnCariActionPerformed(null);
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        BtnCariActionPerformed(null);
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        BtnCariActionPerformed(null);
                     }
                 }
             });
         }
     }//GEN-LAST:event_formWindowOpened
+
+    private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
+            if(new File("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampil());
+            }else{
+                runBackground(() ->{
+                    unduhData();
+                    tampil();
+                });
+            }
+        }
+    }//GEN-LAST:event_ThnCariItemStateChanged
 
     /**
     * @param args the command line arguments
@@ -750,152 +791,22 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     private widget.Table tbRincian;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){
-        Valid.tabelKosong(tabModeKepatuhan);
-        Valid.tabelKosong(tabModeRincianItem);
-        totalproyek=0;
-        totalmonitoring=0;
-        totalsesuai=0;
-        totalperluperbaikan=0;
-        totaltidakaman=0;
-        totalhentikan=0;
-        totalitemsesuai=0;
-        totalitemtidaksesuai=0;
+    private void unduhData(){
         try{
-            ps=koneksi.prepareStatement(
-                "select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(pcra_icra_monitoring_konstruksi.tanggal_monitoring,'%Y-%m')":
-                "concat(year(pcra_icra_monitoring_konstruksi.tanggal_monitoring),'-',quarter(pcra_icra_monitoring_konstruksi.tanggal_monitoring))")+" as periode,"+
-                "count(distinct pcra_icra_monitoring_konstruksi.no_pcra) as proyek,count(pcra_icra_monitoring_konstruksi.no_monitoring) as monitoring,"+
-                "sum(if(pcra_icra_monitoring_konstruksi.kesimpulan='Sesuai',1,0)) as sesuai,sum(if(pcra_icra_monitoring_konstruksi.kesimpulan='Perlu Perbaikan',1,0)) as perluperbaikan,"+
-                "sum(if(pcra_icra_monitoring_konstruksi.kesimpulan='Tidak Aman',1,0)) as tidakaman,sum(if(pcra_icra_monitoring_konstruksi.keputusan='Hentikan Sementara',1,0)) as hentikan "+
-                "from pcra_icra_monitoring_konstruksi "+
-                "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
-                "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? "+
-                (TCari.getText().trim().equals("")?"":"and (pcra_icra_monitoring_konstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
-                "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+
-                "group by periode order by periode"
-            );
+            file=new File("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pcra_icra_monitoring_konstruksi.no_monitoring,pcra_icra_monitoring_konstruksi.no_pcra,pcra_icra_monitoring_konstruksi.tanggal_monitoring,pcra_icra_monitoring_konstruksi.kesimpulan,pcra_icra_monitoring_konstruksi.keputusan from pcra_icra_monitoring_konstruksi where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? order by binary pcra_icra_monitoring_konstruksi.no_monitoring");
             try {
                 ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
                 ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps.setString(5,"%"+TCari.getText().trim()+"%");
-                }
                 rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        bulanawal=YearMonth.parse(rs.getString("periode"));
-                        bulanakhir=bulanawal;
-                        namaperiode=bulanawal.format(formatbulan);
-                        periodeawal=bulanawal.atDay(1)+" 00:00:00";
-                        periodeakhir=bulanakhir.atEndOfMonth()+" 23:59:59";
-
-                        itemsesuai=0;
-                        itemtidaksesuai=0;
-                        ps2=koneksi.prepareStatement(
-                            "select sum(if(pcra_icra_monitoring_konstruksi_item.hasil='Sesuai',1,0)) as sesuai,sum(if(pcra_icra_monitoring_konstruksi_item.hasil='Tidak Sesuai',1,0)) as tidaksesuai "+
-                            "from pcra_icra_monitoring_konstruksi_item inner join pcra_icra_monitoring_konstruksi on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
-                            "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
-                            "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? "+(TCari.getText().trim().equals("")?"":"and (pcra_icra_monitoring_konstruksi.no_pcra like ? or "+
-                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")
-                        );
-                        try {
-                            ps2.setString(1,periodeawal);
-                            ps2.setString(2,periodeakhir);
-                            if(!TCari.getText().trim().equals("")){
-                                ps2.setString(3,"%"+TCari.getText().trim()+"%");
-                                ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                                ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            }
-                            rs2=ps2.executeQuery();
-                            if(rs2.next()){
-                                itemsesuai=rs2.getInt("sesuai");
-                                itemtidaksesuai=rs2.getInt("tidaksesuai");
-                            }
-                        } catch (Exception e) {
-                            System.out.println("Notif : "+e);
-                        } finally{
-                            if(rs2!=null){
-                                rs2.close();
-                            }
-                            if(ps2!=null){
-                                ps2.close();
-                            }
-                        }
-
-                        tabModeKepatuhan.addRow(new Object[]{
-                            namaperiode,rs.getString("proyek"),rs.getString("monitoring"),rs.getString("sesuai"),rs.getString("perluperbaikan"),rs.getString("tidakaman"),
-                            (Math.round(rs.getInt("sesuai")*1000.0/rs.getInt("monitoring"))/10.0)+"",rs.getString("hentikan"),(itemsesuai+itemtidaksesuai)+"",itemsesuai+"",itemtidaksesuai+"",
-                            ((itemsesuai+itemtidaksesuai)==0?"0.0":(Math.round(itemsesuai*1000.0/(itemsesuai+itemtidaksesuai))/10.0)+"")
-                        });
-                        totalmonitoring=totalmonitoring+rs.getInt("monitoring");
-                        totalsesuai=totalsesuai+rs.getInt("sesuai");
-                        totalperluperbaikan=totalperluperbaikan+rs.getInt("perluperbaikan");
-                        totaltidakaman=totaltidakaman+rs.getInt("tidakaman");
-                        totalhentikan=totalhentikan+rs.getInt("hentikan");
-                        totalitemsesuai=totalitemsesuai+itemsesuai;
-                        totalitemtidaksesuai=totalitemtidaksesuai+itemtidaksesuai;
-                    }
-                }else{
-                    while(rs.next()){
-                        triwulan=Integer.parseInt(rs.getString("periode").substring(5));
-                        bulanawal=YearMonth.of(Integer.parseInt(rs.getString("periode").substring(0,4)),(triwulan*3)-2);
-                        bulanakhir=bulanawal.plusMonths(2);
-                        namaperiode="Triwulan "+(triwulan==1?"I":(triwulan==2?"II":(triwulan==3?"III":"IV")))+" "+rs.getString("periode").substring(0,4);
-                        periodeawal=bulanawal.atDay(1)+" 00:00:00";
-                        periodeakhir=bulanakhir.atEndOfMonth()+" 23:59:59";
-
-                        itemsesuai=0;
-                        itemtidaksesuai=0;
-                        ps2=koneksi.prepareStatement(
-                            "select sum(if(pcra_icra_monitoring_konstruksi_item.hasil='Sesuai',1,0)) as sesuai,sum(if(pcra_icra_monitoring_konstruksi_item.hasil='Tidak Sesuai',1,0)) as tidaksesuai "+
-                            "from pcra_icra_monitoring_konstruksi_item inner join pcra_icra_monitoring_konstruksi on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
-                            "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
-                            "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? "+(TCari.getText().trim().equals("")?"":"and (pcra_icra_monitoring_konstruksi.no_pcra like ? or "+
-                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")
-                        );
-                        try {
-                            ps2.setString(1,periodeawal);
-                            ps2.setString(2,periodeakhir);
-                            if(!TCari.getText().trim().equals("")){
-                                ps2.setString(3,"%"+TCari.getText().trim()+"%");
-                                ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                                ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                            }
-                            rs2=ps2.executeQuery();
-                            if(rs2.next()){
-                                itemsesuai=rs2.getInt("sesuai");
-                                itemtidaksesuai=rs2.getInt("tidaksesuai");
-                            }
-                        } catch (Exception e) {
-                            System.out.println("Notif : "+e);
-                        } finally{
-                            if(rs2!=null){
-                                rs2.close();
-                            }
-                            if(ps2!=null){
-                                ps2.close();
-                            }
-                        }
-
-                        tabModeKepatuhan.addRow(new Object[]{
-                            namaperiode,rs.getString("proyek"),rs.getString("monitoring"),rs.getString("sesuai"),rs.getString("perluperbaikan"),rs.getString("tidakaman"),
-                            (Math.round(rs.getInt("sesuai")*1000.0/rs.getInt("monitoring"))/10.0)+"",rs.getString("hentikan"),(itemsesuai+itemtidaksesuai)+"",itemsesuai+"",itemtidaksesuai+"",
-                            ((itemsesuai+itemtidaksesuai)==0?"0.0":(Math.round(itemsesuai*1000.0/(itemsesuai+itemtidaksesuai))/10.0)+"")
-                        });
-                        totalmonitoring=totalmonitoring+rs.getInt("monitoring");
-                        totalsesuai=totalsesuai+rs.getInt("sesuai");
-                        totalperluperbaikan=totalperluperbaikan+rs.getInt("perluperbaikan");
-                        totaltidakaman=totaltidakaman+rs.getInt("tidakaman");
-                        totalhentikan=totalhentikan+rs.getInt("hentikan");
-                        totalitemsesuai=totalitemsesuai+itemsesuai;
-                        totalitemtidaksesuai=totalitemtidaksesuai+itemtidaksesuai;
-                    }
+                while(rs.next()){
+                    iyembuilder.append("{\"NoMonitoring\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoPCRA\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(3)).substring(0,19)).append("\",\"Kesimpulan\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Keputusan\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                System.out.println("Notifikasi : "+e);
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -904,44 +815,273 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                     ps.close();
                 }
             }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"pcraicrarekapkonstruksimonitoring\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
 
-            if(tabModeKepatuhan.getRowCount()>0){
-                ps=koneksi.prepareStatement(
-                    "select count(distinct pcra_icra_monitoring_konstruksi.no_pcra) as proyek from pcra_icra_monitoring_konstruksi "+
-                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
-                    "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? "+(TCari.getText().trim().equals("")?"":"and (pcra_icra_monitoring_konstruksi.no_pcra like ? or "+
-                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")
-                );
-                try {
-                    ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                    ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                    if(!TCari.getText().trim().equals("")){
-                        ps.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps.setString(4,"%"+TCari.getText().trim()+"%");
-                        ps.setString(5,"%"+TCari.getText().trim()+"%");
-                    }
-                    rs=ps.executeQuery();
-                    if(rs.next()){
-                        totalproyek=rs.getInt("proyek");
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
-                    }
-                    if(ps!=null){
-                        ps.close();
+            file=new File("./cache/pcraicrarekapkonstruksimonitoringitem"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pcra_icra_monitoring_konstruksi_item.no_monitoring,pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_monitoring_konstruksi_item.hasil from pcra_icra_monitoring_konstruksi_item where pcra_icra_monitoring_konstruksi_item.no_monitoring in (select pcra_icra_monitoring_konstruksi.no_monitoring from pcra_icra_monitoring_konstruksi where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ?) order by binary pcra_icra_monitoring_konstruksi_item.no_monitoring");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NoMonitoring\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeItem\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Hasil\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"pcraicrarekapkonstruksimonitoringitem\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/pcraicrarekapkonstruksiproyek.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek from pcra_icra_pengkajian_risiko_prakonstruksi order by binary pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NoPCRA\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaProyek\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PelaksanaProyek\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"pcraicrarekapkonstruksiproyek\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/pcraicrarekapkonstruksiitem.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pcra_icra_item_monitoring_konstruksi.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item from pcra_icra_item_monitoring_konstruksi order by binary pcra_icra_item_monitoring_konstruksi.kode_item");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodeItem\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaItem\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"pcraicrarekapkonstruksiitem\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void bacaData() throws Exception{
+        cari=TCari.getText().trim().toLowerCase();
+        myObj = new FileReader("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem");
+        root = mapper.readTree(myObj);
+        datamonitoring = root.path("pcraicrarekapkonstruksimonitoring");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/pcraicrarekapkonstruksimonitoringitem"+ThnCari.getSelectedItem()+".iyem");
+        root = mapper.readTree(myObj);
+        dataitemmonitoring = root.path("pcraicrarekapkonstruksimonitoringitem");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/pcraicrarekapkonstruksiproyek.iyem");
+        root = mapper.readTree(myObj);
+        dataproyek = root.path("pcraicrarekapkonstruksiproyek");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/pcraicrarekapkonstruksiitem.iyem");
+        root = mapper.readTree(myObj);
+        dataitem = root.path("pcraicrarekapkonstruksiitem");
+        myObj.close();
+        root = null;
+
+        cocokinduk=new boolean[dataproyek.size()];
+        for(i=0;i<dataproyek.size();i++){
+            cocokinduk[i]=cari.equals("")||dataproyek.get(i).path("NoPCRA").asText().toLowerCase().contains(cari)||dataproyek.get(i).path("NamaProyek").asText().toLowerCase().contains(cari)||
+                    dataproyek.get(i).path("PelaksanaProyek").asText().toLowerCase().contains(cari);
+        }
+    }
+
+    private void kosongkanData(){
+        datamonitoring=null;
+        dataitemmonitoring=null;
+        dataproyek=null;
+        dataitem=null;
+        cocokinduk=null;
+        jumlahproyek=null;
+        jumlahmonitoring=null;
+        jumlahsesuai=null;
+        jumlahperluperbaikan=null;
+        jumlahtidakaman=null;
+        jumlahhentikan=null;
+        jumlahitemsesuai=null;
+        jumlahitemtidaksesuai=null;
+        periodemonitoring=null;
+        sudahdihitungperiode=null;
+        urutan=null;
+    }
+
+    private void tampil(){
+        Valid.tabelKosong(tabModeKepatuhan);
+        Valid.tabelKosong(tabModeRincianItem);
+        try{
+            bacaData();
+            jumlahproyek=new int[13];
+            jumlahmonitoring=new int[13];
+            jumlahsesuai=new int[13];
+            jumlahperluperbaikan=new int[13];
+            jumlahtidakaman=new int[13];
+            jumlahhentikan=new int[13];
+            jumlahitemsesuai=new int[13];
+            jumlahitemtidaksesuai=new int[13];
+            periodemonitoring=new int[datamonitoring.size()];
+            sudahdihitungperiode=new boolean[dataproyek.size()][13];
+            for(i=0;i<datamonitoring.size();i++){
+                indeksinduk=-1;
+                awal=0;
+                akhir=dataproyek.size()-1;
+                while(awal<=akhir){
+                    tengah=(awal+akhir)/2;
+                    banding=dataproyek.get(tengah).path("NoPCRA").asText().compareTo(datamonitoring.get(i).path("NoPCRA").asText());
+                    if(banding<0){
+                        awal=tengah+1;
+                    }else if(banding>0){
+                        akhir=tengah-1;
+                    }else{
+                        if(cocokinduk[tengah]==true){
+                            indeksinduk=tengah;
+                        }
+                        break;
                     }
                 }
+                if(indeksinduk>=0){
+                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                        periode=Integer.parseInt(datamonitoring.get(i).path("Tanggal").asText().substring(5,7));
+                    }else{
+                        periode=(Integer.parseInt(datamonitoring.get(i).path("Tanggal").asText().substring(5,7))+2)/3;
+                    }
+                    periodemonitoring[i]=periode;
+                    jumlahmonitoring[periode]++;
+                    jumlahmonitoring[0]++;
+                    if(sudahdihitungperiode[indeksinduk][periode]==false){
+                        jumlahproyek[periode]++;
+                        sudahdihitungperiode[indeksinduk][periode]=true;
+                    }
+                    if(sudahdihitungperiode[indeksinduk][0]==false){
+                        jumlahproyek[0]++;
+                        sudahdihitungperiode[indeksinduk][0]=true;
+                    }
+                    if(datamonitoring.get(i).path("Kesimpulan").asText().equals("Sesuai")){
+                        jumlahsesuai[periode]++;
+                        jumlahsesuai[0]++;
+                    }else if(datamonitoring.get(i).path("Kesimpulan").asText().equals("Perlu Perbaikan")){
+                        jumlahperluperbaikan[periode]++;
+                        jumlahperluperbaikan[0]++;
+                    }else if(datamonitoring.get(i).path("Kesimpulan").asText().equals("Tidak Aman")){
+                        jumlahtidakaman[periode]++;
+                        jumlahtidakaman[0]++;
+                    }
+                    if(datamonitoring.get(i).path("Keputusan").asText().equals("Hentikan Sementara")){
+                        jumlahhentikan[periode]++;
+                        jumlahhentikan[0]++;
+                    }
+                }
+            }
+            indeksmonitoring=0;
+            for(JsonNode list:dataitemmonitoring){
+                while((indeksmonitoring<datamonitoring.size())&&(datamonitoring.get(indeksmonitoring).path("NoMonitoring").asText().compareTo(list.path("NoMonitoring").asText())<0)){
+                    indeksmonitoring++;
+                }
+                if((indeksmonitoring<datamonitoring.size())&&(periodemonitoring[indeksmonitoring]>0)&&datamonitoring.get(indeksmonitoring).path("NoMonitoring").asText().equals(list.path("NoMonitoring").asText())){
+                    if(list.path("Hasil").asText().equals("Sesuai")){
+                        jumlahitemsesuai[periodemonitoring[indeksmonitoring]]++;
+                        jumlahitemsesuai[0]++;
+                    }else if(list.path("Hasil").asText().equals("Tidak Sesuai")){
+                        jumlahitemtidaksesuai[periodemonitoring[indeksmonitoring]]++;
+                        jumlahitemtidaksesuai[0]++;
+                    }
+                }
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(jumlahmonitoring[i]>0){
+                        tabModeKepatuhan.addRow(new Object[]{
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlahproyek[i],""+jumlahmonitoring[i],
+                            ""+jumlahsesuai[i],""+jumlahperluperbaikan[i],""+jumlahtidakaman[i],(Math.round(jumlahsesuai[i]*1000.0/jumlahmonitoring[i])/10.0)+"",
+                            ""+jumlahhentikan[i],(jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])+"",""+jumlahitemsesuai[i],""+jumlahitemtidaksesuai[i],
+                            ((jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])==0?"0.0":(Math.round(jumlahitemsesuai[i]*1000.0/(jumlahitemsesuai[i]+jumlahitemtidaksesuai[i]))/10.0)+"")
+                        });
+                    }
+                }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(jumlahmonitoring[i]>0){
+                        tabModeKepatuhan.addRow(new Object[]{
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlahproyek[i],""+jumlahmonitoring[i],""+jumlahsesuai[i],
+                            ""+jumlahperluperbaikan[i],""+jumlahtidakaman[i],(Math.round(jumlahsesuai[i]*1000.0/jumlahmonitoring[i])/10.0)+"",""+jumlahhentikan[i],
+                            (jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])+"",""+jumlahitemsesuai[i],""+jumlahitemtidaksesuai[i],
+                            ((jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])==0?"0.0":(Math.round(jumlahitemsesuai[i]*1000.0/(jumlahitemsesuai[i]+jumlahitemtidaksesuai[i]))/10.0)+"")
+                        });
+                    }
+                }
+            }
+            if(jumlahmonitoring[0]>0){
                 tabModeKepatuhan.addRow(new Object[]{
-                    "Total :",totalproyek+"",totalmonitoring+"",totalsesuai+"",totalperluperbaikan+"",totaltidakaman+"",
-                    (Math.round(totalsesuai*1000.0/totalmonitoring)/10.0)+"",totalhentikan+"",(totalitemsesuai+totalitemtidaksesuai)+"",totalitemsesuai+"",totalitemtidaksesuai+"",
-                    ((totalitemsesuai+totalitemtidaksesuai)==0?"0.0":(Math.round(totalitemsesuai*1000.0/(totalitemsesuai+totalitemtidaksesuai))/10.0)+"")
+                    "Total :",""+jumlahproyek[0],""+jumlahmonitoring[0],""+jumlahsesuai[0],""+jumlahperluperbaikan[0],""+jumlahtidakaman[0],
+                    (Math.round(jumlahsesuai[0]*1000.0/jumlahmonitoring[0])/10.0)+"",""+jumlahhentikan[0],(jumlahitemsesuai[0]+jumlahitemtidaksesuai[0])+"",
+                    ""+jumlahitemsesuai[0],""+jumlahitemtidaksesuai[0],
+                    ((jumlahitemsesuai[0]+jumlahitemtidaksesuai[0])==0?"0.0":(Math.round(jumlahitemsesuai[0]*1000.0/(jumlahitemsesuai[0]+jumlahitemtidaksesuai[0]))/10.0)+"")
                 });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModeKepatuhan.getRowCount()>0?tabModeKepatuhan.getRowCount()-1:0));
     }
@@ -949,8 +1089,6 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     private void tampilRincian(){
         Valid.tabelKosong(tabModeRincianItem);
         if((ceksukses==false)&&(Scroll2.isVisible()==true)){
-            rinciansesuai=0;
-            rinciantidaksesuai=0;
             namaperiode=tbRekap.getValueAt(tbRekap.getSelectedRow(),0).toString();
             if(namaperiode.equals("Total :")){
                 periodeawal=ThnCari.getSelectedItem()+"-01-01 00:00:00";
@@ -966,52 +1104,100 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
             try{
-                ps2=koneksi.prepareStatement(
-                    "select pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item,sum(if(pcra_icra_monitoring_konstruksi_item.hasil='Sesuai',1,0)) as sesuai,"+
-                    "sum(if(pcra_icra_monitoring_konstruksi_item.hasil='Tidak Sesuai',1,0)) as tidaksesuai from pcra_icra_monitoring_konstruksi_item "+
-                    "inner join pcra_icra_item_monitoring_konstruksi on pcra_icra_item_monitoring_konstruksi.kode_item=pcra_icra_monitoring_konstruksi_item.kode_item "+
-                    "inner join pcra_icra_monitoring_konstruksi on pcra_icra_monitoring_konstruksi.no_monitoring=pcra_icra_monitoring_konstruksi_item.no_monitoring "+
-                    "inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_monitoring_konstruksi.no_pcra "+
-                    "where pcra_icra_monitoring_konstruksi.tanggal_monitoring between ? and ? and pcra_icra_monitoring_konstruksi_item.hasil<>'Tidak Berlaku' "+
-                    (TCari.getText().trim().equals("")?"":"and (pcra_icra_monitoring_konstruksi.no_pcra like ? or pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek like ? or "+
-                    "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek like ?) ")+
-                    "group by pcra_icra_monitoring_konstruksi_item.kode_item,pcra_icra_item_monitoring_konstruksi.nama_item "+
-                    "order by tidaksesuai desc,pcra_icra_monitoring_konstruksi_item.kode_item"
-                );
-                try {
-                    ps2.setString(1,periodeawal);
-                    ps2.setString(2,periodeakhir);
-                    if(!TCari.getText().trim().equals("")){
-                        ps2.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                        ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                    }
-                    rs2=ps2.executeQuery();
-                    while(rs2.next()){
-                        tabModeRincianItem.addRow(new Object[]{
-                            rs2.getString("kode_item"),rs2.getString("nama_item"),(rs2.getInt("sesuai")+rs2.getInt("tidaksesuai"))+"",rs2.getString("sesuai"),rs2.getString("tidaksesuai"),
-                            (Math.round(rs2.getInt("sesuai")*1000.0/(rs2.getInt("sesuai")+rs2.getInt("tidaksesuai")))/10.0)+""
-                        });
-                        rinciansesuai=rinciansesuai+rs2.getInt("sesuai");
-                        rinciantidaksesuai=rinciantidaksesuai+rs2.getInt("tidaksesuai");
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs2!=null){
-                        rs2.close();
-                    }
-                    if(ps2!=null){
-                        ps2.close();
+                bacaData();
+                jumlahitemsesuai=new int[dataitem.size()];
+                jumlahitemtidaksesuai=new int[dataitem.size()];
+                periodemonitoring=new int[datamonitoring.size()];
+                for(i=0;i<datamonitoring.size();i++){
+                    if((datamonitoring.get(i).path("Tanggal").asText().compareTo(periodeawal)>=0)&&(datamonitoring.get(i).path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                        indeksinduk=-1;
+                        awal=0;
+                        akhir=dataproyek.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=dataproyek.get(tengah).path("NoPCRA").asText().compareTo(datamonitoring.get(i).path("NoPCRA").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if(cocokinduk[tengah]==true){
+                                    indeksinduk=tengah;
+                                }
+                                break;
+                            }
+                        }
+                        if(indeksinduk>=0){
+                            periodemonitoring[i]=1;
+                        }
                     }
                 }
-                if(tabModeRincianItem.getRowCount()>0){
+                indeksmonitoring=0;
+                for(JsonNode list:dataitemmonitoring){
+                    while((indeksmonitoring<datamonitoring.size())&&(datamonitoring.get(indeksmonitoring).path("NoMonitoring").asText().compareTo(list.path("NoMonitoring").asText())<0)){
+                        indeksmonitoring++;
+                    }
+                    if((indeksmonitoring<datamonitoring.size())&&(periodemonitoring[indeksmonitoring]>0)&&datamonitoring.get(indeksmonitoring).path("NoMonitoring").asText().equals(list.path("NoMonitoring").asText())){
+                        indeksitem=-1;
+                        awal=0;
+                        akhir=dataitem.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=dataitem.get(tengah).path("KodeItem").asText().compareTo(list.path("KodeItem").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                indeksitem=tengah;
+                                break;
+                            }
+                        }
+                        if(indeksitem>=0){
+                            if(list.path("Hasil").asText().equals("Sesuai")){
+                                jumlahitemsesuai[indeksitem]++;
+                            }else if(list.path("Hasil").asText().equals("Tidak Sesuai")){
+                                jumlahitemtidaksesuai[indeksitem]++;
+                            }
+                        }
+                    }
+                }
+                urutan=new Integer[dataitem.size()];
+                jumlahurutan=0;
+                for(i=0;i<dataitem.size();i++){
+                    if((jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])>0){
+                        urutan[jumlahurutan]=i;
+                        jumlahurutan++;
+                    }
+                }
+                Arrays.sort(urutan,0,jumlahurutan,(item1,item2)->{
+                    banding=jumlahitemtidaksesuai[item2]-jumlahitemtidaksesuai[item1];
+                    if(banding==0){
+                        banding=item1-item2;
+                    }
+                    return banding;
+                });
+                rinciansesuai=0;
+                rinciantidaksesuai=0;
+                for(i=0;i<jumlahurutan;i++){
+                    tabModeRincianItem.addRow(new Object[]{
+                        dataitem.get(urutan[i]).path("KodeItem").asText(),dataitem.get(urutan[i]).path("NamaItem").asText(),(jumlahitemsesuai[urutan[i]]+jumlahitemtidaksesuai[urutan[i]])+"",
+                        jumlahitemsesuai[urutan[i]]+"",jumlahitemtidaksesuai[urutan[i]]+"",(Math.round(jumlahitemsesuai[urutan[i]]*1000.0/(jumlahitemsesuai[urutan[i]]+jumlahitemtidaksesuai[urutan[i]]))/10.0)+""
+                    });
+                    rinciansesuai=rinciansesuai+jumlahitemsesuai[urutan[i]];
+                    rinciantidaksesuai=rinciantidaksesuai+jumlahitemtidaksesuai[urutan[i]];
+                }
+                if(jumlahurutan>0){
                     tabModeRincianItem.addRow(new Object[]{
                         "Total :","",(rinciansesuai+rinciantidaksesuai)+"",rinciansesuai+"",rinciantidaksesuai+"",(Math.round(rinciansesuai*1000.0/(rinciansesuai+rinciantidaksesuai))/10.0)+""
                     });
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
+            }finally {
+                if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                root = null;
+                kosongkanData();
             }
         }
     }

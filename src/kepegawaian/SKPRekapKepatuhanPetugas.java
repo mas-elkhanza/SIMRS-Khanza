@@ -85,7 +85,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private FileWriter fileWriter;
     private File file;
     private JsonNode datapenilaian,datadetail,datakriteria,datakategori,datapegawai,datadepartemen;
-    private int j=0,jumlahjabatan=0,jumlahbelum=0,indekspenilaian=0,indekspegawai=-1,periode=0,kelompok=0,awal=0,akhir=0,tengah=0,banding=0;
+    private int j=0,jumlahjabatan=0,jumlahbelum=0,jumlahkelompok=0,indekspenilaian=0,indekspegawai=-1,periode=0,kelompok=0,awal=0,akhir=0,tengah=0,banding=0;
     private int[] observasi,petugas,tidaksasaran,sasarankriteria,departemenpegawai,jabatanpegawai;
     private int[][] dinilai,patuh,nilaikelompok;
     private boolean[] adasasaran,cocokpegawai,sudahdikaji;
@@ -2760,7 +2760,6 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             fileWriter.flush();
             fileWriter.close();
             iyembuilder=null;
-
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }finally {
@@ -3050,12 +3049,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                     if(observasi[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
                             YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+observasi[i],""+petugas[i],
-                            patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+Valid.SetAngka8(patuh[i][1]*100.0/dinilai[i][1],1)),
-                            patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+Valid.SetAngka8(patuh[i][2]*100.0/dinilai[i][2],1)),
-                            patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+Valid.SetAngka8(patuh[i][3]*100.0/dinilai[i][3],1)),
-                            patuh[i][4]+"/"+dinilai[i][4],(dinilai[i][4]==0?"-":""+Valid.SetAngka8(patuh[i][4]*100.0/dinilai[i][4],1)),
-                            patuh[i][5]+"/"+dinilai[i][5],(dinilai[i][5]==0?"-":""+Valid.SetAngka8(patuh[i][5]*100.0/dinilai[i][5],1)),
-                            patuh[i][6]+"/"+dinilai[i][6],(dinilai[i][6]==0?"-":""+Valid.SetAngka8(patuh[i][6]*100.0/dinilai[i][6],1))
+                            patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+(Math.round(patuh[i][1]*1000.0/dinilai[i][1])/10.0)),
+                            patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+(Math.round(patuh[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+(Math.round(patuh[i][3]*1000.0/dinilai[i][3])/10.0)),
+                            patuh[i][4]+"/"+dinilai[i][4],(dinilai[i][4]==0?"-":""+(Math.round(patuh[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            patuh[i][5]+"/"+dinilai[i][5],(dinilai[i][5]==0?"-":""+(Math.round(patuh[i][5]*1000.0/dinilai[i][5])/10.0)),
+                            patuh[i][6]+"/"+dinilai[i][6],(dinilai[i][6]==0?"-":""+(Math.round(patuh[i][6]*1000.0/dinilai[i][6])/10.0))
                         });
                     }
                 }
@@ -3064,12 +3063,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                     if(observasi[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
                             "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+observasi[i],""+petugas[i],
-                            patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+Valid.SetAngka8(patuh[i][1]*100.0/dinilai[i][1],1)),
-                            patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+Valid.SetAngka8(patuh[i][2]*100.0/dinilai[i][2],1)),
-                            patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+Valid.SetAngka8(patuh[i][3]*100.0/dinilai[i][3],1)),
-                            patuh[i][4]+"/"+dinilai[i][4],(dinilai[i][4]==0?"-":""+Valid.SetAngka8(patuh[i][4]*100.0/dinilai[i][4],1)),
-                            patuh[i][5]+"/"+dinilai[i][5],(dinilai[i][5]==0?"-":""+Valid.SetAngka8(patuh[i][5]*100.0/dinilai[i][5],1)),
-                            patuh[i][6]+"/"+dinilai[i][6],(dinilai[i][6]==0?"-":""+Valid.SetAngka8(patuh[i][6]*100.0/dinilai[i][6],1))
+                            patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+(Math.round(patuh[i][1]*1000.0/dinilai[i][1])/10.0)),
+                            patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+(Math.round(patuh[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+(Math.round(patuh[i][3]*1000.0/dinilai[i][3])/10.0)),
+                            patuh[i][4]+"/"+dinilai[i][4],(dinilai[i][4]==0?"-":""+(Math.round(patuh[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            patuh[i][5]+"/"+dinilai[i][5],(dinilai[i][5]==0?"-":""+(Math.round(patuh[i][5]*1000.0/dinilai[i][5])/10.0)),
+                            patuh[i][6]+"/"+dinilai[i][6],(dinilai[i][6]==0?"-":""+(Math.round(patuh[i][6]*1000.0/dinilai[i][6])/10.0))
                         });
                     }
                 }
@@ -3077,12 +3076,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
             if(observasi[0]>0){
                 tabModeKepatuhan.addRow(new Object[]{
                     "Total :",""+observasi[0],""+petugas[0],
-                    patuh[0][1]+"/"+dinilai[0][1],(dinilai[0][1]==0?"-":""+Valid.SetAngka8(patuh[0][1]*100.0/dinilai[0][1],1)),
-                    patuh[0][2]+"/"+dinilai[0][2],(dinilai[0][2]==0?"-":""+Valid.SetAngka8(patuh[0][2]*100.0/dinilai[0][2],1)),
-                    patuh[0][3]+"/"+dinilai[0][3],(dinilai[0][3]==0?"-":""+Valid.SetAngka8(patuh[0][3]*100.0/dinilai[0][3],1)),
-                    patuh[0][4]+"/"+dinilai[0][4],(dinilai[0][4]==0?"-":""+Valid.SetAngka8(patuh[0][4]*100.0/dinilai[0][4],1)),
-                    patuh[0][5]+"/"+dinilai[0][5],(dinilai[0][5]==0?"-":""+Valid.SetAngka8(patuh[0][5]*100.0/dinilai[0][5],1)),
-                    patuh[0][6]+"/"+dinilai[0][6],(dinilai[0][6]==0?"-":""+Valid.SetAngka8(patuh[0][6]*100.0/dinilai[0][6],1))
+                    patuh[0][1]+"/"+dinilai[0][1],(dinilai[0][1]==0?"-":""+(Math.round(patuh[0][1]*1000.0/dinilai[0][1])/10.0)),
+                    patuh[0][2]+"/"+dinilai[0][2],(dinilai[0][2]==0?"-":""+(Math.round(patuh[0][2]*1000.0/dinilai[0][2])/10.0)),
+                    patuh[0][3]+"/"+dinilai[0][3],(dinilai[0][3]==0?"-":""+(Math.round(patuh[0][3]*1000.0/dinilai[0][3])/10.0)),
+                    patuh[0][4]+"/"+dinilai[0][4],(dinilai[0][4]==0?"-":""+(Math.round(patuh[0][4]*1000.0/dinilai[0][4])/10.0)),
+                    patuh[0][5]+"/"+dinilai[0][5],(dinilai[0][5]==0?"-":""+(Math.round(patuh[0][5]*1000.0/dinilai[0][5])/10.0)),
+                    patuh[0][6]+"/"+dinilai[0][6],(dinilai[0][6]==0?"-":""+(Math.round(patuh[0][6]*1000.0/dinilai[0][6])/10.0))
                 });
             }
         }catch(Exception e){
@@ -3188,7 +3187,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         if(nilaikelompok[urutan[i]][3]>0){
                             tabModeKriteria.addRow(new Object[]{
                                 ""+sasarankriteria[urutan[i]],datakriteria.get(urutan[i]).path("NamaKriteria").asText(),""+nilaikelompok[urutan[i]][0],""+nilaikelompok[urutan[i]][1],""+nilaikelompok[urutan[i]][2],
-                                (nilaikelompok[urutan[i]][0]==0?"-":""+Valid.SetAngka8(nilaikelompok[urutan[i]][1]*100.0/nilaikelompok[urutan[i]][0],1))
+                                (nilaikelompok[urutan[i]][0]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][1]*1000.0/nilaikelompok[urutan[i]][0])/10.0))
                             });
                         }
                     }
@@ -3359,12 +3358,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         if(nilaikelompok[i][0]>0){
                             tabModeJabatan.addRow(new Object[]{
                                 daftarjabatan[i],""+nilaikelompok[i][0],
-                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][7]*100.0/nilaikelompok[i][1],1)),
-                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][8]*100.0/nilaikelompok[i][2],1)),
-                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][9]*100.0/nilaikelompok[i][3],1)),
-                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][10]*100.0/nilaikelompok[i][4],1)),
-                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][11]*100.0/nilaikelompok[i][5],1)),
-                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][12]*100.0/nilaikelompok[i][6],1))
+                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+(Math.round(nilaikelompok[i][7]*1000.0/nilaikelompok[i][1])/10.0)),
+                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+(Math.round(nilaikelompok[i][8]*1000.0/nilaikelompok[i][2])/10.0)),
+                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+(Math.round(nilaikelompok[i][9]*1000.0/nilaikelompok[i][3])/10.0)),
+                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+(Math.round(nilaikelompok[i][10]*1000.0/nilaikelompok[i][4])/10.0)),
+                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+(Math.round(nilaikelompok[i][11]*1000.0/nilaikelompok[i][5])/10.0)),
+                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+(Math.round(nilaikelompok[i][12]*1000.0/nilaikelompok[i][6])/10.0))
                             });
                         }
                     }
@@ -3531,12 +3530,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                         if(nilaikelompok[i][0]>0){
                             tabModeDepartemen.addRow(new Object[]{
                                 datadepartemen.get(i).path("NamaDepartemen").asText(),""+nilaikelompok[i][0],
-                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][7]*100.0/nilaikelompok[i][1],1)),
-                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][8]*100.0/nilaikelompok[i][2],1)),
-                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][9]*100.0/nilaikelompok[i][3],1)),
-                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][10]*100.0/nilaikelompok[i][4],1)),
-                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][11]*100.0/nilaikelompok[i][5],1)),
-                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][12]*100.0/nilaikelompok[i][6],1))
+                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+(Math.round(nilaikelompok[i][7]*1000.0/nilaikelompok[i][1])/10.0)),
+                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+(Math.round(nilaikelompok[i][8]*1000.0/nilaikelompok[i][2])/10.0)),
+                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+(Math.round(nilaikelompok[i][9]*1000.0/nilaikelompok[i][3])/10.0)),
+                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+(Math.round(nilaikelompok[i][10]*1000.0/nilaikelompok[i][4])/10.0)),
+                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+(Math.round(nilaikelompok[i][11]*1000.0/nilaikelompok[i][5])/10.0)),
+                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+(Math.round(nilaikelompok[i][12]*1000.0/nilaikelompok[i][6])/10.0))
                             });
                         }
                     }
@@ -3699,18 +3698,31 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                             }
                         }
                     }
+                    urutan=new Integer[datapegawai.size()];
+                    jumlahkelompok=0;
                     for(i=0;i<datapegawai.size();i++){
                         if(nilaikelompok[i][0]>0){
-                            tabModePetugas.addRow(new Object[]{
-                                datapegawai.get(i).path("NIK").asText()+" "+datapegawai.get(i).path("Nama").asText(),""+nilaikelompok[i][0],
-                                nilaikelompok[i][7]+"/"+nilaikelompok[i][1],(nilaikelompok[i][1]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][7]*100.0/nilaikelompok[i][1],1)),
-                                nilaikelompok[i][8]+"/"+nilaikelompok[i][2],(nilaikelompok[i][2]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][8]*100.0/nilaikelompok[i][2],1)),
-                                nilaikelompok[i][9]+"/"+nilaikelompok[i][3],(nilaikelompok[i][3]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][9]*100.0/nilaikelompok[i][3],1)),
-                                nilaikelompok[i][10]+"/"+nilaikelompok[i][4],(nilaikelompok[i][4]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][10]*100.0/nilaikelompok[i][4],1)),
-                                nilaikelompok[i][11]+"/"+nilaikelompok[i][5],(nilaikelompok[i][5]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][11]*100.0/nilaikelompok[i][5],1)),
-                                nilaikelompok[i][12]+"/"+nilaikelompok[i][6],(nilaikelompok[i][6]==0?"-":""+Valid.SetAngka8(nilaikelompok[i][12]*100.0/nilaikelompok[i][6],1))
-                            });
+                            urutan[jumlahkelompok]=i;
+                            jumlahkelompok++;
                         }
+                    }
+                    Arrays.sort(urutan,0,jumlahkelompok,(pegawai1,pegawai2)->{
+                        banding=(datapegawai.get(pegawai1).path("NIK").asText()+" "+datapegawai.get(pegawai1).path("Nama").asText()).compareToIgnoreCase(datapegawai.get(pegawai2).path("NIK").asText()+" "+datapegawai.get(pegawai2).path("Nama").asText());
+                        if(banding==0){
+                            banding=pegawai1-pegawai2;
+                        }
+                        return banding;
+                    });
+                    for(i=0;i<jumlahkelompok;i++){
+                        tabModePetugas.addRow(new Object[]{
+                            datapegawai.get(urutan[i]).path("NIK").asText()+" "+datapegawai.get(urutan[i]).path("Nama").asText(),""+nilaikelompok[urutan[i]][0],
+                            nilaikelompok[urutan[i]][7]+"/"+nilaikelompok[urutan[i]][1],(nilaikelompok[urutan[i]][1]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][7]*1000.0/nilaikelompok[urutan[i]][1])/10.0)),
+                            nilaikelompok[urutan[i]][8]+"/"+nilaikelompok[urutan[i]][2],(nilaikelompok[urutan[i]][2]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][8]*1000.0/nilaikelompok[urutan[i]][2])/10.0)),
+                            nilaikelompok[urutan[i]][9]+"/"+nilaikelompok[urutan[i]][3],(nilaikelompok[urutan[i]][3]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][9]*1000.0/nilaikelompok[urutan[i]][3])/10.0)),
+                            nilaikelompok[urutan[i]][10]+"/"+nilaikelompok[urutan[i]][4],(nilaikelompok[urutan[i]][4]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][10]*1000.0/nilaikelompok[urutan[i]][4])/10.0)),
+                            nilaikelompok[urutan[i]][11]+"/"+nilaikelompok[urutan[i]][5],(nilaikelompok[urutan[i]][5]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][11]*1000.0/nilaikelompok[urutan[i]][5])/10.0)),
+                            nilaikelompok[urutan[i]][12]+"/"+nilaikelompok[urutan[i]][6],(nilaikelompok[urutan[i]][6]==0?"-":""+(Math.round(nilaikelompok[urutan[i]][12]*1000.0/nilaikelompok[urutan[i]][6])/10.0))
+                        });
                     }
                     if(tabModePetugas.getRowCount()>0){
                         i=tbKepatuhan.getSelectedRow();

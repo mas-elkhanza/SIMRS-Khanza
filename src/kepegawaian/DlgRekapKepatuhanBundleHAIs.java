@@ -1,5 +1,7 @@
 package kepegawaian;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.koneksiDB;
 import fungsi.validasi;
@@ -10,12 +12,14 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
@@ -62,9 +66,24 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
     private String namaperiode="",periodeawal="",periodeakhir="";
     private YearMonth bulanawal;
     private final DateTimeFormatter formatbulan=DateTimeFormatter.ofPattern("MMMM yyyy",Locale.forLanguageTag("id"));
-    private StringBuilder htmlContent;
+    private StringBuilder htmlContent,iyembuilder;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private File file;
+    private JsonNode dataaudit,datapegawai,datadepartemen,dataruang;
+    private int j=0,jumlahjabatan=0,jumlahkelompok=0,indekspegawai=-1,indeksruang=-1,periode=0,kelompok=0,awal=0,akhir=0,tengah=0,banding=0;
+    private int[] jumlah,audit,na,lengkap,auditdinilai,departemenpegawai,jabatanpegawai;
+    private int[][] ya,dinilai;
+    private boolean[] cocokpegawai,cocokruang,sudahdihitung;
+    private boolean[][] sudahdihitungperiode;
+    private boolean adaya=false,adatidak=false;
+    private String cari="",itemtidak="";
+    private String[] daftarjabatan;
+    private Integer[] urutan;
 
     /** Creates new form DlgRekapKepatuhanBundleHAIs
      * @param parent
@@ -988,6 +1007,11 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
 
         ThnCari.setName("ThnCari"); // NOI18N
         ThnCari.setPreferredSize(new java.awt.Dimension(70, 23));
+        ThnCari.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                ThnCariItemStateChanged(evt);
+            }
+        });
         panelGlass5.add(ThnCari);
 
         jLabel8.setText("Periode :");
@@ -2721,15 +2745,40 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(TabRawat.getSelectedIndex()==0){
-            runBackground(() ->tampilIADP());
+            if((new File("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem")>60)){
+                JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+                BtnAll.requestFocus();
+            }else{
+                runBackground(() ->tampilIADP());
+            }
         }else if(TabRawat.getSelectedIndex()==1){
-            runBackground(() ->tampilIDO());
+            if((new File("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem")>60)){
+                JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+                BtnAll.requestFocus();
+            }else{
+                runBackground(() ->tampilIDO());
+            }
         }else if(TabRawat.getSelectedIndex()==2){
-            runBackground(() ->tampilISK());
+            if((new File("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem")>60)){
+                JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+                BtnAll.requestFocus();
+            }else{
+                runBackground(() ->tampilISK());
+            }
         }else if(TabRawat.getSelectedIndex()==3){
-            runBackground(() ->tampilPLABSI());
+            if((new File("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem")>60)){
+                JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+                BtnAll.requestFocus();
+            }else{
+                runBackground(() ->tampilPLABSI());
+            }
         }else if(TabRawat.getSelectedIndex()==4){
-            runBackground(() ->tampilVAP());
+            if((new File("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem")>60)){
+                JOptionPane.showMessageDialog(null,"Silahkan tampilkan semua data dengan klik tombol cermin terlebih dahulu..!!");
+                BtnAll.requestFocus();
+            }else{
+                runBackground(() ->tampilVAP());
+            }
         }
     }//GEN-LAST:event_BtnCariActionPerformed
 
@@ -2755,7 +2804,37 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        BtnCariActionPerformed(null);
+        if(TabRawat.getSelectedIndex()==0){
+            runBackground(() ->{
+                unduhPegawai();
+                unduhIADP();
+                tampilIADP();
+            });
+        }else if(TabRawat.getSelectedIndex()==1){
+            runBackground(() ->{
+                unduhRuang();
+                unduhIDO();
+                tampilIDO();
+            });
+        }else if(TabRawat.getSelectedIndex()==2){
+            runBackground(() ->{
+                unduhRuang();
+                unduhISK();
+                tampilISK();
+            });
+        }else if(TabRawat.getSelectedIndex()==3){
+            runBackground(() ->{
+                unduhRuang();
+                unduhPLABSI();
+                tampilPLABSI();
+            });
+        }else if(TabRawat.getSelectedIndex()==4){
+            runBackground(() ->{
+                unduhRuang();
+                unduhVAP();
+                tampilVAP();
+            });
+        }
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -2827,8 +2906,114 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
+            if(TabRawat.getSelectedIndex()==0){
+                if(new File("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                    runBackground(() ->tampilIADP());
+                }else{
+                    runBackground(() ->{
+                        unduhPegawai();
+                        unduhIADP();
+                        tampilIADP();
+                    });
+                }
+            }else if(TabRawat.getSelectedIndex()==1){
+                if(new File("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                    runBackground(() ->tampilIDO());
+                }else{
+                    runBackground(() ->{
+                        unduhRuang();
+                        unduhIDO();
+                        tampilIDO();
+                    });
+                }
+            }else if(TabRawat.getSelectedIndex()==2){
+                if(new File("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                    runBackground(() ->tampilISK());
+                }else{
+                    runBackground(() ->{
+                        unduhRuang();
+                        unduhISK();
+                        tampilISK();
+                    });
+                }
+            }else if(TabRawat.getSelectedIndex()==3){
+                if(new File("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                    runBackground(() ->tampilPLABSI());
+                }else{
+                    runBackground(() ->{
+                        unduhRuang();
+                        unduhPLABSI();
+                        tampilPLABSI();
+                    });
+                }
+            }else if(TabRawat.getSelectedIndex()==4){
+                if(new File("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                    runBackground(() ->tampilVAP());
+                }else{
+                    runBackground(() ->{
+                        unduhRuang();
+                        unduhVAP();
+                        tampilVAP();
+                    });
+                }
+            }
+        }
+    }//GEN-LAST:event_ThnCariItemStateChanged
+
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
-        BtnCariActionPerformed(null);
+        if(TabRawat.getSelectedIndex()==0){
+            if(new File("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampilIADP());
+            }else{
+                runBackground(() ->{
+                    unduhPegawai();
+                    unduhIADP();
+                    tampilIADP();
+                });
+            }
+        }else if(TabRawat.getSelectedIndex()==1){
+            if(new File("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampilIDO());
+            }else{
+                runBackground(() ->{
+                    unduhRuang();
+                    unduhIDO();
+                    tampilIDO();
+                });
+            }
+        }else if(TabRawat.getSelectedIndex()==2){
+            if(new File("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampilISK());
+            }else{
+                runBackground(() ->{
+                    unduhRuang();
+                    unduhISK();
+                    tampilISK();
+                });
+            }
+        }else if(TabRawat.getSelectedIndex()==3){
+            if(new File("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampilPLABSI());
+            }else{
+                runBackground(() ->{
+                    unduhRuang();
+                    unduhPLABSI();
+                    tampilPLABSI();
+                });
+            }
+        }else if(TabRawat.getSelectedIndex()==4){
+            if(new File("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem")<=60)){
+                runBackground(() ->tampilVAP());
+            }else{
+                runBackground(() ->{
+                    unduhRuang();
+                    unduhVAP();
+                    tampilVAP();
+                });
+            }
+        }
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void TabRincianMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRincianMouseClicked
@@ -3041,66 +3226,20 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
     private widget.Table tbVAP;
     // End of variables declaration//GEN-END:variables
 
-    private void tampilIADP(){
-        Valid.tabelKosong(tabModeIADP);
-        Valid.tabelKosong(tabModeJabatan);
-        Valid.tabelKosong(tabModeDepartemen);
-        Valid.tabelKosong(tabModePetugas);
+    private void unduhPegawai(){
         try{
-            ps=koneksi.prepareStatement(
-                "select rekap.periode,rekap.jumlah,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5) as ya,"+
-                "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5),1),'-') as persen,"+
-                "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,ifnull(round(rekap.ya1*100/rekap.dinilai1,1),'-') as item1,"+
-                "ifnull(round(rekap.ya2*100/rekap.dinilai2,1),'-') as item2,ifnull(round(rekap.ya3*100/rekap.dinilai3,1),'-') as item3,ifnull(round(rekap.ya4*100/rekap.dinilai4,1),'-') as item4,ifnull(round(rekap.ya5*100/rekap.dinilai5,1),'-') as item5,"+
-                "rekap.na from (select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(audit_bundle_iadp.tanggal,'%Y-%m') ":"concat(year(audit_bundle_iadp.tanggal),'-',elt(quarter(audit_bundle_iadp.tanggal),'I','II','III','IV'))")+" as periode,"+
-                "count(distinct audit_bundle_iadp.nik) as jumlah,count(audit_bundle_iadp.nik) as audit,sum(if(audit_bundle_iadp.handhygiene='Ya',1,0)) as ya1,sum(if(audit_bundle_iadp.handhygiene<>'NA',1,0)) as dinilai1,"+
-                "sum(if(audit_bundle_iadp.apd='Ya',1,0)) as ya2,sum(if(audit_bundle_iadp.apd<>'NA',1,0)) as dinilai2,sum(if(audit_bundle_iadp.skin_antiseptik='Ya',1,0)) as ya3,sum(if(audit_bundle_iadp.skin_antiseptik<>'NA',1,0)) as dinilai3,"+
-                "sum(if(audit_bundle_iadp.lokasi_iv='Ya',1,0)) as ya4,sum(if(audit_bundle_iadp.lokasi_iv<>'NA',1,0)) as dinilai4,sum(if(audit_bundle_iadp.perawatan_rutin='Ya',1,0)) as ya5,sum(if(audit_bundle_iadp.perawatan_rutin<>'NA',1,0)) as dinilai5,"+
-                "sum(if(audit_bundle_iadp.handhygiene='Tidak' or audit_bundle_iadp.apd='Tidak' or audit_bundle_iadp.skin_antiseptik='Tidak' or audit_bundle_iadp.lokasi_iv='Tidak' or audit_bundle_iadp.perawatan_rutin='Tidak',0,if(audit_bundle_iadp.handhygiene='Ya' or "+
-                "audit_bundle_iadp.apd='Ya' or audit_bundle_iadp.skin_antiseptik='Ya' or audit_bundle_iadp.lokasi_iv='Ya' or audit_bundle_iadp.perawatan_rutin='Ya',1,0))) as lengkap,"+
-                "sum(if(audit_bundle_iadp.handhygiene<>'NA' or audit_bundle_iadp.apd<>'NA' or audit_bundle_iadp.skin_antiseptik<>'NA' or audit_bundle_iadp.lokasi_iv<>'NA' or audit_bundle_iadp.perawatan_rutin<>'NA',1,0)) as auditdinilai,"+
-                "sum(if(audit_bundle_iadp.handhygiene='NA',1,0)+if(audit_bundle_iadp.apd='NA',1,0)+if(audit_bundle_iadp.skin_antiseptik='NA',1,0)+if(audit_bundle_iadp.lokasi_iv='NA',1,0)+if(audit_bundle_iadp.perawatan_rutin='NA',1,0)) as na "+
-                "from audit_bundle_iadp inner join pegawai on pegawai.nik=audit_bundle_iadp.nik inner join departemen on departemen.dep_id=pegawai.departemen "+
-                "where audit_bundle_iadp.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_iadp.nik like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
-                "group by periode with rollup) as rekap order by rekap.periode is null,rekap.periode"
-            );
+            file=new File("./cache/rekapbundlehaispegawai.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.departemen from pegawai order by binary pegawai.nik");
             try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps.setString(6,"%"+TCari.getText().trim()+"%");
-                }
                 rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
-                        }
-                        tabModeIADP.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("na")
-                        });
-                    }
-                }else{
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
-                        }
-                        tabModeIADP.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("na")
-                        });
-                    }
+                while(rs.next()){
+                    iyembuilder.append("{\"NIK\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Jabatan\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Departemen\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                System.out.println("Notifikasi : "+e);
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -3109,8 +3248,548 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                     ps.close();
                 }
             }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaispegawai\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+
+            file=new File("./cache/rekapbundlehaisdepartemen.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select departemen.dep_id,departemen.nama from departemen order by departemen.nama");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodeDepartemen\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaDepartemen\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisdepartemen\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void unduhRuang(){
+        try{
+            file=new File("./cache/rekapbundlehaisruang.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select ruang_audit_kepatuhan.id_ruang,ruang_audit_kepatuhan.nama_ruang from ruang_audit_kepatuhan order by binary ruang_audit_kepatuhan.id_ruang");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"IdRuang\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaRuang\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisruang\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void unduhIADP(){
+        try{
+            file=new File("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select audit_bundle_iadp.nik,audit_bundle_iadp.tanggal,audit_bundle_iadp.handhygiene,audit_bundle_iadp.apd,audit_bundle_iadp.skin_antiseptik,audit_bundle_iadp.lokasi_iv,audit_bundle_iadp.perawatan_rutin from audit_bundle_iadp where audit_bundle_iadp.tanggal between ? and ?");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"NIK\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(2)).substring(0,19)).append("\",\"Handhygiene\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Apd\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SkinAntiseptik\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"LokasiIv\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PerawatanRutin\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisiadp\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void unduhIDO(){
+        try{
+            file=new File("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select audit_bundle_ido.id_ruang,audit_bundle_ido.tanggal,audit_bundle_ido.pencukuran_rambut,audit_bundle_ido.antibiotik,audit_bundle_ido.temperature,audit_bundle_ido.sugar from audit_bundle_ido where audit_bundle_ido.tanggal between ? and ?");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"IdRuang\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(2)).substring(0,19)).append("\",\"PencukuranRambut\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Antibiotik\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Temperature\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Sugar\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisido\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void unduhISK(){
+        try{
+            file=new File("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select audit_bundle_isk.id_ruang,audit_bundle_isk.tanggal,audit_bundle_isk.pemasangan_sesuai_indikasi,audit_bundle_isk.hand_hygiene,audit_bundle_isk.menggunakan_apd_yang_tepat,audit_bundle_isk.pemasangan_menggunakan_alat_steril,audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan,audit_bundle_isk.pengisian_balon_sesuai_petunjuk,audit_bundle_isk.fiksasi_kateter_dengan_plester,audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai from audit_bundle_isk where audit_bundle_isk.tanggal between ? and ?");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"IdRuang\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(2)).substring(0,19)).append("\",\"PemasanganSesuaiIndikasi\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HandHygiene\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"MenggunakanApdYangTepat\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PemasanganMenggunakanAlatSteril\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SegeraDilepasSetelahTidakDiperlukan\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PengisianBalonSesuaiPetunjuk\":\"").append(String.valueOf(rs.getString(8)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"FiksasiKateterDenganPlester\":\"").append(String.valueOf(rs.getString(9)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"UrinebagMenggantungTidakMenyentuhLantai\":\"").append(String.valueOf(rs.getString(10)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisisk\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void unduhPLABSI(){
+        try{
+            file=new File("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select audit_bundle_plabsi.id_ruang,audit_bundle_plabsi.tanggal,audit_bundle_plabsi.sebelum_melakukan_hand_hygiene,audit_bundle_plabsi.menggunakan_apd_lengkap,audit_bundle_plabsi.lokasi_pemasangan_sesuai,audit_bundle_plabsi.alat_yang_digunakan_steril,audit_bundle_plabsi.pembersihan_kulit,audit_bundle_plabsi.setelah_melakukan_hand_hygiene,audit_bundle_plabsi.perawatan_dressing_infus,audit_bundle_plabsi.spoit_yang_digunakan_disposible,audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus,audit_bundle_plabsi.set_infus_setiap_72jam from audit_bundle_plabsi where audit_bundle_plabsi.tanggal between ? and ?");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"IdRuang\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(2)).substring(0,19)).append("\",\"SebelumMelakukanHandHygiene\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"MenggunakanApdLengkap\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"LokasiPemasanganSesuai\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"AlatYangDigunakanSteril\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PembersihanKulit\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SetelahMelakukanHandHygiene\":\"").append(String.valueOf(rs.getString(8)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PerawatanDressingInfus\":\"").append(String.valueOf(rs.getString(9)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SpoitYangDigunakanDisposible\":\"").append(String.valueOf(rs.getString(10)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"MemberiTanggalDanJamPemasanganInfus\":\"").append(String.valueOf(rs.getString(11)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SetInfusSetiap72jam\":\"").append(String.valueOf(rs.getString(12)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisplabsi\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void unduhVAP(){
+        try{
+            file=new File("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select audit_bundle_vap.id_ruang,audit_bundle_vap.tanggal,audit_bundle_vap.posisi_kepala,audit_bundle_vap.pengkajian_setiap_hari,audit_bundle_vap.hand_hygiene,audit_bundle_vap.oral_hygiene,audit_bundle_vap.suction_manajemen_sekresi,audit_bundle_vap.profilaksis_peptic_ulcer,audit_bundle_vap.dvt_profiklasisi,audit_bundle_vap.penggunaan_apd_sesuai from audit_bundle_vap where audit_bundle_vap.tanggal between ? and ?");
+            try {
+                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
+                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"IdRuang\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(String.valueOf(rs.getString(2)).substring(0,19)).append("\",\"PosisiKepala\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PengkajianSetiapHari\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HandHygiene\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"OralHygiene\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SuctionManajemenSekresi\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"ProfilaksisPepticUlcer\":\"").append(String.valueOf(rs.getString(8)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"DvtProfiklasisi\":\"").append(String.valueOf(rs.getString(9)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PenggunaanApdSesuai\":\"").append(String.valueOf(rs.getString(10)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"rekapbundlehaisvap\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+    }
+
+    private void bacaPegawai() throws Exception{
+        cari=TCari.getText().trim().toLowerCase();
+        myObj = new FileReader("./cache/rekapbundlehaispegawai.iyem");
+        root = mapper.readTree(myObj);
+        datapegawai = root.path("rekapbundlehaispegawai");
+        myObj.close();
+        
+        myObj = new FileReader("./cache/rekapbundlehaisdepartemen.iyem");
+        root = mapper.readTree(myObj);
+        datadepartemen = root.path("rekapbundlehaisdepartemen");
+        myObj.close();
+        root = null;
+
+        departemenpegawai=new int[datapegawai.size()];
+        cocokpegawai=new boolean[datapegawai.size()];
+        for(i=0;i<datapegawai.size();i++){
+            departemenpegawai[i]=-1;
+            for(j=0;j<datadepartemen.size();j++){
+                if(datadepartemen.get(j).path("KodeDepartemen").asText().equals(datapegawai.get(i).path("Departemen").asText())){
+                    departemenpegawai[i]=j;
+                    break;
+                }
+            }
+            if(departemenpegawai[i]>=0){
+                cocokpegawai[i]=cari.equals("")||datapegawai.get(i).path("NIK").asText().toLowerCase().contains(cari)||datapegawai.get(i).path("Nama").asText().toLowerCase().contains(cari)||
+                        datapegawai.get(i).path("Jabatan").asText().toLowerCase().contains(cari)||datadepartemen.get(departemenpegawai[i]).path("NamaDepartemen").asText().toLowerCase().contains(cari);
+            }
+        }
+    }
+
+    private void bacaRuang() throws Exception{
+        cari=TCari.getText().trim().toLowerCase();
+        myObj = new FileReader("./cache/rekapbundlehaisruang.iyem");
+        root = mapper.readTree(myObj);
+        dataruang = root.path("rekapbundlehaisruang");
+        myObj.close();
+        root = null;
+
+        cocokruang=new boolean[dataruang.size()];
+        for(i=0;i<dataruang.size();i++){
+            cocokruang[i]=cari.equals("")||dataruang.get(i).path("IdRuang").asText().toLowerCase().contains(cari)||dataruang.get(i).path("NamaRuang").asText().toLowerCase().contains(cari);
+        }
+    }
+
+    private void kosongkanData(){
+        dataaudit=null;
+        datapegawai=null;
+        datadepartemen=null;
+        dataruang=null;
+        departemenpegawai=null;
+        jabatanpegawai=null;
+        cocokpegawai=null;
+        cocokruang=null;
+        daftarjabatan=null;
+        jumlah=null;
+        audit=null;
+        na=null;
+        ya=null;
+        dinilai=null;
+        lengkap=null;
+        auditdinilai=null;
+        sudahdihitung=null;
+        sudahdihitungperiode=null;
+        urutan=null;
+    }
+
+    private void tampilIADP(){
+        Valid.tabelKosong(tabModeIADP);
+        Valid.tabelKosong(tabModeJabatan);
+        Valid.tabelKosong(tabModeDepartemen);
+        Valid.tabelKosong(tabModePetugas);
+        try{
+            bacaPegawai();
+            myObj = new FileReader("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem");
+            root = mapper.readTree(myObj);
+            dataaudit = root.path("rekapbundlehaisiadp");
+            myObj.close();
+            root = null;
+            jumlah=new int[13];
+            audit=new int[13];
+            na=new int[13];
+            ya=new int[13][6];
+            dinilai=new int[13][6];
+            lengkap=new int[13];
+            auditdinilai=new int[13];
+            sudahdihitungperiode=new boolean[datapegawai.size()][13];
+            for(JsonNode list:dataaudit){
+                indekspegawai=-1;
+                awal=0;
+                akhir=datapegawai.size()-1;
+                while(awal<=akhir){
+                    tengah=(awal+akhir)/2;
+                    banding=datapegawai.get(tengah).path("NIK").asText().compareTo(list.path("NIK").asText());
+                    if(banding<0){
+                        awal=tengah+1;
+                    }else if(banding>0){
+                        akhir=tengah-1;
+                    }else{
+                        if(cocokpegawai[tengah]==true){
+                            indekspegawai=tengah;
+                        }
+                        break;
+                    }
+                }
+                if(indekspegawai>=0){
+                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                        periode=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    }else{
+                        periode=(Integer.parseInt(list.path("Tanggal").asText().substring(5,7))+2)/3;
+                    }
+                    audit[periode]++;
+                    audit[0]++;
+                    if(sudahdihitungperiode[indekspegawai][periode]==false){
+                        jumlah[periode]++;
+                        sudahdihitungperiode[indekspegawai][periode]=true;
+                    }
+                    if(sudahdihitungperiode[indekspegawai][0]==false){
+                        jumlah[0]++;
+                        sudahdihitungperiode[indekspegawai][0]=true;
+                    }
+                    adaya=false;
+                    adatidak=false;
+                    if(list.path("Handhygiene").asText().equals("Ya")){
+                        ya[periode][1]++;
+                        ya[periode][0]++;
+                        ya[0][1]++;
+                        ya[0][0]++;
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("Handhygiene").asText().equals("Tidak")){
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("Handhygiene").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("Apd").asText().equals("Ya")){
+                        ya[periode][2]++;
+                        ya[periode][0]++;
+                        ya[0][2]++;
+                        ya[0][0]++;
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("Apd").asText().equals("Tidak")){
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("Apd").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("SkinAntiseptik").asText().equals("Ya")){
+                        ya[periode][3]++;
+                        ya[periode][0]++;
+                        ya[0][3]++;
+                        ya[0][0]++;
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SkinAntiseptik").asText().equals("Tidak")){
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SkinAntiseptik").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("LokasiIv").asText().equals("Ya")){
+                        ya[periode][4]++;
+                        ya[periode][0]++;
+                        ya[0][4]++;
+                        ya[0][0]++;
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("LokasiIv").asText().equals("Tidak")){
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("LokasiIv").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PerawatanRutin").asText().equals("Ya")){
+                        ya[periode][5]++;
+                        ya[periode][0]++;
+                        ya[0][5]++;
+                        ya[0][0]++;
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PerawatanRutin").asText().equals("Tidak")){
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PerawatanRutin").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(adaya==true||adatidak==true){
+                        auditdinilai[periode]++;
+                        auditdinilai[0]++;
+                        if(adatidak==false){
+                            lengkap[periode]++;
+                            lengkap[0]++;
+                        }
+                    }
+                }
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(audit[i]>0){
+                        tabModeIADP.addRow(new Object[]{
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),""+na[i]
+                        });
+                    }
+                }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(audit[i]>0){
+                        tabModeIADP.addRow(new Object[]{
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),""+na[i]
+                        });
+                    }
+                }
+            }
+            if(audit[0]>0){
+                tabModeIADP.addRow(new Object[]{
+                    "Total :",""+jumlah[0],""+audit[0],""+dinilai[0][0],""+ya[0][0],(dinilai[0][0]==0?"-":""+(Math.round(ya[0][0]*1000.0/dinilai[0][0])/10.0)),
+                    ""+lengkap[0],(auditdinilai[0]==0?"-":""+(Math.round(lengkap[0]*1000.0/auditdinilai[0])/10.0)),
+                    (dinilai[0][1]==0?"-":""+(Math.round(ya[0][1]*1000.0/dinilai[0][1])/10.0)),(dinilai[0][2]==0?"-":""+(Math.round(ya[0][2]*1000.0/dinilai[0][2])/10.0)),
+                    (dinilai[0][3]==0?"-":""+(Math.round(ya[0][3]*1000.0/dinilai[0][3])/10.0)),(dinilai[0][4]==0?"-":""+(Math.round(ya[0][4]*1000.0/dinilai[0][4])/10.0)),
+                    (dinilai[0][5]==0?"-":""+(Math.round(ya[0][5]*1000.0/dinilai[0][5])/10.0)),""+na[0]
+                });
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModeIADP.getRowCount()>0?tabModeIADP.getRowCount()-1:0));
     }
@@ -3134,87 +3813,478 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 periodeawal=bulanawal.atDay(1)+" 00:00:00";
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
-            try{
-                ps=koneksi.prepareStatement(
-                    "select rekap.kelompok,rekap.jumlah,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5) as ya,"+
-                    "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5),1),'-') as persen,rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                    "concat_ws(', ',if(rekap.dinilai1>rekap.ya1,concat('Hand Hygiene (',rekap.dinilai1-rekap.ya1,')'),null),if(rekap.dinilai2>rekap.ya2,concat('APD (',rekap.dinilai2-rekap.ya2,')'),null),if(rekap.dinilai3>rekap.ya3,concat('Skin Antiseptik (',rekap.dinilai3-rekap.ya3,')'),null),"+
-                    "if(rekap.dinilai4>rekap.ya4,concat('Lokasi IV (',rekap.dinilai4-rekap.ya4,')'),null),if(rekap.dinilai5>rekap.ya5,concat('Perawatan Rutin (',rekap.dinilai5-rekap.ya5,')'),null)) as itemtidak from ("+
-                    "select "+(TabRincian.getSelectedIndex()==0?"pegawai.jbtn":(TabRincian.getSelectedIndex()==1?"departemen.nama":"concat(pegawai.nik,' ',pegawai.nama)"))+" as kelompok,count(distinct audit_bundle_iadp.nik) as jumlah,count(audit_bundle_iadp.nik) as audit,"+
-                    "sum(if(audit_bundle_iadp.handhygiene='Ya',1,0)) as ya1,sum(if(audit_bundle_iadp.handhygiene<>'NA',1,0)) as dinilai1,sum(if(audit_bundle_iadp.apd='Ya',1,0)) as ya2,sum(if(audit_bundle_iadp.apd<>'NA',1,0)) as dinilai2,"+
-                    "sum(if(audit_bundle_iadp.skin_antiseptik='Ya',1,0)) as ya3,sum(if(audit_bundle_iadp.skin_antiseptik<>'NA',1,0)) as dinilai3,sum(if(audit_bundle_iadp.lokasi_iv='Ya',1,0)) as ya4,sum(if(audit_bundle_iadp.lokasi_iv<>'NA',1,0)) as dinilai4,"+
-                    "sum(if(audit_bundle_iadp.perawatan_rutin='Ya',1,0)) as ya5,sum(if(audit_bundle_iadp.perawatan_rutin<>'NA',1,0)) as dinilai5,sum(if(audit_bundle_iadp.handhygiene='Tidak' or audit_bundle_iadp.apd='Tidak' or audit_bundle_iadp.skin_antiseptik='Tidak' or "+
-                    "audit_bundle_iadp.lokasi_iv='Tidak' or audit_bundle_iadp.perawatan_rutin='Tidak',0,if(audit_bundle_iadp.handhygiene='Ya' or audit_bundle_iadp.apd='Ya' or audit_bundle_iadp.skin_antiseptik='Ya' or audit_bundle_iadp.lokasi_iv='Ya' or audit_bundle_iadp.perawatan_rutin='Ya',1,0))) as lengkap,"+
-                    "sum(if(audit_bundle_iadp.handhygiene<>'NA' or audit_bundle_iadp.apd<>'NA' or audit_bundle_iadp.skin_antiseptik<>'NA' or audit_bundle_iadp.lokasi_iv<>'NA' or audit_bundle_iadp.perawatan_rutin<>'NA',1,0)) as auditdinilai "+
-                    "from audit_bundle_iadp inner join pegawai on pegawai.nik=audit_bundle_iadp.nik inner join departemen on departemen.dep_id=pegawai.departemen "+
-                    "where audit_bundle_iadp.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_iadp.nik like ? or pegawai.nama like ? or pegawai.jbtn like ? or departemen.nama like ?) ")+
-                    "group by kelompok) as rekap order by rekap.kelompok"
-                );
-                try {
-                    ps.setString(1,periodeawal);
-                    ps.setString(2,periodeakhir);
-                    if(!TCari.getText().trim().equals("")){
-                        ps.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps.setString(4,"%"+TCari.getText().trim()+"%");
-                        ps.setString(5,"%"+TCari.getText().trim()+"%");
-                        ps.setString(6,"%"+TCari.getText().trim()+"%");
+            if(TabRincian.getSelectedIndex()==0){
+                try{
+                    bacaPegawai();
+                    myObj = new FileReader("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem");
+                    root = mapper.readTree(myObj);
+                    dataaudit = root.path("rekapbundlehaisiadp");
+                    myObj.close();
+                    root = null;
+                    daftarjabatan=new String[datapegawai.size()];
+                    for(i=0;i<datapegawai.size();i++){
+                        daftarjabatan[i]=datapegawai.get(i).path("Jabatan").asText();
                     }
-                    rs=ps.executeQuery();
-                    if(TabRincian.getSelectedIndex()==0){
-                        while(rs.next()){
+                    Arrays.sort(daftarjabatan,String.CASE_INSENSITIVE_ORDER);
+                    jumlahjabatan=0;
+                    for(i=0;i<daftarjabatan.length;i++){
+                        if((jumlahjabatan==0)||(daftarjabatan[i].equalsIgnoreCase(daftarjabatan[jumlahjabatan-1])==false)){
+                            daftarjabatan[jumlahjabatan]=daftarjabatan[i];
+                            jumlahjabatan++;
+                        }
+                    }
+                    jabatanpegawai=new int[datapegawai.size()];
+                    for(i=0;i<datapegawai.size();i++){
+                        jabatanpegawai[i]=Arrays.binarySearch(daftarjabatan,0,jumlahjabatan,datapegawai.get(i).path("Jabatan").asText(),String.CASE_INSENSITIVE_ORDER);
+                    }
+                    jumlah=new int[jumlahjabatan];
+                    audit=new int[jumlahjabatan];
+                    ya=new int[jumlahjabatan][6];
+                    dinilai=new int[jumlahjabatan][6];
+                    lengkap=new int[jumlahjabatan];
+                    auditdinilai=new int[jumlahjabatan];
+                    sudahdihitung=new boolean[datapegawai.size()];
+                    for(JsonNode list:dataaudit){
+                        if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                            indekspegawai=-1;
+                            awal=0;
+                            akhir=datapegawai.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datapegawai.get(tengah).path("NIK").asText().compareTo(list.path("NIK").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    if(cocokpegawai[tengah]==true){
+                                        indekspegawai=tengah;
+                                    }
+                                    break;
+                                }
+                            }
+                            if(indekspegawai>=0){
+                                kelompok=jabatanpegawai[indekspegawai];
+                                if(sudahdihitung[indekspegawai]==false){
+                                    jumlah[kelompok]++;
+                                    sudahdihitung[indekspegawai]=true;
+                                }
+                                audit[kelompok]++;
+                                adaya=false;
+                                adatidak=false;
+                                if(list.path("Handhygiene").asText().equals("Ya")){
+                                    ya[kelompok][1]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][1]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("Handhygiene").asText().equals("Tidak")){
+                                    dinilai[kelompok][1]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("Apd").asText().equals("Ya")){
+                                    ya[kelompok][2]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][2]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("Apd").asText().equals("Tidak")){
+                                    dinilai[kelompok][2]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("SkinAntiseptik").asText().equals("Ya")){
+                                    ya[kelompok][3]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][3]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("SkinAntiseptik").asText().equals("Tidak")){
+                                    dinilai[kelompok][3]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("LokasiIv").asText().equals("Ya")){
+                                    ya[kelompok][4]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][4]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("LokasiIv").asText().equals("Tidak")){
+                                    dinilai[kelompok][4]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("PerawatanRutin").asText().equals("Ya")){
+                                    ya[kelompok][5]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][5]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("PerawatanRutin").asText().equals("Tidak")){
+                                    dinilai[kelompok][5]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(adaya==true||adatidak==true){
+                                    auditdinilai[kelompok]++;
+                                    if(adatidak==false){
+                                        lengkap[kelompok]++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    for(i=0;i<jumlahjabatan;i++){
+                        if(jumlah[i]>0){
+                            itemtidak="";
+                            if(ya[i][1]<dinilai[i][1]){
+                                itemtidak=itemtidak+", Hand Hygiene ("+(dinilai[i][1]-ya[i][1])+")";
+                            }
+                            if(ya[i][2]<dinilai[i][2]){
+                                itemtidak=itemtidak+", APD ("+(dinilai[i][2]-ya[i][2])+")";
+                            }
+                            if(ya[i][3]<dinilai[i][3]){
+                                itemtidak=itemtidak+", Skin Antiseptik ("+(dinilai[i][3]-ya[i][3])+")";
+                            }
+                            if(ya[i][4]<dinilai[i][4]){
+                                itemtidak=itemtidak+", Lokasi IV ("+(dinilai[i][4]-ya[i][4])+")";
+                            }
+                            if(ya[i][5]<dinilai[i][5]){
+                                itemtidak=itemtidak+", Perawatan Rutin ("+(dinilai[i][5]-ya[i][5])+")";
+                            }
+                            if(itemtidak.length()>0){
+                                itemtidak=itemtidak.substring(2);
+                            }
                             tabModeJabatan.addRow(new Object[]{
-                                rs.getString("kelompok"),rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                                rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                            });
-                        }
-                        if(tabModeJabatan.getRowCount()>0){
-                            i=tbIADP.getSelectedRow();
-                            tabModeJabatan.addRow(new Object[]{
-                                "Total :",tbIADP.getValueAt(i,1),tbIADP.getValueAt(i,2),tbIADP.getValueAt(i,3),tbIADP.getValueAt(i,4),tbIADP.getValueAt(i,5),
-                                tbIADP.getValueAt(i,6),tbIADP.getValueAt(i,7),""
-                            });
-                        }
-                    }else if(TabRincian.getSelectedIndex()==1){
-                        while(rs.next()){
-                            tabModeDepartemen.addRow(new Object[]{
-                                rs.getString("kelompok"),rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                                rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                            });
-                        }
-                        if(tabModeDepartemen.getRowCount()>0){
-                            i=tbIADP.getSelectedRow();
-                            tabModeDepartemen.addRow(new Object[]{
-                                "Total :",tbIADP.getValueAt(i,1),tbIADP.getValueAt(i,2),tbIADP.getValueAt(i,3),tbIADP.getValueAt(i,4),tbIADP.getValueAt(i,5),
-                                tbIADP.getValueAt(i,6),tbIADP.getValueAt(i,7),""
-                            });
-                        }
-                    }else{
-                        while(rs.next()){
-                            tabModePetugas.addRow(new Object[]{
-                                rs.getString("kelompok"),rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                                rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                            });
-                        }
-                        if(tabModePetugas.getRowCount()>0){
-                            i=tbIADP.getSelectedRow();
-                            tabModePetugas.addRow(new Object[]{
-                                "Total :",tbIADP.getValueAt(i,1),tbIADP.getValueAt(i,2),tbIADP.getValueAt(i,3),tbIADP.getValueAt(i,4),tbIADP.getValueAt(i,5),
-                                tbIADP.getValueAt(i,6),tbIADP.getValueAt(i,7),""
+                                daftarjabatan[i],""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],(dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),
+                                ""+lengkap[i],(auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),itemtidak
                             });
                         }
                     }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
+                    if(tabModeJabatan.getRowCount()>0){
+                        i=tbIADP.getSelectedRow();
+                        tabModeJabatan.addRow(new Object[]{
+                            "Total :",tbIADP.getValueAt(i,1),tbIADP.getValueAt(i,2),tbIADP.getValueAt(i,3),tbIADP.getValueAt(i,4),tbIADP.getValueAt(i,5),tbIADP.getValueAt(i,6),tbIADP.getValueAt(i,7),""
+                        });
                     }
-                    if(ps!=null){
-                        ps.close();
-                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
                 }
-            }catch(Exception e){
-                System.out.println("Notifikasi : "+e);
+            }else if(TabRincian.getSelectedIndex()==1){
+                try{
+                    bacaPegawai();
+                    myObj = new FileReader("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem");
+                    root = mapper.readTree(myObj);
+                    dataaudit = root.path("rekapbundlehaisiadp");
+                    myObj.close();
+                    root = null;
+                    jumlah=new int[datadepartemen.size()];
+                    audit=new int[datadepartemen.size()];
+                    ya=new int[datadepartemen.size()][6];
+                    dinilai=new int[datadepartemen.size()][6];
+                    lengkap=new int[datadepartemen.size()];
+                    auditdinilai=new int[datadepartemen.size()];
+                    sudahdihitung=new boolean[datapegawai.size()];
+                    for(JsonNode list:dataaudit){
+                        if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                            indekspegawai=-1;
+                            awal=0;
+                            akhir=datapegawai.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datapegawai.get(tengah).path("NIK").asText().compareTo(list.path("NIK").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    if(cocokpegawai[tengah]==true){
+                                        indekspegawai=tengah;
+                                    }
+                                    break;
+                                }
+                            }
+                            if(indekspegawai>=0){
+                                kelompok=departemenpegawai[indekspegawai];
+                                if(sudahdihitung[indekspegawai]==false){
+                                    jumlah[kelompok]++;
+                                    sudahdihitung[indekspegawai]=true;
+                                }
+                                audit[kelompok]++;
+                                adaya=false;
+                                adatidak=false;
+                                if(list.path("Handhygiene").asText().equals("Ya")){
+                                    ya[kelompok][1]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][1]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("Handhygiene").asText().equals("Tidak")){
+                                    dinilai[kelompok][1]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("Apd").asText().equals("Ya")){
+                                    ya[kelompok][2]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][2]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("Apd").asText().equals("Tidak")){
+                                    dinilai[kelompok][2]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("SkinAntiseptik").asText().equals("Ya")){
+                                    ya[kelompok][3]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][3]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("SkinAntiseptik").asText().equals("Tidak")){
+                                    dinilai[kelompok][3]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("LokasiIv").asText().equals("Ya")){
+                                    ya[kelompok][4]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][4]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("LokasiIv").asText().equals("Tidak")){
+                                    dinilai[kelompok][4]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("PerawatanRutin").asText().equals("Ya")){
+                                    ya[kelompok][5]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][5]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("PerawatanRutin").asText().equals("Tidak")){
+                                    dinilai[kelompok][5]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(adaya==true||adatidak==true){
+                                    auditdinilai[kelompok]++;
+                                    if(adatidak==false){
+                                        lengkap[kelompok]++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    for(i=0;i<datadepartemen.size();i++){
+                        if(jumlah[i]>0){
+                            itemtidak="";
+                            if(ya[i][1]<dinilai[i][1]){
+                                itemtidak=itemtidak+", Hand Hygiene ("+(dinilai[i][1]-ya[i][1])+")";
+                            }
+                            if(ya[i][2]<dinilai[i][2]){
+                                itemtidak=itemtidak+", APD ("+(dinilai[i][2]-ya[i][2])+")";
+                            }
+                            if(ya[i][3]<dinilai[i][3]){
+                                itemtidak=itemtidak+", Skin Antiseptik ("+(dinilai[i][3]-ya[i][3])+")";
+                            }
+                            if(ya[i][4]<dinilai[i][4]){
+                                itemtidak=itemtidak+", Lokasi IV ("+(dinilai[i][4]-ya[i][4])+")";
+                            }
+                            if(ya[i][5]<dinilai[i][5]){
+                                itemtidak=itemtidak+", Perawatan Rutin ("+(dinilai[i][5]-ya[i][5])+")";
+                            }
+                            if(itemtidak.length()>0){
+                                itemtidak=itemtidak.substring(2);
+                            }
+                            tabModeDepartemen.addRow(new Object[]{
+                                datadepartemen.get(i).path("NamaDepartemen").asText(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                                (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                                (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),itemtidak
+                            });
+                        }
+                    }
+                    if(tabModeDepartemen.getRowCount()>0){
+                        i=tbIADP.getSelectedRow();
+                        tabModeDepartemen.addRow(new Object[]{
+                            "Total :",tbIADP.getValueAt(i,1),tbIADP.getValueAt(i,2),tbIADP.getValueAt(i,3),tbIADP.getValueAt(i,4),tbIADP.getValueAt(i,5),tbIADP.getValueAt(i,6),tbIADP.getValueAt(i,7),""
+                        });
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
+                }
+            }else if(TabRincian.getSelectedIndex()==2){
+                try{
+                    bacaPegawai();
+                    myObj = new FileReader("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem");
+                    root = mapper.readTree(myObj);
+                    dataaudit = root.path("rekapbundlehaisiadp");
+                    myObj.close();
+                    root = null;
+                    jumlah=new int[datapegawai.size()];
+                    audit=new int[datapegawai.size()];
+                    ya=new int[datapegawai.size()][6];
+                    dinilai=new int[datapegawai.size()][6];
+                    lengkap=new int[datapegawai.size()];
+                    auditdinilai=new int[datapegawai.size()];
+                    sudahdihitung=new boolean[datapegawai.size()];
+                    for(JsonNode list:dataaudit){
+                        if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                            indekspegawai=-1;
+                            awal=0;
+                            akhir=datapegawai.size()-1;
+                            while(awal<=akhir){
+                                tengah=(awal+akhir)/2;
+                                banding=datapegawai.get(tengah).path("NIK").asText().compareTo(list.path("NIK").asText());
+                                if(banding<0){
+                                    awal=tengah+1;
+                                }else if(banding>0){
+                                    akhir=tengah-1;
+                                }else{
+                                    if(cocokpegawai[tengah]==true){
+                                        indekspegawai=tengah;
+                                    }
+                                    break;
+                                }
+                            }
+                            if(indekspegawai>=0){
+                                kelompok=indekspegawai;
+                                if(sudahdihitung[indekspegawai]==false){
+                                    jumlah[kelompok]++;
+                                    sudahdihitung[indekspegawai]=true;
+                                }
+                                audit[kelompok]++;
+                                adaya=false;
+                                adatidak=false;
+                                if(list.path("Handhygiene").asText().equals("Ya")){
+                                    ya[kelompok][1]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][1]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("Handhygiene").asText().equals("Tidak")){
+                                    dinilai[kelompok][1]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("Apd").asText().equals("Ya")){
+                                    ya[kelompok][2]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][2]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("Apd").asText().equals("Tidak")){
+                                    dinilai[kelompok][2]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("SkinAntiseptik").asText().equals("Ya")){
+                                    ya[kelompok][3]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][3]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("SkinAntiseptik").asText().equals("Tidak")){
+                                    dinilai[kelompok][3]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("LokasiIv").asText().equals("Ya")){
+                                    ya[kelompok][4]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][4]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("LokasiIv").asText().equals("Tidak")){
+                                    dinilai[kelompok][4]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(list.path("PerawatanRutin").asText().equals("Ya")){
+                                    ya[kelompok][5]++;
+                                    ya[kelompok][0]++;
+                                    dinilai[kelompok][5]++;
+                                    dinilai[kelompok][0]++;
+                                    adaya=true;
+                                }else if(list.path("PerawatanRutin").asText().equals("Tidak")){
+                                    dinilai[kelompok][5]++;
+                                    dinilai[kelompok][0]++;
+                                    adatidak=true;
+                                }
+                                if(adaya==true||adatidak==true){
+                                    auditdinilai[kelompok]++;
+                                    if(adatidak==false){
+                                        lengkap[kelompok]++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    urutan=new Integer[datapegawai.size()];
+                    jumlahkelompok=0;
+                    for(i=0;i<datapegawai.size();i++){
+                        if(jumlah[i]>0){
+                            urutan[jumlahkelompok]=i;
+                            jumlahkelompok++;
+                        }
+                    }
+                    Arrays.sort(urutan,0,jumlahkelompok,(pegawai1,pegawai2)->{
+                        banding=(datapegawai.get(pegawai1).path("NIK").asText()+" "+datapegawai.get(pegawai1).path("Nama").asText()).compareToIgnoreCase(datapegawai.get(pegawai2).path("NIK").asText()+" "+datapegawai.get(pegawai2).path("Nama").asText());
+                        if(banding==0){
+                            banding=pegawai1-pegawai2;
+                        }
+                        return banding;
+                    });
+                    for(i=0;i<jumlahkelompok;i++){
+                        itemtidak="";
+                        if(ya[urutan[i]][1]<dinilai[urutan[i]][1]){
+                            itemtidak=itemtidak+", Hand Hygiene ("+(dinilai[urutan[i]][1]-ya[urutan[i]][1])+")";
+                        }
+                        if(ya[urutan[i]][2]<dinilai[urutan[i]][2]){
+                            itemtidak=itemtidak+", APD ("+(dinilai[urutan[i]][2]-ya[urutan[i]][2])+")";
+                        }
+                        if(ya[urutan[i]][3]<dinilai[urutan[i]][3]){
+                            itemtidak=itemtidak+", Skin Antiseptik ("+(dinilai[urutan[i]][3]-ya[urutan[i]][3])+")";
+                        }
+                        if(ya[urutan[i]][4]<dinilai[urutan[i]][4]){
+                            itemtidak=itemtidak+", Lokasi IV ("+(dinilai[urutan[i]][4]-ya[urutan[i]][4])+")";
+                        }
+                        if(ya[urutan[i]][5]<dinilai[urutan[i]][5]){
+                            itemtidak=itemtidak+", Perawatan Rutin ("+(dinilai[urutan[i]][5]-ya[urutan[i]][5])+")";
+                        }
+                        if(itemtidak.length()>0){
+                            itemtidak=itemtidak.substring(2);
+                        }
+                        tabModePetugas.addRow(new Object[]{
+                            datapegawai.get(urutan[i]).path("NIK").asText()+" "+datapegawai.get(urutan[i]).path("Nama").asText(),""+jumlah[urutan[i]],""+audit[urutan[i]],
+                            ""+dinilai[urutan[i]][0],""+ya[urutan[i]][0],(dinilai[urutan[i]][0]==0?"-":""+(Math.round(ya[urutan[i]][0]*1000.0/dinilai[urutan[i]][0])/10.0)),
+                            ""+lengkap[urutan[i]],(auditdinilai[urutan[i]]==0?"-":""+(Math.round(lengkap[urutan[i]]*1000.0/auditdinilai[urutan[i]])/10.0)),itemtidak
+                        });
+                    }
+                    if(tabModePetugas.getRowCount()>0){
+                        i=tbIADP.getSelectedRow();
+                        tabModePetugas.addRow(new Object[]{
+                            "Total :",tbIADP.getValueAt(i,1),tbIADP.getValueAt(i,2),tbIADP.getValueAt(i,3),tbIADP.getValueAt(i,4),tbIADP.getValueAt(i,5),tbIADP.getValueAt(i,6),tbIADP.getValueAt(i,7),""
+                        });
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }finally {
+                    if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                    root = null;
+                    kosongkanData();
+                }
             }
         }
     }
@@ -3223,70 +4293,188 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         Valid.tabelKosong(tabModeIDO);
         Valid.tabelKosong(tabModeRuangIDO);
         try{
-            ps=koneksi.prepareStatement(
-                "select rekap.periode,rekap.jumlah,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4) as ya,"+
-                "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4),1),'-') as persen,"+
-                "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,ifnull(round(rekap.ya1*100/rekap.dinilai1,1),'-') as item1,"+
-                "ifnull(round(rekap.ya2*100/rekap.dinilai2,1),'-') as item2,ifnull(round(rekap.ya3*100/rekap.dinilai3,1),'-') as item3,ifnull(round(rekap.ya4*100/rekap.dinilai4,1),'-') as item4,"+
-                "rekap.na from (select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(audit_bundle_ido.tanggal,'%Y-%m')":
-                "concat(year(audit_bundle_ido.tanggal),'-',elt(quarter(audit_bundle_ido.tanggal),'I','II','III','IV'))")+" as periode,"+
-                "count(distinct audit_bundle_ido.id_ruang) as jumlah,count(audit_bundle_ido.id_ruang) as audit,"+
-                "sum(if(audit_bundle_ido.pencukuran_rambut='Ya',1,0)) as ya1,sum(if(audit_bundle_ido.pencukuran_rambut<>'NA',1,0)) as dinilai1,"+
-                "sum(if(audit_bundle_ido.antibiotik='Ya',1,0)) as ya2,sum(if(audit_bundle_ido.antibiotik<>'NA',1,0)) as dinilai2,"+
-                "sum(if(audit_bundle_ido.temperature='Ya',1,0)) as ya3,sum(if(audit_bundle_ido.temperature<>'NA',1,0)) as dinilai3,"+
-                "sum(if(audit_bundle_ido.sugar='Ya',1,0)) as ya4,sum(if(audit_bundle_ido.sugar<>'NA',1,0)) as dinilai4,"+
-                "sum(if(audit_bundle_ido.pencukuran_rambut='Tidak' or audit_bundle_ido.antibiotik='Tidak' or audit_bundle_ido.temperature='Tidak' or audit_bundle_ido.sugar='Tidak',0,if(audit_bundle_ido.pencukuran_rambut='Ya' or audit_bundle_ido.antibiotik='Ya' or audit_bundle_ido.temperature='Ya' or audit_bundle_ido.sugar='Ya',1,0))) as lengkap,"+
-                "sum(if(audit_bundle_ido.pencukuran_rambut<>'NA' or audit_bundle_ido.antibiotik<>'NA' or audit_bundle_ido.temperature<>'NA' or audit_bundle_ido.sugar<>'NA',1,0)) as auditdinilai,"+
-                "sum(if(audit_bundle_ido.pencukuran_rambut='NA',1,0)+if(audit_bundle_ido.antibiotik='NA',1,0)+if(audit_bundle_ido.temperature='NA',1,0)+if(audit_bundle_ido.sugar='NA',1,0)) as na "+
-                "from audit_bundle_ido inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_ido.id_ruang "+
-                "where audit_bundle_ido.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_ido.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                "group by periode with rollup) as rekap order by rekap.periode is null,rekap.periode"
-            );
-            try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                }
-                rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
+            bacaRuang();
+            myObj = new FileReader("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem");
+            root = mapper.readTree(myObj);
+            dataaudit = root.path("rekapbundlehaisido");
+            myObj.close();
+            root = null;
+            jumlah=new int[13];
+            audit=new int[13];
+            na=new int[13];
+            ya=new int[13][5];
+            dinilai=new int[13][5];
+            lengkap=new int[13];
+            auditdinilai=new int[13];
+            sudahdihitungperiode=new boolean[dataruang.size()][13];
+            for(JsonNode list:dataaudit){
+                indeksruang=-1;
+                awal=0;
+                akhir=dataruang.size()-1;
+                while(awal<=akhir){
+                    tengah=(awal+akhir)/2;
+                    banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                    if(banding<0){
+                        awal=tengah+1;
+                    }else if(banding>0){
+                        akhir=tengah-1;
+                    }else{
+                        if(cocokruang[tengah]==true){
+                            indeksruang=tengah;
                         }
-                        tabModeIDO.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("na")
-                        });
-                    }
-                }else{
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
-                        }
-                        tabModeIDO.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("na")
-                        });
+                        break;
                     }
                 }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
+                if(indeksruang>=0){
+                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                        periode=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    }else{
+                        periode=(Integer.parseInt(list.path("Tanggal").asText().substring(5,7))+2)/3;
+                    }
+                    audit[periode]++;
+                    audit[0]++;
+                    if(sudahdihitungperiode[indeksruang][periode]==false){
+                        jumlah[periode]++;
+                        sudahdihitungperiode[indeksruang][periode]=true;
+                    }
+                    if(sudahdihitungperiode[indeksruang][0]==false){
+                        jumlah[0]++;
+                        sudahdihitungperiode[indeksruang][0]=true;
+                    }
+                    adaya=false;
+                    adatidak=false;
+                    if(list.path("PencukuranRambut").asText().equals("Ya")){
+                        ya[periode][1]++;
+                        ya[periode][0]++;
+                        ya[0][1]++;
+                        ya[0][0]++;
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PencukuranRambut").asText().equals("Tidak")){
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PencukuranRambut").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("Antibiotik").asText().equals("Ya")){
+                        ya[periode][2]++;
+                        ya[periode][0]++;
+                        ya[0][2]++;
+                        ya[0][0]++;
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("Antibiotik").asText().equals("Tidak")){
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("Antibiotik").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("Temperature").asText().equals("Ya")){
+                        ya[periode][3]++;
+                        ya[periode][0]++;
+                        ya[0][3]++;
+                        ya[0][0]++;
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("Temperature").asText().equals("Tidak")){
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("Temperature").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("Sugar").asText().equals("Ya")){
+                        ya[periode][4]++;
+                        ya[periode][0]++;
+                        ya[0][4]++;
+                        ya[0][0]++;
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("Sugar").asText().equals("Tidak")){
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("Sugar").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(adaya==true||adatidak==true){
+                        auditdinilai[periode]++;
+                        auditdinilai[0]++;
+                        if(adatidak==false){
+                            lengkap[periode]++;
+                            lengkap[0]++;
+                        }
+                    }
                 }
-                if(ps!=null){
-                    ps.close();
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(audit[i]>0){
+                        tabModeIDO.addRow(new Object[]{
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            ""+na[i]
+                        });
+                    }
                 }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(audit[i]>0){
+                        tabModeIDO.addRow(new Object[]{
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            ""+na[i]
+                        });
+                    }
+                }
+            }
+            if(audit[0]>0){
+                tabModeIDO.addRow(new Object[]{
+                    "Total :",""+jumlah[0],""+audit[0],""+dinilai[0][0],""+ya[0][0],(dinilai[0][0]==0?"-":""+(Math.round(ya[0][0]*1000.0/dinilai[0][0])/10.0)),
+                    ""+lengkap[0],(auditdinilai[0]==0?"-":""+(Math.round(lengkap[0]*1000.0/auditdinilai[0])/10.0)),
+                    (dinilai[0][1]==0?"-":""+(Math.round(ya[0][1]*1000.0/dinilai[0][1])/10.0)),(dinilai[0][2]==0?"-":""+(Math.round(ya[0][2]*1000.0/dinilai[0][2])/10.0)),
+                    (dinilai[0][3]==0?"-":""+(Math.round(ya[0][3]*1000.0/dinilai[0][3])/10.0)),(dinilai[0][4]==0?"-":""+(Math.round(ya[0][4]*1000.0/dinilai[0][4])/10.0)),
+                    ""+na[0]
+                });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModeIDO.getRowCount()>0?tabModeIDO.getRowCount()-1:0));
     }
@@ -3309,46 +4497,130 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
             try{
-                ps=koneksi.prepareStatement(
-                    "select rekap.nama_ruang,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4) as ya,"+
-                    "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4),1),'-') as persen,"+
-                    "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                    "concat_ws(', ',if(rekap.dinilai1>rekap.ya1,concat('Pencukuran Rambut (',rekap.dinilai1-rekap.ya1,')'),null),if(rekap.dinilai2>rekap.ya2,concat('Antibiotik (',rekap.dinilai2-rekap.ya2,')'),null),if(rekap.dinilai3>rekap.ya3,concat('Temperatur (',rekap.dinilai3-rekap.ya3,')'),null),"+
-                    "if(rekap.dinilai4>rekap.ya4,concat('Gula Darah (',rekap.dinilai4-rekap.ya4,')'),null)) as itemtidak from ("+
-                    "select ruang_audit_kepatuhan.nama_ruang,count(audit_bundle_ido.id_ruang) as audit,"+
-                    "sum(if(audit_bundle_ido.pencukuran_rambut='Ya',1,0)) as ya1,sum(if(audit_bundle_ido.pencukuran_rambut<>'NA',1,0)) as dinilai1,"+
-                    "sum(if(audit_bundle_ido.antibiotik='Ya',1,0)) as ya2,sum(if(audit_bundle_ido.antibiotik<>'NA',1,0)) as dinilai2,"+
-                    "sum(if(audit_bundle_ido.temperature='Ya',1,0)) as ya3,sum(if(audit_bundle_ido.temperature<>'NA',1,0)) as dinilai3,"+
-                    "sum(if(audit_bundle_ido.sugar='Ya',1,0)) as ya4,sum(if(audit_bundle_ido.sugar<>'NA',1,0)) as dinilai4,"+
-                    "sum(if(audit_bundle_ido.pencukuran_rambut='Tidak' or audit_bundle_ido.antibiotik='Tidak' or audit_bundle_ido.temperature='Tidak' or audit_bundle_ido.sugar='Tidak',0,if(audit_bundle_ido.pencukuran_rambut='Ya' or audit_bundle_ido.antibiotik='Ya' or audit_bundle_ido.temperature='Ya' or audit_bundle_ido.sugar='Ya',1,0))) as lengkap,"+
-                    "sum(if(audit_bundle_ido.pencukuran_rambut<>'NA' or audit_bundle_ido.antibiotik<>'NA' or audit_bundle_ido.temperature<>'NA' or audit_bundle_ido.sugar<>'NA',1,0)) as auditdinilai "+
-                    "from audit_bundle_ido inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_ido.id_ruang "+
-                    "where audit_bundle_ido.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_ido.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                    "group by audit_bundle_ido.id_ruang,ruang_audit_kepatuhan.nama_ruang) as rekap order by rekap.nama_ruang"
-                );
-                try {
-                    ps.setString(1,periodeawal);
-                    ps.setString(2,periodeakhir);
-                    if(!TCari.getText().trim().equals("")){
-                        ps.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps.setString(4,"%"+TCari.getText().trim()+"%");
+                bacaRuang();
+                myObj = new FileReader("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem");
+                root = mapper.readTree(myObj);
+                dataaudit = root.path("rekapbundlehaisido");
+                myObj.close();
+                root = null;
+                audit=new int[dataruang.size()];
+                ya=new int[dataruang.size()][5];
+                dinilai=new int[dataruang.size()][5];
+                lengkap=new int[dataruang.size()];
+                auditdinilai=new int[dataruang.size()];
+                for(JsonNode list:dataaudit){
+                    if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                        indeksruang=-1;
+                        awal=0;
+                        akhir=dataruang.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if(cocokruang[tengah]==true){
+                                    indeksruang=tengah;
+                                }
+                                break;
+                            }
+                        }
+                        if(indeksruang>=0){
+                            audit[indeksruang]++;
+                            adaya=false;
+                            adatidak=false;
+                            if(list.path("PencukuranRambut").asText().equals("Ya")){
+                                ya[indeksruang][1]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PencukuranRambut").asText().equals("Tidak")){
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("Antibiotik").asText().equals("Ya")){
+                                ya[indeksruang][2]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("Antibiotik").asText().equals("Tidak")){
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("Temperature").asText().equals("Ya")){
+                                ya[indeksruang][3]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("Temperature").asText().equals("Tidak")){
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("Sugar").asText().equals("Ya")){
+                                ya[indeksruang][4]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("Sugar").asText().equals("Tidak")){
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(adaya==true||adatidak==true){
+                                auditdinilai[indeksruang]++;
+                                if(adatidak==false){
+                                    lengkap[indeksruang]++;
+                                }
+                            }
+                        }
                     }
-                    rs=ps.executeQuery();
-                    while(rs.next()){
-                        tabModeRuangIDO.addRow(new Object[]{
-                            rs.getString("nama_ruang"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                            rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                        });
+                }
+                urutan=new Integer[dataruang.size()];
+                jumlahkelompok=0;
+                for(i=0;i<dataruang.size();i++){
+                    if(audit[i]>0){
+                        urutan[jumlahkelompok]=i;
+                        jumlahkelompok++;
                     }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
+                }
+                Arrays.sort(urutan,0,jumlahkelompok,(ruang1,ruang2)->{
+                    banding=dataruang.get(ruang1).path("NamaRuang").asText().compareToIgnoreCase(dataruang.get(ruang2).path("NamaRuang").asText());
+                    if(banding==0){
+                        banding=ruang1-ruang2;
                     }
-                    if(ps!=null){
-                        ps.close();
+                    return banding;
+                });
+                for(i=0;i<jumlahkelompok;i++){
+                    itemtidak="";
+                    if(ya[urutan[i]][1]<dinilai[urutan[i]][1]){
+                        itemtidak=itemtidak+", Pencukuran Rambut ("+(dinilai[urutan[i]][1]-ya[urutan[i]][1])+")";
                     }
+                    if(ya[urutan[i]][2]<dinilai[urutan[i]][2]){
+                        itemtidak=itemtidak+", Antibiotik ("+(dinilai[urutan[i]][2]-ya[urutan[i]][2])+")";
+                    }
+                    if(ya[urutan[i]][3]<dinilai[urutan[i]][3]){
+                        itemtidak=itemtidak+", Temperatur ("+(dinilai[urutan[i]][3]-ya[urutan[i]][3])+")";
+                    }
+                    if(ya[urutan[i]][4]<dinilai[urutan[i]][4]){
+                        itemtidak=itemtidak+", Gula Darah ("+(dinilai[urutan[i]][4]-ya[urutan[i]][4])+")";
+                    }
+                    if(itemtidak.length()>0){
+                        itemtidak=itemtidak.substring(2);
+                    }
+                    tabModeRuangIDO.addRow(new Object[]{
+                        dataruang.get(urutan[i]).path("NamaRuang").asText(),""+audit[urutan[i]],""+dinilai[urutan[i]][0],""+ya[urutan[i]][0],
+                        (dinilai[urutan[i]][0]==0?"-":""+(Math.round(ya[urutan[i]][0]*1000.0/dinilai[urutan[i]][0])/10.0)),""+lengkap[urutan[i]],
+                        (auditdinilai[urutan[i]]==0?"-":""+(Math.round(lengkap[urutan[i]]*1000.0/auditdinilai[urutan[i]])/10.0)),itemtidak
+                    });
                 }
                 if(tabModeRuangIDO.getRowCount()>0){
                     i=tbIDO.getSelectedRow();
@@ -3358,6 +4630,10 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
+            }finally {
+                if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                root = null;
+                kosongkanData();
             }
         }
     }
@@ -3366,73 +4642,274 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         Valid.tabelKosong(tabModeISK);
         Valid.tabelKosong(tabModeRuangISK);
         try{
-            ps=koneksi.prepareStatement(
-                "select rekap.periode,rekap.jumlah,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8) as ya,"+
-                "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8),1),'-') as persen,"+
-                "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,ifnull(round(rekap.ya1*100/rekap.dinilai1,1),'-') as item1,ifnull(round(rekap.ya2*100/rekap.dinilai2,1),'-') as item2,"+
-                "ifnull(round(rekap.ya3*100/rekap.dinilai3,1),'-') as item3,ifnull(round(rekap.ya4*100/rekap.dinilai4,1),'-') as item4,ifnull(round(rekap.ya5*100/rekap.dinilai5,1),'-') as item5,ifnull(round(rekap.ya6*100/rekap.dinilai6,1),'-') as item6,"+
-                "ifnull(round(rekap.ya7*100/rekap.dinilai7,1),'-') as item7,ifnull(round(rekap.ya8*100/rekap.dinilai8,1),'-') as item8,rekap.na from (select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(audit_bundle_isk.tanggal,'%Y-%m')":
-                "concat(year(audit_bundle_isk.tanggal),'-',elt(quarter(audit_bundle_isk.tanggal),'I','II','III','IV'))")+" as periode,count(distinct audit_bundle_isk.id_ruang) as jumlah,count(audit_bundle_isk.id_ruang) as audit,"+
-                "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi='Ya',1,0)) as ya1,sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi<>'NA',1,0)) as dinilai1,"+
-                "sum(if(audit_bundle_isk.hand_hygiene='Ya',1,0)) as ya2,sum(if(audit_bundle_isk.hand_hygiene<>'NA',1,0)) as dinilai2,"+
-                "sum(if(audit_bundle_isk.menggunakan_apd_yang_tepat='Ya',1,0)) as ya3,sum(if(audit_bundle_isk.menggunakan_apd_yang_tepat<>'NA',1,0)) as dinilai3,"+
-                "sum(if(audit_bundle_isk.pemasangan_menggunakan_alat_steril='Ya',1,0)) as ya4,sum(if(audit_bundle_isk.pemasangan_menggunakan_alat_steril<>'NA',1,0)) as dinilai4,"+
-                "sum(if(audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='Ya',1,0)) as ya5,sum(if(audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan<>'NA',1,0)) as dinilai5,"+
-                "sum(if(audit_bundle_isk.pengisian_balon_sesuai_petunjuk='Ya',1,0)) as ya6,sum(if(audit_bundle_isk.pengisian_balon_sesuai_petunjuk<>'NA',1,0)) as dinilai6,"+
-                "sum(if(audit_bundle_isk.fiksasi_kateter_dengan_plester='Ya',1,0)) as ya7,sum(if(audit_bundle_isk.fiksasi_kateter_dengan_plester<>'NA',1,0)) as dinilai7,"+
-                "sum(if(audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='Ya',1,0)) as ya8,sum(if(audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai<>'NA',1,0)) as dinilai8,"+
-                "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi='Tidak' or audit_bundle_isk.hand_hygiene='Tidak' or audit_bundle_isk.menggunakan_apd_yang_tepat='Tidak' or audit_bundle_isk.pemasangan_menggunakan_alat_steril='Tidak' or audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='Tidak' or audit_bundle_isk.pengisian_balon_sesuai_petunjuk='Tidak' or audit_bundle_isk.fiksasi_kateter_dengan_plester='Tidak' or audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='Tidak',0,if(audit_bundle_isk.pemasangan_sesuai_indikasi='Ya' or audit_bundle_isk.hand_hygiene='Ya' or audit_bundle_isk.menggunakan_apd_yang_tepat='Ya' or audit_bundle_isk.pemasangan_menggunakan_alat_steril='Ya' or audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='Ya' or audit_bundle_isk.pengisian_balon_sesuai_petunjuk='Ya' or audit_bundle_isk.fiksasi_kateter_dengan_plester='Ya' or audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='Ya',1,0))) as lengkap,"+
-                "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi<>'NA' or audit_bundle_isk.hand_hygiene<>'NA' or audit_bundle_isk.menggunakan_apd_yang_tepat<>'NA' or audit_bundle_isk.pemasangan_menggunakan_alat_steril<>'NA' or audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan<>'NA' or audit_bundle_isk.pengisian_balon_sesuai_petunjuk<>'NA' or audit_bundle_isk.fiksasi_kateter_dengan_plester<>'NA' or audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai<>'NA',1,0)) as auditdinilai,"+
-                "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi='NA',1,0)+if(audit_bundle_isk.hand_hygiene='NA',1,0)+if(audit_bundle_isk.menggunakan_apd_yang_tepat='NA',1,0)+if(audit_bundle_isk.pemasangan_menggunakan_alat_steril='NA',1,0)+if(audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='NA',1,0)+if(audit_bundle_isk.pengisian_balon_sesuai_petunjuk='NA',1,0)+if(audit_bundle_isk.fiksasi_kateter_dengan_plester='NA',1,0)+if(audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='NA',1,0)) as na "+
-                "from audit_bundle_isk inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_isk.id_ruang "+
-                "where audit_bundle_isk.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_isk.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                "group by periode with rollup) as rekap order by rekap.periode is null,rekap.periode"
-            );
-            try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                }
-                rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
+            bacaRuang();
+            myObj = new FileReader("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem");
+            root = mapper.readTree(myObj);
+            dataaudit = root.path("rekapbundlehaisisk");
+            myObj.close();
+            root = null;
+            jumlah=new int[13];
+            audit=new int[13];
+            na=new int[13];
+            ya=new int[13][9];
+            dinilai=new int[13][9];
+            lengkap=new int[13];
+            auditdinilai=new int[13];
+            sudahdihitungperiode=new boolean[dataruang.size()][13];
+            for(JsonNode list:dataaudit){
+                indeksruang=-1;
+                awal=0;
+                akhir=dataruang.size()-1;
+                while(awal<=akhir){
+                    tengah=(awal+akhir)/2;
+                    banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                    if(banding<0){
+                        awal=tengah+1;
+                    }else if(banding>0){
+                        akhir=tengah-1;
+                    }else{
+                        if(cocokruang[tengah]==true){
+                            indeksruang=tengah;
                         }
-                        tabModeISK.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("item6"),rs.getString("item7"),rs.getString("item8"),rs.getString("na")
-                        });
-                    }
-                }else{
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
-                        }
-                        tabModeISK.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("item6"),rs.getString("item7"),rs.getString("item8"),rs.getString("na")
-                        });
+                        break;
                     }
                 }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
+                if(indeksruang>=0){
+                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                        periode=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    }else{
+                        periode=(Integer.parseInt(list.path("Tanggal").asText().substring(5,7))+2)/3;
+                    }
+                    audit[periode]++;
+                    audit[0]++;
+                    if(sudahdihitungperiode[indeksruang][periode]==false){
+                        jumlah[periode]++;
+                        sudahdihitungperiode[indeksruang][periode]=true;
+                    }
+                    if(sudahdihitungperiode[indeksruang][0]==false){
+                        jumlah[0]++;
+                        sudahdihitungperiode[indeksruang][0]=true;
+                    }
+                    adaya=false;
+                    adatidak=false;
+                    if(list.path("PemasanganSesuaiIndikasi").asText().equals("Ya")){
+                        ya[periode][1]++;
+                        ya[periode][0]++;
+                        ya[0][1]++;
+                        ya[0][0]++;
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PemasanganSesuaiIndikasi").asText().equals("Tidak")){
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PemasanganSesuaiIndikasi").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("HandHygiene").asText().equals("Ya")){
+                        ya[periode][2]++;
+                        ya[periode][0]++;
+                        ya[0][2]++;
+                        ya[0][0]++;
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("HandHygiene").asText().equals("Tidak")){
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("HandHygiene").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("MenggunakanApdYangTepat").asText().equals("Ya")){
+                        ya[periode][3]++;
+                        ya[periode][0]++;
+                        ya[0][3]++;
+                        ya[0][0]++;
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("MenggunakanApdYangTepat").asText().equals("Tidak")){
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("MenggunakanApdYangTepat").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PemasanganMenggunakanAlatSteril").asText().equals("Ya")){
+                        ya[periode][4]++;
+                        ya[periode][0]++;
+                        ya[0][4]++;
+                        ya[0][0]++;
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PemasanganMenggunakanAlatSteril").asText().equals("Tidak")){
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PemasanganMenggunakanAlatSteril").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("SegeraDilepasSetelahTidakDiperlukan").asText().equals("Ya")){
+                        ya[periode][5]++;
+                        ya[periode][0]++;
+                        ya[0][5]++;
+                        ya[0][0]++;
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SegeraDilepasSetelahTidakDiperlukan").asText().equals("Tidak")){
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SegeraDilepasSetelahTidakDiperlukan").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PengisianBalonSesuaiPetunjuk").asText().equals("Ya")){
+                        ya[periode][6]++;
+                        ya[periode][0]++;
+                        ya[0][6]++;
+                        ya[0][0]++;
+                        dinilai[periode][6]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][6]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PengisianBalonSesuaiPetunjuk").asText().equals("Tidak")){
+                        dinilai[periode][6]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][6]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PengisianBalonSesuaiPetunjuk").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("FiksasiKateterDenganPlester").asText().equals("Ya")){
+                        ya[periode][7]++;
+                        ya[periode][0]++;
+                        ya[0][7]++;
+                        ya[0][0]++;
+                        dinilai[periode][7]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][7]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("FiksasiKateterDenganPlester").asText().equals("Tidak")){
+                        dinilai[periode][7]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][7]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("FiksasiKateterDenganPlester").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("UrinebagMenggantungTidakMenyentuhLantai").asText().equals("Ya")){
+                        ya[periode][8]++;
+                        ya[periode][0]++;
+                        ya[0][8]++;
+                        ya[0][0]++;
+                        dinilai[periode][8]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][8]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("UrinebagMenggantungTidakMenyentuhLantai").asText().equals("Tidak")){
+                        dinilai[periode][8]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][8]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("UrinebagMenggantungTidakMenyentuhLantai").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(adaya==true||adatidak==true){
+                        auditdinilai[periode]++;
+                        auditdinilai[0]++;
+                        if(adatidak==false){
+                            lengkap[periode]++;
+                            lengkap[0]++;
+                        }
+                    }
                 }
-                if(ps!=null){
-                    ps.close();
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(audit[i]>0){
+                        tabModeISK.addRow(new Object[]{
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),(dinilai[i][6]==0?"-":""+(Math.round(ya[i][6]*1000.0/dinilai[i][6])/10.0)),
+                            (dinilai[i][7]==0?"-":""+(Math.round(ya[i][7]*1000.0/dinilai[i][7])/10.0)),(dinilai[i][8]==0?"-":""+(Math.round(ya[i][8]*1000.0/dinilai[i][8])/10.0)),
+                            ""+na[i]
+                        });
+                    }
                 }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(audit[i]>0){
+                        tabModeISK.addRow(new Object[]{
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),(dinilai[i][6]==0?"-":""+(Math.round(ya[i][6]*1000.0/dinilai[i][6])/10.0)),
+                            (dinilai[i][7]==0?"-":""+(Math.round(ya[i][7]*1000.0/dinilai[i][7])/10.0)),(dinilai[i][8]==0?"-":""+(Math.round(ya[i][8]*1000.0/dinilai[i][8])/10.0)),
+                            ""+na[i]
+                        });
+                    }
+                }
+            }
+            if(audit[0]>0){
+                tabModeISK.addRow(new Object[]{
+                    "Total :",""+jumlah[0],""+audit[0],""+dinilai[0][0],""+ya[0][0],(dinilai[0][0]==0?"-":""+(Math.round(ya[0][0]*1000.0/dinilai[0][0])/10.0)),
+                    ""+lengkap[0],(auditdinilai[0]==0?"-":""+(Math.round(lengkap[0]*1000.0/auditdinilai[0])/10.0)),
+                    (dinilai[0][1]==0?"-":""+(Math.round(ya[0][1]*1000.0/dinilai[0][1])/10.0)),(dinilai[0][2]==0?"-":""+(Math.round(ya[0][2]*1000.0/dinilai[0][2])/10.0)),
+                    (dinilai[0][3]==0?"-":""+(Math.round(ya[0][3]*1000.0/dinilai[0][3])/10.0)),(dinilai[0][4]==0?"-":""+(Math.round(ya[0][4]*1000.0/dinilai[0][4])/10.0)),
+                    (dinilai[0][5]==0?"-":""+(Math.round(ya[0][5]*1000.0/dinilai[0][5])/10.0)),(dinilai[0][6]==0?"-":""+(Math.round(ya[0][6]*1000.0/dinilai[0][6])/10.0)),
+                    (dinilai[0][7]==0?"-":""+(Math.round(ya[0][7]*1000.0/dinilai[0][7])/10.0)),(dinilai[0][8]==0?"-":""+(Math.round(ya[0][8]*1000.0/dinilai[0][8])/10.0)),
+                    ""+na[0]
+                });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModeISK.getRowCount()>0?tabModeISK.getRowCount()-1:0));
     }
@@ -3455,51 +4932,186 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
             try{
-                ps=koneksi.prepareStatement(
-                    "select rekap.nama_ruang,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8) as ya,"+
-                    "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8),1),'-') as persen,"+
-                    "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                    "concat_ws(', ',if(rekap.dinilai1>rekap.ya1,concat('Sesuai Indikasi (',rekap.dinilai1-rekap.ya1,')'),null),if(rekap.dinilai2>rekap.ya2,concat('Hand Hygiene (',rekap.dinilai2-rekap.ya2,')'),null),if(rekap.dinilai3>rekap.ya3,concat('APD Tepat (',rekap.dinilai3-rekap.ya3,')'),null),"+
-                    "if(rekap.dinilai4>rekap.ya4,concat('Alat Steril (',rekap.dinilai4-rekap.ya4,')'),null),if(rekap.dinilai5>rekap.ya5,concat('Segera Dilepas (',rekap.dinilai5-rekap.ya5,')'),null),if(rekap.dinilai6>rekap.ya6,concat('Pengisian Balon (',rekap.dinilai6-rekap.ya6,')'),null),"+
-                    "if(rekap.dinilai7>rekap.ya7,concat('Fiksasi Kateter (',rekap.dinilai7-rekap.ya7,')'),null),if(rekap.dinilai8>rekap.ya8,concat('Urine Bag (',rekap.dinilai8-rekap.ya8,')'),null)) as itemtidak from ("+
-                    "select ruang_audit_kepatuhan.nama_ruang,count(audit_bundle_isk.id_ruang) as audit,"+
-                    "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi='Ya',1,0)) as ya1,sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi<>'NA',1,0)) as dinilai1,"+
-                    "sum(if(audit_bundle_isk.hand_hygiene='Ya',1,0)) as ya2,sum(if(audit_bundle_isk.hand_hygiene<>'NA',1,0)) as dinilai2,"+
-                    "sum(if(audit_bundle_isk.menggunakan_apd_yang_tepat='Ya',1,0)) as ya3,sum(if(audit_bundle_isk.menggunakan_apd_yang_tepat<>'NA',1,0)) as dinilai3,"+
-                    "sum(if(audit_bundle_isk.pemasangan_menggunakan_alat_steril='Ya',1,0)) as ya4,sum(if(audit_bundle_isk.pemasangan_menggunakan_alat_steril<>'NA',1,0)) as dinilai4,"+
-                    "sum(if(audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='Ya',1,0)) as ya5,sum(if(audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan<>'NA',1,0)) as dinilai5,"+
-                    "sum(if(audit_bundle_isk.pengisian_balon_sesuai_petunjuk='Ya',1,0)) as ya6,sum(if(audit_bundle_isk.pengisian_balon_sesuai_petunjuk<>'NA',1,0)) as dinilai6,"+
-                    "sum(if(audit_bundle_isk.fiksasi_kateter_dengan_plester='Ya',1,0)) as ya7,sum(if(audit_bundle_isk.fiksasi_kateter_dengan_plester<>'NA',1,0)) as dinilai7,"+
-                    "sum(if(audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='Ya',1,0)) as ya8,sum(if(audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai<>'NA',1,0)) as dinilai8,"+
-                    "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi='Tidak' or audit_bundle_isk.hand_hygiene='Tidak' or audit_bundle_isk.menggunakan_apd_yang_tepat='Tidak' or audit_bundle_isk.pemasangan_menggunakan_alat_steril='Tidak' or audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='Tidak' or audit_bundle_isk.pengisian_balon_sesuai_petunjuk='Tidak' or audit_bundle_isk.fiksasi_kateter_dengan_plester='Tidak' or audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='Tidak',0,if(audit_bundle_isk.pemasangan_sesuai_indikasi='Ya' or audit_bundle_isk.hand_hygiene='Ya' or audit_bundle_isk.menggunakan_apd_yang_tepat='Ya' or audit_bundle_isk.pemasangan_menggunakan_alat_steril='Ya' or audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan='Ya' or audit_bundle_isk.pengisian_balon_sesuai_petunjuk='Ya' or audit_bundle_isk.fiksasi_kateter_dengan_plester='Ya' or audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai='Ya',1,0))) as lengkap,"+
-                    "sum(if(audit_bundle_isk.pemasangan_sesuai_indikasi<>'NA' or audit_bundle_isk.hand_hygiene<>'NA' or audit_bundle_isk.menggunakan_apd_yang_tepat<>'NA' or audit_bundle_isk.pemasangan_menggunakan_alat_steril<>'NA' or audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan<>'NA' or audit_bundle_isk.pengisian_balon_sesuai_petunjuk<>'NA' or audit_bundle_isk.fiksasi_kateter_dengan_plester<>'NA' or audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai<>'NA',1,0)) as auditdinilai "+
-                    "from audit_bundle_isk inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_isk.id_ruang "+
-                    "where audit_bundle_isk.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_isk.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                    "group by audit_bundle_isk.id_ruang,ruang_audit_kepatuhan.nama_ruang) as rekap order by rekap.nama_ruang"
-                );
-                try {
-                    ps.setString(1,periodeawal);
-                    ps.setString(2,periodeakhir);
-                    if(!TCari.getText().trim().equals("")){
-                        ps.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps.setString(4,"%"+TCari.getText().trim()+"%");
+                bacaRuang();
+                myObj = new FileReader("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem");
+                root = mapper.readTree(myObj);
+                dataaudit = root.path("rekapbundlehaisisk");
+                myObj.close();
+                root = null;
+                audit=new int[dataruang.size()];
+                ya=new int[dataruang.size()][9];
+                dinilai=new int[dataruang.size()][9];
+                lengkap=new int[dataruang.size()];
+                auditdinilai=new int[dataruang.size()];
+                for(JsonNode list:dataaudit){
+                    if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                        indeksruang=-1;
+                        awal=0;
+                        akhir=dataruang.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if(cocokruang[tengah]==true){
+                                    indeksruang=tengah;
+                                }
+                                break;
+                            }
+                        }
+                        if(indeksruang>=0){
+                            audit[indeksruang]++;
+                            adaya=false;
+                            adatidak=false;
+                            if(list.path("PemasanganSesuaiIndikasi").asText().equals("Ya")){
+                                ya[indeksruang][1]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PemasanganSesuaiIndikasi").asText().equals("Tidak")){
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("HandHygiene").asText().equals("Ya")){
+                                ya[indeksruang][2]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("HandHygiene").asText().equals("Tidak")){
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("MenggunakanApdYangTepat").asText().equals("Ya")){
+                                ya[indeksruang][3]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("MenggunakanApdYangTepat").asText().equals("Tidak")){
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("PemasanganMenggunakanAlatSteril").asText().equals("Ya")){
+                                ya[indeksruang][4]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PemasanganMenggunakanAlatSteril").asText().equals("Tidak")){
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("SegeraDilepasSetelahTidakDiperlukan").asText().equals("Ya")){
+                                ya[indeksruang][5]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][5]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("SegeraDilepasSetelahTidakDiperlukan").asText().equals("Tidak")){
+                                dinilai[indeksruang][5]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("PengisianBalonSesuaiPetunjuk").asText().equals("Ya")){
+                                ya[indeksruang][6]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][6]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PengisianBalonSesuaiPetunjuk").asText().equals("Tidak")){
+                                dinilai[indeksruang][6]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("FiksasiKateterDenganPlester").asText().equals("Ya")){
+                                ya[indeksruang][7]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][7]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("FiksasiKateterDenganPlester").asText().equals("Tidak")){
+                                dinilai[indeksruang][7]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("UrinebagMenggantungTidakMenyentuhLantai").asText().equals("Ya")){
+                                ya[indeksruang][8]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][8]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("UrinebagMenggantungTidakMenyentuhLantai").asText().equals("Tidak")){
+                                dinilai[indeksruang][8]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(adaya==true||adatidak==true){
+                                auditdinilai[indeksruang]++;
+                                if(adatidak==false){
+                                    lengkap[indeksruang]++;
+                                }
+                            }
+                        }
                     }
-                    rs=ps.executeQuery();
-                    while(rs.next()){
-                        tabModeRuangISK.addRow(new Object[]{
-                            rs.getString("nama_ruang"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                            rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                        });
+                }
+                urutan=new Integer[dataruang.size()];
+                jumlahkelompok=0;
+                for(i=0;i<dataruang.size();i++){
+                    if(audit[i]>0){
+                        urutan[jumlahkelompok]=i;
+                        jumlahkelompok++;
                     }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
+                }
+                Arrays.sort(urutan,0,jumlahkelompok,(ruang1,ruang2)->{
+                    banding=dataruang.get(ruang1).path("NamaRuang").asText().compareToIgnoreCase(dataruang.get(ruang2).path("NamaRuang").asText());
+                    if(banding==0){
+                        banding=ruang1-ruang2;
                     }
-                    if(ps!=null){
-                        ps.close();
+                    return banding;
+                });
+                for(i=0;i<jumlahkelompok;i++){
+                    itemtidak="";
+                    if(ya[urutan[i]][1]<dinilai[urutan[i]][1]){
+                        itemtidak=itemtidak+", Sesuai Indikasi ("+(dinilai[urutan[i]][1]-ya[urutan[i]][1])+")";
                     }
+                    if(ya[urutan[i]][2]<dinilai[urutan[i]][2]){
+                        itemtidak=itemtidak+", Hand Hygiene ("+(dinilai[urutan[i]][2]-ya[urutan[i]][2])+")";
+                    }
+                    if(ya[urutan[i]][3]<dinilai[urutan[i]][3]){
+                        itemtidak=itemtidak+", APD Tepat ("+(dinilai[urutan[i]][3]-ya[urutan[i]][3])+")";
+                    }
+                    if(ya[urutan[i]][4]<dinilai[urutan[i]][4]){
+                        itemtidak=itemtidak+", Alat Steril ("+(dinilai[urutan[i]][4]-ya[urutan[i]][4])+")";
+                    }
+                    if(ya[urutan[i]][5]<dinilai[urutan[i]][5]){
+                        itemtidak=itemtidak+", Segera Dilepas ("+(dinilai[urutan[i]][5]-ya[urutan[i]][5])+")";
+                    }
+                    if(ya[urutan[i]][6]<dinilai[urutan[i]][6]){
+                        itemtidak=itemtidak+", Pengisian Balon ("+(dinilai[urutan[i]][6]-ya[urutan[i]][6])+")";
+                    }
+                    if(ya[urutan[i]][7]<dinilai[urutan[i]][7]){
+                        itemtidak=itemtidak+", Fiksasi Kateter ("+(dinilai[urutan[i]][7]-ya[urutan[i]][7])+")";
+                    }
+                    if(ya[urutan[i]][8]<dinilai[urutan[i]][8]){
+                        itemtidak=itemtidak+", Urine Bag ("+(dinilai[urutan[i]][8]-ya[urutan[i]][8])+")";
+                    }
+                    if(itemtidak.length()>0){
+                        itemtidak=itemtidak.substring(2);
+                    }
+                    tabModeRuangISK.addRow(new Object[]{
+                        dataruang.get(urutan[i]).path("NamaRuang").asText(),""+audit[urutan[i]],""+dinilai[urutan[i]][0],""+ya[urutan[i]][0],
+                        (dinilai[urutan[i]][0]==0?"-":""+(Math.round(ya[urutan[i]][0]*1000.0/dinilai[urutan[i]][0])/10.0)),""+lengkap[urutan[i]],
+                        (auditdinilai[urutan[i]]==0?"-":""+(Math.round(lengkap[urutan[i]]*1000.0/auditdinilai[urutan[i]])/10.0)),itemtidak
+                    });
                 }
                 if(tabModeRuangISK.getRowCount()>0){
                     i=tbISK.getSelectedRow();
@@ -3509,6 +5121,10 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
+            }finally {
+                if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                root = null;
+                kosongkanData();
             }
         }
     }
@@ -3517,86 +5133,317 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         Valid.tabelKosong(tabModePLABSI);
         Valid.tabelKosong(tabModeRuangPLABSI);
         try{
-            ps=koneksi.prepareStatement(
-                "select rekap.periode,rekap.jumlah,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8+rekap.dinilai9+rekap.dinilai10) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8+rekap.ya9+rekap.ya10) as ya,"+
-                "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8+rekap.ya9+rekap.ya10)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8+rekap.dinilai9+rekap.dinilai10),1),'-') as persen,"+
-                "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                "ifnull(round(rekap.ya1*100/rekap.dinilai1,1),'-') as item1,"+
-                "ifnull(round(rekap.ya2*100/rekap.dinilai2,1),'-') as item2,"+
-                "ifnull(round(rekap.ya3*100/rekap.dinilai3,1),'-') as item3,"+
-                "ifnull(round(rekap.ya4*100/rekap.dinilai4,1),'-') as item4,"+
-                "ifnull(round(rekap.ya5*100/rekap.dinilai5,1),'-') as item5,"+
-                "ifnull(round(rekap.ya6*100/rekap.dinilai6,1),'-') as item6,"+
-                "ifnull(round(rekap.ya7*100/rekap.dinilai7,1),'-') as item7,"+
-                "ifnull(round(rekap.ya8*100/rekap.dinilai8,1),'-') as item8,"+
-                "ifnull(round(rekap.ya9*100/rekap.dinilai9,1),'-') as item9,"+
-                "ifnull(round(rekap.ya10*100/rekap.dinilai10,1),'-') as item10,"+
-                "rekap.na from ("+
-                "select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(audit_bundle_plabsi.tanggal,'%Y-%m')":
-                "concat(year(audit_bundle_plabsi.tanggal),'-',elt(quarter(audit_bundle_plabsi.tanggal),'I','II','III','IV'))")+" as periode,"+
-                "count(distinct audit_bundle_plabsi.id_ruang) as jumlah,count(audit_bundle_plabsi.id_ruang) as audit,"+
-                "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='Ya',1,0)) as ya1,sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene<>'NA',1,0)) as dinilai1,"+
-                "sum(if(audit_bundle_plabsi.menggunakan_apd_lengkap='Ya',1,0)) as ya2,sum(if(audit_bundle_plabsi.menggunakan_apd_lengkap<>'NA',1,0)) as dinilai2,"+
-                "sum(if(audit_bundle_plabsi.lokasi_pemasangan_sesuai='Ya',1,0)) as ya3,sum(if(audit_bundle_plabsi.lokasi_pemasangan_sesuai<>'NA',1,0)) as dinilai3,"+
-                "sum(if(audit_bundle_plabsi.alat_yang_digunakan_steril='Ya',1,0)) as ya4,sum(if(audit_bundle_plabsi.alat_yang_digunakan_steril<>'NA',1,0)) as dinilai4,"+
-                "sum(if(audit_bundle_plabsi.pembersihan_kulit='Ya',1,0)) as ya5,sum(if(audit_bundle_plabsi.pembersihan_kulit<>'NA',1,0)) as dinilai5,"+
-                "sum(if(audit_bundle_plabsi.setelah_melakukan_hand_hygiene='Ya',1,0)) as ya6,sum(if(audit_bundle_plabsi.setelah_melakukan_hand_hygiene<>'NA',1,0)) as dinilai6,"+
-                "sum(if(audit_bundle_plabsi.perawatan_dressing_infus='Ya',1,0)) as ya7,sum(if(audit_bundle_plabsi.perawatan_dressing_infus<>'NA',1,0)) as dinilai7,"+
-                "sum(if(audit_bundle_plabsi.spoit_yang_digunakan_disposible='Ya',1,0)) as ya8,sum(if(audit_bundle_plabsi.spoit_yang_digunakan_disposible<>'NA',1,0)) as dinilai8,"+
-                "sum(if(audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='Ya',1,0)) as ya9,sum(if(audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus<>'NA',1,0)) as dinilai9,"+
-                "sum(if(audit_bundle_plabsi.set_infus_setiap_72jam='Ya',1,0)) as ya10,sum(if(audit_bundle_plabsi.set_infus_setiap_72jam<>'NA',1,0)) as dinilai10,"+
-                "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='Tidak' or audit_bundle_plabsi.menggunakan_apd_lengkap='Tidak' or audit_bundle_plabsi.lokasi_pemasangan_sesuai='Tidak' or audit_bundle_plabsi.alat_yang_digunakan_steril='Tidak' or audit_bundle_plabsi.pembersihan_kulit='Tidak' or audit_bundle_plabsi.setelah_melakukan_hand_hygiene='Tidak' or audit_bundle_plabsi.perawatan_dressing_infus='Tidak' or audit_bundle_plabsi.spoit_yang_digunakan_disposible='Tidak' or audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='Tidak' or audit_bundle_plabsi.set_infus_setiap_72jam='Tidak',0,if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='Ya' or audit_bundle_plabsi.menggunakan_apd_lengkap='Ya' or audit_bundle_plabsi.lokasi_pemasangan_sesuai='Ya' or audit_bundle_plabsi.alat_yang_digunakan_steril='Ya' or audit_bundle_plabsi.pembersihan_kulit='Ya' or audit_bundle_plabsi.setelah_melakukan_hand_hygiene='Ya' or audit_bundle_plabsi.perawatan_dressing_infus='Ya' or audit_bundle_plabsi.spoit_yang_digunakan_disposible='Ya' or audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='Ya' or audit_bundle_plabsi.set_infus_setiap_72jam='Ya',1,0))) as lengkap,"+
-                "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene<>'NA' or audit_bundle_plabsi.menggunakan_apd_lengkap<>'NA' or audit_bundle_plabsi.lokasi_pemasangan_sesuai<>'NA' or audit_bundle_plabsi.alat_yang_digunakan_steril<>'NA' or audit_bundle_plabsi.pembersihan_kulit<>'NA' or audit_bundle_plabsi.setelah_melakukan_hand_hygiene<>'NA' or audit_bundle_plabsi.perawatan_dressing_infus<>'NA' or audit_bundle_plabsi.spoit_yang_digunakan_disposible<>'NA' or audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus<>'NA' or audit_bundle_plabsi.set_infus_setiap_72jam<>'NA',1,0)) as auditdinilai,"+
-                "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='NA',1,0)+if(audit_bundle_plabsi.menggunakan_apd_lengkap='NA',1,0)+if(audit_bundle_plabsi.lokasi_pemasangan_sesuai='NA',1,0)+if(audit_bundle_plabsi.alat_yang_digunakan_steril='NA',1,0)+if(audit_bundle_plabsi.pembersihan_kulit='NA',1,0)+if(audit_bundle_plabsi.setelah_melakukan_hand_hygiene='NA',1,0)+if(audit_bundle_plabsi.perawatan_dressing_infus='NA',1,0)+if(audit_bundle_plabsi.spoit_yang_digunakan_disposible='NA',1,0)+if(audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='NA',1,0)+if(audit_bundle_plabsi.set_infus_setiap_72jam='NA',1,0)) as na "+
-                "from audit_bundle_plabsi inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_plabsi.id_ruang "+
-                "where audit_bundle_plabsi.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_plabsi.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                "group by periode with rollup) as rekap order by rekap.periode is null,rekap.periode"
-            );
-            try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                }
-                rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
+            bacaRuang();
+            myObj = new FileReader("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem");
+            root = mapper.readTree(myObj);
+            dataaudit = root.path("rekapbundlehaisplabsi");
+            myObj.close();
+            root = null;
+            jumlah=new int[13];
+            audit=new int[13];
+            na=new int[13];
+            ya=new int[13][11];
+            dinilai=new int[13][11];
+            lengkap=new int[13];
+            auditdinilai=new int[13];
+            sudahdihitungperiode=new boolean[dataruang.size()][13];
+            for(JsonNode list:dataaudit){
+                indeksruang=-1;
+                awal=0;
+                akhir=dataruang.size()-1;
+                while(awal<=akhir){
+                    tengah=(awal+akhir)/2;
+                    banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                    if(banding<0){
+                        awal=tengah+1;
+                    }else if(banding>0){
+                        akhir=tengah-1;
+                    }else{
+                        if(cocokruang[tengah]==true){
+                            indeksruang=tengah;
                         }
-                        tabModePLABSI.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("item6"),rs.getString("item7"),rs.getString("item8"),rs.getString("item9"),rs.getString("item10"),rs.getString("na")
-                        });
-                    }
-                }else{
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
-                        }
-                        tabModePLABSI.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("item6"),rs.getString("item7"),rs.getString("item8"),rs.getString("item9"),rs.getString("item10"),rs.getString("na")
-                        });
+                        break;
                     }
                 }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
+                if(indeksruang>=0){
+                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                        periode=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    }else{
+                        periode=(Integer.parseInt(list.path("Tanggal").asText().substring(5,7))+2)/3;
+                    }
+                    audit[periode]++;
+                    audit[0]++;
+                    if(sudahdihitungperiode[indeksruang][periode]==false){
+                        jumlah[periode]++;
+                        sudahdihitungperiode[indeksruang][periode]=true;
+                    }
+                    if(sudahdihitungperiode[indeksruang][0]==false){
+                        jumlah[0]++;
+                        sudahdihitungperiode[indeksruang][0]=true;
+                    }
+                    adaya=false;
+                    adatidak=false;
+                    if(list.path("SebelumMelakukanHandHygiene").asText().equals("Ya")){
+                        ya[periode][1]++;
+                        ya[periode][0]++;
+                        ya[0][1]++;
+                        ya[0][0]++;
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SebelumMelakukanHandHygiene").asText().equals("Tidak")){
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SebelumMelakukanHandHygiene").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("MenggunakanApdLengkap").asText().equals("Ya")){
+                        ya[periode][2]++;
+                        ya[periode][0]++;
+                        ya[0][2]++;
+                        ya[0][0]++;
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("MenggunakanApdLengkap").asText().equals("Tidak")){
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("MenggunakanApdLengkap").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("LokasiPemasanganSesuai").asText().equals("Ya")){
+                        ya[periode][3]++;
+                        ya[periode][0]++;
+                        ya[0][3]++;
+                        ya[0][0]++;
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("LokasiPemasanganSesuai").asText().equals("Tidak")){
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("LokasiPemasanganSesuai").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("AlatYangDigunakanSteril").asText().equals("Ya")){
+                        ya[periode][4]++;
+                        ya[periode][0]++;
+                        ya[0][4]++;
+                        ya[0][0]++;
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("AlatYangDigunakanSteril").asText().equals("Tidak")){
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("AlatYangDigunakanSteril").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PembersihanKulit").asText().equals("Ya")){
+                        ya[periode][5]++;
+                        ya[periode][0]++;
+                        ya[0][5]++;
+                        ya[0][0]++;
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PembersihanKulit").asText().equals("Tidak")){
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PembersihanKulit").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("SetelahMelakukanHandHygiene").asText().equals("Ya")){
+                        ya[periode][6]++;
+                        ya[periode][0]++;
+                        ya[0][6]++;
+                        ya[0][0]++;
+                        dinilai[periode][6]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][6]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SetelahMelakukanHandHygiene").asText().equals("Tidak")){
+                        dinilai[periode][6]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][6]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SetelahMelakukanHandHygiene").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PerawatanDressingInfus").asText().equals("Ya")){
+                        ya[periode][7]++;
+                        ya[periode][0]++;
+                        ya[0][7]++;
+                        ya[0][0]++;
+                        dinilai[periode][7]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][7]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PerawatanDressingInfus").asText().equals("Tidak")){
+                        dinilai[periode][7]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][7]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PerawatanDressingInfus").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("SpoitYangDigunakanDisposible").asText().equals("Ya")){
+                        ya[periode][8]++;
+                        ya[periode][0]++;
+                        ya[0][8]++;
+                        ya[0][0]++;
+                        dinilai[periode][8]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][8]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SpoitYangDigunakanDisposible").asText().equals("Tidak")){
+                        dinilai[periode][8]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][8]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SpoitYangDigunakanDisposible").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("MemberiTanggalDanJamPemasanganInfus").asText().equals("Ya")){
+                        ya[periode][9]++;
+                        ya[periode][0]++;
+                        ya[0][9]++;
+                        ya[0][0]++;
+                        dinilai[periode][9]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][9]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("MemberiTanggalDanJamPemasanganInfus").asText().equals("Tidak")){
+                        dinilai[periode][9]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][9]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("MemberiTanggalDanJamPemasanganInfus").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("SetInfusSetiap72jam").asText().equals("Ya")){
+                        ya[periode][10]++;
+                        ya[periode][0]++;
+                        ya[0][10]++;
+                        ya[0][0]++;
+                        dinilai[periode][10]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][10]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SetInfusSetiap72jam").asText().equals("Tidak")){
+                        dinilai[periode][10]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][10]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SetInfusSetiap72jam").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(adaya==true||adatidak==true){
+                        auditdinilai[periode]++;
+                        auditdinilai[0]++;
+                        if(adatidak==false){
+                            lengkap[periode]++;
+                            lengkap[0]++;
+                        }
+                    }
                 }
-                if(ps!=null){
-                    ps.close();
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(audit[i]>0){
+                        tabModePLABSI.addRow(new Object[]{
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),(dinilai[i][6]==0?"-":""+(Math.round(ya[i][6]*1000.0/dinilai[i][6])/10.0)),
+                            (dinilai[i][7]==0?"-":""+(Math.round(ya[i][7]*1000.0/dinilai[i][7])/10.0)),(dinilai[i][8]==0?"-":""+(Math.round(ya[i][8]*1000.0/dinilai[i][8])/10.0)),
+                            (dinilai[i][9]==0?"-":""+(Math.round(ya[i][9]*1000.0/dinilai[i][9])/10.0)),
+                            (dinilai[i][10]==0?"-":""+(Math.round(ya[i][10]*1000.0/dinilai[i][10])/10.0)),""+na[i]
+                        });
+                    }
                 }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(audit[i]>0){
+                        tabModePLABSI.addRow(new Object[]{
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),(dinilai[i][6]==0?"-":""+(Math.round(ya[i][6]*1000.0/dinilai[i][6])/10.0)),
+                            (dinilai[i][7]==0?"-":""+(Math.round(ya[i][7]*1000.0/dinilai[i][7])/10.0)),(dinilai[i][8]==0?"-":""+(Math.round(ya[i][8]*1000.0/dinilai[i][8])/10.0)),
+                            (dinilai[i][9]==0?"-":""+(Math.round(ya[i][9]*1000.0/dinilai[i][9])/10.0)),
+                            (dinilai[i][10]==0?"-":""+(Math.round(ya[i][10]*1000.0/dinilai[i][10])/10.0)),""+na[i]
+                        });
+                    }
+                }
+            }
+            if(audit[0]>0){
+                tabModePLABSI.addRow(new Object[]{
+                    "Total :",""+jumlah[0],""+audit[0],""+dinilai[0][0],""+ya[0][0],(dinilai[0][0]==0?"-":""+(Math.round(ya[0][0]*1000.0/dinilai[0][0])/10.0)),
+                    ""+lengkap[0],(auditdinilai[0]==0?"-":""+(Math.round(lengkap[0]*1000.0/auditdinilai[0])/10.0)),
+                    (dinilai[0][1]==0?"-":""+(Math.round(ya[0][1]*1000.0/dinilai[0][1])/10.0)),(dinilai[0][2]==0?"-":""+(Math.round(ya[0][2]*1000.0/dinilai[0][2])/10.0)),
+                    (dinilai[0][3]==0?"-":""+(Math.round(ya[0][3]*1000.0/dinilai[0][3])/10.0)),(dinilai[0][4]==0?"-":""+(Math.round(ya[0][4]*1000.0/dinilai[0][4])/10.0)),
+                    (dinilai[0][5]==0?"-":""+(Math.round(ya[0][5]*1000.0/dinilai[0][5])/10.0)),(dinilai[0][6]==0?"-":""+(Math.round(ya[0][6]*1000.0/dinilai[0][6])/10.0)),
+                    (dinilai[0][7]==0?"-":""+(Math.round(ya[0][7]*1000.0/dinilai[0][7])/10.0)),(dinilai[0][8]==0?"-":""+(Math.round(ya[0][8]*1000.0/dinilai[0][8])/10.0)),
+                    (dinilai[0][9]==0?"-":""+(Math.round(ya[0][9]*1000.0/dinilai[0][9])/10.0)),
+                    (dinilai[0][10]==0?"-":""+(Math.round(ya[0][10]*1000.0/dinilai[0][10])/10.0)),""+na[0]
+                });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModePLABSI.getRowCount()>0?tabModePLABSI.getRowCount()-1:0));
     }
@@ -3619,54 +5466,214 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
             try{
-                ps=koneksi.prepareStatement(
-                    "select rekap.nama_ruang,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8+rekap.dinilai9+rekap.dinilai10) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8+rekap.ya9+rekap.ya10) as ya,"+
-                    "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8+rekap.ya9+rekap.ya10)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8+rekap.dinilai9+rekap.dinilai10),1),'-') as persen,"+
-                    "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                    "concat_ws(', ',if(rekap.dinilai1>rekap.ya1,concat('HH Sebelum (',rekap.dinilai1-rekap.ya1,')'),null),if(rekap.dinilai2>rekap.ya2,concat('APD Lengkap (',rekap.dinilai2-rekap.ya2,')'),null),if(rekap.dinilai3>rekap.ya3,concat('Lokasi Sesuai (',rekap.dinilai3-rekap.ya3,')'),null),"+
-                    "if(rekap.dinilai4>rekap.ya4,concat('Alat Steril (',rekap.dinilai4-rekap.ya4,')'),null),if(rekap.dinilai5>rekap.ya5,concat('Pembersihan Kulit (',rekap.dinilai5-rekap.ya5,')'),null),if(rekap.dinilai6>rekap.ya6,concat('HH Sesudah (',rekap.dinilai6-rekap.ya6,')'),null),"+
-                    "if(rekap.dinilai7>rekap.ya7,concat('Dressing Infus (',rekap.dinilai7-rekap.ya7,')'),null),if(rekap.dinilai8>rekap.ya8,concat('Spoit Disposable (',rekap.dinilai8-rekap.ya8,')'),null),if(rekap.dinilai9>rekap.ya9,concat('Tgl Jam Infus (',rekap.dinilai9-rekap.ya9,')'),null),"+
-                    "if(rekap.dinilai10>rekap.ya10,concat('Set Infus 72 Jam (',rekap.dinilai10-rekap.ya10,')'),null)) as itemtidak from ("+
-                    "select ruang_audit_kepatuhan.nama_ruang,count(audit_bundle_plabsi.id_ruang) as audit,"+
-                    "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='Ya',1,0)) as ya1,sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene<>'NA',1,0)) as dinilai1,"+
-                    "sum(if(audit_bundle_plabsi.menggunakan_apd_lengkap='Ya',1,0)) as ya2,sum(if(audit_bundle_plabsi.menggunakan_apd_lengkap<>'NA',1,0)) as dinilai2,"+
-                    "sum(if(audit_bundle_plabsi.lokasi_pemasangan_sesuai='Ya',1,0)) as ya3,sum(if(audit_bundle_plabsi.lokasi_pemasangan_sesuai<>'NA',1,0)) as dinilai3,"+
-                    "sum(if(audit_bundle_plabsi.alat_yang_digunakan_steril='Ya',1,0)) as ya4,sum(if(audit_bundle_plabsi.alat_yang_digunakan_steril<>'NA',1,0)) as dinilai4,"+
-                    "sum(if(audit_bundle_plabsi.pembersihan_kulit='Ya',1,0)) as ya5,sum(if(audit_bundle_plabsi.pembersihan_kulit<>'NA',1,0)) as dinilai5,"+
-                    "sum(if(audit_bundle_plabsi.setelah_melakukan_hand_hygiene='Ya',1,0)) as ya6,sum(if(audit_bundle_plabsi.setelah_melakukan_hand_hygiene<>'NA',1,0)) as dinilai6,"+
-                    "sum(if(audit_bundle_plabsi.perawatan_dressing_infus='Ya',1,0)) as ya7,sum(if(audit_bundle_plabsi.perawatan_dressing_infus<>'NA',1,0)) as dinilai7,"+
-                    "sum(if(audit_bundle_plabsi.spoit_yang_digunakan_disposible='Ya',1,0)) as ya8,sum(if(audit_bundle_plabsi.spoit_yang_digunakan_disposible<>'NA',1,0)) as dinilai8,"+
-                    "sum(if(audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='Ya',1,0)) as ya9,sum(if(audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus<>'NA',1,0)) as dinilai9,"+
-                    "sum(if(audit_bundle_plabsi.set_infus_setiap_72jam='Ya',1,0)) as ya10,sum(if(audit_bundle_plabsi.set_infus_setiap_72jam<>'NA',1,0)) as dinilai10,"+
-                    "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='Tidak' or audit_bundle_plabsi.menggunakan_apd_lengkap='Tidak' or audit_bundle_plabsi.lokasi_pemasangan_sesuai='Tidak' or audit_bundle_plabsi.alat_yang_digunakan_steril='Tidak' or audit_bundle_plabsi.pembersihan_kulit='Tidak' or audit_bundle_plabsi.setelah_melakukan_hand_hygiene='Tidak' or audit_bundle_plabsi.perawatan_dressing_infus='Tidak' or audit_bundle_plabsi.spoit_yang_digunakan_disposible='Tidak' or audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='Tidak' or audit_bundle_plabsi.set_infus_setiap_72jam='Tidak',0,if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene='Ya' or audit_bundle_plabsi.menggunakan_apd_lengkap='Ya' or audit_bundle_plabsi.lokasi_pemasangan_sesuai='Ya' or audit_bundle_plabsi.alat_yang_digunakan_steril='Ya' or audit_bundle_plabsi.pembersihan_kulit='Ya' or audit_bundle_plabsi.setelah_melakukan_hand_hygiene='Ya' or audit_bundle_plabsi.perawatan_dressing_infus='Ya' or audit_bundle_plabsi.spoit_yang_digunakan_disposible='Ya' or audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus='Ya' or audit_bundle_plabsi.set_infus_setiap_72jam='Ya',1,0))) as lengkap,"+
-                    "sum(if(audit_bundle_plabsi.sebelum_melakukan_hand_hygiene<>'NA' or audit_bundle_plabsi.menggunakan_apd_lengkap<>'NA' or audit_bundle_plabsi.lokasi_pemasangan_sesuai<>'NA' or audit_bundle_plabsi.alat_yang_digunakan_steril<>'NA' or audit_bundle_plabsi.pembersihan_kulit<>'NA' or audit_bundle_plabsi.setelah_melakukan_hand_hygiene<>'NA' or audit_bundle_plabsi.perawatan_dressing_infus<>'NA' or audit_bundle_plabsi.spoit_yang_digunakan_disposible<>'NA' or audit_bundle_plabsi.memberi_tanggal_dan_jam_pemasangan_infus<>'NA' or audit_bundle_plabsi.set_infus_setiap_72jam<>'NA',1,0)) as auditdinilai "+
-                    "from audit_bundle_plabsi inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_plabsi.id_ruang "+
-                    "where audit_bundle_plabsi.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_plabsi.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                    "group by audit_bundle_plabsi.id_ruang,ruang_audit_kepatuhan.nama_ruang) as rekap order by rekap.nama_ruang"
-                );
-                try {
-                    ps.setString(1,periodeawal);
-                    ps.setString(2,periodeakhir);
-                    if(!TCari.getText().trim().equals("")){
-                        ps.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps.setString(4,"%"+TCari.getText().trim()+"%");
+                bacaRuang();
+                myObj = new FileReader("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem");
+                root = mapper.readTree(myObj);
+                dataaudit = root.path("rekapbundlehaisplabsi");
+                myObj.close();
+                root = null;
+                audit=new int[dataruang.size()];
+                ya=new int[dataruang.size()][11];
+                dinilai=new int[dataruang.size()][11];
+                lengkap=new int[dataruang.size()];
+                auditdinilai=new int[dataruang.size()];
+                for(JsonNode list:dataaudit){
+                    if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                        indeksruang=-1;
+                        awal=0;
+                        akhir=dataruang.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if(cocokruang[tengah]==true){
+                                    indeksruang=tengah;
+                                }
+                                break;
+                            }
+                        }
+                        if(indeksruang>=0){
+                            audit[indeksruang]++;
+                            adaya=false;
+                            adatidak=false;
+                            if(list.path("SebelumMelakukanHandHygiene").asText().equals("Ya")){
+                                ya[indeksruang][1]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("SebelumMelakukanHandHygiene").asText().equals("Tidak")){
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("MenggunakanApdLengkap").asText().equals("Ya")){
+                                ya[indeksruang][2]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("MenggunakanApdLengkap").asText().equals("Tidak")){
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("LokasiPemasanganSesuai").asText().equals("Ya")){
+                                ya[indeksruang][3]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("LokasiPemasanganSesuai").asText().equals("Tidak")){
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("AlatYangDigunakanSteril").asText().equals("Ya")){
+                                ya[indeksruang][4]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("AlatYangDigunakanSteril").asText().equals("Tidak")){
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("PembersihanKulit").asText().equals("Ya")){
+                                ya[indeksruang][5]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][5]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PembersihanKulit").asText().equals("Tidak")){
+                                dinilai[indeksruang][5]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("SetelahMelakukanHandHygiene").asText().equals("Ya")){
+                                ya[indeksruang][6]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][6]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("SetelahMelakukanHandHygiene").asText().equals("Tidak")){
+                                dinilai[indeksruang][6]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("PerawatanDressingInfus").asText().equals("Ya")){
+                                ya[indeksruang][7]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][7]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PerawatanDressingInfus").asText().equals("Tidak")){
+                                dinilai[indeksruang][7]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("SpoitYangDigunakanDisposible").asText().equals("Ya")){
+                                ya[indeksruang][8]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][8]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("SpoitYangDigunakanDisposible").asText().equals("Tidak")){
+                                dinilai[indeksruang][8]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("MemberiTanggalDanJamPemasanganInfus").asText().equals("Ya")){
+                                ya[indeksruang][9]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][9]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("MemberiTanggalDanJamPemasanganInfus").asText().equals("Tidak")){
+                                dinilai[indeksruang][9]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("SetInfusSetiap72jam").asText().equals("Ya")){
+                                ya[indeksruang][10]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][10]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("SetInfusSetiap72jam").asText().equals("Tidak")){
+                                dinilai[indeksruang][10]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(adaya==true||adatidak==true){
+                                auditdinilai[indeksruang]++;
+                                if(adatidak==false){
+                                    lengkap[indeksruang]++;
+                                }
+                            }
+                        }
                     }
-                    rs=ps.executeQuery();
-                    while(rs.next()){
-                        tabModeRuangPLABSI.addRow(new Object[]{
-                            rs.getString("nama_ruang"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                            rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                        });
+                }
+                urutan=new Integer[dataruang.size()];
+                jumlahkelompok=0;
+                for(i=0;i<dataruang.size();i++){
+                    if(audit[i]>0){
+                        urutan[jumlahkelompok]=i;
+                        jumlahkelompok++;
                     }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
+                }
+                Arrays.sort(urutan,0,jumlahkelompok,(ruang1,ruang2)->{
+                    banding=dataruang.get(ruang1).path("NamaRuang").asText().compareToIgnoreCase(dataruang.get(ruang2).path("NamaRuang").asText());
+                    if(banding==0){
+                        banding=ruang1-ruang2;
                     }
-                    if(ps!=null){
-                        ps.close();
+                    return banding;
+                });
+                for(i=0;i<jumlahkelompok;i++){
+                    itemtidak="";
+                    if(ya[urutan[i]][1]<dinilai[urutan[i]][1]){
+                        itemtidak=itemtidak+", HH Sebelum ("+(dinilai[urutan[i]][1]-ya[urutan[i]][1])+")";
                     }
+                    if(ya[urutan[i]][2]<dinilai[urutan[i]][2]){
+                        itemtidak=itemtidak+", APD Lengkap ("+(dinilai[urutan[i]][2]-ya[urutan[i]][2])+")";
+                    }
+                    if(ya[urutan[i]][3]<dinilai[urutan[i]][3]){
+                        itemtidak=itemtidak+", Lokasi Sesuai ("+(dinilai[urutan[i]][3]-ya[urutan[i]][3])+")";
+                    }
+                    if(ya[urutan[i]][4]<dinilai[urutan[i]][4]){
+                        itemtidak=itemtidak+", Alat Steril ("+(dinilai[urutan[i]][4]-ya[urutan[i]][4])+")";
+                    }
+                    if(ya[urutan[i]][5]<dinilai[urutan[i]][5]){
+                        itemtidak=itemtidak+", Pembersihan Kulit ("+(dinilai[urutan[i]][5]-ya[urutan[i]][5])+")";
+                    }
+                    if(ya[urutan[i]][6]<dinilai[urutan[i]][6]){
+                        itemtidak=itemtidak+", HH Sesudah ("+(dinilai[urutan[i]][6]-ya[urutan[i]][6])+")";
+                    }
+                    if(ya[urutan[i]][7]<dinilai[urutan[i]][7]){
+                        itemtidak=itemtidak+", Dressing Infus ("+(dinilai[urutan[i]][7]-ya[urutan[i]][7])+")";
+                    }
+                    if(ya[urutan[i]][8]<dinilai[urutan[i]][8]){
+                        itemtidak=itemtidak+", Spoit Disposable ("+(dinilai[urutan[i]][8]-ya[urutan[i]][8])+")";
+                    }
+                    if(ya[urutan[i]][9]<dinilai[urutan[i]][9]){
+                        itemtidak=itemtidak+", Tgl Jam Infus ("+(dinilai[urutan[i]][9]-ya[urutan[i]][9])+")";
+                    }
+                    if(ya[urutan[i]][10]<dinilai[urutan[i]][10]){
+                        itemtidak=itemtidak+", Set Infus 72 Jam ("+(dinilai[urutan[i]][10]-ya[urutan[i]][10])+")";
+                    }
+                    if(itemtidak.length()>0){
+                        itemtidak=itemtidak.substring(2);
+                    }
+                    tabModeRuangPLABSI.addRow(new Object[]{
+                        dataruang.get(urutan[i]).path("NamaRuang").asText(),""+audit[urutan[i]],""+dinilai[urutan[i]][0],""+ya[urutan[i]][0],
+                        (dinilai[urutan[i]][0]==0?"-":""+(Math.round(ya[urutan[i]][0]*1000.0/dinilai[urutan[i]][0])/10.0)),""+lengkap[urutan[i]],
+                        (auditdinilai[urutan[i]]==0?"-":""+(Math.round(lengkap[urutan[i]]*1000.0/auditdinilai[urutan[i]])/10.0)),itemtidak
+                    });
                 }
                 if(tabModeRuangPLABSI.getRowCount()>0){
                     i=tbPLABSI.getSelectedRow();
@@ -3676,6 +5683,10 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
+            }finally {
+                if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                root = null;
+                kosongkanData();
             }
         }
     }
@@ -3684,82 +5695,274 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
         Valid.tabelKosong(tabModeVAP);
         Valid.tabelKosong(tabModeRuangVAP);
         try{
-            ps=koneksi.prepareStatement(
-                "select rekap.periode,rekap.jumlah,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8) as ya,"+
-                "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8),1),'-') as persen,"+
-                "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                "ifnull(round(rekap.ya1*100/rekap.dinilai1,1),'-') as item1,"+
-                "ifnull(round(rekap.ya2*100/rekap.dinilai2,1),'-') as item2,"+
-                "ifnull(round(rekap.ya3*100/rekap.dinilai3,1),'-') as item3,"+
-                "ifnull(round(rekap.ya4*100/rekap.dinilai4,1),'-') as item4,"+
-                "ifnull(round(rekap.ya5*100/rekap.dinilai5,1),'-') as item5,"+
-                "ifnull(round(rekap.ya6*100/rekap.dinilai6,1),'-') as item6,"+
-                "ifnull(round(rekap.ya7*100/rekap.dinilai7,1),'-') as item7,"+
-                "ifnull(round(rekap.ya8*100/rekap.dinilai8,1),'-') as item8,"+
-                "rekap.na from ("+
-                "select "+(CmbPeriode.getSelectedItem().toString().equals("Bulanan")?"date_format(audit_bundle_vap.tanggal,'%Y-%m')":
-                "concat(year(audit_bundle_vap.tanggal),'-',elt(quarter(audit_bundle_vap.tanggal),'I','II','III','IV'))")+" as periode,"+
-                "count(distinct audit_bundle_vap.id_ruang) as jumlah,count(audit_bundle_vap.id_ruang) as audit,"+
-                "sum(if(audit_bundle_vap.posisi_kepala='Ya',1,0)) as ya1,sum(if(audit_bundle_vap.posisi_kepala<>'NA',1,0)) as dinilai1,"+
-                "sum(if(audit_bundle_vap.pengkajian_setiap_hari='Ya',1,0)) as ya2,sum(if(audit_bundle_vap.pengkajian_setiap_hari<>'NA',1,0)) as dinilai2,"+
-                "sum(if(audit_bundle_vap.hand_hygiene='Ya',1,0)) as ya3,sum(if(audit_bundle_vap.hand_hygiene<>'NA',1,0)) as dinilai3,"+
-                "sum(if(audit_bundle_vap.oral_hygiene='Ya',1,0)) as ya4,sum(if(audit_bundle_vap.oral_hygiene<>'NA',1,0)) as dinilai4,"+
-                "sum(if(audit_bundle_vap.suction_manajemen_sekresi='Ya',1,0)) as ya5,sum(if(audit_bundle_vap.suction_manajemen_sekresi<>'NA',1,0)) as dinilai5,"+
-                "sum(if(audit_bundle_vap.profilaksis_peptic_ulcer='Ya',1,0)) as ya6,sum(if(audit_bundle_vap.profilaksis_peptic_ulcer<>'NA',1,0)) as dinilai6,"+
-                "sum(if(audit_bundle_vap.dvt_profiklasisi='Ya',1,0)) as ya7,sum(if(audit_bundle_vap.dvt_profiklasisi<>'NA',1,0)) as dinilai7,"+
-                "sum(if(audit_bundle_vap.penggunaan_apd_sesuai='Ya',1,0)) as ya8,sum(if(audit_bundle_vap.penggunaan_apd_sesuai<>'NA',1,0)) as dinilai8,"+
-                "sum(if(audit_bundle_vap.posisi_kepala='Tidak' or audit_bundle_vap.pengkajian_setiap_hari='Tidak' or audit_bundle_vap.hand_hygiene='Tidak' or audit_bundle_vap.oral_hygiene='Tidak' or audit_bundle_vap.suction_manajemen_sekresi='Tidak' or audit_bundle_vap.profilaksis_peptic_ulcer='Tidak' or audit_bundle_vap.dvt_profiklasisi='Tidak' or audit_bundle_vap.penggunaan_apd_sesuai='Tidak',0,if(audit_bundle_vap.posisi_kepala='Ya' or audit_bundle_vap.pengkajian_setiap_hari='Ya' or audit_bundle_vap.hand_hygiene='Ya' or audit_bundle_vap.oral_hygiene='Ya' or audit_bundle_vap.suction_manajemen_sekresi='Ya' or audit_bundle_vap.profilaksis_peptic_ulcer='Ya' or audit_bundle_vap.dvt_profiklasisi='Ya' or audit_bundle_vap.penggunaan_apd_sesuai='Ya',1,0))) as lengkap,"+
-                "sum(if(audit_bundle_vap.posisi_kepala<>'NA' or audit_bundle_vap.pengkajian_setiap_hari<>'NA' or audit_bundle_vap.hand_hygiene<>'NA' or audit_bundle_vap.oral_hygiene<>'NA' or audit_bundle_vap.suction_manajemen_sekresi<>'NA' or audit_bundle_vap.profilaksis_peptic_ulcer<>'NA' or audit_bundle_vap.dvt_profiklasisi<>'NA' or audit_bundle_vap.penggunaan_apd_sesuai<>'NA',1,0)) as auditdinilai,"+
-                "sum(if(audit_bundle_vap.posisi_kepala='NA',1,0)+if(audit_bundle_vap.pengkajian_setiap_hari='NA',1,0)+if(audit_bundle_vap.hand_hygiene='NA',1,0)+if(audit_bundle_vap.oral_hygiene='NA',1,0)+if(audit_bundle_vap.suction_manajemen_sekresi='NA',1,0)+if(audit_bundle_vap.profilaksis_peptic_ulcer='NA',1,0)+if(audit_bundle_vap.dvt_profiklasisi='NA',1,0)+if(audit_bundle_vap.penggunaan_apd_sesuai='NA',1,0)) as na "+
-                "from audit_bundle_vap inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_vap.id_ruang "+
-                "where audit_bundle_vap.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_vap.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                "group by periode with rollup) as rekap order by rekap.periode is null,rekap.periode"
-            );
-            try {
-                ps.setString(1,ThnCari.getSelectedItem()+"-01-01 00:00:00");
-                ps.setString(2,ThnCari.getSelectedItem()+"-12-31 23:59:59");
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                }
-                rs=ps.executeQuery();
-                if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode=YearMonth.parse(rs.getString("periode")).format(formatbulan);
+            bacaRuang();
+            myObj = new FileReader("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem");
+            root = mapper.readTree(myObj);
+            dataaudit = root.path("rekapbundlehaisvap");
+            myObj.close();
+            root = null;
+            jumlah=new int[13];
+            audit=new int[13];
+            na=new int[13];
+            ya=new int[13][9];
+            dinilai=new int[13][9];
+            lengkap=new int[13];
+            auditdinilai=new int[13];
+            sudahdihitungperiode=new boolean[dataruang.size()][13];
+            for(JsonNode list:dataaudit){
+                indeksruang=-1;
+                awal=0;
+                akhir=dataruang.size()-1;
+                while(awal<=akhir){
+                    tengah=(awal+akhir)/2;
+                    banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                    if(banding<0){
+                        awal=tengah+1;
+                    }else if(banding>0){
+                        akhir=tengah-1;
+                    }else{
+                        if(cocokruang[tengah]==true){
+                            indeksruang=tengah;
                         }
-                        tabModeVAP.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("item6"),rs.getString("item7"),rs.getString("item8"),rs.getString("na")
-                        });
-                    }
-                }else{
-                    while(rs.next()){
-                        if(rs.getString("periode")==null){
-                            namaperiode="Total :";
-                        }else{
-                            namaperiode="Triwulan "+rs.getString("periode").substring(5)+" "+rs.getString("periode").substring(0,4);
-                        }
-                        tabModeVAP.addRow(new Object[]{
-                            namaperiode,rs.getString("jumlah"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),rs.getString("lengkap"),rs.getString("persenlengkap"),
-                            rs.getString("item1"),rs.getString("item2"),rs.getString("item3"),rs.getString("item4"),rs.getString("item5"),rs.getString("item6"),rs.getString("item7"),rs.getString("item8"),rs.getString("na")
-                        });
+                        break;
                     }
                 }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
+                if(indeksruang>=0){
+                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                        periode=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    }else{
+                        periode=(Integer.parseInt(list.path("Tanggal").asText().substring(5,7))+2)/3;
+                    }
+                    audit[periode]++;
+                    audit[0]++;
+                    if(sudahdihitungperiode[indeksruang][periode]==false){
+                        jumlah[periode]++;
+                        sudahdihitungperiode[indeksruang][periode]=true;
+                    }
+                    if(sudahdihitungperiode[indeksruang][0]==false){
+                        jumlah[0]++;
+                        sudahdihitungperiode[indeksruang][0]=true;
+                    }
+                    adaya=false;
+                    adatidak=false;
+                    if(list.path("PosisiKepala").asText().equals("Ya")){
+                        ya[periode][1]++;
+                        ya[periode][0]++;
+                        ya[0][1]++;
+                        ya[0][0]++;
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PosisiKepala").asText().equals("Tidak")){
+                        dinilai[periode][1]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][1]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PosisiKepala").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PengkajianSetiapHari").asText().equals("Ya")){
+                        ya[periode][2]++;
+                        ya[periode][0]++;
+                        ya[0][2]++;
+                        ya[0][0]++;
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PengkajianSetiapHari").asText().equals("Tidak")){
+                        dinilai[periode][2]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][2]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PengkajianSetiapHari").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("HandHygiene").asText().equals("Ya")){
+                        ya[periode][3]++;
+                        ya[periode][0]++;
+                        ya[0][3]++;
+                        ya[0][0]++;
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("HandHygiene").asText().equals("Tidak")){
+                        dinilai[periode][3]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][3]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("HandHygiene").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("OralHygiene").asText().equals("Ya")){
+                        ya[periode][4]++;
+                        ya[periode][0]++;
+                        ya[0][4]++;
+                        ya[0][0]++;
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("OralHygiene").asText().equals("Tidak")){
+                        dinilai[periode][4]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][4]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("OralHygiene").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("SuctionManajemenSekresi").asText().equals("Ya")){
+                        ya[periode][5]++;
+                        ya[periode][0]++;
+                        ya[0][5]++;
+                        ya[0][0]++;
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("SuctionManajemenSekresi").asText().equals("Tidak")){
+                        dinilai[periode][5]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][5]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("SuctionManajemenSekresi").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("ProfilaksisPepticUlcer").asText().equals("Ya")){
+                        ya[periode][6]++;
+                        ya[periode][0]++;
+                        ya[0][6]++;
+                        ya[0][0]++;
+                        dinilai[periode][6]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][6]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("ProfilaksisPepticUlcer").asText().equals("Tidak")){
+                        dinilai[periode][6]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][6]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("ProfilaksisPepticUlcer").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("DvtProfiklasisi").asText().equals("Ya")){
+                        ya[periode][7]++;
+                        ya[periode][0]++;
+                        ya[0][7]++;
+                        ya[0][0]++;
+                        dinilai[periode][7]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][7]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("DvtProfiklasisi").asText().equals("Tidak")){
+                        dinilai[periode][7]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][7]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("DvtProfiklasisi").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(list.path("PenggunaanApdSesuai").asText().equals("Ya")){
+                        ya[periode][8]++;
+                        ya[periode][0]++;
+                        ya[0][8]++;
+                        ya[0][0]++;
+                        dinilai[periode][8]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][8]++;
+                        dinilai[0][0]++;
+                        adaya=true;
+                    }else if(list.path("PenggunaanApdSesuai").asText().equals("Tidak")){
+                        dinilai[periode][8]++;
+                        dinilai[periode][0]++;
+                        dinilai[0][8]++;
+                        dinilai[0][0]++;
+                        adatidak=true;
+                    }else if(list.path("PenggunaanApdSesuai").asText().equals("NA")){
+                        na[periode]++;
+                        na[0]++;
+                    }
+                    if(adaya==true||adatidak==true){
+                        auditdinilai[periode]++;
+                        auditdinilai[0]++;
+                        if(adatidak==false){
+                            lengkap[periode]++;
+                            lengkap[0]++;
+                        }
+                    }
                 }
-                if(ps!=null){
-                    ps.close();
+            }
+            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                for(i=1;i<=12;i++){
+                    if(audit[i]>0){
+                        tabModeVAP.addRow(new Object[]{
+                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),(dinilai[i][6]==0?"-":""+(Math.round(ya[i][6]*1000.0/dinilai[i][6])/10.0)),
+                            (dinilai[i][7]==0?"-":""+(Math.round(ya[i][7]*1000.0/dinilai[i][7])/10.0)),(dinilai[i][8]==0?"-":""+(Math.round(ya[i][8]*1000.0/dinilai[i][8])/10.0)),
+                            ""+na[i]
+                        });
+                    }
                 }
+            }else{
+                for(i=1;i<=4;i++){
+                    if(audit[i]>0){
+                        tabModeVAP.addRow(new Object[]{
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),""+lengkap[i],
+                            (auditdinilai[i]==0?"-":""+(Math.round(lengkap[i]*1000.0/auditdinilai[i])/10.0)),
+                            (dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),(dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),
+                            (dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),(dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),
+                            (dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),(dinilai[i][6]==0?"-":""+(Math.round(ya[i][6]*1000.0/dinilai[i][6])/10.0)),
+                            (dinilai[i][7]==0?"-":""+(Math.round(ya[i][7]*1000.0/dinilai[i][7])/10.0)),(dinilai[i][8]==0?"-":""+(Math.round(ya[i][8]*1000.0/dinilai[i][8])/10.0)),
+                            ""+na[i]
+                        });
+                    }
+                }
+            }
+            if(audit[0]>0){
+                tabModeVAP.addRow(new Object[]{
+                    "Total :",""+jumlah[0],""+audit[0],""+dinilai[0][0],""+ya[0][0],(dinilai[0][0]==0?"-":""+(Math.round(ya[0][0]*1000.0/dinilai[0][0])/10.0)),
+                    ""+lengkap[0],(auditdinilai[0]==0?"-":""+(Math.round(lengkap[0]*1000.0/auditdinilai[0])/10.0)),
+                    (dinilai[0][1]==0?"-":""+(Math.round(ya[0][1]*1000.0/dinilai[0][1])/10.0)),(dinilai[0][2]==0?"-":""+(Math.round(ya[0][2]*1000.0/dinilai[0][2])/10.0)),
+                    (dinilai[0][3]==0?"-":""+(Math.round(ya[0][3]*1000.0/dinilai[0][3])/10.0)),(dinilai[0][4]==0?"-":""+(Math.round(ya[0][4]*1000.0/dinilai[0][4])/10.0)),
+                    (dinilai[0][5]==0?"-":""+(Math.round(ya[0][5]*1000.0/dinilai[0][5])/10.0)),(dinilai[0][6]==0?"-":""+(Math.round(ya[0][6]*1000.0/dinilai[0][6])/10.0)),
+                    (dinilai[0][7]==0?"-":""+(Math.round(ya[0][7]*1000.0/dinilai[0][7])/10.0)),(dinilai[0][8]==0?"-":""+(Math.round(ya[0][8]*1000.0/dinilai[0][8])/10.0)),
+                    ""+na[0]
+                });
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            root = null;
+            kosongkanData();
         }
         LCount.setText(""+(tabModeVAP.getRowCount()>0?tabModeVAP.getRowCount()-1:0));
     }
@@ -3782,51 +5985,186 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 periodeakhir=bulanawal.atEndOfMonth()+" 23:59:59";
             }
             try{
-                ps=koneksi.prepareStatement(
-                    "select rekap.nama_ruang,rekap.audit,(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8) as dinilai,(rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8) as ya,"+
-                    "ifnull(round((rekap.ya1+rekap.ya2+rekap.ya3+rekap.ya4+rekap.ya5+rekap.ya6+rekap.ya7+rekap.ya8)*100/(rekap.dinilai1+rekap.dinilai2+rekap.dinilai3+rekap.dinilai4+rekap.dinilai5+rekap.dinilai6+rekap.dinilai7+rekap.dinilai8),1),'-') as persen,"+
-                    "rekap.lengkap,ifnull(round(rekap.lengkap*100/rekap.auditdinilai,1),'-') as persenlengkap,"+
-                    "concat_ws(', ',if(rekap.dinilai1>rekap.ya1,concat('Posisi Kepala (',rekap.dinilai1-rekap.ya1,')'),null),if(rekap.dinilai2>rekap.ya2,concat('Pengkajian Harian (',rekap.dinilai2-rekap.ya2,')'),null),if(rekap.dinilai3>rekap.ya3,concat('Hand Hygiene (',rekap.dinilai3-rekap.ya3,')'),null),"+
-                    "if(rekap.dinilai4>rekap.ya4,concat('Oral Hygiene (',rekap.dinilai4-rekap.ya4,')'),null),if(rekap.dinilai5>rekap.ya5,concat('Suction (',rekap.dinilai5-rekap.ya5,')'),null),if(rekap.dinilai6>rekap.ya6,concat('Peptic Ulcer (',rekap.dinilai6-rekap.ya6,')'),null),"+
-                    "if(rekap.dinilai7>rekap.ya7,concat('DVT (',rekap.dinilai7-rekap.ya7,')'),null),if(rekap.dinilai8>rekap.ya8,concat('APD Sesuai (',rekap.dinilai8-rekap.ya8,')'),null)) as itemtidak from ("+
-                    "select ruang_audit_kepatuhan.nama_ruang,count(audit_bundle_vap.id_ruang) as audit,"+
-                    "sum(if(audit_bundle_vap.posisi_kepala='Ya',1,0)) as ya1,sum(if(audit_bundle_vap.posisi_kepala<>'NA',1,0)) as dinilai1,"+
-                    "sum(if(audit_bundle_vap.pengkajian_setiap_hari='Ya',1,0)) as ya2,sum(if(audit_bundle_vap.pengkajian_setiap_hari<>'NA',1,0)) as dinilai2,"+
-                    "sum(if(audit_bundle_vap.hand_hygiene='Ya',1,0)) as ya3,sum(if(audit_bundle_vap.hand_hygiene<>'NA',1,0)) as dinilai3,"+
-                    "sum(if(audit_bundle_vap.oral_hygiene='Ya',1,0)) as ya4,sum(if(audit_bundle_vap.oral_hygiene<>'NA',1,0)) as dinilai4,"+
-                    "sum(if(audit_bundle_vap.suction_manajemen_sekresi='Ya',1,0)) as ya5,sum(if(audit_bundle_vap.suction_manajemen_sekresi<>'NA',1,0)) as dinilai5,"+
-                    "sum(if(audit_bundle_vap.profilaksis_peptic_ulcer='Ya',1,0)) as ya6,sum(if(audit_bundle_vap.profilaksis_peptic_ulcer<>'NA',1,0)) as dinilai6,"+
-                    "sum(if(audit_bundle_vap.dvt_profiklasisi='Ya',1,0)) as ya7,sum(if(audit_bundle_vap.dvt_profiklasisi<>'NA',1,0)) as dinilai7,"+
-                    "sum(if(audit_bundle_vap.penggunaan_apd_sesuai='Ya',1,0)) as ya8,sum(if(audit_bundle_vap.penggunaan_apd_sesuai<>'NA',1,0)) as dinilai8,"+
-                    "sum(if(audit_bundle_vap.posisi_kepala='Tidak' or audit_bundle_vap.pengkajian_setiap_hari='Tidak' or audit_bundle_vap.hand_hygiene='Tidak' or audit_bundle_vap.oral_hygiene='Tidak' or audit_bundle_vap.suction_manajemen_sekresi='Tidak' or audit_bundle_vap.profilaksis_peptic_ulcer='Tidak' or audit_bundle_vap.dvt_profiklasisi='Tidak' or audit_bundle_vap.penggunaan_apd_sesuai='Tidak',0,if(audit_bundle_vap.posisi_kepala='Ya' or audit_bundle_vap.pengkajian_setiap_hari='Ya' or audit_bundle_vap.hand_hygiene='Ya' or audit_bundle_vap.oral_hygiene='Ya' or audit_bundle_vap.suction_manajemen_sekresi='Ya' or audit_bundle_vap.profilaksis_peptic_ulcer='Ya' or audit_bundle_vap.dvt_profiklasisi='Ya' or audit_bundle_vap.penggunaan_apd_sesuai='Ya',1,0))) as lengkap,"+
-                    "sum(if(audit_bundle_vap.posisi_kepala<>'NA' or audit_bundle_vap.pengkajian_setiap_hari<>'NA' or audit_bundle_vap.hand_hygiene<>'NA' or audit_bundle_vap.oral_hygiene<>'NA' or audit_bundle_vap.suction_manajemen_sekresi<>'NA' or audit_bundle_vap.profilaksis_peptic_ulcer<>'NA' or audit_bundle_vap.dvt_profiklasisi<>'NA' or audit_bundle_vap.penggunaan_apd_sesuai<>'NA',1,0)) as auditdinilai "+
-                    "from audit_bundle_vap inner join ruang_audit_kepatuhan on ruang_audit_kepatuhan.id_ruang=audit_bundle_vap.id_ruang "+
-                    "where audit_bundle_vap.tanggal between ? and ? "+(TCari.getText().trim().equals("")?"":"and (audit_bundle_vap.id_ruang like ? or ruang_audit_kepatuhan.nama_ruang like ?) ")+
-                    "group by audit_bundle_vap.id_ruang,ruang_audit_kepatuhan.nama_ruang) as rekap order by rekap.nama_ruang"
-                );
-                try {
-                    ps.setString(1,periodeawal);
-                    ps.setString(2,periodeakhir);
-                    if(!TCari.getText().trim().equals("")){
-                        ps.setString(3,"%"+TCari.getText().trim()+"%");
-                        ps.setString(4,"%"+TCari.getText().trim()+"%");
+                bacaRuang();
+                myObj = new FileReader("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem");
+                root = mapper.readTree(myObj);
+                dataaudit = root.path("rekapbundlehaisvap");
+                myObj.close();
+                root = null;
+                audit=new int[dataruang.size()];
+                ya=new int[dataruang.size()][9];
+                dinilai=new int[dataruang.size()][9];
+                lengkap=new int[dataruang.size()];
+                auditdinilai=new int[dataruang.size()];
+                for(JsonNode list:dataaudit){
+                    if((list.path("Tanggal").asText().compareTo(periodeawal)>=0)&&(list.path("Tanggal").asText().compareTo(periodeakhir)<=0)){
+                        indeksruang=-1;
+                        awal=0;
+                        akhir=dataruang.size()-1;
+                        while(awal<=akhir){
+                            tengah=(awal+akhir)/2;
+                            banding=dataruang.get(tengah).path("IdRuang").asText().compareTo(list.path("IdRuang").asText());
+                            if(banding<0){
+                                awal=tengah+1;
+                            }else if(banding>0){
+                                akhir=tengah-1;
+                            }else{
+                                if(cocokruang[tengah]==true){
+                                    indeksruang=tengah;
+                                }
+                                break;
+                            }
+                        }
+                        if(indeksruang>=0){
+                            audit[indeksruang]++;
+                            adaya=false;
+                            adatidak=false;
+                            if(list.path("PosisiKepala").asText().equals("Ya")){
+                                ya[indeksruang][1]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PosisiKepala").asText().equals("Tidak")){
+                                dinilai[indeksruang][1]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("PengkajianSetiapHari").asText().equals("Ya")){
+                                ya[indeksruang][2]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PengkajianSetiapHari").asText().equals("Tidak")){
+                                dinilai[indeksruang][2]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("HandHygiene").asText().equals("Ya")){
+                                ya[indeksruang][3]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("HandHygiene").asText().equals("Tidak")){
+                                dinilai[indeksruang][3]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("OralHygiene").asText().equals("Ya")){
+                                ya[indeksruang][4]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("OralHygiene").asText().equals("Tidak")){
+                                dinilai[indeksruang][4]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("SuctionManajemenSekresi").asText().equals("Ya")){
+                                ya[indeksruang][5]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][5]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("SuctionManajemenSekresi").asText().equals("Tidak")){
+                                dinilai[indeksruang][5]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("ProfilaksisPepticUlcer").asText().equals("Ya")){
+                                ya[indeksruang][6]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][6]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("ProfilaksisPepticUlcer").asText().equals("Tidak")){
+                                dinilai[indeksruang][6]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("DvtProfiklasisi").asText().equals("Ya")){
+                                ya[indeksruang][7]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][7]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("DvtProfiklasisi").asText().equals("Tidak")){
+                                dinilai[indeksruang][7]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(list.path("PenggunaanApdSesuai").asText().equals("Ya")){
+                                ya[indeksruang][8]++;
+                                ya[indeksruang][0]++;
+                                dinilai[indeksruang][8]++;
+                                dinilai[indeksruang][0]++;
+                                adaya=true;
+                            }else if(list.path("PenggunaanApdSesuai").asText().equals("Tidak")){
+                                dinilai[indeksruang][8]++;
+                                dinilai[indeksruang][0]++;
+                                adatidak=true;
+                            }
+                            if(adaya==true||adatidak==true){
+                                auditdinilai[indeksruang]++;
+                                if(adatidak==false){
+                                    lengkap[indeksruang]++;
+                                }
+                            }
+                        }
                     }
-                    rs=ps.executeQuery();
-                    while(rs.next()){
-                        tabModeRuangVAP.addRow(new Object[]{
-                            rs.getString("nama_ruang"),rs.getString("audit"),rs.getString("dinilai"),rs.getString("ya"),rs.getString("persen"),
-                            rs.getString("lengkap"),rs.getString("persenlengkap"),rs.getString("itemtidak")
-                        });
+                }
+                urutan=new Integer[dataruang.size()];
+                jumlahkelompok=0;
+                for(i=0;i<dataruang.size();i++){
+                    if(audit[i]>0){
+                        urutan[jumlahkelompok]=i;
+                        jumlahkelompok++;
                     }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs!=null){
-                        rs.close();
+                }
+                Arrays.sort(urutan,0,jumlahkelompok,(ruang1,ruang2)->{
+                    banding=dataruang.get(ruang1).path("NamaRuang").asText().compareToIgnoreCase(dataruang.get(ruang2).path("NamaRuang").asText());
+                    if(banding==0){
+                        banding=ruang1-ruang2;
                     }
-                    if(ps!=null){
-                        ps.close();
+                    return banding;
+                });
+                for(i=0;i<jumlahkelompok;i++){
+                    itemtidak="";
+                    if(ya[urutan[i]][1]<dinilai[urutan[i]][1]){
+                        itemtidak=itemtidak+", Posisi Kepala ("+(dinilai[urutan[i]][1]-ya[urutan[i]][1])+")";
                     }
+                    if(ya[urutan[i]][2]<dinilai[urutan[i]][2]){
+                        itemtidak=itemtidak+", Pengkajian Harian ("+(dinilai[urutan[i]][2]-ya[urutan[i]][2])+")";
+                    }
+                    if(ya[urutan[i]][3]<dinilai[urutan[i]][3]){
+                        itemtidak=itemtidak+", Hand Hygiene ("+(dinilai[urutan[i]][3]-ya[urutan[i]][3])+")";
+                    }
+                    if(ya[urutan[i]][4]<dinilai[urutan[i]][4]){
+                        itemtidak=itemtidak+", Oral Hygiene ("+(dinilai[urutan[i]][4]-ya[urutan[i]][4])+")";
+                    }
+                    if(ya[urutan[i]][5]<dinilai[urutan[i]][5]){
+                        itemtidak=itemtidak+", Suction ("+(dinilai[urutan[i]][5]-ya[urutan[i]][5])+")";
+                    }
+                    if(ya[urutan[i]][6]<dinilai[urutan[i]][6]){
+                        itemtidak=itemtidak+", Peptic Ulcer ("+(dinilai[urutan[i]][6]-ya[urutan[i]][6])+")";
+                    }
+                    if(ya[urutan[i]][7]<dinilai[urutan[i]][7]){
+                        itemtidak=itemtidak+", DVT ("+(dinilai[urutan[i]][7]-ya[urutan[i]][7])+")";
+                    }
+                    if(ya[urutan[i]][8]<dinilai[urutan[i]][8]){
+                        itemtidak=itemtidak+", APD Sesuai ("+(dinilai[urutan[i]][8]-ya[urutan[i]][8])+")";
+                    }
+                    if(itemtidak.length()>0){
+                        itemtidak=itemtidak.substring(2);
+                    }
+                    tabModeRuangVAP.addRow(new Object[]{
+                        dataruang.get(urutan[i]).path("NamaRuang").asText(),""+audit[urutan[i]],""+dinilai[urutan[i]][0],""+ya[urutan[i]][0],
+                        (dinilai[urutan[i]][0]==0?"-":""+(Math.round(ya[urutan[i]][0]*1000.0/dinilai[urutan[i]][0])/10.0)),""+lengkap[urutan[i]],
+                        (auditdinilai[urutan[i]]==0?"-":""+(Math.round(lengkap[urutan[i]]*1000.0/auditdinilai[urutan[i]])/10.0)),itemtidak
+                    });
                 }
                 if(tabModeRuangVAP.getRowCount()>0){
                     i=tbVAP.getSelectedRow();
@@ -3836,6 +6174,10 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
+            }finally {
+                if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+                root = null;
+                kosongkanData();
             }
         }
     }

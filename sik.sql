@@ -14240,6 +14240,8 @@ CREATE TABLE `jawaban_konsultasi_perawat` (
   `respon` varchar(80) DEFAULT NULL,
   `instruksi` varchar(500) DEFAULT NULL,
   `rencana` varchar(500) DEFAULT NULL,
+  `id_careplan_instruksi` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_permintaan`),
   CONSTRAINT `jawaban_konsultasi_perawat_ibfk_1` FOREIGN KEY (`no_permintaan`) REFERENCES `konsultasi_perawat` (`no_permintaan`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -14251,7 +14253,7 @@ CREATE TABLE `jawaban_konsultasi_perawat` (
 
 LOCK TABLES `jawaban_konsultasi_perawat` WRITE;
 /*!40000 ALTER TABLE `jawaban_konsultasi_perawat` DISABLE KEYS */;
-INSERT INTO `jawaban_konsultasi_perawat` VALUES ('KM202604140001','2026-08-06 14:52:03','tes','tes','res'),('KM202605120001','2026-09-03 11:16:44','wqwq','qwqw','wqw'),('KM202605160001','2026-06-15 10:34:28','tes','ok','siap'),('KP202605190001','2026-06-15 09:53:40','qwqw','wqwqw','wqwqw'),('KP202605250001','2026-05-25 10:16:22','tes','tes','tes'),('KP202606060001','2026-06-06 10:10:07','tes','asa\r\nsasa\r\ns\r\nasas','sasa\r\nsa\r\ns'),('KP202606060002','2026-09-17 09:24:57','asas','sasas','sasas'),('KP202606150001','2026-06-19 11:22:19','tes','tes','tes'),('KP202606220001','2026-06-22 11:33:50','tes','tes','tes'),('KP202606250001','2026-06-25 13:51:27','tes','tes','tes'),('KP202606260001','2026-06-26 10:10:12','tes','tes','tes'),('KP202606290001','2026-06-29 10:00:03','tes','tes','tes'),('KP202607020001','2026-07-02 15:11:09','asasas','sasas','asasas'),('KP202607210001','2026-07-21 15:16:09','tes','tes','tes'),('KP202608010001','2026-08-01 11:06:04','tes','tes','tes'),('KP202608060001','2026-08-06 14:52:33','tes','tes','tes'),('KP202609030001','2026-09-03 11:17:09','sasas','sasas','asas'),('KP202610150001','2026-11-02 14:20:18','tes','tes','tes'),('KP202610220001','2026-10-22 14:50:46','tes','tes','tes'),('KP202610260001','2026-10-26 10:59:54','121212','21212','qwqwqw'),('KP202611030001','2026-11-03 09:42:56','tes','tes','tes'),('KP202611170001','2026-11-17 14:19:34','tes','tes','tes'),('KP202611190001','2026-11-19 13:40:05','tes','tes','tes'),('KP202611240001','2026-11-24 14:46:10','asas','saas','sasas'),('KP202612020001','2026-12-02 08:56:09','1212','12121','1212'),('KP202612040001','2026-12-04 13:32:45','tes','tes','tes'),('KP202612040002','2026-12-05 09:13:13','tes','tes','tes'),('KP202612050001','2026-12-05 09:13:00','tes','tes','tes');
+INSERT INTO `jawaban_konsultasi_perawat` VALUES ('KM202604140001','2026-08-06 14:52:03','tes','tes','res','',''),('KM202605120001','2026-09-03 11:16:44','wqwq','qwqw','wqw','',''),('KM202605160001','2026-06-15 10:34:28','tes','ok','siap','',''),('KP202605190001','2026-06-15 09:53:40','qwqw','wqwqw','wqwqw','',''),('KP202605250001','2026-05-25 10:16:22','tes','tes','tes','',''),('KP202606060001','2026-06-06 10:10:07','tes','asa\r\nsasa\r\ns\r\nasas','sasa\r\nsa\r\ns','',''),('KP202606060002','2026-09-17 09:24:57','asas','sasas','sasas','',''),('KP202606150001','2026-06-19 11:22:19','tes','tes','tes','',''),('KP202606220001','2026-06-22 11:33:50','tes','tes','tes','',''),('KP202606250001','2026-06-25 13:51:27','tes','tes','tes','',''),('KP202606260001','2026-06-26 10:10:12','tes','tes','tes','',''),('KP202606290001','2026-06-29 10:00:03','tes','tes','tes','',''),('KP202607020001','2026-07-02 15:11:09','asasas','sasas','asasas','',''),('KP202607210001','2026-07-21 15:16:09','tes','tes','tes','',''),('KP202608010001','2026-08-01 11:06:04','tes','tes','tes','',''),('KP202608060001','2026-08-06 14:52:33','tes','tes','tes','',''),('KP202609030001','2026-09-03 11:17:09','sasas','sasas','asas','',''),('KP202610150001','2026-11-02 14:20:18','tes','tes','tes','',''),('KP202610220001','2026-10-22 14:50:46','tes','tes','tes','',''),('KP202610260001','2026-10-26 10:59:54','121212','21212','qwqwqw','',''),('KP202611030001','2026-11-03 09:42:56','tes','tes','tes','',''),('KP202611170001','2026-11-17 14:19:34','tes','tes','tes','',''),('KP202611190001','2026-11-19 13:40:05','tes','tes','tes','',''),('KP202611240001','2026-11-24 14:46:10','asas','saas','sasas','',''),('KP202612020001','2026-12-02 08:56:09','1212','12121','1212','',''),('KP202612040001','2026-12-04 13:32:45','tes','tes','tes','',''),('KP202612040002','2026-12-05 09:13:13','tes','tes','tes','',''),('KP202612050001','2026-12-05 09:13:00','tes','tes','tes','','');
 /*!40000 ALTER TABLE `jawaban_konsultasi_perawat` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -40781,6 +40783,47 @@ CREATE TABLE `skrining_risiko_kanker_payudara` (
   `hasil_skrining` enum('Normal','Kemungkinan Kelainan Payudara Jinak','Curiga Kelainan Payudara Ganas') DEFAULT NULL,
   `keterangan` varchar(50) NOT NULL,
   `nip` varchar(20) NOT NULL,
+  `id_observation_risiko_awal1` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal2` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal3` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal4` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal5` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal6` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal7` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal8` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal9` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal10` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal11` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal12` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal13` varchar(40) DEFAULT '',
+  `id_observation_risiko_awal14` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi1` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi2` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi3` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi4` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi5` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi6` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi7` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi8` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi9` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi10` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi11` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi12` varchar(40) DEFAULT '',
+  `id_observation_risiko_tinggi13` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas1` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas2` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas3` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas4` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas5` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas6` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas7` varchar(40) DEFAULT '',
+  `id_observation_kecurigaan_ganas8` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_hasil_sadanis` varchar(40) DEFAULT '',
+  `id_observation_tindak_lanjut_sadanis` varchar(40) DEFAULT '',
+  `id_observation_hasil` varchar(40) DEFAULT '',
+  `id_observation_petugas` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   CONSTRAINT `skrining_risiko_kanker_payudara_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -49120,4 +49163,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-16 19:06:09
+-- Dump completed on 2026-12-16 20:05:44

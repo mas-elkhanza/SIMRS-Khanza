@@ -48,7 +48,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -538,6 +538,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelSkriningHipertensi();
         siapkanTabelSkriningPenglihatan();
         siapkanTabelSkriningPendengaran();
+        siapkanTabelSkriningRisikoKankerPayudara();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -15107,7 +15108,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private void siapkanTabelKonsultasiPerawat() {
         tabModeKonsultasiPerawat=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Perawat Peminta","No.KTP Perawat","Tanggal Konsultasi","No.Permintaan","Dokter Dikonsuli","No.KTP Dikonsuli","Situation","Background","Assessment","Recommendation","Tanggal Jawaban","Respon",
-                "Instruksi","Rencana","ID Procedure","ID Composition","ID Service Request"
+                "Instruksi","Rencana","ID Procedure","ID Composition","ID Service Request","ID CarePlan Instruksi","ID CarePlan Rencana"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -15122,7 +15123,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
-                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -27177,6 +27178,339 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbSkriningPendengaran.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelSkriningRisikoKankerPayudara() {
+        tabModeSkriningRisikoKankerPayudara=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Faktor Risiko Awal1","Nilai Risiko Awal1","ID Observation Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara","Faktor Risiko Awal2",
+                "Nilai Risiko Awal2","ID Observation Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara","Faktor Risiko Awal3","Nilai Risiko Awal3","ID Observation Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun",
+                "Faktor Risiko Awal4","Nilai Risiko Awal4","ID Observation Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok","Faktor Risiko Awal5","Nilai Risiko Awal5","ID Observation Faktor Awal 5 - Mengkonsumsi Alkohol","Faktor Risiko Awal6","Nilai Risiko Awal6",
+                "ID Observation Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi","Faktor Risiko Awal7","Nilai Risiko Awal7","ID Observation Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji",
+                "Faktor Risiko Awal8","Nilai Risiko Awal8","ID Observation Faktor Awal 8 - Menarche Di Usia Sangat Muda","Faktor Risiko Awal9","Nilai Risiko Awal9","ID Observation Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun",
+                "Faktor Risiko Awal10","Nilai Risiko Awal10","ID Observation Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun","Faktor Risiko Awal11","Nilai Risiko Awal11","ID Observation Faktor Awal 11 - Ras Kulit Putih (Kaukasia)","Faktor Risiko Awal12",
+                "Nilai Risiko Awal12","ID Observation Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2","Faktor Risiko Awal13","Nilai Risiko Awal13","ID Observation Faktor Awal 13 - Berjenis Kelamin Perempuan","Faktor Risiko Awal14","Nilai Risiko Awal14",
+                "ID Observation Faktor Awal 14 - Obesitas","Faktor Risiko Tinggi1","Nilai Risiko Tinggi1","ID Observation Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak","Faktor Risiko Tinggi2","Nilai Risiko Tinggi2",
+                "ID Observation Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan","Faktor Risiko Tinggi3","Nilai Risiko Tinggi3","ID Observation Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon","Faktor Risiko Tinggi4",
+                "Nilai Risiko Tinggi4","ID Observation Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun","Faktor Risiko Tinggi5","Nilai Risiko Tinggi5","ID Observation Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara",
+                "Faktor Risiko Tinggi6","Nilai Risiko Tinggi6","ID Observation Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan","Faktor Risiko Tinggi7","Nilai Risiko Tinggi7",
+                "ID Observation Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat","Faktor Risiko Tinggi8","Nilai Risiko Tinggi8","ID Observation Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun","Faktor Risiko Tinggi9","Nilai Risiko Tinggi9",
+                "ID Observation Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara","Faktor Risiko Tinggi10","Nilai Risiko Tinggi10","ID Observation Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara","Faktor Risiko Tinggi11",
+                "Nilai Risiko Tinggi11","ID Observation Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium","Faktor Risiko Tinggi12","Nilai Risiko Tinggi12","ID Observation Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi","Faktor Risiko Tinggi13",
+                "Nilai Risiko Tinggi13","ID Observation Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker","Faktor Kecurigaan Ganas1","Nilai Kecurigaan Ganas1","ID Observation Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara","Faktor Kecurigaan Ganas2",
+                "Nilai Kecurigaan Ganas2","ID Observation Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam","Faktor Kecurigaan Ganas3","Nilai Kecurigaan Ganas3",
+                "ID Observation Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus","Faktor Kecurigaan Ganas4","Nilai Kecurigaan Ganas4",
+                "ID Observation Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah","Faktor Kecurigaan Ganas5","Nilai Kecurigaan Ganas5","ID Observation Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm",
+                "Faktor Kecurigaan Ganas6","Nilai Kecurigaan Ganas6","ID Observation Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat","Faktor Kecurigaan Ganas7","Nilai Kecurigaan Ganas7","ID Observation Kecurigaan Keganasan 7 - Lengan Bengkak",
+                "Faktor Kecurigaan Ganas8","Nilai Kecurigaan Ganas8","ID Observation Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu","Total Skor","ID Observation Total Skor","Hasil Sadanis","ID Observation Hasil Pemeriksaan SADANIS",
+                "Tindak Lanjut Sadanis","ID Observation Tindak Lanjut SADANIS","Hasil Skrining","Keterangan","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningRisikoKankerPayudara.setModel(tabModeSkriningRisikoKankerPayudara);
+        tbSkriningRisikoKankerPayudara.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningRisikoKankerPayudara.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 126; i++) {
+            TableColumn column = tbSkriningRisikoKankerPayudara.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(180);
+            }else if(i==38){
+                column.setPreferredWidth(215);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(180);
+            }else if(i==41){
+                column.setPreferredWidth(215);
+            }else if(i==42){
+                column.setPreferredWidth(180);
+            }else if(i==43){
+                column.setPreferredWidth(180);
+            }else if(i==44){
+                column.setPreferredWidth(215);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(180);
+            }else if(i==47){
+                column.setPreferredWidth(215);
+            }else if(i==48){
+                column.setPreferredWidth(180);
+            }else if(i==49){
+                column.setPreferredWidth(180);
+            }else if(i==50){
+                column.setPreferredWidth(215);
+            }else if(i==51){
+                column.setPreferredWidth(180);
+            }else if(i==52){
+                column.setPreferredWidth(180);
+            }else if(i==53){
+                column.setPreferredWidth(215);
+            }else if(i==54){
+                column.setPreferredWidth(180);
+            }else if(i==55){
+                column.setPreferredWidth(180);
+            }else if(i==56){
+                column.setPreferredWidth(215);
+            }else if(i==57){
+                column.setPreferredWidth(180);
+            }else if(i==58){
+                column.setPreferredWidth(180);
+            }else if(i==59){
+                column.setPreferredWidth(215);
+            }else if(i==60){
+                column.setPreferredWidth(180);
+            }else if(i==61){
+                column.setPreferredWidth(180);
+            }else if(i==62){
+                column.setPreferredWidth(215);
+            }else if(i==63){
+                column.setPreferredWidth(180);
+            }else if(i==64){
+                column.setPreferredWidth(180);
+            }else if(i==65){
+                column.setPreferredWidth(215);
+            }else if(i==66){
+                column.setPreferredWidth(180);
+            }else if(i==67){
+                column.setPreferredWidth(180);
+            }else if(i==68){
+                column.setPreferredWidth(215);
+            }else if(i==69){
+                column.setPreferredWidth(180);
+            }else if(i==70){
+                column.setPreferredWidth(180);
+            }else if(i==71){
+                column.setPreferredWidth(215);
+            }else if(i==72){
+                column.setPreferredWidth(180);
+            }else if(i==73){
+                column.setPreferredWidth(180);
+            }else if(i==74){
+                column.setPreferredWidth(215);
+            }else if(i==75){
+                column.setPreferredWidth(180);
+            }else if(i==76){
+                column.setPreferredWidth(180);
+            }else if(i==77){
+                column.setPreferredWidth(215);
+            }else if(i==78){
+                column.setPreferredWidth(180);
+            }else if(i==79){
+                column.setPreferredWidth(180);
+            }else if(i==80){
+                column.setPreferredWidth(215);
+            }else if(i==81){
+                column.setPreferredWidth(180);
+            }else if(i==82){
+                column.setPreferredWidth(180);
+            }else if(i==83){
+                column.setPreferredWidth(215);
+            }else if(i==84){
+                column.setPreferredWidth(180);
+            }else if(i==85){
+                column.setPreferredWidth(180);
+            }else if(i==86){
+                column.setPreferredWidth(215);
+            }else if(i==87){
+                column.setPreferredWidth(180);
+            }else if(i==88){
+                column.setPreferredWidth(180);
+            }else if(i==89){
+                column.setPreferredWidth(215);
+            }else if(i==90){
+                column.setPreferredWidth(180);
+            }else if(i==91){
+                column.setPreferredWidth(180);
+            }else if(i==92){
+                column.setPreferredWidth(215);
+            }else if(i==93){
+                column.setPreferredWidth(180);
+            }else if(i==94){
+                column.setPreferredWidth(180);
+            }else if(i==95){
+                column.setPreferredWidth(215);
+            }else if(i==96){
+                column.setPreferredWidth(180);
+            }else if(i==97){
+                column.setPreferredWidth(180);
+            }else if(i==98){
+                column.setPreferredWidth(215);
+            }else if(i==99){
+                column.setPreferredWidth(180);
+            }else if(i==100){
+                column.setPreferredWidth(180);
+            }else if(i==101){
+                column.setPreferredWidth(215);
+            }else if(i==102){
+                column.setPreferredWidth(180);
+            }else if(i==103){
+                column.setPreferredWidth(180);
+            }else if(i==104){
+                column.setPreferredWidth(215);
+            }else if(i==105){
+                column.setPreferredWidth(180);
+            }else if(i==106){
+                column.setPreferredWidth(180);
+            }else if(i==107){
+                column.setPreferredWidth(215);
+            }else if(i==108){
+                column.setPreferredWidth(180);
+            }else if(i==109){
+                column.setPreferredWidth(180);
+            }else if(i==110){
+                column.setPreferredWidth(215);
+            }else if(i==111){
+                column.setPreferredWidth(180);
+            }else if(i==112){
+                column.setPreferredWidth(180);
+            }else if(i==113){
+                column.setPreferredWidth(215);
+            }else if(i==114){
+                column.setPreferredWidth(180);
+            }else if(i==115){
+                column.setPreferredWidth(215);
+            }else if(i==116){
+                column.setPreferredWidth(180);
+            }else if(i==117){
+                column.setPreferredWidth(215);
+            }else if(i==118){
+                column.setPreferredWidth(180);
+            }else if(i==119){
+                column.setPreferredWidth(215);
+            }else if(i==120){
+                column.setPreferredWidth(180);
+            }else if(i==121){
+                column.setPreferredWidth(180);
+            }else if(i==122){
+                column.setPreferredWidth(215);
+            }else if(i==123){
+                column.setPreferredWidth(180);
+            }else if(i==124){
+                column.setPreferredWidth(215);
+            }else if(i==125){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningRisikoKankerPayudara.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -27772,6 +28106,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalSkriningPendengaran = new widget.InternalFrame();
         ScrollSkriningPendengaran = new widget.ScrollPane();
         tbSkriningPendengaran = new widget.Table();
+        internalSkriningRisikoKankerPayudara = new widget.InternalFrame();
+        ScrollSkriningRisikoKankerPayudara = new widget.ScrollPane();
+        tbSkriningRisikoKankerPayudara = new widget.Table();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -31311,6 +31648,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Skrining Kesehatan Indra Pendengaran", internalSkriningPendengaran);
 
+        internalSkriningRisikoKankerPayudara.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningRisikoKankerPayudara.setName("internalSkriningRisikoKankerPayudara"); // NOI18N
+        internalSkriningRisikoKankerPayudara.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningRisikoKankerPayudara.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningRisikoKankerPayudara.setName("ScrollSkriningRisikoKankerPayudara"); // NOI18N
+        ScrollSkriningRisikoKankerPayudara.setOpaque(true);
+
+        tbSkriningRisikoKankerPayudara.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningRisikoKankerPayudara.setName("tbSkriningRisikoKankerPayudara"); // NOI18N
+        ScrollSkriningRisikoKankerPayudara.setViewportView(tbSkriningRisikoKankerPayudara);
+
+        internalSkriningRisikoKankerPayudara.add(ScrollSkriningRisikoKankerPayudara, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Risiko Kanker Payudara", internalSkriningRisikoKankerPayudara);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -32183,6 +32536,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="SKRINING KESEHATAN INDRA PENDENGARAN";
                 namaFile="DataSatuSehatCompositionRMESkriningKesehatanIndraPendengaran";
                 break;
+            case 170:
+                tabel=tbSkriningRisikoKankerPayudara;
+                judul="SKRINING RISIKO KANKER PAYUDARA";
+                namaFile="DataSatuSehatCompositionRMESkriningRisikoKankerPayudara";
+                break;
             default:
                 break;
         }
@@ -32685,6 +33043,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimSkriningPenglihatan();
         }else if(TabRawat.getSelectedIndex()==169){
             KirimSkriningPendengaran();
+        }else if(TabRawat.getSelectedIndex()==170){
+            KirimSkriningRisikoKankerPayudara();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -33369,6 +33729,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 169:
                 for(i=0;i<tbSkriningPendengaran.getRowCount();i++){
                     tbSkriningPendengaran.setValueAt(true,i,0);
+                }   break;
+            case 170:
+                for(i=0;i<tbSkriningRisikoKankerPayudara.getRowCount();i++){
+                    tbSkriningRisikoKankerPayudara.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -34057,6 +34421,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbSkriningPendengaran.getRowCount();i++){
                     tbSkriningPendengaran.setValueAt(false,i,0);
                 }   break;
+            case 170:
+                for(i=0;i<tbSkriningRisikoKankerPayudara.getRowCount();i++){
+                    tbSkriningRisikoKankerPayudara.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -34587,6 +34955,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 169:
                 runBackground(() ->tampilSkriningPendengaran());
                 break;
+            case 170:
+                runBackground(() ->tampilSkriningRisikoKankerPayudara());
+                break;
             default:
                 break;
         }
@@ -35028,6 +35399,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateSkriningPenglihatan();
         }else if(TabRawat.getSelectedIndex()==169){
             UpdateSkriningPendengaran();
+        }else if(TabRawat.getSelectedIndex()==170){
+            UpdateSkriningRisikoKankerPayudara();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -35532,6 +35905,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollSkriningHipertensi;
     private widget.ScrollPane ScrollSkriningPenglihatan;
     private widget.ScrollPane ScrollSkriningPendengaran;
+    private widget.ScrollPane ScrollSkriningRisikoKankerPayudara;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -35704,6 +36078,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalSkriningHipertensi;
     private widget.InternalFrame internalSkriningPenglihatan;
     private widget.InternalFrame internalSkriningPendengaran;
+    private widget.InternalFrame internalSkriningRisikoKankerPayudara;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -35886,6 +36261,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbSkriningHipertensi;
     private widget.Table tbSkriningPenglihatan;
     private widget.Table tbSkriningPendengaran;
+    private widget.Table tbSkriningRisikoKankerPayudara;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -42786,7 +43162,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "konsultasi_perawat.situation,konsultasi_perawat.background,konsultasi_perawat.assessment,konsultasi_perawat.recomendation,"+
                "ifnull(date_format(jawaban_konsultasi_perawat.tanggal,'%Y-%m-%d %H:%i:%s'),'') as tanggal_jawaban,ifnull(jawaban_konsultasi_perawat.respon,'') as respon,"+
                "ifnull(jawaban_konsultasi_perawat.instruksi,'') as instruksi,ifnull(jawaban_konsultasi_perawat.rencana,'') as rencana,"+
-               "konsultasi_perawat.id_procedure,konsultasi_perawat.id_composition,konsultasi_perawat.id_service_request "+
+               "konsultasi_perawat.id_procedure,konsultasi_perawat.id_composition,konsultasi_perawat.id_service_request,"+
+               "ifnull(jawaban_konsultasi_perawat.id_careplan_instruksi,'') as id_careplan_instruksi,ifnull(jawaban_konsultasi_perawat.id_careplan_rencana,'') as id_careplan_rencana "+
                "from reg_periksa inner join konsultasi_perawat on reg_periksa.no_rawat=konsultasi_perawat.no_rawat inner join pegawai on konsultasi_perawat.nip=pegawai.nik "+
                "inner join pegawai as pegawai2 on konsultasi_perawat.kd_dokter_dikonsuli=pegawai2.nik inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat left join jawaban_konsultasi_perawat on jawaban_konsultasi_perawat.no_permintaan=konsultasi_perawat.no_permintaan "+
@@ -42815,7 +43192,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
                         rs.getString("no_permintaan"),rs.getString("nama_dikonsuli"),rs.getString("ktp_dikonsuli"),rs.getString("situation"),
                         rs.getString("background"),rs.getString("assessment"),rs.getString("recomendation"),rs.getString("tanggal_jawaban"),
-                        rs.getString("respon"),rs.getString("instruksi"),rs.getString("rencana"),rs.getString("id_procedure"),rs.getString("id_composition"),rs.getString("id_service_request")
+                        rs.getString("respon"),rs.getString("instruksi"),rs.getString("rencana"),rs.getString("id_procedure"),rs.getString("id_composition"),rs.getString("id_service_request"),
+                        rs.getString("id_careplan_instruksi"),rs.getString("id_careplan_rencana")
                     });
                 }
             } catch (Exception e) {
@@ -48398,6 +48776,118 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Skrining Kesehatan Indra Pendengaran : "+e);
         }
         LCount.setText(""+tabModeSkriningPendengaran.getRowCount());
+    }
+
+    private void tampilSkriningRisikoKankerPayudara() {
+        Valid.tabelKosong(tabModeSkriningRisikoKankerPayudara);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_risiko_kanker_payudara.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal1,skrining_risiko_kanker_payudara.nilai_risiko_awal1,skrining_risiko_kanker_payudara.id_observation_risiko_awal1,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal2,skrining_risiko_kanker_payudara.nilai_risiko_awal2,skrining_risiko_kanker_payudara.id_observation_risiko_awal2,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal3,skrining_risiko_kanker_payudara.nilai_risiko_awal3,skrining_risiko_kanker_payudara.id_observation_risiko_awal3,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal4,skrining_risiko_kanker_payudara.nilai_risiko_awal4,skrining_risiko_kanker_payudara.id_observation_risiko_awal4,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal5,skrining_risiko_kanker_payudara.nilai_risiko_awal5,skrining_risiko_kanker_payudara.id_observation_risiko_awal5,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal6,skrining_risiko_kanker_payudara.nilai_risiko_awal6,skrining_risiko_kanker_payudara.id_observation_risiko_awal6,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal7,skrining_risiko_kanker_payudara.nilai_risiko_awal7,skrining_risiko_kanker_payudara.id_observation_risiko_awal7,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal8,skrining_risiko_kanker_payudara.nilai_risiko_awal8,skrining_risiko_kanker_payudara.id_observation_risiko_awal8,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal9,skrining_risiko_kanker_payudara.nilai_risiko_awal9,skrining_risiko_kanker_payudara.id_observation_risiko_awal9,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal10,skrining_risiko_kanker_payudara.nilai_risiko_awal10,skrining_risiko_kanker_payudara.id_observation_risiko_awal10,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal11,skrining_risiko_kanker_payudara.nilai_risiko_awal11,skrining_risiko_kanker_payudara.id_observation_risiko_awal11,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal12,skrining_risiko_kanker_payudara.nilai_risiko_awal12,skrining_risiko_kanker_payudara.id_observation_risiko_awal12,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal13,skrining_risiko_kanker_payudara.nilai_risiko_awal13,skrining_risiko_kanker_payudara.id_observation_risiko_awal13,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_awal14,skrining_risiko_kanker_payudara.nilai_risiko_awal14,skrining_risiko_kanker_payudara.id_observation_risiko_awal14,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi1,skrining_risiko_kanker_payudara.nilai_risiko_tinggi1,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi1,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi2,skrining_risiko_kanker_payudara.nilai_risiko_tinggi2,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi2,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi3,skrining_risiko_kanker_payudara.nilai_risiko_tinggi3,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi3,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi4,skrining_risiko_kanker_payudara.nilai_risiko_tinggi4,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi4,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi5,skrining_risiko_kanker_payudara.nilai_risiko_tinggi5,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi5,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi6,skrining_risiko_kanker_payudara.nilai_risiko_tinggi6,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi6,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi7,skrining_risiko_kanker_payudara.nilai_risiko_tinggi7,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi7,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi8,skrining_risiko_kanker_payudara.nilai_risiko_tinggi8,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi8,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi9,skrining_risiko_kanker_payudara.nilai_risiko_tinggi9,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi9,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi10,skrining_risiko_kanker_payudara.nilai_risiko_tinggi10,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi10,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi11,skrining_risiko_kanker_payudara.nilai_risiko_tinggi11,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi11,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi12,skrining_risiko_kanker_payudara.nilai_risiko_tinggi12,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi12,"+
+               "skrining_risiko_kanker_payudara.faktor_risiko_tinggi13,skrining_risiko_kanker_payudara.nilai_risiko_tinggi13,skrining_risiko_kanker_payudara.id_observation_risiko_tinggi13,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas1,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas1,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas1,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas2,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas2,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas2,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas3,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas3,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas3,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas4,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas4,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas4,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas5,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas5,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas5,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas6,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas6,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas6,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas7,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas7,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas7,"+
+               "skrining_risiko_kanker_payudara.faktor_kecurigaan_ganas8,skrining_risiko_kanker_payudara.nilai_kecurigaan_ganas8,skrining_risiko_kanker_payudara.id_observation_kecurigaan_ganas8,"+
+               "skrining_risiko_kanker_payudara.total_skor,skrining_risiko_kanker_payudara.id_observation_total,skrining_risiko_kanker_payudara.hasil_sadanis,"+
+               "skrining_risiko_kanker_payudara.id_observation_hasil_sadanis,skrining_risiko_kanker_payudara.tindak_lanjut_sadanis,skrining_risiko_kanker_payudara.id_observation_tindak_lanjut_sadanis,"+
+               "skrining_risiko_kanker_payudara.hasil_skrining,skrining_risiko_kanker_payudara.keterangan,skrining_risiko_kanker_payudara.id_observation_hasil,ifnull((select petugas.nama from petugas where petugas.nip=skrining_risiko_kanker_payudara.nip),'') as nip,"+
+               "skrining_risiko_kanker_payudara.id_observation_petugas,skrining_risiko_kanker_payudara.id_composition "+
+               "from reg_periksa inner join skrining_risiko_kanker_payudara on reg_periksa.no_rawat=skrining_risiko_kanker_payudara.no_rawat inner join pegawai on skrining_risiko_kanker_payudara.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_risiko_kanker_payudara.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningRisikoKankerPayudara.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("faktor_risiko_awal1"),rs.getString("nilai_risiko_awal1"),rs.getString("id_observation_risiko_awal1"),
+                        rs.getString("faktor_risiko_awal2"),rs.getString("nilai_risiko_awal2"),rs.getString("id_observation_risiko_awal2"),rs.getString("faktor_risiko_awal3"),
+                        rs.getString("nilai_risiko_awal3"),rs.getString("id_observation_risiko_awal3"),rs.getString("faktor_risiko_awal4"),rs.getString("nilai_risiko_awal4"),
+                        rs.getString("id_observation_risiko_awal4"),rs.getString("faktor_risiko_awal5"),rs.getString("nilai_risiko_awal5"),rs.getString("id_observation_risiko_awal5"),
+                        rs.getString("faktor_risiko_awal6"),rs.getString("nilai_risiko_awal6"),rs.getString("id_observation_risiko_awal6"),rs.getString("faktor_risiko_awal7"),
+                        rs.getString("nilai_risiko_awal7"),rs.getString("id_observation_risiko_awal7"),rs.getString("faktor_risiko_awal8"),rs.getString("nilai_risiko_awal8"),
+                        rs.getString("id_observation_risiko_awal8"),rs.getString("faktor_risiko_awal9"),rs.getString("nilai_risiko_awal9"),rs.getString("id_observation_risiko_awal9"),
+                        rs.getString("faktor_risiko_awal10"),rs.getString("nilai_risiko_awal10"),rs.getString("id_observation_risiko_awal10"),rs.getString("faktor_risiko_awal11"),
+                        rs.getString("nilai_risiko_awal11"),rs.getString("id_observation_risiko_awal11"),rs.getString("faktor_risiko_awal12"),rs.getString("nilai_risiko_awal12"),
+                        rs.getString("id_observation_risiko_awal12"),rs.getString("faktor_risiko_awal13"),rs.getString("nilai_risiko_awal13"),rs.getString("id_observation_risiko_awal13"),
+                        rs.getString("faktor_risiko_awal14"),rs.getString("nilai_risiko_awal14"),rs.getString("id_observation_risiko_awal14"),rs.getString("faktor_risiko_tinggi1"),
+                        rs.getString("nilai_risiko_tinggi1"),rs.getString("id_observation_risiko_tinggi1"),rs.getString("faktor_risiko_tinggi2"),rs.getString("nilai_risiko_tinggi2"),
+                        rs.getString("id_observation_risiko_tinggi2"),rs.getString("faktor_risiko_tinggi3"),rs.getString("nilai_risiko_tinggi3"),rs.getString("id_observation_risiko_tinggi3"),
+                        rs.getString("faktor_risiko_tinggi4"),rs.getString("nilai_risiko_tinggi4"),rs.getString("id_observation_risiko_tinggi4"),rs.getString("faktor_risiko_tinggi5"),
+                        rs.getString("nilai_risiko_tinggi5"),rs.getString("id_observation_risiko_tinggi5"),rs.getString("faktor_risiko_tinggi6"),rs.getString("nilai_risiko_tinggi6"),
+                        rs.getString("id_observation_risiko_tinggi6"),rs.getString("faktor_risiko_tinggi7"),rs.getString("nilai_risiko_tinggi7"),rs.getString("id_observation_risiko_tinggi7"),
+                        rs.getString("faktor_risiko_tinggi8"),rs.getString("nilai_risiko_tinggi8"),rs.getString("id_observation_risiko_tinggi8"),rs.getString("faktor_risiko_tinggi9"),
+                        rs.getString("nilai_risiko_tinggi9"),rs.getString("id_observation_risiko_tinggi9"),rs.getString("faktor_risiko_tinggi10"),rs.getString("nilai_risiko_tinggi10"),
+                        rs.getString("id_observation_risiko_tinggi10"),rs.getString("faktor_risiko_tinggi11"),rs.getString("nilai_risiko_tinggi11"),rs.getString("id_observation_risiko_tinggi11"),
+                        rs.getString("faktor_risiko_tinggi12"),rs.getString("nilai_risiko_tinggi12"),rs.getString("id_observation_risiko_tinggi12"),rs.getString("faktor_risiko_tinggi13"),
+                        rs.getString("nilai_risiko_tinggi13"),rs.getString("id_observation_risiko_tinggi13"),rs.getString("faktor_kecurigaan_ganas1"),rs.getString("nilai_kecurigaan_ganas1"),
+                        rs.getString("id_observation_kecurigaan_ganas1"),rs.getString("faktor_kecurigaan_ganas2"),rs.getString("nilai_kecurigaan_ganas2"),
+                        rs.getString("id_observation_kecurigaan_ganas2"),rs.getString("faktor_kecurigaan_ganas3"),rs.getString("nilai_kecurigaan_ganas3"),
+                        rs.getString("id_observation_kecurigaan_ganas3"),rs.getString("faktor_kecurigaan_ganas4"),rs.getString("nilai_kecurigaan_ganas4"),
+                        rs.getString("id_observation_kecurigaan_ganas4"),rs.getString("faktor_kecurigaan_ganas5"),rs.getString("nilai_kecurigaan_ganas5"),
+                        rs.getString("id_observation_kecurigaan_ganas5"),rs.getString("faktor_kecurigaan_ganas6"),rs.getString("nilai_kecurigaan_ganas6"),
+                        rs.getString("id_observation_kecurigaan_ganas6"),rs.getString("faktor_kecurigaan_ganas7"),rs.getString("nilai_kecurigaan_ganas7"),
+                        rs.getString("id_observation_kecurigaan_ganas7"),rs.getString("faktor_kecurigaan_ganas8"),rs.getString("nilai_kecurigaan_ganas8"),
+                        rs.getString("id_observation_kecurigaan_ganas8"),rs.getString("total_skor"),rs.getString("id_observation_total"),rs.getString("hasil_sadanis"),
+                        rs.getString("id_observation_hasil_sadanis"),rs.getString("tindak_lanjut_sadanis"),rs.getString("id_observation_tindak_lanjut_sadanis"),rs.getString("hasil_skrining"),
+                        rs.getString("keterangan"),rs.getString("id_observation_hasil"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeSkriningRisikoKankerPayudara.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -256033,15 +256523,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     //Procedure Jawaban Konsultasi
                     if(!tbKonsultasiPerawat.getValueAt(i,16).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&tbKonsultasiPerawat.getValueAt(i,20).toString().equals("")){
                         try{
-                            if(!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("-")){
-                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddikonsuli).append("\"},\"time\": \"").append(tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Instruksi : ").append(tbKonsultasiPerawat.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
-                            }
-                            if(!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("-")){
-                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddikonsuli).append("\"},\"time\": \"").append(tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Rencana : ").append(tbKonsultasiPerawat.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
-                            }
-                            if(entrybuilder.length()>0){
-                                entrybuilder.setLength(entrybuilder.length()-1);
-                            }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
@@ -256089,9 +256570,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}" +
                                     "]" +
                                     (tbKonsultasiPerawat.getValueAt(i,17).toString().equals("")?"":",\"outcome\": {\"text\": \""+(tbKonsultasiPerawat.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}") +
-                                    (entrybuilder.length()>0?",\"note\": ["+entrybuilder.toString()+"]":"") +
                                    "}";
-                            entrybuilder.setLength(0);
                             System.out.println("URL : "+link+"/Procedure");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
@@ -256111,8 +256590,118 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
 
-                    //Composition Konsultasi
-                    if(!tbKonsultasiPerawat.getValueAt(i,20).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&tbKonsultasiPerawat.getValueAt(i,21).toString().equals("")){
+                                        //CarePlan Instruksi Jawaban Konsultasi
+                    if(!tbKonsultasiPerawat.getValueAt(i,16).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("-")&&tbKonsultasiPerawat.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Instruksi Jawaban Konsultasi Perawat\"," +
+                                    "\"description\": \""+tbKonsultasiPerawat.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiPerawat.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"period\": {" +
+                                        "\"start\": \""+tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("jawaban_konsultasi_perawat","no_permintaan=?","id_careplan_instruksi=?",2,new String[]{
+                                    response.asText(),tbKonsultasiPerawat.getValueAt(i,9).toString()
+                                })==true){
+                                    tbKonsultasiPerawat.setValueAt(response.asText(),i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi CarePlan Instruksi Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+                    //CarePlan Rencana Jawaban Konsultasi
+                    if(!tbKonsultasiPerawat.getValueAt(i,16).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("-")&&tbKonsultasiPerawat.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Rencana Jawaban Konsultasi Perawat\"," +
+                                    "\"description\": \""+tbKonsultasiPerawat.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiPerawat.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"period\": {" +
+                                        "\"start\": \""+tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("jawaban_konsultasi_perawat","no_permintaan=?","id_careplan_rencana=?",2,new String[]{
+                                    response.asText(),tbKonsultasiPerawat.getValueAt(i,9).toString()
+                                })==true){
+                                    tbKonsultasiPerawat.setValueAt(response.asText(),i,24);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi CarePlan Rencana Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+//Composition Konsultasi
+                    if((tbKonsultasiPerawat.getValueAt(i,18).toString().equals("")||tbKonsultasiPerawat.getValueAt(i,18).toString().equals("-")||!tbKonsultasiPerawat.getValueAt(i,23).toString().equals(""))&&(tbKonsultasiPerawat.getValueAt(i,19).toString().equals("")||tbKonsultasiPerawat.getValueAt(i,19).toString().equals("-")||!tbKonsultasiPerawat.getValueAt(i,24).toString().equals(""))&&!tbKonsultasiPerawat.getValueAt(i,20).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&tbKonsultasiPerawat.getValueAt(i,21).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -256165,6 +256754,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"reference\": \"Procedure/"+tbKonsultasiPerawat.getValueAt(i,20).toString()+"\"" +
                                                 "}" +
+                                                (tbKonsultasiPerawat.getValueAt(i,23).toString().equals("")?"":",{\"reference\": \"CarePlan/"+tbKonsultasiPerawat.getValueAt(i,23).toString()+"\"}") +
+                                                (tbKonsultasiPerawat.getValueAt(i,24).toString().equals("")?"":",{\"reference\": \"CarePlan/"+tbKonsultasiPerawat.getValueAt(i,24).toString()+"\"}") +
                                             "]" +
                                         "}" +
                                     "]" +
@@ -256283,15 +256874,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     //Procedure Jawaban Konsultasi
                     if(!tbKonsultasiPerawat.getValueAt(i,16).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,20).toString().equals("")){
                         try{
-                            if(!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("-")){
-                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddikonsuli).append("\"},\"time\": \"").append(tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Instruksi : ").append(tbKonsultasiPerawat.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
-                            }
-                            if(!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("-")){
-                                entrybuilder.append("{\"authorReference\": {\"reference\": \"Practitioner/").append(iddikonsuli).append("\"},\"time\": \"").append(tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")).append("+07:00\",\"text\": \"Rencana : ").append(tbKonsultasiPerawat.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")).append("\"},");
-                            }
-                            if(entrybuilder.length()>0){
-                                entrybuilder.setLength(entrybuilder.length()-1);
-                            }
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
@@ -256340,9 +256922,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}" +
                                     "]" +
                                     (tbKonsultasiPerawat.getValueAt(i,17).toString().equals("")?"":",\"outcome\": {\"text\": \""+(tbKonsultasiPerawat.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"}") +
-                                    (entrybuilder.length()>0?",\"note\": ["+entrybuilder.toString()+"]":"") +
                                    "}";
-                            entrybuilder.setLength(0);
                             System.out.println("URL : "+link+"/Procedure/"+tbKonsultasiPerawat.getValueAt(i,20).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
@@ -256353,7 +256933,101 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
 
-                    //Composition Konsultasi
+                                        //CarePlan Instruksi Jawaban Konsultasi
+                    if(!tbKonsultasiPerawat.getValueAt(i,16).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,18).toString().equals("-")&&!tbKonsultasiPerawat.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"id\": \""+tbKonsultasiPerawat.getValueAt(i,23).toString()+"\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Instruksi Jawaban Konsultasi Perawat\"," +
+                                    "\"description\": \""+tbKonsultasiPerawat.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiPerawat.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"period\": {" +
+                                        "\"start\": \""+tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan/"+tbKonsultasiPerawat.getValueAt(i,23).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbKonsultasiPerawat.getValueAt(i,23).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi CarePlan Instruksi Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+                    //CarePlan Rencana Jawaban Konsultasi
+                    if(!tbKonsultasiPerawat.getValueAt(i,16).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,19).toString().equals("-")&&!tbKonsultasiPerawat.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                    "\"resourceType\": \"CarePlan\"," +
+                                    "\"id\": \""+tbKonsultasiPerawat.getValueAt(i,24).toString()+"\"," +
+                                    "\"status\": \"active\"," +
+                                    "\"intent\": \"plan\"," +
+                                    "\"title\": \"Rencana Jawaban Konsultasi Perawat\"," +
+                                    "\"description\": \""+tbKonsultasiPerawat.getValueAt(i,19).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                    "\"subject\": {" +
+                                        "\"reference\": \"Patient/"+idpasien+"\"" +
+                                    "}," +
+                                    "\"category\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"736353004\"," +
+                                                    "\"display\": \"Inpatient care plan\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"encounter\": {" +
+                                        "\"reference\": \"Encounter/"+tbKonsultasiPerawat.getValueAt(i,5).toString()+"\"" +
+                                    "}," +
+                                    "\"author\": {" +
+                                        "\"reference\": \"Practitioner/"+iddikonsuli+"\"" +
+                                    "}," +
+                                    "\"period\": {" +
+                                        "\"start\": \""+tbKonsultasiPerawat.getValueAt(i,16).toString().replace(" ", "T")+"+07:00\"" +
+                                    "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan/"+tbKonsultasiPerawat.getValueAt(i,24).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbKonsultasiPerawat.getValueAt(i,24).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi CarePlan Rencana Jawaban Konsultasi : "+e);
+                        }
+                    }
+
+//Composition Konsultasi
                     if(!tbKonsultasiPerawat.getValueAt(i,20).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,22).toString().equals("")&&!tbKonsultasiPerawat.getValueAt(i,21).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
@@ -256408,6 +257082,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"reference\": \"Procedure/"+tbKonsultasiPerawat.getValueAt(i,20).toString()+"\"" +
                                                 "}" +
+                                                (tbKonsultasiPerawat.getValueAt(i,23).toString().equals("")?"":",{\"reference\": \"CarePlan/"+tbKonsultasiPerawat.getValueAt(i,23).toString()+"\"}") +
+                                                (tbKonsultasiPerawat.getValueAt(i,24).toString().equals("")?"":",{\"reference\": \"CarePlan/"+tbKonsultasiPerawat.getValueAt(i,24).toString()+"\"}") +
                                             "]" +
                                         "}" +
                                     "]" +
@@ -439699,6 +440375,5100 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Skrining Kesehatan Indra Pendengaran : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningRisikoKankerPayudara() {
+        for(i=0;i<tbSkriningRisikoKankerPayudara.getRowCount();i++){
+            if(tbSkriningRisikoKankerPayudara.getValueAt(i,0).toString().equals("true")&&(!tbSkriningRisikoKankerPayudara.getValueAt(i,4).toString().equals(""))&&(!tbSkriningRisikoKankerPayudara.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningRisikoKankerPayudara.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningRisikoKankerPayudara.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"23623005\"," +
+                                                    "\"display\": \"Infective mastitis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,9).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal1=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,12).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal2=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,15).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal3=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72166-2\"," +
+                                                    "\"display\": \"Tobacco smoking status\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,18).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal4=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 5 - Mengkonsumsi Alkohol
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11331-6\"," +
+                                                    "\"display\": \"History of Alcohol use\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 5 - Mengkonsumsi Alkohol\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,21).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal5=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 5 - Mengkonsumsi Alkohol : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,24).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal6=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,27).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal7=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,29);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 8 - Menarche Di Usia Sangat Muda
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"44062003\"," +
+                                                    "\"display\": \"Early menarche\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 8 - Menarche Di Usia Sangat Muda\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,30).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal8=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 8 - Menarche Di Usia Sangat Muda : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,33).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal9=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,35);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"161712005\"," +
+                                                    "\"display\": \"Menopause\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,36).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal10=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,38);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 11 - Ras Kulit Putih (Kaukasia)
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32624-9\"," +
+                                                    "\"display\": \"Race\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 11 - Ras Kulit Putih (Kaukasia)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,39).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,40).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal11=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,41);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 11 - Ras Kulit Putih (Kaukasia) : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718220008\"," +
+                                                    "\"display\": \"Hereditary breast and ovarian cancer syndrome\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,42).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,43).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal12=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,44);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2 : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 13 - Berjenis Kelamin Perempuan
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"76689-9\"," +
+                                                    "\"display\": \"Sex assigned at birth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 13 - Berjenis Kelamin Perempuan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,45).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal13=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,47);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 13 - Berjenis Kelamin Perempuan : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 14 - Obesitas
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414916001\"," +
+                                                    "\"display\": \"Obesity\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 14 - Obesitas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,48).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,49).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_awal14=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,50);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 14 - Obesitas : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"102877006\"," +
+                                                    "\"display\": \"Nulliparous\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,51).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,52).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi1=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,53);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"63895-7\"," +
+                                                    "\"display\": \"Breastfeeding status\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,54).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,55).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi2=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,56);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"266717002\"," +
+                                                    "\"display\": \"Hormone replacement therapy\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,57).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,58).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi3=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,59);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"218190002\"," +
+                                                    "\"display\": \"Exposure to radiation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,60).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,61).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi4=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,62);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"71661000210109\"," +
+                                                    "\"display\": \"History of operation on breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,63).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,64).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi5=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,65);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"62112002\"," +
+                                                    "\"display\": \"Injury of breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,66).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,67).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi6=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,68);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11348-0\"," +
+                                                    "\"display\": \"History of Past illness note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,69).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,70).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi7=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,71);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30525-0\"," +
+                                                    "\"display\": \"Age\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,72).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,73).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi8=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,74);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89164003\"," +
+                                                    "\"display\": \"Breast lump\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,75).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi9=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,77);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"415076002\"," +
+                                                    "\"display\": \"Personal history of primary malignant neoplasm of breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,78).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,79).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi10=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,80);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"429089000\"," +
+                                                    "\"display\": \"History of malignant neoplasm of endometrium\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,81).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,82).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi11=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,83);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"129793001\"," +
+                                                    "\"display\": \"Mammographic breast density\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,84).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,85).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi12=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,86);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"275937001\"," +
+                                                    "\"display\": \"Family history of malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,87).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,88).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_risiko_tinggi13=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,89);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89164003\"," +
+                                                    "\"display\": \"Breast lump\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,90).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,91).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas1=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,92);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"271955004\"," +
+                                                    "\"display\": \"Retraction of nipple\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,93).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,94).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas2=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,95);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"87386002\"," +
+                                                    "\"display\": \"Peau d'orange surface of breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,96).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,97).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas3=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,98);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"54302000\"," +
+                                                    "\"display\": \"Discharge from nipple\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,99).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,100).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas4=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,101);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,102).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,103).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas5=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,104);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,105).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,106).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas6=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,107);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 7 - Lengan Bengkak
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"449619004\"," +
+                                                    "\"display\": \"Swelling of upper arm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 7 - Lengan Bengkak\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,108).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,109).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas7=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,110);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 7 - Lengan Bengkak : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"95604008\"," +
+                                                    "\"display\": \"Ulcer of nipple\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,111).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,112).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_kecurigaan_ganas8=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,113);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningRisikoKankerPayudara.getValueAt(i,114).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_total=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,115);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Hasil Pemeriksaan SADANIS
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10193-1\"," +
+                                                    "\"display\": \"Physical findings of Breasts Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Hasil Pemeriksaan SADANIS\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerPayudara.getValueAt(i,116).toString().equals("")?"-":tbSkriningRisikoKankerPayudara.getValueAt(i,116).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_hasil_sadanis=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,117);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Pemeriksaan SADANIS : "+e);
+                        }
+                    }
+
+                    //Tindak Lanjut SADANIS
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"3457005\"," +
+                                                    "\"display\": \"Patient referral\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Tindak Lanjut SADANIS\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerPayudara.getValueAt(i,118).toString().equals("")?"-":tbSkriningRisikoKankerPayudara.getValueAt(i,118).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_tindak_lanjut_sadanis=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,119);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tindak Lanjut SADANIS : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tbSkriningRisikoKankerPayudara.getValueAt(i,120).toString()+"; Keterangan : "+tbSkriningRisikoKankerPayudara.getValueAt(i,121).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_hasil=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,122);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerPayudara.getValueAt(i,123).toString().equals("")?"-":tbSkriningRisikoKankerPayudara.getValueAt(i,123).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(), i,124);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Risiko Kanker Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString().equals("")&&tbSkriningRisikoKankerPayudara.getValueAt(i,125).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Risiko Kanker Payudara\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Faktor Awal\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Faktor Risiko Tinggi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Kecurigaan Keganasan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan SADANIS\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_risiko_kanker_payudara","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbSkriningRisikoKankerPayudara.getValueAt(i,1).toString()
+                                })==true){
+                                    tbSkriningRisikoKankerPayudara.setValueAt(response.asText(),i,125);
+                                    tbSkriningRisikoKankerPayudara.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Risiko Kanker Payudara : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningRisikoKankerPayudara() {
+        for(i=0;i<tbSkriningRisikoKankerPayudara.getRowCount();i++){
+            if(tbSkriningRisikoKankerPayudara.getValueAt(i,0).toString().equals("true")&&(!tbSkriningRisikoKankerPayudara.getValueAt(i,4).toString().equals(""))&&(!tbSkriningRisikoKankerPayudara.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningRisikoKankerPayudara.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningRisikoKankerPayudara.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"23623005\"," +
+                                                    "\"display\": \"Infective mastitis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,9).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 1 - Infeksi Puting Susu, Areola, Atau Kulit Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,12).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 2 - Tidak Memperhatikan Kebersihan Puting Susu, Areola, Atau Kulit Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,15).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 3 - Melahirkan Anak Pertama Usia Lebih Dari 25 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72166-2\"," +
+                                                    "\"display\": \"Tobacco smoking status\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,18).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 4 - Merokok Atau Terpapar Asap Rokok : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 5 - Mengkonsumsi Alkohol
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11331-6\"," +
+                                                    "\"display\": \"History of Alcohol use\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 5 - Mengkonsumsi Alkohol\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,21).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 5 - Mengkonsumsi Alkohol : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,24).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 6 - Tinggal Di Daerah Tinggi Polusi : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,27).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 7 - Sering Mengkonsumsi Makanan Dibakar, Digoreng, Diasap, Diasinkan, Diawetkan, Berlemak Dan Cepat Saji : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 8 - Menarche Di Usia Sangat Muda
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"44062003\"," +
+                                                    "\"display\": \"Early menarche\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 8 - Menarche Di Usia Sangat Muda\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,30).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 8 - Menarche Di Usia Sangat Muda : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,33).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 9 - Selisih Kehamilan Pertama Dengan Haid Pertama Lebih Dari 15 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"161712005\"," +
+                                                    "\"display\": \"Menopause\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,36).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 10 - Menopause Di Usia Lebih Dari 50 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 11 - Ras Kulit Putih (Kaukasia)
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"32624-9\"," +
+                                                    "\"display\": \"Race\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 11 - Ras Kulit Putih (Kaukasia)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,39).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,40).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 11 - Ras Kulit Putih (Kaukasia) : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"718220008\"," +
+                                                    "\"display\": \"Hereditary breast and ovarian cancer syndrome\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,42).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,43).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 12 - Mutasi Gen BRCA 1 Dan BRCA 2 : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 13 - Berjenis Kelamin Perempuan
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"76689-9\"," +
+                                                    "\"display\": \"Sex assigned at birth\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 13 - Berjenis Kelamin Perempuan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,45).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 13 - Berjenis Kelamin Perempuan : "+e);
+                        }
+                    }
+
+                    //Faktor Awal 14 - Obesitas
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414916001\"," +
+                                                    "\"display\": \"Obesity\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Awal 14 - Obesitas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,48).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,49).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Awal 14 - Obesitas : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"102877006\"," +
+                                                    "\"display\": \"Nulliparous\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,51).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,52).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 1 - Tidak Mempunyai Anak : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"63895-7\"," +
+                                                    "\"display\": \"Breastfeeding status\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,54).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,55).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 2 - Menyusui Anak Kurang Dari 6 Bulan : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"266717002\"," +
+                                                    "\"display\": \"Hormone replacement therapy\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,57).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,58).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 3 - Memakai Hormonal Kontrasepsi Atau Terapi Sulih Hormon : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"218190002\"," +
+                                                    "\"display\": \"Exposure to radiation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,60).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,61).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 4 - Terkena Radiasi Sinar-X Lebih Dari 1 Kali Dalam Setahun : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"71661000210109\"," +
+                                                    "\"display\": \"History of operation on breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,63).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,64).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 5 - Pernah Menjalani Pembedahan Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"62112002\"," +
+                                                    "\"display\": \"Injury of breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,66).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,67).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 6 - Trauma Payudara Akibat Aktifitas Seksual Berlebihan : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11348-0\"," +
+                                                    "\"display\": \"History of Past illness note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,69).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,70).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 7 - Sakit Tidak Kontrol Atau Tidak Tuntas Berobat : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"30525-0\"," +
+                                                    "\"display\": \"Age\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,72).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,73).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 8 - Berusia Di Atas 25 Tahun : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89164003\"," +
+                                                    "\"display\": \"Breast lump\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,75).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,76).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 9 - Pernah Memiliki Tumor (Benjolan) Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"415076002\"," +
+                                                    "\"display\": \"Personal history of primary malignant neoplasm of breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,78).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,79).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 10 - Menderita Kanker Pada Salah Satu Payudara : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"429089000\"," +
+                                                    "\"display\": \"History of malignant neoplasm of endometrium\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,81).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,82).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 11 - Riwayat Kanker Endometrium : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"129793001\"," +
+                                                    "\"display\": \"Mammographic breast density\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,84).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,85).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 12 - Hasil Radiologis Densitas Sangat Tinggi : "+e);
+                        }
+                    }
+
+                    //Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"275937001\"," +
+                                                    "\"display\": \"Family history of malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,87).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,88).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Risiko Tinggi 13 - Silsilah Keluarga Menderita Kanker : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89164003\"," +
+                                                    "\"display\": \"Breast lump\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,90).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,91).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 1 - Benjolan/Tumor Di Payudara : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"271955004\"," +
+                                                    "\"display\": \"Retraction of nipple\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,93).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,94).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 2 - Kulit/Puting Susu Tertarik Ke Dalam : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"87386002\"," +
+                                                    "\"display\": \"Peau d'orange surface of breast\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,96).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,97).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 3 - Areola Merah Muda/Kecoklatan, Oedema, Kulit Jeruk, Mengkerut Atau Ulkus : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"54302000\"," +
+                                                    "\"display\": \"Discharge from nipple\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,99).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,100).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 4 - Puting Susu Mengeluarkan Cairan Tidak Normal, Darah Atau Nanah : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,102).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,103).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 5 - Benjolan Di Ketiak Diameter Lebih Dari 2,5 cm : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,105).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,106).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 6 - Benjolan Di Sekitar Tulang Belikat : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 7 - Lengan Bengkak
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"449619004\"," +
+                                                    "\"display\": \"Swelling of upper arm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 7 - Lengan Bengkak\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,108).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,109).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 7 - Lengan Bengkak : "+e);
+                        }
+                    }
+
+                    //Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"95604008\"," +
+                                                    "\"display\": \"Ulcer of nipple\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningRisikoKankerPayudara.getValueAt(i,111).toString()+"; Nilai : "+tbSkriningRisikoKankerPayudara.getValueAt(i,112).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kecurigaan Keganasan 8 - Erosi Atau Luka Tidak Sembuh Pada Puting Susu : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningRisikoKankerPayudara.getValueAt(i,114).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Hasil Pemeriksaan SADANIS
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10193-1\"," +
+                                                    "\"display\": \"Physical findings of Breasts Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Hasil Pemeriksaan SADANIS\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerPayudara.getValueAt(i,116).toString().equals("")?"-":tbSkriningRisikoKankerPayudara.getValueAt(i,116).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Pemeriksaan SADANIS : "+e);
+                        }
+                    }
+
+                    //Tindak Lanjut SADANIS
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"3457005\"," +
+                                                    "\"display\": \"Patient referral\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Tindak Lanjut SADANIS\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerPayudara.getValueAt(i,118).toString().equals("")?"-":tbSkriningRisikoKankerPayudara.getValueAt(i,118).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tindak Lanjut SADANIS : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil : "+tbSkriningRisikoKankerPayudara.getValueAt(i,120).toString()+"; Keterangan : "+tbSkriningRisikoKankerPayudara.getValueAt(i,121).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Risiko Kanker Payudara - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningRisikoKankerPayudara.getValueAt(i,123).toString().equals("")?"-":tbSkriningRisikoKankerPayudara.getValueAt(i,123).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Risiko Kanker Payudara
+                    if(!tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString().equals("")&&!tbSkriningRisikoKankerPayudara.getValueAt(i,125).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,125).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningRisikoKankerPayudara.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningRisikoKankerPayudara.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Risiko Kanker Payudara\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Faktor Awal\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,38).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,41).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,50).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Faktor Risiko Tinggi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,53).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,62).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,65).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,68).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,71).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,74).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,77).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,80).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,83).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,86).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,89).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Kecurigaan Keganasan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,92).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,95).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,98).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,101).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,104).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,107).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,110).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,113).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,115).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan SADANIS\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,117).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,119).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,122).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningRisikoKankerPayudara.getValueAt(i,124).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningRisikoKankerPayudara.getValueAt(i,125).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningRisikoKankerPayudara.getValueAt(i,125).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningRisikoKankerPayudara.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Risiko Kanker Payudara : "+e);
                         }
                     }
                     masalahbuilder=null;
