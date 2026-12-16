@@ -48,7 +48,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -525,6 +525,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelSkriningNutrisiDewasa();
         siapkanTabelSkriningNutrisiLansia();
         siapkanTabelSkriningNutrisiAnak();
+        siapkanTabelSkriningGiziKehamilan();
+        siapkanTabelSkriningGiziLanjut();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -25604,6 +25606,201 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbSkriningNutrisiAnak.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelSkriningGiziKehamilan() {
+        tabModeSkriningGiziKehamilan=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Parameter1","Skor1","ID Observation Gizi 1. Asupan Makan Berkurang Karena Tidak Nafsu Makan","Parameter2","Skor2",
+                "ID Observation Gizi 2. Ada Gangguan Metabolisme","Parameter3","Skor3","ID Observation Gizi 3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan","Parameter4","Skor4","ID Observation Gizi 4. Nilai Hb < 10 g/dl Atau HCT < 30%","Nilai Skor",
+                "ID Observation Total Skor","Keterangan","ID Observation Keterangan","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningGiziKehamilan.setModel(tabModeSkriningGiziKehamilan);
+        tbSkriningGiziKehamilan.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningGiziKehamilan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 28; i++) {
+            TableColumn column = tbSkriningGiziKehamilan.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningGiziKehamilan.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelSkriningGiziLanjut() {
+        tabModeSkriningGiziLanjut=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Alergi","ID Observation Alergi","Skrining Bb","ID Observation BB","Skrining Tb","ID Observation TB","Parameter Imt","Skor Imt",
+                "ID Observation MUST 1. Skor IMT / Z Score","Parameter Bb","Skor Bb","ID Observation MUST 2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir","Parameter Penyakit","Skor Penyakit","ID Observation MUST 3. Skor Efek Penyakit Akut","Skor Total",
+                "ID Observation Total Skor","Parameter Total","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningGiziLanjut.setModel(tabModeSkriningGiziLanjut);
+        tbSkriningGiziLanjut.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningGiziLanjut.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 31; i++) {
+            TableColumn column = tbSkriningGiziLanjut.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(215);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningGiziLanjut.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -26160,6 +26357,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalSkriningNutrisiAnak = new widget.InternalFrame();
         ScrollSkriningNutrisiAnak = new widget.ScrollPane();
         tbSkriningNutrisiAnak = new widget.Table();
+        internalSkriningGiziKehamilan = new widget.InternalFrame();
+        ScrollSkriningGiziKehamilan = new widget.ScrollPane();
+        tbSkriningGiziKehamilan = new widget.Table();
+        internalSkriningGiziLanjut = new widget.InternalFrame();
+        ScrollSkriningGiziLanjut = new widget.ScrollPane();
+        tbSkriningGiziLanjut = new widget.Table();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -29491,6 +29694,38 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Skrining Nutrisi Pasien Anak", internalSkriningNutrisiAnak);
 
+        internalSkriningGiziKehamilan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningGiziKehamilan.setName("internalSkriningGiziKehamilan"); // NOI18N
+        internalSkriningGiziKehamilan.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningGiziKehamilan.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningGiziKehamilan.setName("ScrollSkriningGiziKehamilan"); // NOI18N
+        ScrollSkriningGiziKehamilan.setOpaque(true);
+
+        tbSkriningGiziKehamilan.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningGiziKehamilan.setName("tbSkriningGiziKehamilan"); // NOI18N
+        ScrollSkriningGiziKehamilan.setViewportView(tbSkriningGiziKehamilan);
+
+        internalSkriningGiziKehamilan.add(ScrollSkriningGiziKehamilan, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Gizi Kehamilan/Obstetri/Nifas", internalSkriningGiziKehamilan);
+
+        internalSkriningGiziLanjut.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningGiziLanjut.setName("internalSkriningGiziLanjut"); // NOI18N
+        internalSkriningGiziLanjut.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningGiziLanjut.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningGiziLanjut.setName("ScrollSkriningGiziLanjut"); // NOI18N
+        ScrollSkriningGiziLanjut.setOpaque(true);
+
+        tbSkriningGiziLanjut.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningGiziLanjut.setName("tbSkriningGiziLanjut"); // NOI18N
+        ScrollSkriningGiziLanjut.setViewportView(tbSkriningGiziLanjut);
+
+        internalSkriningGiziLanjut.add(ScrollSkriningGiziLanjut, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Gizi Lanjut", internalSkriningGiziLanjut);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -30298,6 +30533,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="SKRINING NUTRISI PASIEN ANAK";
                 namaFile="DataSatuSehatCompositionRMESkriningNutrisiPasienAnak";
                 break;
+            case 157:
+                tabel=tbSkriningGiziKehamilan;
+                judul="SKRINING GIZI KEHAMILAN/OBSTETRI/NIFAS";
+                namaFile="DataSatuSehatCompositionRMESkriningGiziKehamilan/Obstetri/Nifas";
+                break;
+            case 158:
+                tabel=tbSkriningGiziLanjut;
+                judul="SKRINING GIZI LANJUT";
+                namaFile="DataSatuSehatCompositionRMESkriningGiziLanjut";
+                break;
             default:
                 break;
         }
@@ -30774,6 +31019,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimSkriningNutrisiLansia();
         }else if(TabRawat.getSelectedIndex()==156){
             KirimSkriningNutrisiAnak();
+        }else if(TabRawat.getSelectedIndex()==157){
+            KirimSkriningGiziKehamilan();
+        }else if(TabRawat.getSelectedIndex()==158){
+            KirimSkriningGiziLanjut();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -31406,6 +31655,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 156:
                 for(i=0;i<tbSkriningNutrisiAnak.getRowCount();i++){
                     tbSkriningNutrisiAnak.setValueAt(true,i,0);
+                }   break;
+            case 157:
+                for(i=0;i<tbSkriningGiziKehamilan.getRowCount();i++){
+                    tbSkriningGiziKehamilan.setValueAt(true,i,0);
+                }   break;
+            case 158:
+                for(i=0;i<tbSkriningGiziLanjut.getRowCount();i++){
+                    tbSkriningGiziLanjut.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -32042,6 +32299,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbSkriningNutrisiAnak.getRowCount();i++){
                     tbSkriningNutrisiAnak.setValueAt(false,i,0);
                 }   break;
+            case 157:
+                for(i=0;i<tbSkriningGiziKehamilan.getRowCount();i++){
+                    tbSkriningGiziKehamilan.setValueAt(false,i,0);
+                }   break;
+            case 158:
+                for(i=0;i<tbSkriningGiziLanjut.getRowCount();i++){
+                    tbSkriningGiziLanjut.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -32533,6 +32798,12 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 156:
                 runBackground(() ->tampilSkriningNutrisiAnak());
                 break;
+            case 157:
+                runBackground(() ->tampilSkriningGiziKehamilan());
+                break;
+            case 158:
+                runBackground(() ->tampilSkriningGiziLanjut());
+                break;
             default:
                 break;
         }
@@ -32948,6 +33219,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateSkriningNutrisiLansia();
         }else if(TabRawat.getSelectedIndex()==156){
             UpdateSkriningNutrisiAnak();
+        }else if(TabRawat.getSelectedIndex()==157){
+            UpdateSkriningGiziKehamilan();
+        }else if(TabRawat.getSelectedIndex()==158){
+            UpdateSkriningGiziLanjut();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -33439,6 +33714,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollSkriningNutrisiDewasa;
     private widget.ScrollPane ScrollSkriningNutrisiLansia;
     private widget.ScrollPane ScrollSkriningNutrisiAnak;
+    private widget.ScrollPane ScrollSkriningGiziKehamilan;
+    private widget.ScrollPane ScrollSkriningGiziLanjut;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -33598,6 +33875,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalSkriningNutrisiDewasa;
     private widget.InternalFrame internalSkriningNutrisiLansia;
     private widget.InternalFrame internalSkriningNutrisiAnak;
+    private widget.InternalFrame internalSkriningGiziKehamilan;
+    private widget.InternalFrame internalSkriningGiziLanjut;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -33767,6 +34046,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbSkriningNutrisiDewasa;
     private widget.Table tbSkriningNutrisiLansia;
     private widget.Table tbSkriningNutrisiAnak;
+    private widget.Table tbSkriningGiziKehamilan;
+    private widget.Table tbSkriningGiziLanjut;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -45516,6 +45797,108 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
         }
         LCount.setText(""+tabModeSkriningNutrisiAnak.getRowCount());
+    }
+
+    private void tampilSkriningGiziKehamilan() {
+        Valid.tabelKosong(tabModeSkriningGiziKehamilan);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_gizi_kehamilan.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_gizi_kehamilan.parameter1,skrining_gizi_kehamilan.skor1,skrining_gizi_kehamilan.id_observation_gizi_asupan,skrining_gizi_kehamilan.parameter2,skrining_gizi_kehamilan.skor2,"+
+               "skrining_gizi_kehamilan.id_observation_gizi_metabolisme,skrining_gizi_kehamilan.parameter3,skrining_gizi_kehamilan.skor3,skrining_gizi_kehamilan.id_observation_gizi_bb,"+
+               "skrining_gizi_kehamilan.parameter4,skrining_gizi_kehamilan.skor4,skrining_gizi_kehamilan.id_observation_gizi_hb,skrining_gizi_kehamilan.nilai_skor,skrining_gizi_kehamilan.id_observation_total,"+
+               "skrining_gizi_kehamilan.keterangan,skrining_gizi_kehamilan.id_observation_keterangan,ifnull((select petugas.nama from petugas where petugas.nip=skrining_gizi_kehamilan.nip),'') as nip,skrining_gizi_kehamilan.id_observation_petugas,"+
+               "skrining_gizi_kehamilan.id_composition "+
+               "from reg_periksa inner join skrining_gizi_kehamilan on reg_periksa.no_rawat=skrining_gizi_kehamilan.no_rawat inner join pegawai on skrining_gizi_kehamilan.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_gizi_kehamilan.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningGiziKehamilan.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("parameter1"),rs.getString("skor1"),rs.getString("id_observation_gizi_asupan"),rs.getString("parameter2"),
+                        rs.getString("skor2"),rs.getString("id_observation_gizi_metabolisme"),rs.getString("parameter3"),rs.getString("skor3"),rs.getString("id_observation_gizi_bb"),
+                        rs.getString("parameter4"),rs.getString("skor4"),rs.getString("id_observation_gizi_hb"),rs.getString("nilai_skor"),rs.getString("id_observation_total"),
+                        rs.getString("keterangan"),rs.getString("id_observation_keterangan"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Skrining Gizi Kehamilan/Obstetri/Nifas : "+e);
+        }
+        LCount.setText(""+tabModeSkriningGiziKehamilan.getRowCount());
+    }
+
+    private void tampilSkriningGiziLanjut() {
+        Valid.tabelKosong(tabModeSkriningGiziLanjut);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_gizi.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_gizi.alergi,skrining_gizi.id_observation_alergi,skrining_gizi.skrining_bb,skrining_gizi.id_observation_bb,skrining_gizi.skrining_tb,skrining_gizi.id_observation_tb,"+
+               "skrining_gizi.parameter_imt,skrining_gizi.skor_imt,skrining_gizi.id_observation_must_imt,skrining_gizi.parameter_bb,skrining_gizi.skor_bb,skrining_gizi.id_observation_must_penurunan_bb,"+
+               "skrining_gizi.parameter_penyakit,skrining_gizi.skor_penyakit,skrining_gizi.id_observation_must_penyakit,skrining_gizi.skor_total,skrining_gizi.id_observation_total,"+
+               "skrining_gizi.parameter_total,skrining_gizi.id_observation_hasil,ifnull((select petugas.nama from petugas where petugas.nip=skrining_gizi.nip),'') as nip,skrining_gizi.id_observation_petugas,skrining_gizi.id_composition "+
+               "from reg_periksa inner join skrining_gizi on reg_periksa.no_rawat=skrining_gizi.no_rawat inner join pegawai on skrining_gizi.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_gizi.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningGiziLanjut.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("alergi"),rs.getString("id_observation_alergi"),rs.getString("skrining_bb"),rs.getString("id_observation_bb"),
+                        rs.getString("skrining_tb"),rs.getString("id_observation_tb"),rs.getString("parameter_imt"),rs.getString("skor_imt"),rs.getString("id_observation_must_imt"),
+                        rs.getString("parameter_bb"),rs.getString("skor_bb"),rs.getString("id_observation_must_penurunan_bb"),rs.getString("parameter_penyakit"),rs.getString("skor_penyakit"),
+                        rs.getString("id_observation_must_penyakit"),rs.getString("skor_total"),rs.getString("id_observation_total"),rs.getString("parameter_total"),
+                        rs.getString("id_observation_hasil"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Skrining Gizi Lanjut : "+e);
+        }
+        LCount.setText(""+tabModeSkriningGiziLanjut.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -412328,7 +412711,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"system\": \"http://loinc.org\"," +
                                                     "\"code\": \"75321-0\"," +
                                                     "\"display\": \"Clinical finding\"" +
                                                 "}" +
@@ -413512,7 +413895,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"system\": \"http://loinc.org\"," +
                                                     "\"code\": \"75321-0\"," +
                                                     "\"display\": \"Clinical finding\"" +
                                                 "}" +
@@ -414181,6 +414564,2358 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Skrining Nutrisi Pasien Anak : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningGiziKehamilan() {
+        for(i=0;i<tbSkriningGiziKehamilan.getRowCount();i++){
+            if(tbSkriningGiziKehamilan.getValueAt(i,0).toString().equals("true")&&(!tbSkriningGiziKehamilan.getValueAt(i,4).toString().equals(""))&&(!tbSkriningGiziKehamilan.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningGiziKehamilan.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningGiziKehamilan.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //1. Asupan Makan Berkurang Karena Tidak Nafsu Makan
+                    if(tbSkriningGiziKehamilan.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 1. Asupan Makan Berkurang Karena Tidak Nafsu Makan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,9).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,10).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_gizi_asupan=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 1. Asupan Makan Berkurang Karena Tidak Nafsu Makan : "+e);
+                        }
+                    }
+
+                    //2. Ada Gangguan Metabolisme
+                    if(tbSkriningGiziKehamilan.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 2. Ada Gangguan Metabolisme\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,12).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,13).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_gizi_metabolisme=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 2. Ada Gangguan Metabolisme : "+e);
+                        }
+                    }
+
+                    //3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan
+                    if(tbSkriningGiziKehamilan.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,15).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,16).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_gizi_bb=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan : "+e);
+                        }
+                    }
+
+                    //4. Nilai Hb < 10 g/dl Atau HCT < 30%
+                    if(tbSkriningGiziKehamilan.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 4. Nilai Hb < 10 g/dl Atau HCT < 30%\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,18).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,19).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_gizi_hb=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 4. Nilai Hb < 10 g/dl Atau HCT < 30% : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(tbSkriningGiziKehamilan.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningGiziKehamilan.getValueAt(i,21).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_total=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(tbSkriningGiziKehamilan.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"48767-8\"," +
+                                                    "\"display\": \"Annotation comment [Interpretation] Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - Keterangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziKehamilan.getValueAt(i,23).toString().equals("")?"-":tbSkriningGiziKehamilan.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_keterangan=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,24);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningGiziKehamilan.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziKehamilan.getValueAt(i,25).toString().equals("")?"-":tbSkriningGiziKehamilan.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_observation_petugas=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Gizi Kehamilan/Obstetri/Nifas
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,11).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,14).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,17).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,20).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,22).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,24).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,26).toString().equals("")&&tbSkriningGiziKehamilan.getValueAt(i,27).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Gizi Kehamilan/Obstetri/Nifas\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Skrining Gizi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,20).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Hasil Skrining\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,24).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,26).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi_kehamilan","no_rawat=? and tanggal=?","id_composition=?",3,new String[]{
+                                    response.asText(),tbSkriningGiziKehamilan.getValueAt(i,1).toString(),tbSkriningGiziKehamilan.getValueAt(i,8).toString()
+                                })==true){
+                                    tbSkriningGiziKehamilan.setValueAt(response.asText(),i,27);
+                                    tbSkriningGiziKehamilan.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Gizi Kehamilan/Obstetri/Nifas : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningGiziKehamilan() {
+        for(i=0;i<tbSkriningGiziKehamilan.getRowCount();i++){
+            if(tbSkriningGiziKehamilan.getValueAt(i,0).toString().equals("true")&&(!tbSkriningGiziKehamilan.getValueAt(i,4).toString().equals(""))&&(!tbSkriningGiziKehamilan.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningGiziKehamilan.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningGiziKehamilan.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //1. Asupan Makan Berkurang Karena Tidak Nafsu Makan
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 1. Asupan Makan Berkurang Karena Tidak Nafsu Makan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,9).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,10).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 1. Asupan Makan Berkurang Karena Tidak Nafsu Makan : "+e);
+                        }
+                    }
+
+                    //2. Ada Gangguan Metabolisme
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 2. Ada Gangguan Metabolisme\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,12).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,13).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 2. Ada Gangguan Metabolisme : "+e);
+                        }
+                    }
+
+                    //3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,15).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,16).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 3. Pertambahan BB Kurang Atau Lebih Selama Kehamilan : "+e);
+                        }
+                    }
+
+                    //4. Nilai Hb < 10 g/dl Atau HCT < 30%
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - 4. Nilai Hb < 10 g/dl Atau HCT < 30%\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziKehamilan.getValueAt(i,18).toString()+" (Skor : "+tbSkriningGiziKehamilan.getValueAt(i,19).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 4. Nilai Hb < 10 g/dl Atau HCT < 30% : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"762447008\"," +
+                                                    "\"display\": \"Screening for nutritional disorder\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningGiziKehamilan.getValueAt(i,21).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,24).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"48767-8\"," +
+                                                    "\"display\": \"Annotation comment [Interpretation] Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - Keterangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziKehamilan.getValueAt(i,23).toString().equals("")?"-":tbSkriningGiziKehamilan.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,24).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,24).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Kehamilan/Obstetri/Nifas - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziKehamilan.getValueAt(i,25).toString().equals("")?"-":tbSkriningGiziKehamilan.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziKehamilan.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Gizi Kehamilan/Obstetri/Nifas
+                    if(!tbSkriningGiziKehamilan.getValueAt(i,11).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,14).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,17).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,20).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,22).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,24).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,26).toString().equals("")&&!tbSkriningGiziKehamilan.getValueAt(i,27).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningGiziKehamilan.getValueAt(i,27).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziKehamilan.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningGiziKehamilan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Gizi Kehamilan/Obstetri/Nifas\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Skrining Gizi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,20).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Hasil Skrining\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,24).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziKehamilan.getValueAt(i,26).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningGiziKehamilan.getValueAt(i,27).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningGiziKehamilan.getValueAt(i,27).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningGiziKehamilan.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Gizi Kehamilan/Obstetri/Nifas : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningGiziLanjut() {
+        for(i=0;i<tbSkriningGiziLanjut.getRowCount();i++){
+            if(tbSkriningGiziLanjut.getValueAt(i,0).toString().equals("true")&&(!tbSkriningGiziLanjut.getValueAt(i,4).toString().equals(""))&&(!tbSkriningGiziLanjut.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningGiziLanjut.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningGiziLanjut.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Riwayat Alergi
+                    if(tbSkriningGiziLanjut.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"48765-2\"," +
+                                                    "\"display\": \"Allergies and adverse reactions Document\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Riwayat Alergi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziLanjut.getValueAt(i,9).toString().equals("")?"-":tbSkriningGiziLanjut.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_alergi=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Alergi : "+e);
+                        }
+                    }
+
+                    //1. Skor IMT / Z Score
+                    if(tbSkriningGiziLanjut.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - 1. Skor IMT / Z Score\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziLanjut.getValueAt(i,15).toString()+" (Skor : "+tbSkriningGiziLanjut.getValueAt(i,16).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_must_imt=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 1. Skor IMT / Z Score : "+e);
+                        }
+                    }
+
+                    //2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir
+                    if(tbSkriningGiziLanjut.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - 2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziLanjut.getValueAt(i,18).toString()+" (Skor : "+tbSkriningGiziLanjut.getValueAt(i,19).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_must_penurunan_bb=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir : "+e);
+                        }
+                    }
+
+                    //3. Skor Efek Penyakit Akut
+                    if(tbSkriningGiziLanjut.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - 3. Skor Efek Penyakit Akut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziLanjut.getValueAt(i,21).toString()+" (Skor : "+tbSkriningGiziLanjut.getValueAt(i,22).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_must_penyakit=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 3. Skor Efek Penyakit Akut : "+e);
+                        }
+                    }
+
+                    //Total Skor MUST
+                    if(tbSkriningGiziLanjut.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"444297006\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Total Skor MUST\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningGiziLanjut.getValueAt(i,24).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_total=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor MUST : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(tbSkriningGiziLanjut.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziLanjut.getValueAt(i,26).toString().equals("")?"-":tbSkriningGiziLanjut.getValueAt(i,26).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_hasil=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,27);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Berat Badan
+                    if(tbSkriningGiziLanjut.getValueAt(i,12).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29463-7\"," +
+                                                    "\"display\": \"Body weight\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Berat Badan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbSkriningGiziLanjut.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"kg\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"kg\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_bb=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Berat Badan : "+e);
+                        }
+                    }
+
+                    //Tinggi Badan
+                    if(tbSkriningGiziLanjut.getValueAt(i,14).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8302-2\"," +
+                                                    "\"display\": \"Body height\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tinggi Badan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbSkriningGiziLanjut.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"cm\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"cm\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_tb=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tinggi Badan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningGiziLanjut.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"159033005\"," +
+                                                    "\"display\": \"Dietitian\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Ahli Gizi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziLanjut.getValueAt(i,28).toString().equals("")?"-":tbSkriningGiziLanjut.getValueAt(i,28).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_observation_petugas=?",3,new String[]{
+                                        response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                    })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(), i,29);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Gizi Lanjut
+                    if(!tbSkriningGiziLanjut.getValueAt(i,10).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,17).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,20).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,23).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,25).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,27).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,29).toString().equals("")&&tbSkriningGiziLanjut.getValueAt(i,30).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbSkriningGiziLanjut.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbSkriningGiziLanjut.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbSkriningGiziLanjut.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbSkriningGiziLanjut.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34801-1\"," +
+                                                    "\"display\": \"Nutrition and Dietetics Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Gizi Lanjut\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Alergi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Skrining Gizi MUST\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,23).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Hasil Skrining\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,27).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,29).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_gizi","no_rawat=? and tanggal=?","id_composition=?",3,new String[]{
+                                    response.asText(),tbSkriningGiziLanjut.getValueAt(i,1).toString(),tbSkriningGiziLanjut.getValueAt(i,8).toString()
+                                })==true){
+                                    tbSkriningGiziLanjut.setValueAt(response.asText(),i,30);
+                                    tbSkriningGiziLanjut.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Gizi Lanjut : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningGiziLanjut() {
+        for(i=0;i<tbSkriningGiziLanjut.getRowCount();i++){
+            if(tbSkriningGiziLanjut.getValueAt(i,0).toString().equals("true")&&(!tbSkriningGiziLanjut.getValueAt(i,4).toString().equals(""))&&(!tbSkriningGiziLanjut.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningGiziLanjut.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningGiziLanjut.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Riwayat Alergi
+                    if(!tbSkriningGiziLanjut.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"48765-2\"," +
+                                                    "\"display\": \"Allergies and adverse reactions Document\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Riwayat Alergi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziLanjut.getValueAt(i,9).toString().equals("")?"-":tbSkriningGiziLanjut.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Alergi : "+e);
+                        }
+                    }
+
+                    //1. Skor IMT / Z Score
+                    if(!tbSkriningGiziLanjut.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - 1. Skor IMT / Z Score\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziLanjut.getValueAt(i,15).toString()+" (Skor : "+tbSkriningGiziLanjut.getValueAt(i,16).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 1. Skor IMT / Z Score : "+e);
+                        }
+                    }
+
+                    //2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir
+                    if(!tbSkriningGiziLanjut.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - 2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziLanjut.getValueAt(i,18).toString()+" (Skor : "+tbSkriningGiziLanjut.getValueAt(i,19).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 2. Skor Kehilangan BB Yang Tidak Direncanakan 3-6 Bulan Terakhir : "+e);
+                        }
+                    }
+
+                    //3. Skor Efek Penyakit Akut
+                    if(!tbSkriningGiziLanjut.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - 3. Skor Efek Penyakit Akut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbSkriningGiziLanjut.getValueAt(i,21).toString()+" (Skor : "+tbSkriningGiziLanjut.getValueAt(i,22).toString()+")").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi 3. Skor Efek Penyakit Akut : "+e);
+                        }
+                    }
+
+                    //Total Skor MUST
+                    if(!tbSkriningGiziLanjut.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"444297006\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool score\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Total Skor MUST\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningGiziLanjut.getValueAt(i,24).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,25).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor MUST : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(!tbSkriningGiziLanjut.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,27).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"414648004\"," +
+                                                    "\"display\": \"Malnutrition universal screening tool\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziLanjut.getValueAt(i,26).toString().equals("")?"-":tbSkriningGiziLanjut.getValueAt(i,26).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,27).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,27).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Berat Badan
+                    if(!tbSkriningGiziLanjut.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29463-7\"," +
+                                                    "\"display\": \"Body weight\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Berat Badan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbSkriningGiziLanjut.getValueAt(i,11).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"kg\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"kg\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Berat Badan : "+e);
+                        }
+                    }
+
+                    //Tinggi Badan
+                    if(!tbSkriningGiziLanjut.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"vital-signs\"," +
+                                                        "\"display\": \"Vital Signs\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8302-2\"," +
+                                                    "\"display\": \"Body height\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Tinggi Badan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueQuantity\": {" +
+                                            "\"value\": " + tbSkriningGiziLanjut.getValueAt(i,13).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + "," +
+                                            "\"unit\": \"cm\"," +
+                                            "\"system\": \"http://unitsofmeasure.org\"," +
+                                            "\"code\": \"cm\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tinggi Badan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningGiziLanjut.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"159033005\"," +
+                                                    "\"display\": \"Dietitian\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Gizi Lanjut - Ahli Gizi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningGiziLanjut.getValueAt(i,28).toString().equals("")?"-":tbSkriningGiziLanjut.getValueAt(i,28).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,29).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningGiziLanjut.getValueAt(i,29).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Gizi Lanjut
+                    if(!tbSkriningGiziLanjut.getValueAt(i,10).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,17).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,20).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,23).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,25).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,27).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,29).toString().equals("")&&!tbSkriningGiziLanjut.getValueAt(i,30).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder = new StringBuilder();
+                            if(!tbSkriningGiziLanjut.getValueAt(i,12).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbSkriningGiziLanjut.getValueAt(i,12).toString()).append("\"},");
+                            }
+                            if(!tbSkriningGiziLanjut.getValueAt(i,14).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbSkriningGiziLanjut.getValueAt(i,14).toString()).append("\"},");
+                            }
+                            if(iyembuilder.length()>0){
+                                iyembuilder.setLength(iyembuilder.length()-1);
+                                iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs note\"}]},\"entry\": [").append("]},");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningGiziLanjut.getValueAt(i,30).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34801-1\"," +
+                                                    "\"display\": \"Nutrition and Dietetics Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningGiziLanjut.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningGiziLanjut.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Gizi Lanjut\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Alergi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,10).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            iyembuilder.toString()+
+                                            "{" +
+                                                "\"title\": \"Skrining Gizi MUST\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,23).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Hasil Skrining\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,27).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningGiziLanjut.getValueAt(i,29).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningGiziLanjut.getValueAt(i,30).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningGiziLanjut.getValueAt(i,30).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningGiziLanjut.setValueAt(false,i,0);
+                            iyembuilder=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Gizi Lanjut : "+e);
                         }
                     }
                     masalahbuilder=null;

@@ -2386,7 +2386,7 @@ public final class RMDataSkriningGiziKehamilan extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_gizi_kehamilan","?,?,?,?,?,?,?,?,?,?,?,?,?","Data",13,new String[]{
+        if(Sequel.menyimpantf("skrining_gizi_kehamilan","?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",13,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             cmbSkor1.getSelectedItem().toString(),Skor1.getText(),cmbSkor2.getSelectedItem().toString(),Skor2.getText(),cmbSkor3.getSelectedItem().toString(),Skor3.getText(),
             cmbSkor4.getSelectedItem().toString(),Skor4.getText(),TotalSkor.getText(),Keterangan.getText(),KdPetugas.getText()
