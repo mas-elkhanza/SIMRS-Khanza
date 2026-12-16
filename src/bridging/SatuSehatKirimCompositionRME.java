@@ -240753,7 +240753,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Instruksi Medik dan Keperawatan\"," +
-                                        "\"description\": \""+(tbPemeriksaanRanap.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"description\": \""+(tbPemeriksaanRanap.getValueAt(i,35).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,35).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
@@ -241014,11 +241014,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"CarePlan\"," +
-                                        "\"id\": \""+tbPemeriksaanRanap.getValueAt(i,38).toString()+"\"," +
+                                        "\"id\": \""+tbPemeriksaanRanap.getValueAt(i,36).toString()+"\"," +
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Instruksi Medik dan Keperawatan\"," +
-                                        "\"description\": \""+(tbPemeriksaanRanap.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"description\": \""+(tbPemeriksaanRanap.getValueAt(i,35).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,35).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +

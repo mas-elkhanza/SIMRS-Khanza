@@ -1624,27 +1624,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
 
     private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
         if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
-            if(TabRawat.getSelectedIndex()==0){
-                if(new File("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilKepatuhan());
-                }else{
-                    runBackground(() ->{
-                        unduhPegawai();
-                        unduhKepatuhan();
-                        tampilKepatuhan();
-                    });
-                }
-            }else if(TabRawat.getSelectedIndex()==1){
-                if(new File("./cache/rekapkebersihantanganfasilitas"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapkebersihantanganfasilitas"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilFasilitas());
-                }else{
-                    runBackground(() ->{
-                        unduhRuang();
-                        unduhFasilitas();
-                        tampilFasilitas();
-                    });
-                }
-            }
+            TabRawatMouseClicked(null);
         }
     }//GEN-LAST:event_ThnCariItemStateChanged
 

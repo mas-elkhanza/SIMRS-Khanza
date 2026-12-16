@@ -2908,57 +2908,7 @@ public final class DlgRekapKepatuhanBundleHAIs extends javax.swing.JDialog {
 
     private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
         if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(this.isActive()==true)){
-            if(TabRawat.getSelectedIndex()==0){
-                if(new File("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisiadp"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilIADP());
-                }else{
-                    runBackground(() ->{
-                        unduhPegawai();
-                        unduhIADP();
-                        tampilIADP();
-                    });
-                }
-            }else if(TabRawat.getSelectedIndex()==1){
-                if(new File("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisido"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilIDO());
-                }else{
-                    runBackground(() ->{
-                        unduhRuang();
-                        unduhIDO();
-                        tampilIDO();
-                    });
-                }
-            }else if(TabRawat.getSelectedIndex()==2){
-                if(new File("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisisk"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilISK());
-                }else{
-                    runBackground(() ->{
-                        unduhRuang();
-                        unduhISK();
-                        tampilISK();
-                    });
-                }
-            }else if(TabRawat.getSelectedIndex()==3){
-                if(new File("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisplabsi"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilPLABSI());
-                }else{
-                    runBackground(() ->{
-                        unduhRuang();
-                        unduhPLABSI();
-                        tampilPLABSI();
-                    });
-                }
-            }else if(TabRawat.getSelectedIndex()==4){
-                if(new File("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem").exists()&&(Valid.minutesOld("./cache/rekapbundlehaisvap"+ThnCari.getSelectedItem()+".iyem")<=60)){
-                    runBackground(() ->tampilVAP());
-                }else{
-                    runBackground(() ->{
-                        unduhRuang();
-                        unduhVAP();
-                        tampilVAP();
-                    });
-                }
-            }
+            TabRawatMouseClicked(null);
         }
     }//GEN-LAST:event_ThnCariItemStateChanged
 
