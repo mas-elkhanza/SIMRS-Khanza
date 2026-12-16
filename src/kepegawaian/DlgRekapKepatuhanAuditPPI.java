@@ -4859,9 +4859,6 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
                             }
                             freeChart=ChartFactory.createLineChart("Grafik Kepatuhan Kamar Jenazah","Periode","% Kepatuhan",dcd,PlotOrientation.VERTICAL,true,true,false);
                             freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+ThnCari.getSelectedItem()));
-                            if(!TCari.getText().trim().equals("")){
-                                freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
-                            }
                             freeChart.addSubtitle(new TextTitle("% Kepatuhan = jumlah item Ya / jumlah item yang dinilai (NA tidak dihitung) x 100",new Font("Tahoma",Font.PLAIN,11)));
                             freeChart.addSubtitle(new TextTitle("% Audit Lengkap = jumlah audit yang semua item dinilainya Ya / jumlah audit yang dinilai x 100",new Font("Tahoma",Font.PLAIN,11)));
                             areagrafik=freeChart.getCategoryPlot();
@@ -4902,9 +4899,6 @@ public final class DlgRekapKepatuhanAuditPPI extends javax.swing.JDialog {
                             }
                             freeChart=ChartFactory.createBarChart("Grafik Kepatuhan Kamar Jenazah","Periode","% Kepatuhan",dcd,PlotOrientation.VERTICAL,true,true,false);
                             freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+ThnCari.getSelectedItem()));
-                            if(!TCari.getText().trim().equals("")){
-                                freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
-                            }
                             freeChart.addSubtitle(new TextTitle("% Kepatuhan = jumlah item Ya / jumlah item yang dinilai (NA tidak dihitung) x 100",new Font("Tahoma",Font.PLAIN,11)));
                             freeChart.addSubtitle(new TextTitle("% Audit Lengkap = jumlah audit yang semua item dinilainya Ya / jumlah audit yang dinilai x 100",new Font("Tahoma",Font.PLAIN,11)));
                             areagrafik=freeChart.getCategoryPlot();
