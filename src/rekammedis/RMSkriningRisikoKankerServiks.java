@@ -2497,7 +2497,7 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
     }
     
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_risiko_kanker_serviks","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",15,new String[]{
+        if(Sequel.menyimpantf("skrining_risiko_kanker_serviks","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             RiwayatPenyakitKeluarga.getSelectedItem().toString(),RiwayatPenyakitSendiri.getSelectedItem().toString(),Anamnesis1.getSelectedItem().toString(),
             Anamnesis2.getSelectedItem().toString(),Anamnesis3.getSelectedItem().toString(),Anamnesis4.getSelectedItem().toString(),Anamnesis5.getSelectedItem().toString(),

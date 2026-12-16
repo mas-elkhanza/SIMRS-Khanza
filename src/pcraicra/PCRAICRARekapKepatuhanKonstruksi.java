@@ -62,7 +62,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     private int[] jumlahproyek,jumlahmonitoring,jumlahsesuai,jumlahperluperbaikan,jumlahtidakaman,jumlahhentikan,jumlahitemsesuai,jumlahitemtidaksesuai,periodemonitoring;
     private boolean[] cocokinduk;
     private boolean[][] sudahdihitungperiode;
-    private String cari="";
+    private String cari="",tahun="";
     private Integer[] urutan;
 
     /** Creates new form PCRAICRARekapKepatuhanKonstruksi
@@ -899,12 +899,12 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
 
     private void bacaData() throws Exception{
         cari=TCari.getText().trim().toLowerCase();
-        myObj = new FileReader("./cache/pcraicrarekapkonstruksimonitoring"+ThnCari.getSelectedItem()+".iyem");
+        myObj = new FileReader("./cache/pcraicrarekapkonstruksimonitoring"+tahun+".iyem");
         root = mapper.readTree(myObj);
         datamonitoring = root.path("pcraicrarekapkonstruksimonitoring");
         myObj.close();
         
-        myObj = new FileReader("./cache/pcraicrarekapkonstruksimonitoringitem"+ThnCari.getSelectedItem()+".iyem");
+        myObj = new FileReader("./cache/pcraicrarekapkonstruksimonitoringitem"+tahun+".iyem");
         root = mapper.readTree(myObj);
         dataitemmonitoring = root.path("pcraicrarekapkonstruksimonitoringitem");
         myObj.close();
@@ -944,6 +944,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
     private void tampil(){
         Valid.tabelKosong(tabModeKepatuhan);
         Valid.tabelKosong(tabModeRincianItem);
+        tahun=ThnCari.getSelectedItem().toString();
         try{
             bacaData();
             jumlahproyek=new int[13];
@@ -1026,7 +1027,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                 for(i=1;i<=12;i++){
                     if(jumlahmonitoring[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlahproyek[i],""+jumlahmonitoring[i],
+                            YearMonth.of(Integer.parseInt(tahun),i).format(formatbulan),""+jumlahproyek[i],""+jumlahmonitoring[i],
                             ""+jumlahsesuai[i],""+jumlahperluperbaikan[i],""+jumlahtidakaman[i],(Math.round(jumlahsesuai[i]*1000.0/jumlahmonitoring[i])/10.0)+"",
                             ""+jumlahhentikan[i],(jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])+"",""+jumlahitemsesuai[i],""+jumlahitemtidaksesuai[i],
                             ((jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])==0?"0.0":(Math.round(jumlahitemsesuai[i]*1000.0/(jumlahitemsesuai[i]+jumlahitemtidaksesuai[i]))/10.0)+"")
@@ -1037,7 +1038,7 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
                 for(i=1;i<=4;i++){
                     if(jumlahmonitoring[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlahproyek[i],""+jumlahmonitoring[i],""+jumlahsesuai[i],
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+tahun,""+jumlahproyek[i],""+jumlahmonitoring[i],""+jumlahsesuai[i],
                             ""+jumlahperluperbaikan[i],""+jumlahtidakaman[i],(Math.round(jumlahsesuai[i]*1000.0/jumlahmonitoring[i])/10.0)+"",""+jumlahhentikan[i],
                             (jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])+"",""+jumlahitemsesuai[i],""+jumlahitemtidaksesuai[i],
                             ((jumlahitemsesuai[i]+jumlahitemtidaksesuai[i])==0?"0.0":(Math.round(jumlahitemsesuai[i]*1000.0/(jumlahitemsesuai[i]+jumlahitemtidaksesuai[i]))/10.0)+"")
@@ -1067,9 +1068,10 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
         Valid.tabelKosong(tabModeRincianItem);
         if((ceksukses==false)&&(Scroll2.isVisible()==true)){
             namaperiode=tbRekap.getValueAt(tbRekap.getSelectedRow(),0).toString();
+            tahun=tbRekap.getValueAt(0,0).toString().substring(tbRekap.getValueAt(0,0).toString().lastIndexOf(" ")+1);
             if(namaperiode.equals("Total :")){
-                periodeawal=ThnCari.getSelectedItem()+"-01-01 00:00:00";
-                periodeakhir=ThnCari.getSelectedItem()+"-12-31 23:59:59";
+                periodeawal=tahun+"-01-01 00:00:00";
+                periodeakhir=tahun+"-12-31 23:59:59";
             }else if(namaperiode.startsWith("Triwulan ")){
                 triwulan=(namaperiode.startsWith("Triwulan IV")?4:(namaperiode.startsWith("Triwulan III")?3:(namaperiode.startsWith("Triwulan II")?2:1)));
                 bulanawal=YearMonth.of(Integer.parseInt(namaperiode.substring(namaperiode.lastIndexOf(" ")+1)),(triwulan*3)-2);

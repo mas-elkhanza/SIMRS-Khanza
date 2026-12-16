@@ -80,7 +80,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
     private int[][] ya,dinilai;
     private boolean[] cocokpegawai,cocokruang,sudahdihitung;
     private boolean[][] sudahdihitungperiode;
-    private String cari="",itemtidak="";
+    private String cari="",itemtidak="",tahun="";
     private String[] daftarjabatan;
     private Integer[] urutan;
 
@@ -1979,9 +1979,10 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         Valid.tabelKosong(tabModeJabatan);
         Valid.tabelKosong(tabModeDepartemen);
         Valid.tabelKosong(tabModePetugas);
+        tahun=ThnCari.getSelectedItem().toString();
         try{
             bacaPegawai();
-            myObj = new FileReader("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem");
+            myObj = new FileReader("./cache/rekapkebersihantanganmedis"+tahun+".iyem");
             root = mapper.readTree(myObj);
             dataaudit = root.path("rekapkebersihantanganmedis");
             myObj.close();
@@ -2122,7 +2123,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                 for(i=1;i<=12;i++){
                     if(audit[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            YearMonth.of(Integer.parseInt(tahun),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
                             (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),(dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),
                             (dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),(dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),
                             (dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),(dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),
@@ -2134,7 +2135,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                 for(i=1;i<=4;i++){
                     if(audit[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+tahun,""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
                             (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),(dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),
                             (dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),(dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),
                             (dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),(dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),
@@ -2167,9 +2168,10 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         Valid.tabelKosong(tabModePetugas);
         if((ceksukses==false)&&(TabRincian.isVisible()==true)){
             namaperiode=tbKepatuhan.getValueAt(tbKepatuhan.getSelectedRow(),0).toString();
+            tahun=tbKepatuhan.getValueAt(0,0).toString().substring(tbKepatuhan.getValueAt(0,0).toString().lastIndexOf(" ")+1);
             if(namaperiode.equals("Total :")){
-                periodeawal=ThnCari.getSelectedItem()+"-01-01 00:00:00";
-                periodeakhir=ThnCari.getSelectedItem()+"-12-31 23:59:59";
+                periodeawal=tahun+"-01-01 00:00:00";
+                periodeakhir=tahun+"-12-31 23:59:59";
             }else if(namaperiode.startsWith("Triwulan ")){
                 triwulan=(namaperiode.startsWith("Triwulan IV")?4:(namaperiode.startsWith("Triwulan III")?3:(namaperiode.startsWith("Triwulan II")?2:1)));
                 bulanawal=YearMonth.of(Integer.parseInt(namaperiode.substring(namaperiode.lastIndexOf(" ")+1)),(triwulan*3)-2);
@@ -2183,7 +2185,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
             if(TabRincian.getSelectedIndex()==0){
                 try{
                     bacaPegawai();
-                    myObj = new FileReader("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem");
+                    myObj = new FileReader("./cache/rekapkebersihantanganmedis"+tahun+".iyem");
                     root = mapper.readTree(myObj);
                     dataaudit = root.path("rekapkebersihantanganmedis");
                     myObj.close();
@@ -2307,7 +2309,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
             }else if(TabRincian.getSelectedIndex()==1){
                 try{
                     bacaPegawai();
-                    myObj = new FileReader("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem");
+                    myObj = new FileReader("./cache/rekapkebersihantanganmedis"+tahun+".iyem");
                     root = mapper.readTree(myObj);
                     dataaudit = root.path("rekapkebersihantanganmedis");
                     myObj.close();
@@ -2415,7 +2417,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
             }else if(TabRincian.getSelectedIndex()==2){
                 try{
                     bacaPegawai();
-                    myObj = new FileReader("./cache/rekapkebersihantanganmedis"+ThnCari.getSelectedItem()+".iyem");
+                    myObj = new FileReader("./cache/rekapkebersihantanganmedis"+tahun+".iyem");
                     root = mapper.readTree(myObj);
                     dataaudit = root.path("rekapkebersihantanganmedis");
                     myObj.close();
@@ -2543,9 +2545,10 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
     private void tampilFasilitas(){
         Valid.tabelKosong(tabModeFasilitas);
         Valid.tabelKosong(tabModeRuang);
+        tahun=ThnCari.getSelectedItem().toString();
         try{
             bacaRuang();
-            myObj = new FileReader("./cache/rekapkebersihantanganfasilitas"+ThnCari.getSelectedItem()+".iyem");
+            myObj = new FileReader("./cache/rekapkebersihantanganfasilitas"+tahun+".iyem");
             root = mapper.readTree(myObj);
             dataaudit = root.path("rekapkebersihantanganfasilitas");
             myObj.close();
@@ -2730,7 +2733,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                 for(i=1;i<=12;i++){
                     if(audit[i]>0){
                         tabModeFasilitas.addRow(new Object[]{
-                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            YearMonth.of(Integer.parseInt(tahun),i).format(formatbulan),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
                             (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),(dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),
                             (dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),(dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),
                             (dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),(dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),
@@ -2743,7 +2746,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
                 for(i=1;i<=4;i++){
                     if(audit[i]>0){
                         tabModeFasilitas.addRow(new Object[]{
-                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+tahun,""+jumlah[i],""+audit[i],""+dinilai[i][0],""+ya[i][0],
                             (dinilai[i][0]==0?"-":""+(Math.round(ya[i][0]*1000.0/dinilai[i][0])/10.0)),(dinilai[i][1]==0?"-":""+(Math.round(ya[i][1]*1000.0/dinilai[i][1])/10.0)),
                             (dinilai[i][2]==0?"-":""+(Math.round(ya[i][2]*1000.0/dinilai[i][2])/10.0)),(dinilai[i][3]==0?"-":""+(Math.round(ya[i][3]*1000.0/dinilai[i][3])/10.0)),
                             (dinilai[i][4]==0?"-":""+(Math.round(ya[i][4]*1000.0/dinilai[i][4])/10.0)),(dinilai[i][5]==0?"-":""+(Math.round(ya[i][5]*1000.0/dinilai[i][5])/10.0)),
@@ -2777,9 +2780,10 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
         Valid.tabelKosong(tabModeRuang);
         if((ceksukses==false)&&(ScrollRuang.isVisible()==true)){
             namaperiode=tbFasilitas.getValueAt(tbFasilitas.getSelectedRow(),0).toString();
+            tahun=tbFasilitas.getValueAt(0,0).toString().substring(tbFasilitas.getValueAt(0,0).toString().lastIndexOf(" ")+1);
             if(namaperiode.equals("Total :")){
-                periodeawal=ThnCari.getSelectedItem()+"-01-01 00:00:00";
-                periodeakhir=ThnCari.getSelectedItem()+"-12-31 23:59:59";
+                periodeawal=tahun+"-01-01 00:00:00";
+                periodeakhir=tahun+"-12-31 23:59:59";
             }else if(namaperiode.startsWith("Triwulan ")){
                 triwulan=(namaperiode.startsWith("Triwulan IV")?4:(namaperiode.startsWith("Triwulan III")?3:(namaperiode.startsWith("Triwulan II")?2:1)));
                 bulanawal=YearMonth.of(Integer.parseInt(namaperiode.substring(namaperiode.lastIndexOf(" ")+1)),(triwulan*3)-2);
@@ -2792,7 +2796,7 @@ public final class DlgRekapKepatuhanKebersihanTangan extends javax.swing.JDialog
             }
             try{
                 bacaRuang();
-                myObj = new FileReader("./cache/rekapkebersihantanganfasilitas"+ThnCari.getSelectedItem()+".iyem");
+                myObj = new FileReader("./cache/rekapkebersihantanganfasilitas"+tahun+".iyem");
                 root = mapper.readTree(myObj);
                 dataaudit = root.path("rekapkebersihantanganfasilitas");
                 myObj.close();

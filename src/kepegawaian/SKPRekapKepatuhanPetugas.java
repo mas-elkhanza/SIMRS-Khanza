@@ -90,7 +90,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private int[][] dinilai,patuh,nilaikelompok;
     private boolean[] adasasaran,cocokpegawai,sudahdikaji;
     private boolean[][] sudahdinilai;
-    private String nomor="",cari="";
+    private String nomor="",cari="",tahun="";
     private String[] daftarjabatan,terakhir;
     private Integer[] urutan;
 
@@ -2455,7 +2455,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                 System.out.println("Notifikasi : "+e);
             }
             if(namaperiode.equals("Total :")){
-                param.put("periode","Tahun "+ThnCari.getSelectedItem());
+                param.put("periode","Tahun "+tahun);
             }else{
                 param.put("periode",namaperiode);
             }
@@ -2780,12 +2780,12 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     }
 
     private void bacaDetail() throws Exception{
-        myObj = new FileReader("./cache/skprekappenilaian"+ThnCari.getSelectedItem()+".iyem");
+        myObj = new FileReader("./cache/skprekappenilaian"+tahun+".iyem");
         root = mapper.readTree(myObj);
         datapenilaian = root.path("skprekappenilaian");
         myObj.close();
         
-        myObj = new FileReader("./cache/skprekapdetailpenilaian"+ThnCari.getSelectedItem()+".iyem");
+        myObj = new FileReader("./cache/skprekapdetailpenilaian"+tahun+".iyem");
         root = mapper.readTree(myObj);
         datadetail = root.path("skprekapdetailpenilaian");
         myObj.close();
@@ -2847,6 +2847,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
         Valid.tabelKosong(tabModePetugas);
         Valid.tabelKosong(tabModeBelum);
         Valid.tabelKosong(tabModeINM);
+        tahun=ThnCari.getSelectedItem().toString();
         try{
             bacaData();
             bacaDetail();
@@ -3030,7 +3031,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                 for(i=1;i<=12;i++){
                     if(observasi[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            YearMonth.of(Integer.parseInt(ThnCari.getSelectedItem().toString()),i).format(formatbulan),""+observasi[i],""+petugas[i],
+                            YearMonth.of(Integer.parseInt(tahun),i).format(formatbulan),""+observasi[i],""+petugas[i],
                             patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+(Math.round(patuh[i][1]*1000.0/dinilai[i][1])/10.0)),
                             patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+(Math.round(patuh[i][2]*1000.0/dinilai[i][2])/10.0)),
                             patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+(Math.round(patuh[i][3]*1000.0/dinilai[i][3])/10.0)),
@@ -3044,7 +3045,7 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
                 for(i=1;i<=4;i++){
                     if(observasi[i]>0){
                         tabModeKepatuhan.addRow(new Object[]{
-                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+ThnCari.getSelectedItem(),""+observasi[i],""+petugas[i],
+                            "Triwulan "+(i==1?"I":(i==2?"II":(i==3?"III":"IV")))+" "+tahun,""+observasi[i],""+petugas[i],
                             patuh[i][1]+"/"+dinilai[i][1],(dinilai[i][1]==0?"-":""+(Math.round(patuh[i][1]*1000.0/dinilai[i][1])/10.0)),
                             patuh[i][2]+"/"+dinilai[i][2],(dinilai[i][2]==0?"-":""+(Math.round(patuh[i][2]*1000.0/dinilai[i][2])/10.0)),
                             patuh[i][3]+"/"+dinilai[i][3],(dinilai[i][3]==0?"-":""+(Math.round(patuh[i][3]*1000.0/dinilai[i][3])/10.0)),
@@ -3079,9 +3080,10 @@ public final class SKPRekapKepatuhanPetugas extends javax.swing.JDialog {
     private void tampilRincian(){
         if((ceksukses==false)&&(TabRincian.isVisible()==true)){
             namaperiode=tbKepatuhan.getValueAt(tbKepatuhan.getSelectedRow(),0).toString();
+            tahun=tbKepatuhan.getValueAt(0,0).toString().substring(tbKepatuhan.getValueAt(0,0).toString().lastIndexOf(" ")+1);
             if(namaperiode.equals("Total :")){
-                periodeawal=ThnCari.getSelectedItem()+"-01-01 00:00:00";
-                periodeakhir=ThnCari.getSelectedItem()+"-12-31 23:59:59";
+                periodeawal=tahun+"-01-01 00:00:00";
+                periodeakhir=tahun+"-12-31 23:59:59";
             }else if(namaperiode.startsWith("Triwulan ")){
                 triwulan=(namaperiode.startsWith("Triwulan IV")?4:(namaperiode.startsWith("Triwulan III")?3:(namaperiode.startsWith("Triwulan II")?2:1)));
                 bulanawal=YearMonth.of(Integer.parseInt(namaperiode.substring(namaperiode.lastIndexOf(" ")+1)),(triwulan*3)-2);
