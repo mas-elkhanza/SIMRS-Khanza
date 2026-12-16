@@ -22025,7 +22025,7 @@ CREATE TABLE `pemeriksaan_ralan` (
   `instruksi` varchar(2000) NOT NULL,
   `evaluasi` varchar(2000) NOT NULL,
   `nip` varchar(20) NOT NULL,
-  `id_communication_instruksi` varchar(40) DEFAULT '',
+  `id_careplan_instruksi` varchar(40) DEFAULT '',
   `id_observation_evaluasi` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
@@ -22074,7 +22074,7 @@ CREATE TABLE `pemeriksaan_ranap` (
   `instruksi` varchar(2000) NOT NULL,
   `evaluasi` varchar(2000) NOT NULL,
   `nip` varchar(20) NOT NULL,
-  `id_communication_instruksi` varchar(40) DEFAULT '',
+  `id_careplan_instruksi` varchar(40) DEFAULT '',
   `id_observation_evaluasi` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`tgl_perawatan`,`jam_rawat`),
@@ -49163,4 +49163,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-16 20:05:44
+-- Dump completed on 2026-12-16 20:22:00

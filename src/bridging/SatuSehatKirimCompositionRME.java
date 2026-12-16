@@ -8941,7 +8941,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tabModePemeriksaanRalan=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Suhu (C)","ID Observation Suhu","Tensi","ID Observation Tensi","Nadi","ID Observation Nadi","Respirasi","ID Observation Respirasi","Tinggi Badan",
                 "ID Observation Tinggi Badan","Berat Badan","ID Observation Berat Badan","SpO2","ID Observation SpO2","GCS","ID Observation GCS","Kesadaran","ID Observation Kesadaran","Keluhan (Subjek)","Pemeriksaan (Objek)","Penilaian (Assesment)","ID Clinical Impression",
-                "Alergi","ID Allergy Intolerance","Lingkar Perut","ID Observation Lingkar Perut","Tindak Lanjut (Plan)","ID Careplan Tindak Lanjut","Instruksi","ID Communication Instruksi","Evaluasi","ID Observation Evaluasi","ID Composition"
+                "Alergi","ID Allergy Intolerance","Lingkar Perut","ID Observation Lingkar Perut","Tindak Lanjut (Plan)","ID Careplan Tindak Lanjut","Instruksi","ID CarePlan Instruksi","Evaluasi","ID Observation Evaluasi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -13915,7 +13915,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tabModePemeriksaanRanap=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Suhu (C)","ID Observation Suhu","Tensi","ID Observation Tensi","Nadi","ID Observation Nadi","Respirasi","ID Observation Respirasi","Tinggi Badan",
                 "ID Observation Tinggi Badan","Berat Badan","ID Observation Berat Badan","SpO2","ID Observation SpO2","GCS","ID Observation GCS","Kesadaran","ID Observation Kesadaran","Keluhan (Subjek)","Pemeriksaan (Objek)","Penilaian (Assesment)","ID Clinical Impression",
-                "Alergi","ID Allergy Intolerance","Tindak Lanjut (Plan)","ID Careplan Tindak Lanjut","Instruksi","ID Communication Instruksi","Evaluasi","ID Observation Evaluasi","ID Composition"
+                "Alergi","ID Allergy Intolerance","Tindak Lanjut (Plan)","ID Careplan Tindak Lanjut","Instruksi","ID CarePlan Instruksi","Evaluasi","ID Observation Evaluasi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -40267,7 +40267,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "pemeriksaan_ralan.penilaian,ifnull(satu_sehat_clinicalimpression.id_clinicalimpression,'') as id_clinicalimpression,pemeriksaan_ralan.alergi,"+
                "ifnull(satu_sehat_allergy_intolerance.id_allergy_intolerance,'') as id_allergy_intolerance,pemeriksaan_ralan.lingkar_perut,"+
                "ifnull(satu_sehat_observationttvlp.id_observation,'') as id_observation_lingkar_perut,pemeriksaan_ralan.rtl,ifnull(satu_sehat_careplan.id_careplan,'') as id_careplan_rtl,pemeriksaan_ralan.instruksi,"+
-               "pemeriksaan_ralan.id_communication_instruksi,pemeriksaan_ralan.evaluasi,pemeriksaan_ralan.id_observation_evaluasi,pemeriksaan_ralan.id_composition "+
+               "pemeriksaan_ralan.id_careplan_instruksi,pemeriksaan_ralan.evaluasi,pemeriksaan_ralan.id_observation_evaluasi,pemeriksaan_ralan.id_composition "+
                "from reg_periksa inner join pemeriksaan_ralan on reg_periksa.no_rawat=pemeriksaan_ralan.no_rawat inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                "left join satu_sehat_observationttvsuhu on satu_sehat_observationttvsuhu.no_rawat=pemeriksaan_ralan.no_rawat and satu_sehat_observationttvsuhu.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan "+
@@ -40319,7 +40319,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("berat"),rs.getString("id_observation_bb"),rs.getString("spo2"),rs.getString("id_observation_spo2"),rs.getString("gcs"),rs.getString("id_observation_gcs"),
                         rs.getString("kesadaran"),rs.getString("id_observation_kesadaran"),rs.getString("keluhan"),rs.getString("pemeriksaan"),rs.getString("penilaian"),
                         rs.getString("id_clinicalimpression"),rs.getString("alergi"),rs.getString("id_allergy_intolerance"),rs.getString("lingkar_perut"),rs.getString("id_observation_lingkar_perut"),
-                        rs.getString("rtl"),rs.getString("id_careplan_rtl"),rs.getString("instruksi"),rs.getString("id_communication_instruksi"),rs.getString("evaluasi"),
+                        rs.getString("rtl"),rs.getString("id_careplan_rtl"),rs.getString("instruksi"),rs.getString("id_careplan_instruksi"),rs.getString("evaluasi"),
                         rs.getString("id_observation_evaluasi"),rs.getString("id_composition")
                     });
                 }
@@ -42480,7 +42480,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                "pemeriksaan_ranap.penilaian,ifnull(satu_sehat_clinicalimpression.id_clinicalimpression,'') as id_clinicalimpression,pemeriksaan_ranap.alergi,"+
                "ifnull(satu_sehat_allergy_intolerance.id_allergy_intolerance,'') as id_allergy_intolerance,"+
                "pemeriksaan_ranap.rtl,ifnull(satu_sehat_careplan.id_careplan,'') as id_careplan_rtl,pemeriksaan_ranap.instruksi,"+
-               "pemeriksaan_ranap.id_communication_instruksi,pemeriksaan_ranap.evaluasi,pemeriksaan_ranap.id_observation_evaluasi,pemeriksaan_ranap.id_composition "+
+               "pemeriksaan_ranap.id_careplan_instruksi,pemeriksaan_ranap.evaluasi,pemeriksaan_ranap.id_observation_evaluasi,pemeriksaan_ranap.id_composition "+
                "from reg_periksa inner join pemeriksaan_ranap on reg_periksa.no_rawat=pemeriksaan_ranap.no_rawat inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik "+
                "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                "left join satu_sehat_observationttvsuhu on satu_sehat_observationttvsuhu.no_rawat=pemeriksaan_ranap.no_rawat and satu_sehat_observationttvsuhu.tgl_perawatan=pemeriksaan_ranap.tgl_perawatan "+
@@ -42530,7 +42530,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("berat"),rs.getString("id_observation_bb"),rs.getString("spo2"),rs.getString("id_observation_spo2"),rs.getString("gcs"),rs.getString("id_observation_gcs"),
                         rs.getString("kesadaran"),rs.getString("id_observation_kesadaran"),rs.getString("keluhan"),rs.getString("pemeriksaan"),rs.getString("penilaian"),
                         rs.getString("id_clinicalimpression"),rs.getString("alergi"),rs.getString("id_allergy_intolerance"),
-                        rs.getString("rtl"),rs.getString("id_careplan_rtl"),rs.getString("instruksi"),rs.getString("id_communication_instruksi"),rs.getString("evaluasi"),
+                        rs.getString("rtl"),rs.getString("id_careplan_rtl"),rs.getString("instruksi"),rs.getString("id_careplan_instruksi"),rs.getString("evaluasi"),
                         rs.getString("id_observation_evaluasi"),rs.getString("id_composition")
                     });
                 }
@@ -178641,49 +178641,44 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Communication\"," +
-                                        "\"status\": \"completed\"," +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Instruksi Medik dan Keperawatan\"," +
+                                        "\"description\": \""+(tbPemeriksaanRalan.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
-                                                        "\"code\": \"instruction\"," +
-                                                        "\"display\": \"Instruction\"" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"sent\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recipient\": [" +
-                                            "{" +
-                                                "\"reference\": \"Patient/"+idpasien+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"sender\": {" +
+                                        "\"author\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}," +
-                                        "\"payload\": [" +
-                                            "{" +
-                                                "\"contentString\": \""+((tbPemeriksaanRalan.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                            "}" +
-                                        "]" +
+                                        "\"period\": {" +
+                                            "\"start\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"" +
+                                        "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Communication");
+                            System.out.println("URL : "+link+"/CarePlan");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("pemeriksaan_ralan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_communication_instruksi=?",4,new String[]{
+                                if(Sequel.mengedittf("pemeriksaan_ralan","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_careplan_instruksi=?",4,new String[]{
                                         response.asText(),tbPemeriksaanRalan.getValueAt(i,1).toString(),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanRalan.getValueAt(i,8).toString().substring(11,19)
                                     })==true){
                                     tbPemeriksaanRalan.setValueAt(response.asText(), i,38);
@@ -178828,7 +178823,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 entrybuilder.setLength(0);
                             }
                             if(!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")){
-                                entrybuilder.append("{\"reference\": \"Communication/").append(tbPemeriksaanRalan.getValueAt(i,38).toString()).append("\"},");
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tbPemeriksaanRalan.getValueAt(i,38).toString()).append("\"},");
                             }
                             if(!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")){
                                 entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,40).toString()).append("\"},");
@@ -178913,45 +178908,40 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Communication\"," +
+                                        "\"resourceType\": \"CarePlan\"," +
                                         "\"id\": \""+tbPemeriksaanRalan.getValueAt(i,38).toString()+"\"," +
-                                        "\"status\": \"completed\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Instruksi Medik dan Keperawatan\"," +
+                                        "\"description\": \""+(tbPemeriksaanRalan.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
-                                                        "\"code\": \"instruction\"," +
-                                                        "\"display\": \"Instruction\"" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbPemeriksaanRalan.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"sent\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recipient\": [" +
-                                            "{" +
-                                                "\"reference\": \"Patient/"+idpasien+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"sender\": {" +
+                                        "\"author\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}," +
-                                        "\"payload\": [" +
-                                            "{" +
-                                                "\"contentString\": \""+((tbPemeriksaanRalan.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRalan.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                            "}" +
-                                        "]" +
+                                        "\"period\": {" +
+                                            "\"start\": \""+tbPemeriksaanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"" +
+                                        "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Communication/"+tbPemeriksaanRalan.getValueAt(i,38).toString());
+                            System.out.println("URL : "+link+"/CarePlan/"+tbPemeriksaanRalan.getValueAt(i,38).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Communication/"+tbPemeriksaanRalan.getValueAt(i,38).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbPemeriksaanRalan.getValueAt(i,38).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Instruksi : "+e);
@@ -179084,7 +179074,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 entrybuilder.setLength(0);
                             }
                             if(!tbPemeriksaanRalan.getValueAt(i,38).toString().equals("")){
-                                entrybuilder.append("{\"reference\": \"Communication/").append(tbPemeriksaanRalan.getValueAt(i,38).toString()).append("\"},");
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tbPemeriksaanRalan.getValueAt(i,38).toString()).append("\"},");
                             }
                             if(!tbPemeriksaanRalan.getValueAt(i,40).toString().equals("")){
                                 entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRalan.getValueAt(i,40).toString()).append("\"},");
@@ -240759,49 +240749,44 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Communication\"," +
-                                        "\"status\": \"completed\"," +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Instruksi Medik dan Keperawatan\"," +
+                                        "\"description\": \""+(tbPemeriksaanRanap.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
-                                                        "\"code\": \"instruction\"," +
-                                                        "\"display\": \"Instruction\"" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbPemeriksaanRanap.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"sent\": \""+tbPemeriksaanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recipient\": [" +
-                                            "{" +
-                                                "\"reference\": \"Patient/"+idpasien+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"sender\": {" +
+                                        "\"author\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}," +
-                                        "\"payload\": [" +
-                                            "{" +
-                                                "\"contentString\": \""+((tbPemeriksaanRanap.getValueAt(i,35).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                            "}" +
-                                        "]" +
+                                        "\"period\": {" +
+                                            "\"start\": \""+tbPemeriksaanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"" +
+                                        "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Communication");
+                            System.out.println("URL : "+link+"/CarePlan");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Communication", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
                             if(!response.asText().equals("")){
-                                if(Sequel.mengedittf("pemeriksaan_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_communication_instruksi=?",4,new String[]{
+                                if(Sequel.mengedittf("pemeriksaan_ranap","no_rawat=? and tgl_perawatan=? and jam_rawat=?","id_careplan_instruksi=?",4,new String[]{
                                         response.asText(),tbPemeriksaanRanap.getValueAt(i,1).toString(),tbPemeriksaanRanap.getValueAt(i,8).toString().substring(0,10),tbPemeriksaanRanap.getValueAt(i,8).toString().substring(11,19)
                                     })==true){
                                     tbPemeriksaanRanap.setValueAt(response.asText(), i,36);
@@ -240943,7 +240928,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 entrybuilder.setLength(0);
                             }
                             if(!tbPemeriksaanRanap.getValueAt(i,36).toString().equals("")){
-                                entrybuilder.append("{\"reference\": \"Communication/").append(tbPemeriksaanRanap.getValueAt(i,36).toString()).append("\"},");
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tbPemeriksaanRanap.getValueAt(i,36).toString()).append("\"},");
                             }
                             if(!tbPemeriksaanRanap.getValueAt(i,38).toString().equals("")){
                                 entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRanap.getValueAt(i,38).toString()).append("\"},");
@@ -241028,45 +241013,40 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
-                                        "\"resourceType\": \"Communication\"," +
-                                        "\"id\": \""+tbPemeriksaanRanap.getValueAt(i,36).toString()+"\"," +
-                                        "\"status\": \"completed\"," +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tbPemeriksaanRanap.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Instruksi Medik dan Keperawatan\"," +
+                                        "\"description\": \""+(tbPemeriksaanRanap.getValueAt(i,37).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
                                                     "{" +
-                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/communication-category\"," +
-                                                        "\"code\": \"instruction\"," +
-                                                        "\"display\": \"Instruction\"" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
                                                     "}" +
                                                 "]" +
                                             "}" +
                                         "]," +
-                                        "\"subject\": {" +
-                                            "\"reference\": \"Patient/"+idpasien+"\"" +
-                                        "}," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbPemeriksaanRanap.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"sent\": \""+tbPemeriksaanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"recipient\": [" +
-                                            "{" +
-                                                "\"reference\": \"Patient/"+idpasien+"\"" +
-                                            "}" +
-                                        "]," +
-                                        "\"sender\": {" +
+                                        "\"author\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}," +
-                                        "\"payload\": [" +
-                                            "{" +
-                                                "\"contentString\": \""+((tbPemeriksaanRanap.getValueAt(i,35).toString().equals("")?"-":tbPemeriksaanRanap.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
-                                            "}" +
-                                        "]" +
+                                        "\"period\": {" +
+                                            "\"start\": \""+tbPemeriksaanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"" +
+                                        "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Communication/"+tbPemeriksaanRanap.getValueAt(i,36).toString());
+                            System.out.println("URL : "+link+"/CarePlan/"+tbPemeriksaanRanap.getValueAt(i,36).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Communication/"+tbPemeriksaanRanap.getValueAt(i,36).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbPemeriksaanRanap.getValueAt(i,36).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Instruksi : "+e);
@@ -241196,7 +241176,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                 entrybuilder.setLength(0);
                             }
                             if(!tbPemeriksaanRanap.getValueAt(i,36).toString().equals("")){
-                                entrybuilder.append("{\"reference\": \"Communication/").append(tbPemeriksaanRanap.getValueAt(i,36).toString()).append("\"},");
+                                entrybuilder.append("{\"reference\": \"CarePlan/").append(tbPemeriksaanRanap.getValueAt(i,36).toString()).append("\"},");
                             }
                             if(!tbPemeriksaanRanap.getValueAt(i,38).toString().equals("")){
                                 entrybuilder.append("{\"reference\": \"Observation/").append(tbPemeriksaanRanap.getValueAt(i,38).toString()).append("\"},");

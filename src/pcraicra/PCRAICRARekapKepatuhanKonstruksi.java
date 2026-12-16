@@ -931,11 +931,6 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
         root = mapper.readTree(myObj);
         dataproyek = root.path("pcraicrarekapkonstruksiproyek");
         myObj.close();
-        
-        myObj = new FileReader("./cache/pcraicrarekapkonstruksiitem.iyem");
-        root = mapper.readTree(myObj);
-        dataitem = root.path("pcraicrarekapkonstruksiitem");
-        myObj.close();
         root = null;
 
         cocokinduk=new boolean[dataproyek.size()];
@@ -1105,6 +1100,11 @@ public final class PCRAICRARekapKepatuhanKonstruksi extends javax.swing.JDialog 
             }
             try{
                 bacaData();
+                myObj = new FileReader("./cache/pcraicrarekapkonstruksiitem.iyem");
+                root = mapper.readTree(myObj);
+                dataitem = root.path("pcraicrarekapkonstruksiitem");
+                myObj.close();
+                root = null;
                 jumlahitemsesuai=new int[dataitem.size()];
                 jumlahitemtidaksesuai=new int[dataitem.size()];
                 periodemonitoring=new int[datamonitoring.size()];

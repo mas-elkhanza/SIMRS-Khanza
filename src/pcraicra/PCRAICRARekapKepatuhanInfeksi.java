@@ -956,11 +956,6 @@ public final class PCRAICRARekapKepatuhanInfeksi extends javax.swing.JDialog {
         root = mapper.readTree(myObj);
         dataproyek = root.path("pcraicrarekapinfeksiproyek");
         myObj.close();
-        
-        myObj = new FileReader("./cache/pcraicrarekapinfeksiitem.iyem");
-        root = mapper.readTree(myObj);
-        dataitem = root.path("pcraicrarekapinfeksiitem");
-        myObj.close();
         root = null;
 
         cocokinduk=new boolean[datapengkajianinfeksi.size()];
@@ -1142,6 +1137,11 @@ public final class PCRAICRARekapKepatuhanInfeksi extends javax.swing.JDialog {
             }
             try{
                 bacaData();
+                myObj = new FileReader("./cache/pcraicrarekapinfeksiitem.iyem");
+                root = mapper.readTree(myObj);
+                dataitem = root.path("pcraicrarekapinfeksiitem");
+                myObj.close();
+                root = null;
                 jumlahitemsesuai=new int[dataitem.size()];
                 jumlahitemtidaksesuai=new int[dataitem.size()];
                 periodemonitoring=new int[datamonitoring.size()];
