@@ -2188,20 +2188,20 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         isRawat();
         isPsien();
         ChkInput.setSelected(true);
-        isForm();
+        isForm(); 
         runBackground(() ->tampil());
     }
     
     private void isForm(){
         if(ChkInput.isSelected()==true){
-            if(this.getHeight()>526){
+            if(internalFrame1.getHeight()>586){
                 ChkInput.setVisible(false);
                 PanelInput.setPreferredSize(new Dimension(WIDTH,354));
                 FormInput.setVisible(true);      
                 ChkInput.setVisible(true);
             }else{
                 ChkInput.setVisible(false);
-                PanelInput.setPreferredSize(new Dimension(WIDTH,internalFrame1.getHeight()-230));
+                PanelInput.setPreferredSize(new Dimension(WIDTH,internalFrame1.getHeight()-175));
                 FormInput.setVisible(true);      
                 ChkInput.setVisible(true);
             }

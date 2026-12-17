@@ -1327,6 +1327,11 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         R1.setMargin(new java.awt.Insets(2, 0, 2, 2));
         R1.setName("R1"); // NOI18N
         R1.setPreferredSize(new java.awt.Dimension(95, 23));
+        R1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                R1ActionPerformed(evt);
+            }
+        });
         FormInput.add(R1);
         R1.setBounds(15, 300, 26, 23);
 
@@ -1390,6 +1395,11 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         R2.setMargin(new java.awt.Insets(2, 0, 2, 2));
         R2.setName("R2"); // NOI18N
         R2.setPreferredSize(new java.awt.Dimension(95, 23));
+        R2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                R2ActionPerformed(evt);
+            }
+        });
         FormInput.add(R2);
         R2.setBounds(15, 330, 26, 23);
 
@@ -2351,7 +2361,11 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_SG3KeyPressed
 
     private void SG4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG4ItemStateChanged
-        Nilai4.setText(SG4.getSelectedIndex()+"");
+        if(SG4.getSelectedIndex()==0){
+            Nilai4.setText("0");
+        }else{
+            Nilai4.setText("2");
+        }
         isTotal();
     }//GEN-LAST:event_SG4ItemStateChanged
 
@@ -2389,6 +2403,14 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     private void SG7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SG7KeyPressed
         Valid.pindah(evt,SG6,BtnSimpan);
     }//GEN-LAST:event_SG7KeyPressed
+
+    private void R1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_R1ActionPerformed
+        isTotal();
+    }//GEN-LAST:event_R1ActionPerformed
+
+    private void R2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_R2ActionPerformed
+        isTotal();
+    }//GEN-LAST:event_R2ActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(koneksiDB.CARICEPAT().equals("aktif")){
@@ -2667,7 +2689,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             BB.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             TBPB.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());

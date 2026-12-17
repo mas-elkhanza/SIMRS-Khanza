@@ -6341,7 +6341,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     if (!telaahresep.isVisible()) {
                         telaahresep.emptTeks();
                         telaahresep.isCek();
-                        telaahresep.setNoRm(NoResep,NoRawat,DTPCari2.getDate());
                     }
 
                     if (telaahresep.isVisible()) {
@@ -6349,6 +6348,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         return;
                     }
                     telaahresep.setVisible(true);
+                    telaahresep.setNoRm(NoResep,NoRawat,DTPCari2.getDate());
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
                 JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");

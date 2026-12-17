@@ -209,9 +209,9 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     private void initComponents() {
 
         jPopupMenu1 = new widget.PopupMenu();
-        MnSkriningInstrumenACRS = new widget.MenuItem();
-        MnSkriningInstrumenACRSESign = new widget.MenuItem();
-        MnSkriningInstrumenACRSSertisign = new widget.MenuItem();
+        MnSkriningInstrumenMentalEmosional = new widget.MenuItem();
+        MnSkriningInstrumenMentalEmosionalESign = new widget.MenuItem();
+        MnSkriningInstrumenMentalEmosionalSertisign = new widget.MenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
         LoadHTML = new widget.editorpane();
         Jk = new widget.TextBox();
@@ -283,24 +283,24 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         jLabel103 = new widget.Label();
         jLabel104 = new widget.Label();
         jLabel105 = new widget.Label();
-        ACRS1 = new widget.ComboBox();
-        ACRS2 = new widget.ComboBox();
-        ACRS3 = new widget.ComboBox();
-        ACRS4 = new widget.ComboBox();
-        ACRS5 = new widget.ComboBox();
-        ACRS6 = new widget.ComboBox();
+        MentalEmosional1 = new widget.ComboBox();
+        MentalEmosional2 = new widget.ComboBox();
+        MentalEmosional3 = new widget.ComboBox();
+        MentalEmosional4 = new widget.ComboBox();
+        MentalEmosional5 = new widget.ComboBox();
+        MentalEmosional6 = new widget.ComboBox();
         jLabel130 = new widget.Label();
-        NilaiACRS1 = new widget.TextBox();
+        NilaiMentalEmosional1 = new widget.TextBox();
         jLabel141 = new widget.Label();
         jLabel142 = new widget.Label();
         jLabel143 = new widget.Label();
         jLabel144 = new widget.Label();
         jLabel145 = new widget.Label();
-        NilaiACRS2 = new widget.TextBox();
-        NilaiACRS3 = new widget.TextBox();
-        NilaiACRS4 = new widget.TextBox();
-        NilaiACRS5 = new widget.TextBox();
-        NilaiACRS6 = new widget.TextBox();
+        NilaiMentalEmosional2 = new widget.TextBox();
+        NilaiMentalEmosional3 = new widget.TextBox();
+        NilaiMentalEmosional4 = new widget.TextBox();
+        NilaiMentalEmosional5 = new widget.TextBox();
+        NilaiMentalEmosional6 = new widget.TextBox();
         jLabel160 = new widget.Label();
         jLabel161 = new widget.Label();
         Kesimpulan = new widget.TextBox();
@@ -324,47 +324,47 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
-        MnSkriningInstrumenACRS.setBackground(new java.awt.Color(255, 255, 254));
-        MnSkriningInstrumenACRS.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnSkriningInstrumenACRS.setForeground(new java.awt.Color(50, 50, 50));
-        MnSkriningInstrumenACRS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnSkriningInstrumenACRS.setText("Formulir Skrining Mental Emosional");
-        MnSkriningInstrumenACRS.setName("MnSkriningInstrumenACRS"); // NOI18N
-        MnSkriningInstrumenACRS.setPreferredSize(new java.awt.Dimension(180, 26));
-        MnSkriningInstrumenACRS.addActionListener(new java.awt.event.ActionListener() {
+        MnSkriningInstrumenMentalEmosional.setBackground(new java.awt.Color(255, 255, 254));
+        MnSkriningInstrumenMentalEmosional.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSkriningInstrumenMentalEmosional.setForeground(new java.awt.Color(50, 50, 50));
+        MnSkriningInstrumenMentalEmosional.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSkriningInstrumenMentalEmosional.setText("Formulir Skrining Instrumen Mental Emosional");
+        MnSkriningInstrumenMentalEmosional.setName("MnSkriningInstrumenMentalEmosional"); // NOI18N
+        MnSkriningInstrumenMentalEmosional.setPreferredSize(new java.awt.Dimension(330, 26));
+        MnSkriningInstrumenMentalEmosional.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnSkriningInstrumenACRSActionPerformed(evt);
+                MnSkriningInstrumenMentalEmosionalActionPerformed(evt);
             }
         });
-        jPopupMenu1.add(MnSkriningInstrumenACRS);
+        jPopupMenu1.add(MnSkriningInstrumenMentalEmosional);
 
-        MnSkriningInstrumenACRSESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnSkriningInstrumenACRSESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnSkriningInstrumenACRSESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnSkriningInstrumenACRSESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnSkriningInstrumenACRSESign.setText("Formulir Skrining Mental Emosional PDF E-Sign");
-        MnSkriningInstrumenACRSESign.setName("MnSkriningInstrumenACRSESign"); // NOI18N
-        MnSkriningInstrumenACRSESign.setPreferredSize(new java.awt.Dimension(225, 26));
-        MnSkriningInstrumenACRSESign.addActionListener(new java.awt.event.ActionListener() {
+        MnSkriningInstrumenMentalEmosionalESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSkriningInstrumenMentalEmosionalESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSkriningInstrumenMentalEmosionalESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSkriningInstrumenMentalEmosionalESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSkriningInstrumenMentalEmosionalESign.setText("Formulir Skrining Instrumen Mental Emosional PDF E-Sign");
+        MnSkriningInstrumenMentalEmosionalESign.setName("MnSkriningInstrumenMentalEmosionalESign"); // NOI18N
+        MnSkriningInstrumenMentalEmosionalESign.setPreferredSize(new java.awt.Dimension(355, 26));
+        MnSkriningInstrumenMentalEmosionalESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnSkriningInstrumenACRSESignActionPerformed(evt);
+                MnSkriningInstrumenMentalEmosionalESignActionPerformed(evt);
             }
         });
-        jPopupMenu1.add(MnSkriningInstrumenACRSESign);
+        jPopupMenu1.add(MnSkriningInstrumenMentalEmosionalESign);
 
-        MnSkriningInstrumenACRSSertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnSkriningInstrumenACRSSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnSkriningInstrumenACRSSertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnSkriningInstrumenACRSSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnSkriningInstrumenACRSSertisign.setText("Formulir Skrining Mental Emosional PDF Sertisign");
-        MnSkriningInstrumenACRSSertisign.setName("MnSkriningInstrumenACRSSertisign"); // NOI18N
-        MnSkriningInstrumenACRSSertisign.setPreferredSize(new java.awt.Dimension(240, 26));
-        MnSkriningInstrumenACRSSertisign.addActionListener(new java.awt.event.ActionListener() {
+        MnSkriningInstrumenMentalEmosionalSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSkriningInstrumenMentalEmosionalSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSkriningInstrumenMentalEmosionalSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSkriningInstrumenMentalEmosionalSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSkriningInstrumenMentalEmosionalSertisign.setText("Formulir Skrining Instrumen Mental Emosional PDF Sertisign");
+        MnSkriningInstrumenMentalEmosionalSertisign.setName("MnSkriningInstrumenMentalEmosionalSertisign"); // NOI18N
+        MnSkriningInstrumenMentalEmosionalSertisign.setPreferredSize(new java.awt.Dimension(370, 26));
+        MnSkriningInstrumenMentalEmosionalSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnSkriningInstrumenACRSSertisignActionPerformed(evt);
+                MnSkriningInstrumenMentalEmosionalSertisignActionPerformed(evt);
             }
         });
-        jPopupMenu1.add(MnSkriningInstrumenACRSSertisign);
+        jPopupMenu1.add(MnSkriningInstrumenMentalEmosionalSertisign);
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
@@ -700,7 +700,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -714,7 +713,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -772,7 +770,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(192, 436));
+        PanelInput.setPreferredSize(new java.awt.Dimension(192, 376));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
@@ -835,7 +833,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
-        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
@@ -990,105 +987,105 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         FormInput.add(jLabel105);
         jLabel105.setBounds(44, 240, 25, 36);
 
-        ACRS1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        ACRS1.setName("ACRS1"); // NOI18N
-        ACRS1.addItemListener(new java.awt.event.ItemListener() {
+        MentalEmosional1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        MentalEmosional1.setName("MentalEmosional1"); // NOI18N
+        MentalEmosional1.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ACRS1ItemStateChanged(evt);
+                MentalEmosional1ItemStateChanged(evt);
             }
         });
-        ACRS1.addKeyListener(new java.awt.event.KeyAdapter() {
+        MentalEmosional1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                ACRS1KeyPressed(evt);
+                MentalEmosional1KeyPressed(evt);
             }
         });
-        FormInput.add(ACRS1);
-        ACRS1.setBounds(620, 90, 80, 23);
+        FormInput.add(MentalEmosional1);
+        MentalEmosional1.setBounds(620, 90, 80, 23);
 
-        ACRS2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        ACRS2.setName("ACRS2"); // NOI18N
-        ACRS2.addItemListener(new java.awt.event.ItemListener() {
+        MentalEmosional2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        MentalEmosional2.setName("MentalEmosional2"); // NOI18N
+        MentalEmosional2.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ACRS2ItemStateChanged(evt);
+                MentalEmosional2ItemStateChanged(evt);
             }
         });
-        ACRS2.addKeyListener(new java.awt.event.KeyAdapter() {
+        MentalEmosional2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                ACRS2KeyPressed(evt);
+                MentalEmosional2KeyPressed(evt);
             }
         });
-        FormInput.add(ACRS2);
-        ACRS2.setBounds(620, 120, 80, 23);
+        FormInput.add(MentalEmosional2);
+        MentalEmosional2.setBounds(620, 120, 80, 23);
 
-        ACRS3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        ACRS3.setName("ACRS3"); // NOI18N
-        ACRS3.addItemListener(new java.awt.event.ItemListener() {
+        MentalEmosional3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        MentalEmosional3.setName("MentalEmosional3"); // NOI18N
+        MentalEmosional3.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ACRS3ItemStateChanged(evt);
+                MentalEmosional3ItemStateChanged(evt);
             }
         });
-        ACRS3.addKeyListener(new java.awt.event.KeyAdapter() {
+        MentalEmosional3.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                ACRS3KeyPressed(evt);
+                MentalEmosional3KeyPressed(evt);
             }
         });
-        FormInput.add(ACRS3);
-        ACRS3.setBounds(620, 150, 80, 23);
+        FormInput.add(MentalEmosional3);
+        MentalEmosional3.setBounds(620, 150, 80, 23);
 
-        ACRS4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        ACRS4.setName("ACRS4"); // NOI18N
-        ACRS4.addItemListener(new java.awt.event.ItemListener() {
+        MentalEmosional4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        MentalEmosional4.setName("MentalEmosional4"); // NOI18N
+        MentalEmosional4.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ACRS4ItemStateChanged(evt);
+                MentalEmosional4ItemStateChanged(evt);
             }
         });
-        ACRS4.addKeyListener(new java.awt.event.KeyAdapter() {
+        MentalEmosional4.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                ACRS4KeyPressed(evt);
+                MentalEmosional4KeyPressed(evt);
             }
         });
-        FormInput.add(ACRS4);
-        ACRS4.setBounds(620, 180, 80, 23);
+        FormInput.add(MentalEmosional4);
+        MentalEmosional4.setBounds(620, 180, 80, 23);
 
-        ACRS5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        ACRS5.setName("ACRS5"); // NOI18N
-        ACRS5.addItemListener(new java.awt.event.ItemListener() {
+        MentalEmosional5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        MentalEmosional5.setName("MentalEmosional5"); // NOI18N
+        MentalEmosional5.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ACRS5ItemStateChanged(evt);
+                MentalEmosional5ItemStateChanged(evt);
             }
         });
-        ACRS5.addKeyListener(new java.awt.event.KeyAdapter() {
+        MentalEmosional5.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                ACRS5KeyPressed(evt);
+                MentalEmosional5KeyPressed(evt);
             }
         });
-        FormInput.add(ACRS5);
-        ACRS5.setBounds(620, 210, 80, 23);
+        FormInput.add(MentalEmosional5);
+        MentalEmosional5.setBounds(620, 210, 80, 23);
 
-        ACRS6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
-        ACRS6.setName("ACRS6"); // NOI18N
-        ACRS6.addItemListener(new java.awt.event.ItemListener() {
+        MentalEmosional6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        MentalEmosional6.setName("MentalEmosional6"); // NOI18N
+        MentalEmosional6.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                ACRS6ItemStateChanged(evt);
+                MentalEmosional6ItemStateChanged(evt);
             }
         });
-        ACRS6.addKeyListener(new java.awt.event.KeyAdapter() {
+        MentalEmosional6.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                ACRS6KeyPressed(evt);
+                MentalEmosional6KeyPressed(evt);
             }
         });
-        FormInput.add(ACRS6);
-        ACRS6.setBounds(620, 240, 80, 23);
+        FormInput.add(MentalEmosional6);
+        MentalEmosional6.setBounds(620, 240, 80, 23);
 
         jLabel130.setText("Nilai :");
         jLabel130.setName("jLabel130"); // NOI18N
         FormInput.add(jLabel130);
         jLabel130.setBounds(700, 90, 40, 23);
 
-        NilaiACRS1.setHighlighter(null);
-        NilaiACRS1.setName("NilaiACRS1"); // NOI18N
-        FormInput.add(NilaiACRS1);
-        NilaiACRS1.setBounds(744, 90, 45, 23);
+        NilaiMentalEmosional1.setHighlighter(null);
+        NilaiMentalEmosional1.setName("NilaiMentalEmosional1"); // NOI18N
+        FormInput.add(NilaiMentalEmosional1);
+        NilaiMentalEmosional1.setBounds(744, 90, 45, 23);
 
         jLabel141.setText("Nilai :");
         jLabel141.setName("jLabel141"); // NOI18N
@@ -1115,30 +1112,30 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         FormInput.add(jLabel145);
         jLabel145.setBounds(700, 240, 40, 23);
 
-        NilaiACRS2.setHighlighter(null);
-        NilaiACRS2.setName("NilaiACRS2"); // NOI18N
-        FormInput.add(NilaiACRS2);
-        NilaiACRS2.setBounds(744, 120, 45, 23);
+        NilaiMentalEmosional2.setHighlighter(null);
+        NilaiMentalEmosional2.setName("NilaiMentalEmosional2"); // NOI18N
+        FormInput.add(NilaiMentalEmosional2);
+        NilaiMentalEmosional2.setBounds(744, 120, 45, 23);
 
-        NilaiACRS3.setHighlighter(null);
-        NilaiACRS3.setName("NilaiACRS3"); // NOI18N
-        FormInput.add(NilaiACRS3);
-        NilaiACRS3.setBounds(744, 150, 45, 23);
+        NilaiMentalEmosional3.setHighlighter(null);
+        NilaiMentalEmosional3.setName("NilaiMentalEmosional3"); // NOI18N
+        FormInput.add(NilaiMentalEmosional3);
+        NilaiMentalEmosional3.setBounds(744, 150, 45, 23);
 
-        NilaiACRS4.setHighlighter(null);
-        NilaiACRS4.setName("NilaiACRS4"); // NOI18N
-        FormInput.add(NilaiACRS4);
-        NilaiACRS4.setBounds(744, 180, 45, 23);
+        NilaiMentalEmosional4.setHighlighter(null);
+        NilaiMentalEmosional4.setName("NilaiMentalEmosional4"); // NOI18N
+        FormInput.add(NilaiMentalEmosional4);
+        NilaiMentalEmosional4.setBounds(744, 180, 45, 23);
 
-        NilaiACRS5.setHighlighter(null);
-        NilaiACRS5.setName("NilaiACRS5"); // NOI18N
-        FormInput.add(NilaiACRS5);
-        NilaiACRS5.setBounds(744, 210, 45, 23);
+        NilaiMentalEmosional5.setHighlighter(null);
+        NilaiMentalEmosional5.setName("NilaiMentalEmosional5"); // NOI18N
+        FormInput.add(NilaiMentalEmosional5);
+        NilaiMentalEmosional5.setBounds(744, 210, 45, 23);
 
-        NilaiACRS6.setHighlighter(null);
-        NilaiACRS6.setName("NilaiACRS6"); // NOI18N
-        FormInput.add(NilaiACRS6);
-        NilaiACRS6.setBounds(744, 240, 45, 23);
+        NilaiMentalEmosional6.setHighlighter(null);
+        NilaiMentalEmosional6.setName("NilaiMentalEmosional6"); // NOI18N
+        FormInput.add(NilaiMentalEmosional6);
+        NilaiMentalEmosional6.setBounds(744, 240, 45, 23);
 
         jLabel160.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel160.setText("Kesan/Kesimpulan");
@@ -1161,7 +1158,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         FormInput.add(Kesimpulan);
         Kesimpulan.setBounds(144, 320, 645, 23);
 
-        jLabel162.setText("Total Nilai ACRS :");
+        jLabel162.setText("Total Nilai :");
         jLabel162.setName("jLabel162"); // NOI18N
         FormInput.add(jLabel162);
         jLabel162.setBounds(610, 270, 130, 23);
@@ -1435,7 +1432,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING INSTRUMEN ACRS<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING INSTRUMEN MENTAL EMOSIONAL<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -1497,7 +1494,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                         );
                         htmlContent=null;
 
-                        f = new File("DataSkriningInstrumenACRS.html");
+                        f = new File("DataSkriningInstrumenMentalEmosional.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -1513,7 +1510,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING INSTRUMEN ACRS<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING INSTRUMEN MENTAL EMOSIONAL<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -1575,7 +1572,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                         );
                         htmlContent=null;
 
-                        f = new File("DataSkriningInstrumenACRS.wps");
+                        f = new File("DataSkriningInstrumenMentalEmosional.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -1591,7 +1588,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING INSTRUMEN ACRS<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING INSTRUMEN MENTAL EMOSIONAL<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -1653,7 +1650,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                         );
                         htmlContent=null;
 
-                        f = new File("DataSkriningInstrumenACRS.xls");
+                        f = new File("DataSkriningInstrumenMentalEmosional.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
@@ -1819,7 +1816,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
 
     }//GEN-LAST:event_BtnPetugasKeyPressed
 
-    private void MnSkriningInstrumenACRSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenACRSActionPerformed
+    private void MnSkriningInstrumenMentalEmosionalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenMentalEmosionalActionPerformed
         if(tbObat.getSelectedRow()>-1){
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
@@ -1841,9 +1838,9 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
                     "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
         }
-    }//GEN-LAST:event_MnSkriningInstrumenACRSActionPerformed
+    }//GEN-LAST:event_MnSkriningInstrumenMentalEmosionalActionPerformed
 
-    private void MnSkriningInstrumenACRSESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenACRSESignActionPerformed
+    private void MnSkriningInstrumenMentalEmosionalESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenMentalEmosionalESignActionPerformed
         if(tbObat.getSelectedRow()>-1){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString())){
                 WindowPhrase.setAlwaysOnTop(true);
@@ -1853,9 +1850,9 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
         }
-    }//GEN-LAST:event_MnSkriningInstrumenACRSESignActionPerformed
+    }//GEN-LAST:event_MnSkriningInstrumenMentalEmosionalESignActionPerformed
 
-    private void MnSkriningInstrumenACRSSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenACRSSertisignActionPerformed
+    private void MnSkriningInstrumenMentalEmosionalSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenMentalEmosionalSertisignActionPerformed
         if(tbObat.getSelectedRow()>-1){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString())){
                 Map<String, Object> param = new HashMap<>();
@@ -1920,7 +1917,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
         }
-    }//GEN-LAST:event_MnSkriningInstrumenACRSSertisignActionPerformed
+    }//GEN-LAST:event_MnSkriningInstrumenMentalEmosionalSertisignActionPerformed
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");
@@ -2057,62 +2054,62 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         isForm();
     }//GEN-LAST:event_ChkInputActionPerformed
 
-    private void ACRS1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ACRS1KeyPressed
-       Valid.pindah(evt,BtnPetugas,ACRS2);
-    }//GEN-LAST:event_ACRS1KeyPressed
+    private void MentalEmosional1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MentalEmosional1KeyPressed
+       Valid.pindah(evt,BtnPetugas,MentalEmosional2);
+    }//GEN-LAST:event_MentalEmosional1KeyPressed
 
-    private void ACRS2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ACRS2KeyPressed
-        Valid.pindah(evt,ACRS1,ACRS3);
-    }//GEN-LAST:event_ACRS2KeyPressed
+    private void MentalEmosional2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MentalEmosional2KeyPressed
+        Valid.pindah(evt,MentalEmosional1,MentalEmosional3);
+    }//GEN-LAST:event_MentalEmosional2KeyPressed
 
-    private void ACRS3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ACRS3KeyPressed
-        Valid.pindah(evt,ACRS2,ACRS4);
-    }//GEN-LAST:event_ACRS3KeyPressed
+    private void MentalEmosional3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MentalEmosional3KeyPressed
+        Valid.pindah(evt,MentalEmosional2,MentalEmosional4);
+    }//GEN-LAST:event_MentalEmosional3KeyPressed
 
-    private void ACRS4KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ACRS4KeyPressed
-        Valid.pindah(evt,ACRS3,ACRS5);
-    }//GEN-LAST:event_ACRS4KeyPressed
+    private void MentalEmosional4KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MentalEmosional4KeyPressed
+        Valid.pindah(evt,MentalEmosional3,MentalEmosional5);
+    }//GEN-LAST:event_MentalEmosional4KeyPressed
 
-    private void ACRS5KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ACRS5KeyPressed
-        Valid.pindah(evt,ACRS4,ACRS6);
-    }//GEN-LAST:event_ACRS5KeyPressed
+    private void MentalEmosional5KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MentalEmosional5KeyPressed
+        Valid.pindah(evt,MentalEmosional4,MentalEmosional6);
+    }//GEN-LAST:event_MentalEmosional5KeyPressed
 
-    private void ACRS6KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ACRS6KeyPressed
-        Valid.pindah(evt,ACRS5,Kesimpulan);
-    }//GEN-LAST:event_ACRS6KeyPressed
+    private void MentalEmosional6KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MentalEmosional6KeyPressed
+        Valid.pindah(evt,MentalEmosional5,Kesimpulan);
+    }//GEN-LAST:event_MentalEmosional6KeyPressed
 
-    private void ACRS1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS1ItemStateChanged
-        NilaiACRS1.setText(Integer.toString(ACRS1.getSelectedIndex()));
+    private void MentalEmosional1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MentalEmosional1ItemStateChanged
+        NilaiMentalEmosional1.setText(Integer.toString(MentalEmosional1.getSelectedIndex()));
         isTotal();
-    }//GEN-LAST:event_ACRS1ItemStateChanged
+    }//GEN-LAST:event_MentalEmosional1ItemStateChanged
 
-    private void ACRS2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS2ItemStateChanged
-        NilaiACRS2.setText(Integer.toString(ACRS2.getSelectedIndex()));
+    private void MentalEmosional2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MentalEmosional2ItemStateChanged
+        NilaiMentalEmosional2.setText(Integer.toString(MentalEmosional2.getSelectedIndex()));
         isTotal();
-    }//GEN-LAST:event_ACRS2ItemStateChanged
+    }//GEN-LAST:event_MentalEmosional2ItemStateChanged
 
-    private void ACRS3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS3ItemStateChanged
-       NilaiACRS3.setText(Integer.toString(ACRS3.getSelectedIndex()));
+    private void MentalEmosional3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MentalEmosional3ItemStateChanged
+       NilaiMentalEmosional3.setText(Integer.toString(MentalEmosional3.getSelectedIndex()));
        isTotal();
-    }//GEN-LAST:event_ACRS3ItemStateChanged
+    }//GEN-LAST:event_MentalEmosional3ItemStateChanged
 
-    private void ACRS4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS4ItemStateChanged
-        NilaiACRS4.setText(Integer.toString(ACRS4.getSelectedIndex()));
+    private void MentalEmosional4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MentalEmosional4ItemStateChanged
+        NilaiMentalEmosional4.setText(Integer.toString(MentalEmosional4.getSelectedIndex()));
         isTotal();
-    }//GEN-LAST:event_ACRS4ItemStateChanged
+    }//GEN-LAST:event_MentalEmosional4ItemStateChanged
 
-    private void ACRS5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS5ItemStateChanged
-        NilaiACRS5.setText(Integer.toString(ACRS5.getSelectedIndex()));
+    private void MentalEmosional5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MentalEmosional5ItemStateChanged
+        NilaiMentalEmosional5.setText(Integer.toString(MentalEmosional5.getSelectedIndex()));
         isTotal();
-    }//GEN-LAST:event_ACRS5ItemStateChanged
+    }//GEN-LAST:event_MentalEmosional5ItemStateChanged
 
-    private void ACRS6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS6ItemStateChanged
-       NilaiACRS6.setText(Integer.toString(ACRS6.getSelectedIndex()));
+    private void MentalEmosional6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MentalEmosional6ItemStateChanged
+       NilaiMentalEmosional6.setText(Integer.toString(MentalEmosional6.getSelectedIndex()));
        isTotal();
-    }//GEN-LAST:event_ACRS6ItemStateChanged
+    }//GEN-LAST:event_MentalEmosional6ItemStateChanged
 
     private void KesimpulanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KesimpulanKeyPressed
-        Valid.pindah(evt,ACRS6,BtnSimpan);
+        Valid.pindah(evt,MentalEmosional6,BtnSimpan);
     }//GEN-LAST:event_KesimpulanKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
@@ -2157,12 +2154,12 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private widget.ComboBox ACRS1;
-    private widget.ComboBox ACRS2;
-    private widget.ComboBox ACRS3;
-    private widget.ComboBox ACRS4;
-    private widget.ComboBox ACRS5;
-    private widget.ComboBox ACRS6;
+    private widget.ComboBox MentalEmosional1;
+    private widget.ComboBox MentalEmosional2;
+    private widget.ComboBox MentalEmosional3;
+    private widget.ComboBox MentalEmosional4;
+    private widget.ComboBox MentalEmosional5;
+    private widget.ComboBox MentalEmosional6;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnBukaURL;
@@ -2191,15 +2188,15 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnSkriningInstrumenACRS;
-    private widget.MenuItem MnSkriningInstrumenACRSESign;
-    private widget.MenuItem MnSkriningInstrumenACRSSertisign;
-    private widget.TextBox NilaiACRS1;
-    private widget.TextBox NilaiACRS2;
-    private widget.TextBox NilaiACRS3;
-    private widget.TextBox NilaiACRS4;
-    private widget.TextBox NilaiACRS5;
-    private widget.TextBox NilaiACRS6;
+    private widget.MenuItem MnSkriningInstrumenMentalEmosional;
+    private widget.MenuItem MnSkriningInstrumenMentalEmosionalESign;
+    private widget.MenuItem MnSkriningInstrumenMentalEmosionalSertisign;
+    private widget.TextBox NilaiMentalEmosional1;
+    private widget.TextBox NilaiMentalEmosional2;
+    private widget.TextBox NilaiMentalEmosional3;
+    private widget.TextBox NilaiMentalEmosional4;
+    private widget.TextBox NilaiMentalEmosional5;
+    private widget.TextBox NilaiMentalEmosional6;
     private widget.TextBox NmPetugas;
     private javax.swing.JPanel PanelInput;
     private widget.PasswordBox Phrase;
@@ -2340,22 +2337,22 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     }
     
     public void emptTeks() {
-        ACRS1.setSelectedIndex(0);
-        NilaiACRS1.setText("0");
-        ACRS2.setSelectedIndex(0);
-        NilaiACRS2.setText("0");
-        ACRS3.setSelectedIndex(0);
-        NilaiACRS3.setText("0");
-        ACRS4.setSelectedIndex(0);
-        NilaiACRS4.setText("0");
-        ACRS5.setSelectedIndex(0);
-        NilaiACRS5.setText("0");
-        ACRS6.setSelectedIndex(0);
-        NilaiACRS6.setText("0");
+        MentalEmosional1.setSelectedIndex(0);
+        NilaiMentalEmosional1.setText("0");
+        MentalEmosional2.setSelectedIndex(0);
+        NilaiMentalEmosional2.setText("0");
+        MentalEmosional3.setSelectedIndex(0);
+        NilaiMentalEmosional3.setText("0");
+        MentalEmosional4.setSelectedIndex(0);
+        NilaiMentalEmosional4.setText("0");
+        MentalEmosional5.setSelectedIndex(0);
+        NilaiMentalEmosional5.setText("0");
+        MentalEmosional6.setSelectedIndex(0);
+        NilaiMentalEmosional6.setText("0");
         TotalNilai.setText("0");
         Kesimpulan.setText("Kondisi Normal");
         Tanggal.setDate(new Date());
-        ACRS1.requestFocus();
+        MentalEmosional1.requestFocus();
     } 
 
     private void getData() {
@@ -2368,18 +2365,18 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
             Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
-            ACRS1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            NilaiACRS1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            ACRS2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            NilaiACRS2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            ACRS3.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
-            NilaiACRS3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            ACRS4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            NilaiACRS4.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
-            ACRS5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
-            NilaiACRS5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
-            ACRS6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
-            NilaiACRS6.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
+            MentalEmosional1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
+            NilaiMentalEmosional1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            MentalEmosional2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+            NilaiMentalEmosional2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
+            MentalEmosional3.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            NilaiMentalEmosional3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
+            MentalEmosional4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
+            NilaiMentalEmosional4.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
+            MentalEmosional5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
+            NilaiMentalEmosional5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
+            MentalEmosional6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
+            NilaiMentalEmosional6.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
             TotalNilai.setText(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
             Kesimpulan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());  
@@ -2431,10 +2428,17 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     
     private void isForm(){
         if(ChkInput.isSelected()==true){
-            ChkInput.setVisible(false);
-            PanelInput.setPreferredSize(new Dimension(WIDTH,internalFrame1.getHeight()-175));
-            FormInput.setVisible(true);      
-            ChkInput.setVisible(true);
+            if(internalFrame1.getHeight()>548){
+                ChkInput.setVisible(false);
+                PanelInput.setPreferredSize(new Dimension(WIDTH,376));
+                FormInput.setVisible(true);      
+                ChkInput.setVisible(true);
+            }else{
+                ChkInput.setVisible(false);
+                PanelInput.setPreferredSize(new Dimension(WIDTH,internalFrame1.getHeight()-175));
+                FormInput.setVisible(true);      
+                ChkInput.setVisible(true);
+            }
         }else if(ChkInput.isSelected()==false){           
             ChkInput.setVisible(false);            
             PanelInput.setPreferredSize(new Dimension(WIDTH,20));
@@ -2529,8 +2533,8 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","no_rawat=?,tanggal=?,nip=?,pernyataanmentalemosional1=?,nilai_mental_emosional1=?,pernyataanmentalemosional2=?,nilai_mental_emosional2=?,pernyataanmentalemosional3=?,nilai_mental_emosional3=?,pernyataanmentalemosional4=?,nilai_mental_emosional4=?,pernyataanmentalemosional5=?,nilai_mental_emosional5=?,"+
                 "pernyataanmentalemosional6=?,nilai_mental_emosional6=?,nilai_total_mental_emosional=?,kesimpulan=?",18,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
-                ACRS1.getSelectedItem().toString(),NilaiACRS1.getText(),ACRS2.getSelectedItem().toString(),NilaiACRS2.getText(),ACRS3.getSelectedItem().toString(),NilaiACRS3.getText(),ACRS4.getSelectedItem().toString(),NilaiACRS4.getText(), 
-                ACRS5.getSelectedItem().toString(),NilaiACRS5.getText(),ACRS6.getSelectedItem().toString(),NilaiACRS6.getText(), 
+                MentalEmosional1.getSelectedItem().toString(),NilaiMentalEmosional1.getText(),MentalEmosional2.getSelectedItem().toString(),NilaiMentalEmosional2.getText(),MentalEmosional3.getSelectedItem().toString(),NilaiMentalEmosional3.getText(),MentalEmosional4.getSelectedItem().toString(),NilaiMentalEmosional4.getText(), 
+                MentalEmosional5.getSelectedItem().toString(),NilaiMentalEmosional5.getText(),MentalEmosional6.getSelectedItem().toString(),NilaiMentalEmosional6.getText(), 
                 TotalNilai.getText(),Kesimpulan.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
                tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
@@ -2541,18 +2545,18 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                tbObat.setValueAt(KdPetugas.getText(),tbObat.getSelectedRow(),5);
                tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),6);
                tbObat.setValueAt(Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),tbObat.getSelectedRow(),7);
-               tbObat.setValueAt(ACRS1.getSelectedItem().toString(),tbObat.getSelectedRow(),8);
-               tbObat.setValueAt(NilaiACRS1.getText(),tbObat.getSelectedRow(),9);
-               tbObat.setValueAt(ACRS2.getSelectedItem().toString(),tbObat.getSelectedRow(),10);
-               tbObat.setValueAt(NilaiACRS2.getText(),tbObat.getSelectedRow(),11);
-               tbObat.setValueAt(ACRS3.getSelectedItem().toString(),tbObat.getSelectedRow(),12);
-               tbObat.setValueAt(NilaiACRS3.getText(),tbObat.getSelectedRow(),13);
-               tbObat.setValueAt(ACRS4.getSelectedItem().toString(),tbObat.getSelectedRow(),14);
-               tbObat.setValueAt(NilaiACRS4.getText(),tbObat.getSelectedRow(),15);
-               tbObat.setValueAt(ACRS5.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
-               tbObat.setValueAt(NilaiACRS5.getText(),tbObat.getSelectedRow(),17);
-               tbObat.setValueAt(ACRS6.getSelectedItem().toString(),tbObat.getSelectedRow(),18);
-               tbObat.setValueAt(NilaiACRS6.getText(),tbObat.getSelectedRow(),19);
+               tbObat.setValueAt(MentalEmosional1.getSelectedItem().toString(),tbObat.getSelectedRow(),8);
+               tbObat.setValueAt(NilaiMentalEmosional1.getText(),tbObat.getSelectedRow(),9);
+               tbObat.setValueAt(MentalEmosional2.getSelectedItem().toString(),tbObat.getSelectedRow(),10);
+               tbObat.setValueAt(NilaiMentalEmosional2.getText(),tbObat.getSelectedRow(),11);
+               tbObat.setValueAt(MentalEmosional3.getSelectedItem().toString(),tbObat.getSelectedRow(),12);
+               tbObat.setValueAt(NilaiMentalEmosional3.getText(),tbObat.getSelectedRow(),13);
+               tbObat.setValueAt(MentalEmosional4.getSelectedItem().toString(),tbObat.getSelectedRow(),14);
+               tbObat.setValueAt(NilaiMentalEmosional4.getText(),tbObat.getSelectedRow(),15);
+               tbObat.setValueAt(MentalEmosional5.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
+               tbObat.setValueAt(NilaiMentalEmosional5.getText(),tbObat.getSelectedRow(),17);
+               tbObat.setValueAt(MentalEmosional6.getSelectedItem().toString(),tbObat.getSelectedRow(),18);
+               tbObat.setValueAt(NilaiMentalEmosional6.getText(),tbObat.getSelectedRow(),19);
                tbObat.setValueAt(TotalNilai.getText(),tbObat.getSelectedRow(),20);
                tbObat.setValueAt(Kesimpulan.getText(),tbObat.getSelectedRow(),21);
                emptTeks();
@@ -2574,14 +2578,14 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     private void simpan() {
         if(Sequel.menyimpantf("skrining_instrumen_mental_emosional","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",17,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
-            ACRS1.getSelectedItem().toString(),NilaiACRS1.getText(),ACRS2.getSelectedItem().toString(),NilaiACRS2.getText(),ACRS3.getSelectedItem().toString(),NilaiACRS3.getText(),ACRS4.getSelectedItem().toString(),NilaiACRS4.getText(), 
-            ACRS5.getSelectedItem().toString(),NilaiACRS5.getText(),ACRS6.getSelectedItem().toString(),NilaiACRS6.getText(), 
+            MentalEmosional1.getSelectedItem().toString(),NilaiMentalEmosional1.getText(),MentalEmosional2.getSelectedItem().toString(),NilaiMentalEmosional2.getText(),MentalEmosional3.getSelectedItem().toString(),NilaiMentalEmosional3.getText(),MentalEmosional4.getSelectedItem().toString(),NilaiMentalEmosional4.getText(), 
+            MentalEmosional5.getSelectedItem().toString(),NilaiMentalEmosional5.getText(),MentalEmosional6.getSelectedItem().toString(),NilaiMentalEmosional6.getText(), 
             TotalNilai.getText(),Kesimpulan.getText()
         })==true){
             tabMode.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),Jk.getText(),KdPetugas.getText(),NmPetugas.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
-                ACRS1.getSelectedItem().toString(),NilaiACRS1.getText(),ACRS2.getSelectedItem().toString(),NilaiACRS2.getText(),ACRS3.getSelectedItem().toString(),NilaiACRS3.getText(),ACRS4.getSelectedItem().toString(),NilaiACRS4.getText(), 
-                ACRS5.getSelectedItem().toString(),NilaiACRS5.getText(),ACRS6.getSelectedItem().toString(),NilaiACRS6.getText(), 
+                MentalEmosional1.getSelectedItem().toString(),NilaiMentalEmosional1.getText(),MentalEmosional2.getSelectedItem().toString(),NilaiMentalEmosional2.getText(),MentalEmosional3.getSelectedItem().toString(),NilaiMentalEmosional3.getText(),MentalEmosional4.getSelectedItem().toString(),NilaiMentalEmosional4.getText(), 
+                MentalEmosional5.getSelectedItem().toString(),NilaiMentalEmosional5.getText(),MentalEmosional6.getSelectedItem().toString(),NilaiMentalEmosional6.getText(), 
                 TotalNilai.getText(),Kesimpulan.getText()
             });
             LCount.setText(""+tabMode.getRowCount());
@@ -2592,8 +2596,8 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     private void isTotal() {
         try {
             TotalNilai.setText(""+(
-                    Integer.parseInt(NilaiACRS1.getText())+Integer.parseInt(NilaiACRS2.getText())+Integer.parseInt(NilaiACRS3.getText())+
-                    Integer.parseInt(NilaiACRS4.getText())+Integer.parseInt(NilaiACRS5.getText())+Integer.parseInt(NilaiACRS6.getText())
+                    Integer.parseInt(NilaiMentalEmosional1.getText())+Integer.parseInt(NilaiMentalEmosional2.getText())+Integer.parseInt(NilaiMentalEmosional3.getText())+
+                    Integer.parseInt(NilaiMentalEmosional4.getText())+Integer.parseInt(NilaiMentalEmosional5.getText())+Integer.parseInt(NilaiMentalEmosional6.getText())
             ));
             if(Integer.parseInt(TotalNilai.getText())>=1){
                 Kesimpulan.setText("Anak Kemungkinan Mengalami Masalah Mental Emosional");
