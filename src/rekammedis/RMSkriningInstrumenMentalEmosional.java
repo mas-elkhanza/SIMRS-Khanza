@@ -78,7 +78,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private int i=0;    
+    private int i=0,total=0;
     private DlgCariPetugas petugas;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -1833,7 +1833,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,"+
                     "skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,"+
                     "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,"+
-                    ""+
                     "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
                     "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
@@ -1869,7 +1868,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                         "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,"+
                         "skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,"+
                         "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,"+
-                        ""+
                         "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
                         "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
@@ -1984,7 +1982,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                         "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,"+
                         "skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,"+
                         "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,"+
-                        ""+
                         "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
                         "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
@@ -2278,7 +2275,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,"+
                     "skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,"+
                     "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,"+
-                    ""+
                     "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
                     "where skrining_instrumen_mental_emosional.tanggal between ? and ? order by skrining_instrumen_mental_emosional.tanggal ");
@@ -2288,7 +2284,6 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,"+
                     "skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,"+
                     "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,"+
-                    ""+
                     "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
                     "where skrining_instrumen_mental_emosional.tanggal between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or "+
@@ -2595,11 +2590,10 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     
     private void isTotal() {
         try {
-            TotalNilai.setText(""+(
-                    Integer.parseInt(NilaiMentalEmosional1.getText())+Integer.parseInt(NilaiMentalEmosional2.getText())+Integer.parseInt(NilaiMentalEmosional3.getText())+
-                    Integer.parseInt(NilaiMentalEmosional4.getText())+Integer.parseInt(NilaiMentalEmosional5.getText())+Integer.parseInt(NilaiMentalEmosional6.getText())
-            ));
-            if(Integer.parseInt(TotalNilai.getText())>=1){
+            total=Integer.parseInt(NilaiMentalEmosional1.getText())+Integer.parseInt(NilaiMentalEmosional2.getText())+Integer.parseInt(NilaiMentalEmosional3.getText())+
+                  Integer.parseInt(NilaiMentalEmosional4.getText())+Integer.parseInt(NilaiMentalEmosional5.getText())+Integer.parseInt(NilaiMentalEmosional6.getText());
+            TotalNilai.setText(""+total);
+            if(total>=1){
                 Kesimpulan.setText("Anak Kemungkinan Mengalami Masalah Mental Emosional");
             }else{
                 Kesimpulan.setText("Kondisi Normal");
