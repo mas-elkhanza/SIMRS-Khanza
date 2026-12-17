@@ -57,7 +57,7 @@ import org.jfree.data.category.DefaultCategoryDataset;
  *
  * @author perpustakaan
  */
-public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
+public final class DlgRekapPasienIsolasi extends javax.swing.JDialog {
     private final DefaultTableModel tabModeIsolasi,tabModeKriteria,tabModeDiagnosa,tabModePasien;
     private Connection koneksi=koneksiDB.condb();
     private validasi Valid=new validasi();
@@ -84,14 +84,14 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
     private int[][] jenisisolasi,tandajenis;
     private long[] lamadetik;
     private boolean[] cocokregistrasi;
-    private String cari="",tahun="",nomor="";
+    private String cari="",tahun="",jenisperiode="",nomor="";
     private String[] daftardiagnosa;
     private Integer[] urutan;
 
-    /** Creates new form RMRekapPasienIsolasi
+    /** Creates new form DlgRekapPasienIsolasi
      * @param parent
      * @param modal */
-    public RMRekapPasienIsolasi(java.awt.Frame parent, boolean modal) {
+    public DlgRekapPasienIsolasi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.setLocation(8,1);
@@ -999,7 +999,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>REKAP PASIEN ISOLASI<br>TAHUN ").append(tahun+" ("+CmbPeriode.getSelectedItem().toString().toUpperCase()+")").append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>REKAP PASIEN ISOLASI<br>TAHUN ").append(tahun+" ("+jenisperiode.toUpperCase()+")").append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -1064,7 +1064,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>REKAP PASIEN ISOLASI<br>TAHUN ").append(tahun+" ("+CmbPeriode.getSelectedItem().toString().toUpperCase()+")").append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>REKAP PASIEN ISOLASI<br>TAHUN ").append(tahun+" ("+jenisperiode.toUpperCase()+")").append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -1129,7 +1129,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                                    append("<font size='2' face='Tahoma'>REKAP PASIEN ISOLASI<br>TAHUN ").append(tahun+" ("+CmbPeriode.getSelectedItem().toString().toUpperCase()+")").append("<br><br></font>").
+                                                    append("<font size='2' face='Tahoma'>REKAP PASIEN ISOLASI<br>TAHUN ").append(tahun+" ("+jenisperiode.toUpperCase()+")").append("<br><br></font>").
                                                 append("</td>").
                                             append("</tr>").
                                             append("<tr class='isi'>").
@@ -1241,7 +1241,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                             dcd.setValue(Integer.parseInt(tbIsolasi.getValueAt(i,10).toString()),"Protective",tbIsolasi.getValueAt(i,0).toString());
                         }
                         freeChart=ChartFactory.createStackedBarChart("Grafik Jenis Isolasi Pasien","Periode","Jumlah Pasien",dcd,PlotOrientation.VERTICAL,true,true,false);
-                        freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+tahun));
+                        freeChart.addSubtitle(new TextTitle("Periode "+jenisperiode+" Tahun "+tahun));
                         if(!TCari.getText().trim().equals("")){
                             freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
                         }
@@ -1271,7 +1271,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                             }
                         }
                         freeChart=ChartFactory.createLineChart("Grafik Rata-rata Lama Isolasi","Periode","Hari",dcd,PlotOrientation.VERTICAL,true,true,false);
-                        freeChart.addSubtitle(new TextTitle("Periode "+CmbPeriode.getSelectedItem()+" Tahun "+tahun));
+                        freeChart.addSubtitle(new TextTitle("Periode "+jenisperiode+" Tahun "+tahun));
                         if(!TCari.getText().trim().equals("")){
                             freeChart.addSubtitle(new TextTitle("Key Word : "+TCari.getText().trim()));
                         }
@@ -1445,7 +1445,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            RMRekapPasienIsolasi dialog = new RMRekapPasienIsolasi(new javax.swing.JFrame(), true);
+            DlgRekapPasienIsolasi dialog = new DlgRekapPasienIsolasi(new javax.swing.JFrame(), true);
             dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent e) {
@@ -1629,11 +1629,6 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
         datamasuk = root.path("rekappasienisolasimasuk");
         myObj.close();
         
-        myObj = new FileReader("./cache/rekappasienisolasikeluar"+tahun+".iyem");
-        root = mapper.readTree(myObj);
-        datakeluar = root.path("rekappasienisolasikeluar");
-        myObj.close();
-        
         myObj = new FileReader("./cache/rekappasienisolasiregistrasi"+tahun+".iyem");
         root = mapper.readTree(myObj);
         dataregistrasi = root.path("rekappasienisolasiregistrasi");
@@ -1681,6 +1676,14 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                 registrasimasuk[i]=-1;
             }
         }
+    }
+
+    private void bacaKeluar() throws Exception{
+        myObj = new FileReader("./cache/rekappasienisolasikeluar"+tahun+".iyem");
+        root = mapper.readTree(myObj);
+        datakeluar = root.path("rekappasienisolasikeluar");
+        myObj.close();
+        root = null;
 
         registrasikeluar=new int[datakeluar.size()];
         indeksregistrasi=0;
@@ -1799,8 +1802,10 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
         Valid.tabelKosong(tabModeDiagnosa);
         Valid.tabelKosong(tabModePasien);
         tahun=ThnCari.getSelectedItem().toString();
+        jenisperiode=CmbPeriode.getSelectedItem().toString();
         try{
             bacaData();
+            bacaKeluar();
             dikaji=new int[13];
             masuk=new int[13];
             tetap=new int[13];
@@ -1826,7 +1831,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                         nomor=datamasuk.get(i).path("NoRawat").asText();
                         nomorpasien++;
                     }
-                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                    if(jenisperiode.equals("Bulanan")){
                         periode=Integer.parseInt(datamasuk.get(i).path("Tanggal").asText().substring(5,7));
                     }else{
                         periode=(Integer.parseInt(datamasuk.get(i).path("Tanggal").asText().substring(5,7))+2)/3;
@@ -1913,7 +1918,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                         nomor=datakeluar.get(i).path("NoRawat").asText();
                         nomorpasien++;
                     }
-                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                    if(jenisperiode.equals("Bulanan")){
                         periode=Integer.parseInt(datakeluar.get(i).path("Tanggal").asText().substring(5,7));
                     }else{
                         periode=(Integer.parseInt(datakeluar.get(i).path("Tanggal").asText().substring(5,7))+2)/3;
@@ -1930,7 +1935,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
             }
             for(i=0;i<jumlahepisode;i++){
                 if((akhirepisode[i]>=0)&&(registrasikeluar[akhirepisode[i]]>=0)&&datakeluar.get(akhirepisode[i]).path("Tanggal").asText().startsWith(tahun)){
-                    if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+                    if(jenisperiode.equals("Bulanan")){
                         periode=Integer.parseInt(datakeluar.get(akhirepisode[i]).path("Tanggal").asText().substring(5,7));
                     }else{
                         periode=(Integer.parseInt(datakeluar.get(akhirepisode[i]).path("Tanggal").asText().substring(5,7))+2)/3;
@@ -1941,7 +1946,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
                     lamadetik[0]=lamadetik[0]+Duration.between(LocalDateTime.parse(datamasuk.get(awalepisode[i]).path("Tanggal").asText().replace(" ","T")),LocalDateTime.parse(datakeluar.get(akhirepisode[i]).path("Tanggal").asText().replace(" ","T"))).getSeconds();
                 }
             }
-            if(CmbPeriode.getSelectedItem().toString().equals("Bulanan")){
+            if(jenisperiode.equals("Bulanan")){
                 for(i=1;i<=12;i++){
                     if((dikaji[i]>0)||(keluar[i]>0)){
                         tabModeIsolasi.addRow(new Object[]{
@@ -2380,6 +2385,7 @@ public final class RMRekapPasienIsolasi extends javax.swing.JDialog {
             }else if(TabRincian.getSelectedIndex()==2){
                 try{
                     bacaData();
+                    bacaKeluar();
                     urutan=new Integer[jumlahepisode];
                     jumlahkelompok=0;
                     for(i=0;i<jumlahepisode;i++){

@@ -48,7 +48,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,tabModeSkriningInstrumenESAT;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -556,6 +556,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelSkriningInstrumenACRS();
         siapkanTabelSkriningInstrumenAMT();
         siapkanTabelSkriningInstrumenESAT();
+        siapkanTabelSkriningMentalEmosional();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -29918,6 +29919,115 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbSkriningInstrumenESAT.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelSkriningMentalEmosional() {
+        tabModeSkriningMentalEmosional=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pernyataanmentalemosional1","Nilai Mental Emosional1","ID Observation Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas","Pernyataanmentalemosional2",
+                "Nilai Mental Emosional2","ID Observation Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga","Pernyataanmentalemosional3","Nilai Mental Emosional3","ID Observation Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan","Pernyataanmentalemosional4",
+                "Nilai Mental Emosional4","ID Observation Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan","Pernyataanmentalemosional5","Nilai Mental Emosional5","ID Observation Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian","Pernyataanmentalemosional6",
+                "Nilai Mental Emosional6","ID Observation Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi","Nilai Total Mental Emosional","ID Observation Total Skor","Kesimpulan","ID Observation Kesimpulan","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningMentalEmosional.setModel(tabModeSkriningMentalEmosional);
+        tbSkriningMentalEmosional.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningMentalEmosional.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 34; i++) {
+            TableColumn column = tbSkriningMentalEmosional.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(180);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningMentalEmosional.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -30567,6 +30677,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalSkriningInstrumenESAT = new widget.InternalFrame();
         ScrollSkriningInstrumenESAT = new widget.ScrollPane();
         tbSkriningInstrumenESAT = new widget.Table();
+        internalSkriningMentalEmosional = new widget.InternalFrame();
+        ScrollSkriningMentalEmosional = new widget.ScrollPane();
+        tbSkriningMentalEmosional = new widget.Table();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -34394,6 +34507,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Skrining Instrumen ESAT", internalSkriningInstrumenESAT);
 
+        internalSkriningMentalEmosional.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningMentalEmosional.setName("internalSkriningMentalEmosional"); // NOI18N
+        internalSkriningMentalEmosional.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningMentalEmosional.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningMentalEmosional.setName("ScrollSkriningMentalEmosional"); // NOI18N
+        ScrollSkriningMentalEmosional.setOpaque(true);
+
+        tbSkriningMentalEmosional.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningMentalEmosional.setName("tbSkriningMentalEmosional"); // NOI18N
+        ScrollSkriningMentalEmosional.setViewportView(tbSkriningMentalEmosional);
+
+        internalSkriningMentalEmosional.add(ScrollSkriningMentalEmosional, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Mental Emosional", internalSkriningMentalEmosional);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -35356,6 +35485,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="SKRINING INSTRUMEN ESAT";
                 namaFile="DataSatuSehatCompositionRMESkriningInstrumenESAT";
                 break;
+            case 188:
+                tabel=tbSkriningMentalEmosional;
+                judul="SKRINING MENTAL EMOSIONAL";
+                namaFile="DataSatuSehatCompositionRMESkriningMentalEmosional";
+                break;
             default:
                 break;
         }
@@ -35894,6 +36028,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimSkriningInstrumenAMT();
         }else if(TabRawat.getSelectedIndex()==187){
             KirimSkriningInstrumenESAT();
+        }else if(TabRawat.getSelectedIndex()==188){
+            KirimSkriningMentalEmosional();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -36650,6 +36786,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 187:
                 for(i=0;i<tbSkriningInstrumenESAT.getRowCount();i++){
                     tbSkriningInstrumenESAT.setValueAt(true,i,0);
+                }   break;
+            case 188:
+                for(i=0;i<tbSkriningMentalEmosional.getRowCount();i++){
+                    tbSkriningMentalEmosional.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -37410,6 +37550,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbSkriningInstrumenESAT.getRowCount();i++){
                     tbSkriningInstrumenESAT.setValueAt(false,i,0);
                 }   break;
+            case 188:
+                for(i=0;i<tbSkriningMentalEmosional.getRowCount();i++){
+                    tbSkriningMentalEmosional.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -37994,6 +38138,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 187:
                 runBackground(() ->tampilSkriningInstrumenESAT());
                 break;
+            case 188:
+                runBackground(() ->tampilSkriningMentalEmosional());
+                break;
             default:
                 break;
         }
@@ -38471,6 +38618,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateSkriningInstrumenAMT();
         }else if(TabRawat.getSelectedIndex()==187){
             UpdateSkriningInstrumenESAT();
+        }else if(TabRawat.getSelectedIndex()==188){
+            UpdateSkriningMentalEmosional();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -38993,6 +39142,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollSkriningInstrumenACRS;
     private widget.ScrollPane ScrollSkriningInstrumenAMT;
     private widget.ScrollPane ScrollSkriningInstrumenESAT;
+    private widget.ScrollPane ScrollSkriningMentalEmosional;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -39183,6 +39333,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalSkriningInstrumenACRS;
     private widget.InternalFrame internalSkriningInstrumenAMT;
     private widget.InternalFrame internalSkriningInstrumenESAT;
+    private widget.InternalFrame internalSkriningMentalEmosional;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -39383,6 +39534,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbSkriningInstrumenACRS;
     private widget.Table tbSkriningInstrumenAMT;
     private widget.Table tbSkriningInstrumenESAT;
+    private widget.Table tbSkriningMentalEmosional;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -53051,6 +53203,64 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
         }
         LCount.setText(""+tabModeSkriningInstrumenESAT.getRowCount());
+    }
+
+    private void tampilSkriningMentalEmosional() {
+        Valid.tabelKosong(tabModeSkriningMentalEmosional);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_instrumen_mental_emosional.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.id_observation_mental1,"+
+               "skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.id_observation_mental2,"+
+               "skrining_instrumen_mental_emosional.pernyataanmentalemosional3,skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.id_observation_mental3,"+
+               "skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.id_observation_mental4,"+
+               "skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,skrining_instrumen_mental_emosional.id_observation_mental5,"+
+               "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,skrining_instrumen_mental_emosional.id_observation_mental6,"+
+               "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.id_observation_total,skrining_instrumen_mental_emosional.kesimpulan,"+
+               "skrining_instrumen_mental_emosional.id_observation_kesimpulan,ifnull((select petugas.nama from petugas where petugas.nip=skrining_instrumen_mental_emosional.nip),'') as nip,skrining_instrumen_mental_emosional.id_observation_petugas,"+
+               "skrining_instrumen_mental_emosional.id_composition "+
+               "from reg_periksa inner join skrining_instrumen_mental_emosional on reg_periksa.no_rawat=skrining_instrumen_mental_emosional.no_rawat inner join pegawai on skrining_instrumen_mental_emosional.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_instrumen_mental_emosional.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningMentalEmosional.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("pernyataanmentalemosional1"),rs.getString("nilai_mental_emosional1"),rs.getString("id_observation_mental1"),
+                        rs.getString("pernyataanmentalemosional2"),rs.getString("nilai_mental_emosional2"),rs.getString("id_observation_mental2"),rs.getString("pernyataanmentalemosional3"),
+                        rs.getString("nilai_mental_emosional3"),rs.getString("id_observation_mental3"),rs.getString("pernyataanmentalemosional4"),rs.getString("nilai_mental_emosional4"),
+                        rs.getString("id_observation_mental4"),rs.getString("pernyataanmentalemosional5"),rs.getString("nilai_mental_emosional5"),rs.getString("id_observation_mental5"),
+                        rs.getString("pernyataanmentalemosional6"),rs.getString("nilai_mental_emosional6"),rs.getString("id_observation_mental6"),rs.getString("nilai_total_mental_emosional"),
+                        rs.getString("id_observation_total"),rs.getString("kesimpulan"),rs.getString("id_observation_kesimpulan"),rs.getString("nip"),rs.getString("id_observation_petugas"),
+                        rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeSkriningMentalEmosional.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -483856,6 +484066,1288 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                             iyembuilder3=null;
                         }catch(Exception e){
                             System.out.println("Notifikasi Composition Skrining Instrumen ESAT : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningMentalEmosional() {
+        for(i=0;i<tbSkriningMentalEmosional.getRowCount();i++){
+            if(tbSkriningMentalEmosional.getValueAt(i,0).toString().equals("true")&&(!tbSkriningMentalEmosional.getValueAt(i,4).toString().equals(""))&&(!tbSkriningMentalEmosional.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningMentalEmosional.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningMentalEmosional.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas
+                    if(tbSkriningMentalEmosional.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"55929007\"," +
+                                                    "\"display\": \"Feeling irritable\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,9).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_mental1=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga
+                    if(tbSkriningMentalEmosional.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"105411000\"," +
+                                                    "\"display\": \"Social withdrawal\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,12).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_mental2=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan
+                    if(tbSkriningMentalEmosional.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,15).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_mental3=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan
+                    if(tbSkriningMentalEmosional.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"48694002\"," +
+                                                    "\"display\": \"Anxiety\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,18).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_mental4=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian
+                    if(tbSkriningMentalEmosional.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"26329005\"," +
+                                                    "\"display\": \"Poor concentration\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,21).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_mental5=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi
+                    if(tbSkriningMentalEmosional.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"286933003\"," +
+                                                    "\"display\": \"Confusional state\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,24).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_mental6=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(tbSkriningMentalEmosional.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningMentalEmosional.getValueAt(i,27).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_total=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,28);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(tbSkriningMentalEmosional.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningMentalEmosional.getValueAt(i,29).toString().equals("")?"-":tbSkriningMentalEmosional.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_kesimpulan=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,30);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningMentalEmosional.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningMentalEmosional.getValueAt(i,31).toString().equals("")?"-":tbSkriningMentalEmosional.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Mental Emosional
+                    if(!tbSkriningMentalEmosional.getValueAt(i,11).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,14).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,17).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,20).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,23).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,26).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,28).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,30).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,32).toString().equals("")&&tbSkriningMentalEmosional.getValueAt(i,33).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Mental Emosional\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kuesioner Mental Emosional\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,26).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor Total\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,30).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,32).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_instrumen_mental_emosional","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbSkriningMentalEmosional.getValueAt(i,1).toString()
+                                })==true){
+                                    tbSkriningMentalEmosional.setValueAt(response.asText(),i,33);
+                                    tbSkriningMentalEmosional.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Mental Emosional : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningMentalEmosional() {
+        for(i=0;i<tbSkriningMentalEmosional.getRowCount();i++){
+            if(tbSkriningMentalEmosional.getValueAt(i,0).toString().equals("true")&&(!tbSkriningMentalEmosional.getValueAt(i,4).toString().equals(""))&&(!tbSkriningMentalEmosional.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningMentalEmosional.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningMentalEmosional.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas
+                    if(!tbSkriningMentalEmosional.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"55929007\"," +
+                                                    "\"display\": \"Feeling irritable\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,9).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 1 - Marah Tanpa Sebab Yang Jelas : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga
+                    if(!tbSkriningMentalEmosional.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"105411000\"," +
+                                                    "\"display\": \"Social withdrawal\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,12).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 2 - Menghindar Dari Teman Atau Keluarga : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan
+                    if(!tbSkriningMentalEmosional.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,15).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 3 - Berperilaku Merusak Dan Menentang Lingkungan : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan
+                    if(!tbSkriningMentalEmosional.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"48694002\"," +
+                                                    "\"display\": \"Anxiety\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,18).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 4 - Ketakutan Atau Kecemasan Berlebihan : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian
+                    if(!tbSkriningMentalEmosional.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"26329005\"," +
+                                                    "\"display\": \"Poor concentration\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,21).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 5 - Konsentrasi Buruk Atau Mudah Beralih Perhatian : "+e);
+                        }
+                    }
+
+                    //Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi
+                    if(!tbSkriningMentalEmosional.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"286933003\"," +
+                                                    "\"display\": \"Confusional state\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningMentalEmosional.getValueAt(i,24).toString()+"; Skor : "+tbSkriningMentalEmosional.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pertanyaan 6 - Perilaku Kebingungan Sehingga Sulit Berkomunikasi : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tbSkriningMentalEmosional.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningMentalEmosional.getValueAt(i,27).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,28).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(!tbSkriningMentalEmosional.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,30).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningMentalEmosional.getValueAt(i,29).toString().equals("")?"-":tbSkriningMentalEmosional.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,30).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,30).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningMentalEmosional.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Mental Emosional - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningMentalEmosional.getValueAt(i,31).toString().equals("")?"-":tbSkriningMentalEmosional.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningMentalEmosional.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Mental Emosional
+                    if(!tbSkriningMentalEmosional.getValueAt(i,11).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,14).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,17).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,20).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,23).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,26).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,28).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,30).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,32).toString().equals("")&&!tbSkriningMentalEmosional.getValueAt(i,33).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningMentalEmosional.getValueAt(i,33).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningMentalEmosional.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningMentalEmosional.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Mental Emosional\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Kuesioner Mental Emosional\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,26).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor Total\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,28).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,30).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningMentalEmosional.getValueAt(i,32).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningMentalEmosional.getValueAt(i,33).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningMentalEmosional.getValueAt(i,33).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningMentalEmosional.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Mental Emosional : "+e);
                         }
                     }
                     masalahbuilder=null;

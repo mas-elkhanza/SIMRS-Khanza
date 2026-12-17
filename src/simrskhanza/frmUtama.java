@@ -705,7 +705,7 @@ import kepegawaian.DlgAuditFasilitasKebersihanTangan;
 import kepegawaian.DlgRekapKepatuhanKebersihanTangan;
 import kepegawaian.DlgRekapKepatuhanBundleHAIs;
 import kepegawaian.DlgRekapKepatuhanAuditPPI;
-import laporan.RMRekapPasienIsolasi;
+import laporan.DlgRekapPasienIsolasi;
 import kepegawaian.DlgAuditKamarJenazah;
 import kepegawaian.DlgDokter;
 import kepegawaian.DlgPetugas;
@@ -19174,7 +19174,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private void btnRekapPasienIsolasiActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         isTutup();
-        RMRekapPasienIsolasi form=new RMRekapPasienIsolasi(this,false);
+        DlgRekapPasienIsolasi form=new DlgRekapPasienIsolasi(this,false);
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
         form.setVisible(true);

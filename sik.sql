@@ -39785,6 +39785,57 @@ LOCK TABLES `skrining_instrumen_esat` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `skrining_instrumen_mental_emosional`
+--
+
+DROP TABLE IF EXISTS `skrining_instrumen_mental_emosional`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `skrining_instrumen_mental_emosional` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nip` varchar(20) NOT NULL,
+  `pernyataanmentalemosional1` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_mental_emosional1` tinyint(4) DEFAULT NULL,
+  `pernyataanmentalemosional2` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_mental_emosional2` tinyint(4) DEFAULT NULL,
+  `pernyataanmentalemosional3` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_mental_emosional3` tinyint(4) DEFAULT NULL,
+  `pernyataanmentalemosional4` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_mental_emosional4` tinyint(4) DEFAULT NULL,
+  `pernyataanmentalemosional5` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_mental_emosional5` tinyint(4) DEFAULT NULL,
+  `pernyataanmentalemosional6` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_mental_emosional6` tinyint(4) DEFAULT NULL,
+  `nilai_total_mental_emosional` tinyint(4) DEFAULT NULL,
+  `kesimpulan` varchar(100) DEFAULT NULL,
+  `id_observation_mental1` varchar(40) DEFAULT '',
+  `id_observation_mental2` varchar(40) DEFAULT '',
+  `id_observation_mental3` varchar(40) DEFAULT '',
+  `id_observation_mental4` varchar(40) DEFAULT '',
+  `id_observation_mental5` varchar(40) DEFAULT '',
+  `id_observation_mental6` varchar(40) DEFAULT '',
+  `id_observation_total` varchar(40) DEFAULT '',
+  `id_observation_kesimpulan` varchar(40) DEFAULT '',
+  `id_observation_petugas` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`),
+  KEY `nip` (`nip`),
+  CONSTRAINT `skrining_instrumen_mental_emosional_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `skrining_instrumen_mental_emosional_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `skrining_instrumen_mental_emosional`
+--
+
+LOCK TABLES `skrining_instrumen_mental_emosional` WRITE;
+/*!40000 ALTER TABLE `skrining_instrumen_mental_emosional` DISABLE KEYS */;
+/*!40000 ALTER TABLE `skrining_instrumen_mental_emosional` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `skrining_instrumen_sdq`
 --
 
@@ -49436,4 +49487,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-17  7:30:41
+-- Dump completed on 2026-12-17  8:25:55
