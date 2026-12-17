@@ -184,6 +184,36 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 		<property name="com.jaspersoft.studio.field.label" value="png_jawab"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="penjab"/>
 	</field>
+	<variable name="umurbulan" class="java.lang.Integer">
+		<variableExpression><![CDATA[$F{sttsumur}.equals("Th")?$F{umurdaftar}*12:($F{sttsumur}.equals("Bl")?$F{umurdaftar}:0)]]></variableExpression>
+	</variable>
+	<variable name="zbbu" class="java.lang.Double">
+		<variableExpression><![CDATA[$F{antropometri_bbperu}.matches("-?[0-9]+(\\.[0-9]+)?")?Double.valueOf($F{antropometri_bbperu}):null]]></variableExpression>
+	</variable>
+	<variable name="ztbu" class="java.lang.Double">
+		<variableExpression><![CDATA[$F{antropometri_tbperu}.matches("-?[0-9]+(\\.[0-9]+)?")?Double.valueOf($F{antropometri_tbperu}):null]]></variableExpression>
+	</variable>
+	<variable name="zbbtb" class="java.lang.Double">
+		<variableExpression><![CDATA[$F{antropometri_bbpertb}.matches("-?[0-9]+(\\.[0-9]+)?")?Double.valueOf($F{antropometri_bbpertb}):null]]></variableExpression>
+	</variable>
+	<variable name="imt" class="java.lang.Double">
+		<variableExpression><![CDATA[($F{antropometri_imt}!=null)&&$F{antropometri_imt}.matches("[0-9]+(\\.[0-9]+)?")?Double.valueOf($F{antropometri_imt}):null]]></variableExpression>
+	</variable>
+	<variable name="statusbbu" class="java.lang.String">
+		<variableExpression><![CDATA[($V{umurbulan}>60)||($V{zbbu}==null)?"":"BB/U : "+($V{zbbu}<-3?"Berat Badan Sangat Kurang":($V{zbbu}<-2?"Berat Badan Kurang":($V{zbbu}<=1?"Berat Badan Normal":"Risiko Berat Badan Lebih")))]]></variableExpression>
+	</variable>
+	<variable name="statustbu" class="java.lang.String">
+		<variableExpression><![CDATA[($V{umurbulan}>60)||($V{ztbu}==null)?"":($V{umurbulan}<24?"PB/U : ":"TB/U : ")+($V{ztbu}<-3?"Sangat Pendek":($V{ztbu}<-2?"Pendek":($V{ztbu}<=3?"Normal":"Tinggi")))]]></variableExpression>
+	</variable>
+	<variable name="statusbbtb" class="java.lang.String">
+		<variableExpression><![CDATA[($V{umurbulan}>60)||($V{zbbtb}==null)?"":($V{umurbulan}<24?"BB/PB : ":"BB/TB : ")+($V{zbbtb}<-3?"Gizi Buruk":($V{zbbtb}<-2?"Gizi Kurang":($V{zbbtb}<=1?"Gizi Baik":($V{zbbtb}<=2?"Berisiko Gizi Lebih":($V{zbbtb}<=3?"Gizi Lebih":"Obesitas")))))]]></variableExpression>
+	</variable>
+	<variable name="statusimt" class="java.lang.String">
+		<variableExpression><![CDATA[($V{umurbulan}<216)||($V{imt}==null)?"":"IMT : "+($V{imt}<17?"Sangat Kurus":($V{imt}<18.5?"Kurus":($V{imt}<=25?"Normal":($V{imt}<=27?"Gemuk":"Obesitas"))))]]></variableExpression>
+	</variable>
+	<variable name="statusgizi" class="java.lang.String">
+		<variableExpression><![CDATA[$V{statusbbu}+($V{statusbbu}.equals("")||$V{statustbu}.equals("")?"":", ")+$V{statustbu}+(($V{statusbbu}+$V{statustbu}).equals("")||$V{statusbbtb}.equals("")?"":", ")+$V{statusbbtb}+$V{statusimt}]]></variableExpression>
+	</variable>
 	<title>
 		<band height="804">
 			<textField>
@@ -436,7 +466,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[ANTROPOMERI :]]></text>
+				<text><![CDATA[ANTROPOMETRI :]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="26" y="172" width="30" height="14" uuid="8cad9dcf-a5f1-4d0e-a2aa-5cba490d4b09"/>
@@ -476,7 +506,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": "+$F{antropometri_imt}+" Kg/Cm"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": "+$F{antropometri_imt}+" Kg/m²"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="26" y="198" width="30" height="14" uuid="b0b2c972-eaae-42d0-9139-ea7d41915144"/>
@@ -507,13 +537,29 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 				<text><![CDATA[TL]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="214" width="557" height="1" uuid="e042cdf8-6bcb-4f3e-8d0e-3a10b20597a7"/>
+				<reportElement x="0" y="226" width="557" height="1" uuid="e042cdf8-6bcb-4f3e-8d0e-3a10b20597a7"/>
 				<graphicElement>
 					<pen lineWidth="0.75"/>
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement x="6" y="215" width="70" height="14" uuid="35797dd7-cb31-44c6-ae47-55c0ec294401"/>
+				<reportElement x="26" y="211" width="60" height="14" uuid="3f1c2a4e-6b7d-4c8e-9a10-1b2c3d4e5f60"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Status Gizi]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="86" y="211" width="469" height="14" uuid="4a2d3b5f-7c8e-4d9f-8b21-2c3d4e5f6a71"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[": "+($V{statusgizi}.equals("")?"-":$V{statusgizi})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="228" width="70" height="14" uuid="35797dd7-cb31-44c6-ae47-55c0ec294401"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
@@ -738,7 +784,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[RIWAYAT PESONAL :]]></text>
+				<text><![CDATA[RIWAYAT PERSONAL :]]></text>
 			</staticText>
 			<line>
 				<reportElement x="0" y="547" width="557" height="1" uuid="85133fe5-ee7d-4621-bb03-b0c5728275bd"/>
@@ -752,7 +798,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[DIAGNOSIS :]]></text>
+				<text><![CDATA[DIAGNOSIS GIZI :]]></text>
 			</staticText>
 			<line>
 				<reportElement x="0" y="603" width="557" height="1" uuid="516d25d0-6fdc-426f-a0e0-77f7a169e10a"/>
@@ -780,7 +826,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[MONOTORING DAN EVALUASI :]]></text>
+				<text><![CDATA[MONITORING DAN EVALUASI :]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
 				<reportElement x="85" y="115" width="207" height="14" uuid="527e3e76-406d-484c-9b4e-daf880c4233f"/>
@@ -890,7 +936,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": "+$F{antropometri_bbperu}+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": "+$F{antropometri_bbperu}+" SD"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="296" y="185" width="41" height="14" uuid="b2af6bc6-2b2c-4322-b7f8-2bca8556c5a0">
@@ -902,7 +948,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 				</textElement>
 				<text><![CDATA[BB/U]]></text>
 			</staticText>
-			<staticText>
+			<textField evaluationTime="Report">
 				<reportElement x="296" y="198" width="41" height="14" uuid="08e06850-63f7-4147-ba6f-ccb996823fc5">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -910,17 +956,17 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[TB/U]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA[$V{umurbulan}<24?"PB/U":"TB/U"]]></textFieldExpression>
+			</textField>
 			<textField>
 				<reportElement x="337" y="198" width="74" height="14" uuid="b259d7a4-71fd-4908-98f7-14694793ed08"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": "+$F{antropometri_tbperu}+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": "+$F{antropometri_tbperu}+" SD"]]></textFieldExpression>
 			</textField>
-			<staticText>
+			<textField evaluationTime="Report">
 				<reportElement x="440" y="172" width="41" height="14" uuid="a7ae0620-2321-4ffe-af46-1b4416b455e0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -928,15 +974,15 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[BB/TB]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA[$V{umurbulan}<24?"BB/PB":"BB/TB"]]></textFieldExpression>
+			</textField>
 			<textField>
 				<reportElement x="481" y="172" width="74" height="14" uuid="698bd205-a673-402d-be19-2c9adb82a570"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": "+$F{antropometri_bbpertb}+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": "+$F{antropometri_bbpertb}+" SD"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="481" y="185" width="74" height="14" uuid="62f70974-89ce-4a1b-b3fa-167b845f7b77"/>
@@ -944,7 +990,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[": "+$F{antropometri_llaperu}+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[": "+$F{antropometri_llaperu}+" SD"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="440" y="185" width="41" height="14" uuid="a48941a7-2269-4272-ac81-42d2391a0542">
@@ -957,7 +1003,7 @@ inner join petugas on asuhan_gizi.nip=petugas.nip]]>
 				<text><![CDATA[LiLA/U]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="26" y="230" width="529" height="37" uuid="26fe64a4-d00c-463b-b0d2-cef39ef68b28">
+				<reportElement x="26" y="243" width="529" height="24" uuid="26fe64a4-d00c-463b-b0d2-cef39ef68b28">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">

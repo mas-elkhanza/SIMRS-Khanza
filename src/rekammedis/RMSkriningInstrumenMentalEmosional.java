@@ -101,9 +101,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Petugas","Nama Petugas","Tanggal",
             "ME1","N.ME1","ME2","N.ME2","ME3","N.ME3","ME4","N.ME4","ME5","N.ME5",
-            "ME6","N.ME6",
-            "N.Total","Kesimpulan"
-            
+            "ME6","N.ME6","N.Total","Kesimpulan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -1428,7 +1426,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='30' align='center'>").
+                                append("<td valign='top' colspan='22' align='center'>").
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1506,7 +1504,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='30' align='center'>").
+                                append("<td valign='top' colspan='22' align='center'>").
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1584,7 +1582,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='30' align='center'>").
+                                append("<td valign='top' colspan='22' align='center'>").
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
@@ -1721,8 +1719,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
-            TCari.setText("");
+            BtnAllActionPerformed(null);
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -1813,7 +1810,7 @@ public final class RMSkriningInstrumenMentalEmosional extends javax.swing.JDialo
     }//GEN-LAST:event_BtnPetugasActionPerformed
 
     private void BtnPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPetugasKeyPressed
-
+        Valid.pindah(evt,Detik,MentalEmosional1);
     }//GEN-LAST:event_BtnPetugasKeyPressed
 
     private void MnSkriningInstrumenMentalEmosionalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningInstrumenMentalEmosionalActionPerformed

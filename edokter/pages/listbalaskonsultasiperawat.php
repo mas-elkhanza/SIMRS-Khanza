@@ -113,7 +113,7 @@
                 $tgl            = date("Y-m-d H:i:s");
                 if ((!empty($nopermintaan))&&(!empty($respon))&&(!empty($instruksi))&&(!empty($rencana))) {
                     try {
-                        Tambah3("jawaban_konsultasi_perawat","'$nopermintaan','$tgl','$respon','$instruksi','$rencana'");
+                        Tambah3("jawaban_konsultasi_perawat","'$nopermintaan','$tgl','$respon','$instruksi','$rencana','',''");
                         JSRedirect("index.php?act=KonsultasiPerawat");
                     } catch(mysqli_sql_exception $e){
                         if($e->getCode()==1062){

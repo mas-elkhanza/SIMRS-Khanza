@@ -2381,7 +2381,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_kanker_kolorektal","?,?,?,?,?,?,?,?,?,?,?,?","Data",12,new String[]{
+        if(Sequel.menyimpantf("skrining_kanker_kolorektal","?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",12,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             Polip.getSelectedItem().toString(),BabDarah.getSelectedItem().toString(),Reseksi.getSelectedItem().toString(),ColokDubur.getSelectedItem().toString(),
             KolorektalKeluaga.getSelectedItem().toString(),DarahSamar.getSelectedItem().toString(),Rujuk.getSelectedItem().toString(),Kesimpulan.getSelectedItem().toString(),

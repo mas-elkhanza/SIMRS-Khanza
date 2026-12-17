@@ -48,7 +48,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional,tabModeSkriningKankerKolorektal,tabModeSkriningFrailtySyndrome,tabModeSkriningTOLAC,tabModeChecklistPemberianFibrinolitik,tabModeRekonsiliasiObat;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -557,6 +557,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelSkriningInstrumenAMT();
         siapkanTabelSkriningInstrumenESAT();
         siapkanTabelSkriningMentalEmosional();
+        siapkanTabelSkriningKankerKolorektal();
+        siapkanTabelSkriningFrailtySyndrome();
+        siapkanTabelSkriningTOLAC();
+        siapkanTabelChecklistPemberianFibrinolitik();
+        siapkanTabelRekonsiliasiObat();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -577,6 +582,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         LoadHTMLAwalKeperawatanIGD.setEditorKit(kit);
         LoadHTMLAwalKeperawatanRalan.setEditable(true);
         LoadHTMLAwalKeperawatanRalan.setEditorKit(kit);
+        LoadHTMLRekonsiliasiObat.setEditable(true);
+        LoadHTMLRekonsiliasiObat.setEditorKit(kit);
         LoadHTMLAwalKeperawatanGigi.setEditable(true);
         LoadHTMLAwalKeperawatanGigi.setEditorKit(kit);
         LoadHTMLAwalKeperawatanBayi.setEditable(true);
@@ -612,6 +619,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         LoadHTMLIGDSekunder.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanIGD.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanRalan.setDocument(kit.createDefaultDocument());
+        LoadHTMLRekonsiliasiObat.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanGigi.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanBayi.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanKandungan.setDocument(kit.createDefaultDocument());
@@ -630,6 +638,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         isMenuAwalKeperawatanIGD();
         ChkAccorAwalKeperawatanRalan.setSelected(false);
         isMenuAwalKeperawatanRalan();
+        ChkAccorRekonsiliasiObat.setSelected(false);
+        isMenuRekonsiliasiObat();
         ChkAccorAwalKeperawatanGigi.setSelected(false);
         isMenuAwalKeperawatanGigi();
         ChkAccorAwalKeperawatanBayi.setSelected(false);
@@ -30028,6 +30038,676 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbSkriningMentalEmosional.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelSkriningKankerKolorektal() {
+        tabModeSkriningKankerKolorektal=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Riwayat Polip Adenomatosa","ID Observation Riwayat Polip Adenomatosa","Riwayat Bab Berdarah","ID Observation Riwayat BAB Berdarah Tanpa Hemoroid",
+                "Riwayat Reseksi Kuratif","ID Observation Riwayat Reseksi Kuratif Kanker Kolorektal","Colok Dubur","ID Observation Colok Dubur","Riwayat Kolorektal Keluarga","ID Observation Riwayat Kolorektal Di Keluarga","Darah Samar Feses",
+                "ID Observation Darah Samar Feses","Rujuk Faskes Lanjut","ID Observation Rujuk Ke Fasilitas Tingkat Lanjut","Kesimpulan","Keterangan Kesimpulan","ID Observation Kesimpulan","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningKankerKolorektal.setModel(tabModeSkriningKankerKolorektal);
+        tbSkriningKankerKolorektal.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningKankerKolorektal.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 29; i++) {
+            TableColumn column = tbSkriningKankerKolorektal.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(215);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningKankerKolorektal.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelSkriningFrailtySyndrome() {
+        tabModeSkriningFrailtySyndrome=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Resistensi","Nilai Resistensi","ID Observation Resistensi - Kesulitan Naik 10 Anak Tangga","Aktivitas","Nilai Aktivitas",
+                "ID Observation Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu","Penyakit Tidak Pernah","ID Observation Penyakit - Tidak Pernah","Penyakit Kanker","ID Observation Penyakit - Kanker","Penyakit Gagal Jantung","ID Observation Penyakit - Gagal Jantung",
+                "Penyakit Ginjal","ID Observation Penyakit - Ginjal","Penyakit Nyeri Dada","ID Observation Penyakit - Nyeri Dada","Penyakit Serangan Jantung","ID Observation Penyakit - Serangan Jantung","Penyakit Stroke","ID Observation Penyakit - Stroke","Penyakit Asma",
+                "ID Observation Penyakit - Asma","Penyakit Nyeri Sendi","ID Observation Penyakit - Nyeri Sendi","Penyakit Paru Kronis","ID Observation Penyakit - Paru Kronis","Penyakit Hipertensi","ID Observation Penyakit - Hipertensi","Penyakit Diabetes",
+                "ID Observation Penyakit - Diabetes","Nilai Penyakit","ID Observation Skor Penyakit","Usaha Berjalan","Nilai Usaha Berjalan","ID Observation Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter","Berat Badan","Nilai Berat Badan",
+                "ID Observation Hilangnya Berat Badan Dalam 1 Tahun","Nilai Total","ID Observation Total Skor","Hasil Skrining","Keterangan","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningFrailtySyndrome.setModel(tabModeSkriningFrailtySyndrome);
+        tbSkriningFrailtySyndrome.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningFrailtySyndrome.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 55; i++) {
+            TableColumn column = tbSkriningFrailtySyndrome.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(180);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(180);
+            }else if(i==36){
+                column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(180);
+            }else if(i==38){
+                column.setPreferredWidth(215);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(215);
+            }else if(i==41){
+                column.setPreferredWidth(180);
+            }else if(i==42){
+                column.setPreferredWidth(180);
+            }else if(i==43){
+                column.setPreferredWidth(215);
+            }else if(i==44){
+                column.setPreferredWidth(180);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(215);
+            }else if(i==47){
+                column.setPreferredWidth(180);
+            }else if(i==48){
+                column.setPreferredWidth(215);
+            }else if(i==49){
+                column.setPreferredWidth(180);
+            }else if(i==50){
+                column.setPreferredWidth(180);
+            }else if(i==51){
+                column.setPreferredWidth(215);
+            }else if(i==52){
+                column.setPreferredWidth(180);
+            }else if(i==53){
+                column.setPreferredWidth(215);
+            }else if(i==54){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningFrailtySyndrome.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelSkriningTOLAC() {
+        tabModeSkriningTOLAC=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Diagnosa","ID Condition Diagnosa","Gpa","ID Observation G P A","Jumlah Sc","Tahun Sc","Indikasi Sc","Jenis Insisi","ID Observation Riwayat SC Terakhir",
+                "Riwayat Pervaginam","ID Observation Riwayat Pervaginam","Tbj Gram","ID Observation TBJ (Gram)","Presentasi Janin","ID Observation Presentasi Janin","Inklusi Riwayat Sc","ID Observation Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah",
+                "Inklusi Panggul Adekuat","ID Observation Inklusi - Panggul Klinis Adekuat","Inklusi Janin Tunggal Kepala","ID Observation Inklusi - Janin Tunggal, Presentasi Kepala","Inklusi Tbj Sesuai","ID Observation Inklusi - TBJ Sesuai (Bukan Makrosomia Berat)",
+                "Eksklusi Sc Klasik Ruptur","ID Observation Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri","Eksklusi Sc 2X","ID Observation Eksklusi - Riwayat SC 2 Kali Atau Lebih","Eksklusi Plasenta Previa","ID Observation Eksklusi - Plasenta Previa Atau Letak Lintang",
+                "Edukasi Diberikan","ID Observation Edukasi Risiko Diberikan","Keterangan","ID Observation Keterangan","Kd Dokter","ID Observation Dokter","Kesimpulan","ID Careplan Kesimpulan","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbSkriningTOLAC.setModel(tabModeSkriningTOLAC);
+        tbSkriningTOLAC.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbSkriningTOLAC.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 47; i++) {
+            TableColumn column = tbSkriningTOLAC.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(180);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(180);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(215);
+            }else if(i==20){
+                column.setPreferredWidth(180);
+            }else if(i==21){
+                column.setPreferredWidth(215);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(215);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(215);
+            }else if(i==32){
+                column.setPreferredWidth(180);
+            }else if(i==33){
+                column.setPreferredWidth(215);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(215);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(215);
+            }else if(i==40){
+                column.setPreferredWidth(180);
+            }else if(i==41){
+                column.setPreferredWidth(215);
+            }else if(i==42){
+                column.setPreferredWidth(180);
+            }else if(i==43){
+                column.setPreferredWidth(215);
+            }else if(i==44){
+                column.setPreferredWidth(180);
+            }else if(i==45){
+                column.setPreferredWidth(215);
+            }else if(i==46){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbSkriningTOLAC.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelChecklistPemberianFibrinolitik() {
+        tabModeChecklistPemberianFibrinolitik=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kontra Indikasi1","Keterangan Kontra Indikasi1","ID Observation Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg",
+                "Kontra Indikasi2","Keterangan Kontra Indikasi2","ID Observation Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg","Kontra Indikasi3","Keterangan Kontra Indikasi3",
+                "ID Observation Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural","Kontra Indikasi4","Keterangan Kontra Indikasi4","ID Observation Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir",
+                "Kontra Indikasi5","Keterangan Kontra Indikasi5","ID Observation Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan","Kontra Indikasi6","Keterangan Kontra Indikasi6",
+                "ID Observation Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir","Kontra Indikasi7","Keterangan Kontra Indikasi7","ID Observation Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial","Kontra Indikasi8",
+                "Keterangan Kontra Indikasi8","ID Observation Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan","Kontra Indikasi9","Keterangan Kontra Indikasi9","ID Observation Kontra Indikasi 9 - Wanita Hamil","Kontra Indikasi10",
+                "Keterangan Kontra Indikasi10","ID Observation Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)","Risiko Tinggi1","Keterangan Risiko Tinggi1",
+                "ID Observation Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg","Risiko Tinggi2","Keterangan Risiko Tinggi2","ID Observation Risiko Tinggi 2 - Edema Paru (Rales)","Risiko Tinggi3","Keterangan Risiko Tinggi3",
+                "ID Observation Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)","Risiko Tinggi4","Keterangan Risiko Tinggi4","ID Observation Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik","Risiko Tinggi5","Keterangan Risiko Tinggi5",
+                "ID Observation Risiko Tinggi 5 - Memerlukan RJP","Kesimpulan","ID Observation Kesimpulan","Persyaratan Ekg Pre Streptase","ID Observation Persyaratan EKG Pre Streptase","Persyaratan Ekg Post Streptase","ID Observation Persyaratan EKG Post Streptase",
+                "Cek Troponin","ID Observation Persyaratan Cek Troponin","Nip","ID Observation Petugas","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbChecklistPemberianFibrinolitik.setModel(tabModeChecklistPemberianFibrinolitik);
+        tbChecklistPemberianFibrinolitik.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbChecklistPemberianFibrinolitik.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 65; i++) {
+            TableColumn column = tbChecklistPemberianFibrinolitik.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(180);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(180);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(180);
+            }else if(i==38){
+                column.setPreferredWidth(215);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(180);
+            }else if(i==41){
+                column.setPreferredWidth(215);
+            }else if(i==42){
+                column.setPreferredWidth(180);
+            }else if(i==43){
+                column.setPreferredWidth(180);
+            }else if(i==44){
+                column.setPreferredWidth(215);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(180);
+            }else if(i==47){
+                column.setPreferredWidth(215);
+            }else if(i==48){
+                column.setPreferredWidth(180);
+            }else if(i==49){
+                column.setPreferredWidth(180);
+            }else if(i==50){
+                column.setPreferredWidth(215);
+            }else if(i==51){
+                column.setPreferredWidth(180);
+            }else if(i==52){
+                column.setPreferredWidth(180);
+            }else if(i==53){
+                column.setPreferredWidth(215);
+            }else if(i==54){
+                column.setPreferredWidth(180);
+            }else if(i==55){
+                column.setPreferredWidth(215);
+            }else if(i==56){
+                column.setPreferredWidth(180);
+            }else if(i==57){
+                column.setPreferredWidth(215);
+            }else if(i==58){
+                column.setPreferredWidth(180);
+            }else if(i==59){
+                column.setPreferredWidth(215);
+            }else if(i==60){
+                column.setPreferredWidth(180);
+            }else if(i==61){
+                column.setPreferredWidth(215);
+            }else if(i==62){
+                column.setPreferredWidth(180);
+            }else if(i==63){
+                column.setPreferredWidth(215);
+            }else if(i==64){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbChecklistPemberianFibrinolitik.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
+    private void siapkanTabelRekonsiliasiObat() {
+        tabModeRekonsiliasiObat=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","No Rekonsiliasi","Rekonsiliasi Obat Saat","ID Observation Rekonsiliasi Obat Saat","Alergi Obat","Manifestasi Alergi","Dampak Alergi",
+                "ID Observation Alergi Obat","Nip","ID Observation Petugas","ID Composition","Diterima Farmasi","ID Observation Diterima Farmasi","Dikonfirmasi Apoteker","Apoteker","ID Observation Dikonfirmasi Apoteker","Diserahkan Ke Pasien",
+                "ID Observation Diserahkan Ke Pasien"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbRekonsiliasiObat.setModel(tabModeRekonsiliasiObat);
+        tbRekonsiliasiObat.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbRekonsiliasiObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 26; i++) {
+            TableColumn column = tbRekonsiliasiObat.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(180);
+            }else if(i==14){
+                column.setPreferredWidth(180);
+            }else if(i==15){
+                column.setPreferredWidth(215);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(115);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(115);
+            }else if(i==22){
+                column.setPreferredWidth(160);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(115);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbRekonsiliasiObat.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -30680,6 +31360,25 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalSkriningMentalEmosional = new widget.InternalFrame();
         ScrollSkriningMentalEmosional = new widget.ScrollPane();
         tbSkriningMentalEmosional = new widget.Table();
+        internalSkriningKankerKolorektal = new widget.InternalFrame();
+        ScrollSkriningKankerKolorektal = new widget.ScrollPane();
+        tbSkriningKankerKolorektal = new widget.Table();
+        internalSkriningFrailtySyndrome = new widget.InternalFrame();
+        ScrollSkriningFrailtySyndrome = new widget.ScrollPane();
+        tbSkriningFrailtySyndrome = new widget.Table();
+        internalSkriningTOLAC = new widget.InternalFrame();
+        ScrollSkriningTOLAC = new widget.ScrollPane();
+        tbSkriningTOLAC = new widget.Table();
+        internalChecklistPemberianFibrinolitik = new widget.InternalFrame();
+        ScrollChecklistPemberianFibrinolitik = new widget.ScrollPane();
+        tbChecklistPemberianFibrinolitik = new widget.Table();
+        internalRekonsiliasiObat = new widget.InternalFrame();
+        ScrollRekonsiliasiObat = new widget.ScrollPane();
+        tbRekonsiliasiObat = new widget.Table();
+        PanelAccorRekonsiliasiObat = new widget.PanelBiasa();
+        ChkAccorRekonsiliasiObat = new widget.CekBox();
+        ScrollHTMLRekonsiliasiObat = new widget.ScrollPane();
+        LoadHTMLRekonsiliasiObat = new widget.editorpane();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -34523,6 +35222,132 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Skrining Mental Emosional", internalSkriningMentalEmosional);
 
+        internalSkriningKankerKolorektal.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningKankerKolorektal.setName("internalSkriningKankerKolorektal"); // NOI18N
+        internalSkriningKankerKolorektal.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningKankerKolorektal.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningKankerKolorektal.setName("ScrollSkriningKankerKolorektal"); // NOI18N
+        ScrollSkriningKankerKolorektal.setOpaque(true);
+
+        tbSkriningKankerKolorektal.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningKankerKolorektal.setName("tbSkriningKankerKolorektal"); // NOI18N
+        ScrollSkriningKankerKolorektal.setViewportView(tbSkriningKankerKolorektal);
+
+        internalSkriningKankerKolorektal.add(ScrollSkriningKankerKolorektal, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Kanker Kolorektal", internalSkriningKankerKolorektal);
+
+        internalSkriningFrailtySyndrome.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningFrailtySyndrome.setName("internalSkriningFrailtySyndrome"); // NOI18N
+        internalSkriningFrailtySyndrome.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningFrailtySyndrome.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningFrailtySyndrome.setName("ScrollSkriningFrailtySyndrome"); // NOI18N
+        ScrollSkriningFrailtySyndrome.setOpaque(true);
+
+        tbSkriningFrailtySyndrome.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningFrailtySyndrome.setName("tbSkriningFrailtySyndrome"); // NOI18N
+        ScrollSkriningFrailtySyndrome.setViewportView(tbSkriningFrailtySyndrome);
+
+        internalSkriningFrailtySyndrome.add(ScrollSkriningFrailtySyndrome, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining Frailty Syndrome", internalSkriningFrailtySyndrome);
+
+        internalSkriningTOLAC.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalSkriningTOLAC.setName("internalSkriningTOLAC"); // NOI18N
+        internalSkriningTOLAC.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollSkriningTOLAC.setComponentPopupMenu(jPopupMenu1);
+        ScrollSkriningTOLAC.setName("ScrollSkriningTOLAC"); // NOI18N
+        ScrollSkriningTOLAC.setOpaque(true);
+
+        tbSkriningTOLAC.setComponentPopupMenu(jPopupMenu1);
+        tbSkriningTOLAC.setName("tbSkriningTOLAC"); // NOI18N
+        ScrollSkriningTOLAC.setViewportView(tbSkriningTOLAC);
+
+        internalSkriningTOLAC.add(ScrollSkriningTOLAC, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Skrining TOLAC", internalSkriningTOLAC);
+
+        internalChecklistPemberianFibrinolitik.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalChecklistPemberianFibrinolitik.setName("internalChecklistPemberianFibrinolitik"); // NOI18N
+        internalChecklistPemberianFibrinolitik.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollChecklistPemberianFibrinolitik.setComponentPopupMenu(jPopupMenu1);
+        ScrollChecklistPemberianFibrinolitik.setName("ScrollChecklistPemberianFibrinolitik"); // NOI18N
+        ScrollChecklistPemberianFibrinolitik.setOpaque(true);
+
+        tbChecklistPemberianFibrinolitik.setComponentPopupMenu(jPopupMenu1);
+        tbChecklistPemberianFibrinolitik.setName("tbChecklistPemberianFibrinolitik"); // NOI18N
+        ScrollChecklistPemberianFibrinolitik.setViewportView(tbChecklistPemberianFibrinolitik);
+
+        internalChecklistPemberianFibrinolitik.add(ScrollChecklistPemberianFibrinolitik, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Check List Pemberian Fibrinolitik", internalChecklistPemberianFibrinolitik);
+
+        internalRekonsiliasiObat.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalRekonsiliasiObat.setName("internalRekonsiliasiObat"); // NOI18N
+        internalRekonsiliasiObat.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollRekonsiliasiObat.setComponentPopupMenu(jPopupMenu1);
+        ScrollRekonsiliasiObat.setName("ScrollRekonsiliasiObat"); // NOI18N
+        ScrollRekonsiliasiObat.setOpaque(true);
+
+        tbRekonsiliasiObat.setComponentPopupMenu(jPopupMenu1);
+        tbRekonsiliasiObat.setName("tbRekonsiliasiObat"); // NOI18N
+        tbRekonsiliasiObat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbRekonsiliasiObatMouseClicked(evt);
+            }
+        });
+        tbRekonsiliasiObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbRekonsiliasiObatKeyPressed(evt);
+            }
+        });
+        ScrollRekonsiliasiObat.setViewportView(tbRekonsiliasiObat);
+
+        internalRekonsiliasiObat.add(ScrollRekonsiliasiObat, java.awt.BorderLayout.CENTER);
+
+        PanelAccorRekonsiliasiObat.setBackground(new java.awt.Color(255, 255, 255));
+        PanelAccorRekonsiliasiObat.setName("PanelAccorRekonsiliasiObat"); // NOI18N
+        PanelAccorRekonsiliasiObat.setPreferredSize(new java.awt.Dimension(470, 43));
+        PanelAccorRekonsiliasiObat.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ChkAccorRekonsiliasiObat.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorRekonsiliasiObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccorRekonsiliasiObat.setSelected(true);
+        ChkAccorRekonsiliasiObat.setFocusable(false);
+        ChkAccorRekonsiliasiObat.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkAccorRekonsiliasiObat.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        ChkAccorRekonsiliasiObat.setName("ChkAccorRekonsiliasiObat"); // NOI18N
+        ChkAccorRekonsiliasiObat.setPreferredSize(new java.awt.Dimension(15, 20));
+        ChkAccorRekonsiliasiObat.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccorRekonsiliasiObat.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccorRekonsiliasiObat.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccorRekonsiliasiObat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkAccorRekonsiliasiObatActionPerformed(evt);
+            }
+        });
+        PanelAccorRekonsiliasiObat.add(ChkAccorRekonsiliasiObat, java.awt.BorderLayout.WEST);
+
+        ScrollHTMLRekonsiliasiObat.setBorder(null);
+        ScrollHTMLRekonsiliasiObat.setName("ScrollHTMLRekonsiliasiObat"); // NOI18N
+        ScrollHTMLRekonsiliasiObat.setOpaque(true);
+        ScrollHTMLRekonsiliasiObat.setPreferredSize(new java.awt.Dimension(470, 16));
+
+        LoadHTMLRekonsiliasiObat.setBorder(null);
+        LoadHTMLRekonsiliasiObat.setName("LoadHTMLRekonsiliasiObat"); // NOI18N
+        ScrollHTMLRekonsiliasiObat.setViewportView(LoadHTMLRekonsiliasiObat);
+
+        PanelAccorRekonsiliasiObat.add(ScrollHTMLRekonsiliasiObat, java.awt.BorderLayout.CENTER);
+
+        internalRekonsiliasiObat.add(PanelAccorRekonsiliasiObat, java.awt.BorderLayout.EAST);
+
+        TabRawat.addTab("Rekonsiliasi Obat", internalRekonsiliasiObat);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -35490,6 +36315,31 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="SKRINING MENTAL EMOSIONAL";
                 namaFile="DataSatuSehatCompositionRMESkriningMentalEmosional";
                 break;
+            case 189:
+                tabel=tbSkriningKankerKolorektal;
+                judul="SKRINING KANKER KOLOREKTAL";
+                namaFile="DataSatuSehatCompositionRMESkriningKankerKolorektal";
+                break;
+            case 190:
+                tabel=tbSkriningFrailtySyndrome;
+                judul="SKRINING FRAILTY SYNDROME";
+                namaFile="DataSatuSehatCompositionRMESkriningFrailtySyndrome";
+                break;
+            case 191:
+                tabel=tbSkriningTOLAC;
+                judul="SKRINING TOLAC";
+                namaFile="DataSatuSehatCompositionRMESkriningTOLAC";
+                break;
+            case 192:
+                tabel=tbChecklistPemberianFibrinolitik;
+                judul="CHECK LIST PEMBERIAN FIBRINOLITIK";
+                namaFile="DataSatuSehatCompositionRMECheckListPemberianFibrinolitik";
+                break;
+            case 193:
+                tabel=tbRekonsiliasiObat;
+                judul="REKONSILIASI OBAT";
+                namaFile="DataSatuSehatCompositionRMERekonsiliasiObat";
+                break;
             default:
                 break;
         }
@@ -36030,6 +36880,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimSkriningInstrumenESAT();
         }else if(TabRawat.getSelectedIndex()==188){
             KirimSkriningMentalEmosional();
+        }else if(TabRawat.getSelectedIndex()==189){
+            KirimSkriningKankerKolorektal();
+        }else if(TabRawat.getSelectedIndex()==190){
+            KirimSkriningFrailtySyndrome();
+        }else if(TabRawat.getSelectedIndex()==191){
+            KirimSkriningTOLAC();
+        }else if(TabRawat.getSelectedIndex()==192){
+            KirimChecklistPemberianFibrinolitik();
+        }else if(TabRawat.getSelectedIndex()==193){
+            KirimRekonsiliasiObat();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -36790,6 +37650,26 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 188:
                 for(i=0;i<tbSkriningMentalEmosional.getRowCount();i++){
                     tbSkriningMentalEmosional.setValueAt(true,i,0);
+                }   break;
+            case 189:
+                for(i=0;i<tbSkriningKankerKolorektal.getRowCount();i++){
+                    tbSkriningKankerKolorektal.setValueAt(true,i,0);
+                }   break;
+            case 190:
+                for(i=0;i<tbSkriningFrailtySyndrome.getRowCount();i++){
+                    tbSkriningFrailtySyndrome.setValueAt(true,i,0);
+                }   break;
+            case 191:
+                for(i=0;i<tbSkriningTOLAC.getRowCount();i++){
+                    tbSkriningTOLAC.setValueAt(true,i,0);
+                }   break;
+            case 192:
+                for(i=0;i<tbChecklistPemberianFibrinolitik.getRowCount();i++){
+                    tbChecklistPemberianFibrinolitik.setValueAt(true,i,0);
+                }   break;
+            case 193:
+                for(i=0;i<tbRekonsiliasiObat.getRowCount();i++){
+                    tbRekonsiliasiObat.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -37554,6 +38434,26 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbSkriningMentalEmosional.getRowCount();i++){
                     tbSkriningMentalEmosional.setValueAt(false,i,0);
                 }   break;
+            case 189:
+                for(i=0;i<tbSkriningKankerKolorektal.getRowCount();i++){
+                    tbSkriningKankerKolorektal.setValueAt(false,i,0);
+                }   break;
+            case 190:
+                for(i=0;i<tbSkriningFrailtySyndrome.getRowCount();i++){
+                    tbSkriningFrailtySyndrome.setValueAt(false,i,0);
+                }   break;
+            case 191:
+                for(i=0;i<tbSkriningTOLAC.getRowCount();i++){
+                    tbSkriningTOLAC.setValueAt(false,i,0);
+                }   break;
+            case 192:
+                for(i=0;i<tbChecklistPemberianFibrinolitik.getRowCount();i++){
+                    tbChecklistPemberianFibrinolitik.setValueAt(false,i,0);
+                }   break;
+            case 193:
+                for(i=0;i<tbRekonsiliasiObat.getRowCount();i++){
+                    tbRekonsiliasiObat.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -38141,6 +39041,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 188:
                 runBackground(() ->tampilSkriningMentalEmosional());
                 break;
+            case 189:
+                runBackground(() ->tampilSkriningKankerKolorektal());
+                break;
+            case 190:
+                runBackground(() ->tampilSkriningFrailtySyndrome());
+                break;
+            case 191:
+                runBackground(() ->tampilSkriningTOLAC());
+                break;
+            case 192:
+                runBackground(() ->tampilChecklistPemberianFibrinolitik());
+                break;
+            case 193:
+                ChkAccorRekonsiliasiObat.setSelected(false);
+                runBackground(() ->tampilRekonsiliasiObat());
+                break;
             default:
                 break;
         }
@@ -38620,6 +39536,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateSkriningInstrumenESAT();
         }else if(TabRawat.getSelectedIndex()==188){
             UpdateSkriningMentalEmosional();
+        }else if(TabRawat.getSelectedIndex()==189){
+            UpdateSkriningKankerKolorektal();
+        }else if(TabRawat.getSelectedIndex()==190){
+            UpdateSkriningFrailtySyndrome();
+        }else if(TabRawat.getSelectedIndex()==191){
+            UpdateSkriningTOLAC();
+        }else if(TabRawat.getSelectedIndex()==192){
+            UpdateChecklistPemberianFibrinolitik();
+        }else if(TabRawat.getSelectedIndex()==193){
+            UpdateRekonsiliasiObat();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -39143,6 +40069,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollSkriningInstrumenAMT;
     private widget.ScrollPane ScrollSkriningInstrumenESAT;
     private widget.ScrollPane ScrollSkriningMentalEmosional;
+    private widget.ScrollPane ScrollSkriningKankerKolorektal;
+    private widget.ScrollPane ScrollSkriningFrailtySyndrome;
+    private widget.ScrollPane ScrollSkriningTOLAC;
+    private widget.ScrollPane ScrollChecklistPemberianFibrinolitik;
+    private widget.CekBox ChkAccorRekonsiliasiObat;
+    private widget.editorpane LoadHTMLRekonsiliasiObat;
+    private widget.PanelBiasa PanelAccorRekonsiliasiObat;
+    private widget.ScrollPane ScrollHTMLRekonsiliasiObat;
+    private widget.ScrollPane ScrollRekonsiliasiObat;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -39334,6 +40269,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalSkriningInstrumenAMT;
     private widget.InternalFrame internalSkriningInstrumenESAT;
     private widget.InternalFrame internalSkriningMentalEmosional;
+    private widget.InternalFrame internalSkriningKankerKolorektal;
+    private widget.InternalFrame internalSkriningFrailtySyndrome;
+    private widget.InternalFrame internalSkriningTOLAC;
+    private widget.InternalFrame internalChecklistPemberianFibrinolitik;
+    private widget.InternalFrame internalRekonsiliasiObat;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -39535,6 +40475,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbSkriningInstrumenAMT;
     private widget.Table tbSkriningInstrumenESAT;
     private widget.Table tbSkriningMentalEmosional;
+    private widget.Table tbSkriningKankerKolorektal;
+    private widget.Table tbSkriningFrailtySyndrome;
+    private widget.Table tbSkriningTOLAC;
+    private widget.Table tbChecklistPemberianFibrinolitik;
+    private widget.Table tbRekonsiliasiObat;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -53261,6 +54206,410 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
         }
         LCount.setText(""+tabModeSkriningMentalEmosional.getRowCount());
+    }
+
+    private void tampilSkriningKankerKolorektal() {
+        Valid.tabelKosong(tabModeSkriningKankerKolorektal);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_kanker_kolorektal.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_kanker_kolorektal.riwayat_polip_adenomatosa,skrining_kanker_kolorektal.id_observation_polip,skrining_kanker_kolorektal.riwayat_bab_berdarah,"+
+               "skrining_kanker_kolorektal.id_observation_bab_berdarah,skrining_kanker_kolorektal.riwayat_reseksi_kuratif,skrining_kanker_kolorektal.id_observation_reseksi,"+
+               "skrining_kanker_kolorektal.colok_dubur,skrining_kanker_kolorektal.id_observation_colok_dubur,skrining_kanker_kolorektal.riwayat_kolorektal_keluarga,"+
+               "skrining_kanker_kolorektal.id_observation_keluarga,skrining_kanker_kolorektal.darah_samar_feses,skrining_kanker_kolorektal.id_observation_darah_samar,"+
+               "skrining_kanker_kolorektal.rujuk_faskes_lanjut,skrining_kanker_kolorektal.id_observation_rujuk,skrining_kanker_kolorektal.kesimpulan,skrining_kanker_kolorektal.keterangan_kesimpulan,"+
+               "skrining_kanker_kolorektal.id_observation_kesimpulan,ifnull((select petugas.nama from petugas where petugas.nip=skrining_kanker_kolorektal.nip),'') as nip,skrining_kanker_kolorektal.id_observation_petugas,skrining_kanker_kolorektal.id_composition "+
+               "from reg_periksa inner join skrining_kanker_kolorektal on reg_periksa.no_rawat=skrining_kanker_kolorektal.no_rawat inner join pegawai on skrining_kanker_kolorektal.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_kanker_kolorektal.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningKankerKolorektal.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("riwayat_polip_adenomatosa"),rs.getString("id_observation_polip"),rs.getString("riwayat_bab_berdarah"),
+                        rs.getString("id_observation_bab_berdarah"),rs.getString("riwayat_reseksi_kuratif"),rs.getString("id_observation_reseksi"),rs.getString("colok_dubur"),
+                        rs.getString("id_observation_colok_dubur"),rs.getString("riwayat_kolorektal_keluarga"),rs.getString("id_observation_keluarga"),rs.getString("darah_samar_feses"),
+                        rs.getString("id_observation_darah_samar"),rs.getString("rujuk_faskes_lanjut"),rs.getString("id_observation_rujuk"),rs.getString("kesimpulan"),
+                        rs.getString("keterangan_kesimpulan"),rs.getString("id_observation_kesimpulan"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeSkriningKankerKolorektal.getRowCount());
+    }
+
+    private void tampilSkriningFrailtySyndrome() {
+        Valid.tabelKosong(tabModeSkriningFrailtySyndrome);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_frailty_syndrome.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_frailty_syndrome.resistensi,skrining_frailty_syndrome.nilai_resistensi,skrining_frailty_syndrome.id_observation_resistensi,skrining_frailty_syndrome.aktivitas,"+
+               "skrining_frailty_syndrome.nilai_aktivitas,skrining_frailty_syndrome.id_observation_aktivitas,skrining_frailty_syndrome.penyakit_tidak_pernah,"+
+               "skrining_frailty_syndrome.id_observation_tidak_pernah,skrining_frailty_syndrome.penyakit_kanker,skrining_frailty_syndrome.id_observation_kanker,"+
+               "skrining_frailty_syndrome.penyakit_gagal_jantung,skrining_frailty_syndrome.id_observation_gagal_jantung,skrining_frailty_syndrome.penyakit_ginjal,"+
+               "skrining_frailty_syndrome.id_observation_ginjal,skrining_frailty_syndrome.penyakit_nyeri_dada,skrining_frailty_syndrome.id_observation_nyeri_dada,"+
+               "skrining_frailty_syndrome.penyakit_serangan_jantung,skrining_frailty_syndrome.id_observation_serangan_jantung,skrining_frailty_syndrome.penyakit_stroke,"+
+               "skrining_frailty_syndrome.id_observation_stroke,skrining_frailty_syndrome.penyakit_asma,skrining_frailty_syndrome.id_observation_asma,skrining_frailty_syndrome.penyakit_nyeri_sendi,"+
+               "skrining_frailty_syndrome.id_observation_nyeri_sendi,skrining_frailty_syndrome.penyakit_paru_kronis,skrining_frailty_syndrome.id_observation_paru_kronis,"+
+               "skrining_frailty_syndrome.penyakit_hipertensi,skrining_frailty_syndrome.id_observation_hipertensi,skrining_frailty_syndrome.penyakit_diabetes,skrining_frailty_syndrome.id_observation_diabetes,"+
+               "skrining_frailty_syndrome.nilai_penyakit,skrining_frailty_syndrome.id_observation_skor_penyakit,skrining_frailty_syndrome.usaha_berjalan,skrining_frailty_syndrome.nilai_usaha_berjalan,"+
+               "skrining_frailty_syndrome.id_observation_usaha_berjalan,skrining_frailty_syndrome.berat_badan,skrining_frailty_syndrome.nilai_berat_badan,skrining_frailty_syndrome.id_observation_berat_badan,"+
+               "skrining_frailty_syndrome.nilai_total,skrining_frailty_syndrome.id_observation_total,skrining_frailty_syndrome.hasil_skrining,skrining_frailty_syndrome.keterangan,"+
+               "skrining_frailty_syndrome.id_observation_hasil,ifnull((select petugas.nama from petugas where petugas.nip=skrining_frailty_syndrome.nip),'') as nip,skrining_frailty_syndrome.id_observation_petugas,skrining_frailty_syndrome.id_composition "+
+               "from reg_periksa inner join skrining_frailty_syndrome on reg_periksa.no_rawat=skrining_frailty_syndrome.no_rawat inner join pegawai on skrining_frailty_syndrome.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_frailty_syndrome.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningFrailtySyndrome.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("resistensi"),rs.getString("nilai_resistensi"),rs.getString("id_observation_resistensi"),
+                        rs.getString("aktivitas"),rs.getString("nilai_aktivitas"),rs.getString("id_observation_aktivitas"),rs.getString("penyakit_tidak_pernah"),
+                        rs.getString("id_observation_tidak_pernah"),rs.getString("penyakit_kanker"),rs.getString("id_observation_kanker"),rs.getString("penyakit_gagal_jantung"),
+                        rs.getString("id_observation_gagal_jantung"),rs.getString("penyakit_ginjal"),rs.getString("id_observation_ginjal"),rs.getString("penyakit_nyeri_dada"),
+                        rs.getString("id_observation_nyeri_dada"),rs.getString("penyakit_serangan_jantung"),rs.getString("id_observation_serangan_jantung"),rs.getString("penyakit_stroke"),
+                        rs.getString("id_observation_stroke"),rs.getString("penyakit_asma"),rs.getString("id_observation_asma"),rs.getString("penyakit_nyeri_sendi"),
+                        rs.getString("id_observation_nyeri_sendi"),rs.getString("penyakit_paru_kronis"),rs.getString("id_observation_paru_kronis"),rs.getString("penyakit_hipertensi"),
+                        rs.getString("id_observation_hipertensi"),rs.getString("penyakit_diabetes"),rs.getString("id_observation_diabetes"),rs.getString("nilai_penyakit"),
+                        rs.getString("id_observation_skor_penyakit"),rs.getString("usaha_berjalan"),rs.getString("nilai_usaha_berjalan"),rs.getString("id_observation_usaha_berjalan"),
+                        rs.getString("berat_badan"),rs.getString("nilai_berat_badan"),rs.getString("id_observation_berat_badan"),rs.getString("nilai_total"),rs.getString("id_observation_total"),
+                        rs.getString("hasil_skrining"),rs.getString("keterangan"),rs.getString("id_observation_hasil"),rs.getString("nip"),rs.getString("id_observation_petugas"),
+                        rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeSkriningFrailtySyndrome.getRowCount());
+    }
+
+    private void tampilSkriningTOLAC() {
+        Valid.tabelKosong(tabModeSkriningTOLAC);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(skrining_tolac.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "skrining_tolac.diagnosa,skrining_tolac.id_condition_diagnosa,skrining_tolac.gpa,skrining_tolac.id_observation_gpa,skrining_tolac.jumlah_sc,skrining_tolac.tahun_sc,skrining_tolac.indikasi_sc,"+
+               "skrining_tolac.jenis_insisi,skrining_tolac.id_observation_riwayat_sc,skrining_tolac.riwayat_pervaginam,skrining_tolac.id_observation_pervaginam,skrining_tolac.tbj_gram,"+
+               "skrining_tolac.id_observation_tbj,skrining_tolac.presentasi_janin,skrining_tolac.id_observation_presentasi_janin,skrining_tolac.inklusi_riwayat_sc,"+
+               "skrining_tolac.id_observation_inklusi_riwayat_sc,skrining_tolac.inklusi_panggul_adekuat,skrining_tolac.id_observation_inklusi_panggul,skrining_tolac.inklusi_janin_tunggal_kepala,"+
+               "skrining_tolac.id_observation_inklusi_janin,skrining_tolac.inklusi_tbj_sesuai,skrining_tolac.id_observation_inklusi_tbj,skrining_tolac.eksklusi_sc_klasik_ruptur,"+
+               "skrining_tolac.id_observation_eksklusi_klasik,skrining_tolac.eksklusi_sc_2x,skrining_tolac.id_observation_eksklusi_sc2x,skrining_tolac.eksklusi_plasenta_previa,"+
+               "skrining_tolac.id_observation_eksklusi_plasenta,skrining_tolac.edukasi_diberikan,skrining_tolac.id_observation_edukasi,skrining_tolac.keterangan,skrining_tolac.id_observation_keterangan,"+
+               "ifnull((select dokter.nm_dokter from dokter where dokter.kd_dokter=skrining_tolac.kd_dokter),'') as kd_dokter,skrining_tolac.id_observation_dokter,skrining_tolac.kesimpulan,skrining_tolac.id_careplan_kesimpulan,skrining_tolac.id_composition "+
+               "from reg_periksa inner join skrining_tolac on reg_periksa.no_rawat=skrining_tolac.no_rawat inner join pegawai on skrining_tolac.kd_dokter=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where skrining_tolac.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeSkriningTOLAC.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("diagnosa"),rs.getString("id_condition_diagnosa"),rs.getString("gpa"),rs.getString("id_observation_gpa"),
+                        rs.getString("jumlah_sc"),rs.getString("tahun_sc"),rs.getString("indikasi_sc"),rs.getString("jenis_insisi"),rs.getString("id_observation_riwayat_sc"),
+                        rs.getString("riwayat_pervaginam"),rs.getString("id_observation_pervaginam"),rs.getString("tbj_gram"),rs.getString("id_observation_tbj"),rs.getString("presentasi_janin"),
+                        rs.getString("id_observation_presentasi_janin"),rs.getString("inklusi_riwayat_sc"),rs.getString("id_observation_inklusi_riwayat_sc"),rs.getString("inklusi_panggul_adekuat"),
+                        rs.getString("id_observation_inklusi_panggul"),rs.getString("inklusi_janin_tunggal_kepala"),rs.getString("id_observation_inklusi_janin"),rs.getString("inklusi_tbj_sesuai"),
+                        rs.getString("id_observation_inklusi_tbj"),rs.getString("eksklusi_sc_klasik_ruptur"),rs.getString("id_observation_eksklusi_klasik"),rs.getString("eksklusi_sc_2x"),
+                        rs.getString("id_observation_eksklusi_sc2x"),rs.getString("eksklusi_plasenta_previa"),rs.getString("id_observation_eksklusi_plasenta"),rs.getString("edukasi_diberikan"),
+                        rs.getString("id_observation_edukasi"),rs.getString("keterangan"),rs.getString("id_observation_keterangan"),rs.getString("kd_dokter"),rs.getString("id_observation_dokter"),
+                        rs.getString("kesimpulan"),rs.getString("id_careplan_kesimpulan"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeSkriningTOLAC.getRowCount());
+    }
+
+    private void tampilChecklistPemberianFibrinolitik() {
+        Valid.tabelKosong(tabModeChecklistPemberianFibrinolitik);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(checklist_pemberian_fibrinolitik.tanggal,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi1,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi1,checklist_pemberian_fibrinolitik.id_observation_kontra1,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi2,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi2,checklist_pemberian_fibrinolitik.id_observation_kontra2,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi3,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi3,checklist_pemberian_fibrinolitik.id_observation_kontra3,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi4,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi4,checklist_pemberian_fibrinolitik.id_observation_kontra4,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi5,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi5,checklist_pemberian_fibrinolitik.id_observation_kontra5,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi6,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi6,checklist_pemberian_fibrinolitik.id_observation_kontra6,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi7,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi7,checklist_pemberian_fibrinolitik.id_observation_kontra7,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi8,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi8,checklist_pemberian_fibrinolitik.id_observation_kontra8,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi9,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi9,checklist_pemberian_fibrinolitik.id_observation_kontra9,"+
+               "checklist_pemberian_fibrinolitik.kontra_indikasi10,checklist_pemberian_fibrinolitik.keterangan_kontra_indikasi10,checklist_pemberian_fibrinolitik.id_observation_kontra10,"+
+               "checklist_pemberian_fibrinolitik.risiko_tinggi1,checklist_pemberian_fibrinolitik.keterangan_risiko_tinggi1,checklist_pemberian_fibrinolitik.id_observation_risiko1,"+
+               "checklist_pemberian_fibrinolitik.risiko_tinggi2,checklist_pemberian_fibrinolitik.keterangan_risiko_tinggi2,checklist_pemberian_fibrinolitik.id_observation_risiko2,"+
+               "checklist_pemberian_fibrinolitik.risiko_tinggi3,checklist_pemberian_fibrinolitik.keterangan_risiko_tinggi3,checklist_pemberian_fibrinolitik.id_observation_risiko3,"+
+               "checklist_pemberian_fibrinolitik.risiko_tinggi4,checklist_pemberian_fibrinolitik.keterangan_risiko_tinggi4,checklist_pemberian_fibrinolitik.id_observation_risiko4,"+
+               "checklist_pemberian_fibrinolitik.risiko_tinggi5,checklist_pemberian_fibrinolitik.keterangan_risiko_tinggi5,checklist_pemberian_fibrinolitik.id_observation_risiko5,"+
+               "checklist_pemberian_fibrinolitik.kesimpulan,checklist_pemberian_fibrinolitik.id_observation_kesimpulan,checklist_pemberian_fibrinolitik.persyaratan_ekg_pre_streptase,"+
+               "checklist_pemberian_fibrinolitik.id_observation_ekg_pre,checklist_pemberian_fibrinolitik.persyaratan_ekg_post_streptase,checklist_pemberian_fibrinolitik.id_observation_ekg_post,"+
+               "checklist_pemberian_fibrinolitik.cek_troponin,checklist_pemberian_fibrinolitik.id_observation_troponin,ifnull((select petugas.nama from petugas where petugas.nip=checklist_pemberian_fibrinolitik.nip),'') as nip,"+
+               "checklist_pemberian_fibrinolitik.id_observation_petugas,checklist_pemberian_fibrinolitik.id_composition "+
+               "from reg_periksa inner join checklist_pemberian_fibrinolitik on reg_periksa.no_rawat=checklist_pemberian_fibrinolitik.no_rawat inner join pegawai on checklist_pemberian_fibrinolitik.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where checklist_pemberian_fibrinolitik.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeChecklistPemberianFibrinolitik.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("kontra_indikasi1"),rs.getString("keterangan_kontra_indikasi1"),rs.getString("id_observation_kontra1"),
+                        rs.getString("kontra_indikasi2"),rs.getString("keterangan_kontra_indikasi2"),rs.getString("id_observation_kontra2"),rs.getString("kontra_indikasi3"),
+                        rs.getString("keterangan_kontra_indikasi3"),rs.getString("id_observation_kontra3"),rs.getString("kontra_indikasi4"),rs.getString("keterangan_kontra_indikasi4"),
+                        rs.getString("id_observation_kontra4"),rs.getString("kontra_indikasi5"),rs.getString("keterangan_kontra_indikasi5"),rs.getString("id_observation_kontra5"),
+                        rs.getString("kontra_indikasi6"),rs.getString("keterangan_kontra_indikasi6"),rs.getString("id_observation_kontra6"),rs.getString("kontra_indikasi7"),
+                        rs.getString("keterangan_kontra_indikasi7"),rs.getString("id_observation_kontra7"),rs.getString("kontra_indikasi8"),rs.getString("keterangan_kontra_indikasi8"),
+                        rs.getString("id_observation_kontra8"),rs.getString("kontra_indikasi9"),rs.getString("keterangan_kontra_indikasi9"),rs.getString("id_observation_kontra9"),
+                        rs.getString("kontra_indikasi10"),rs.getString("keterangan_kontra_indikasi10"),rs.getString("id_observation_kontra10"),rs.getString("risiko_tinggi1"),
+                        rs.getString("keterangan_risiko_tinggi1"),rs.getString("id_observation_risiko1"),rs.getString("risiko_tinggi2"),rs.getString("keterangan_risiko_tinggi2"),
+                        rs.getString("id_observation_risiko2"),rs.getString("risiko_tinggi3"),rs.getString("keterangan_risiko_tinggi3"),rs.getString("id_observation_risiko3"),
+                        rs.getString("risiko_tinggi4"),rs.getString("keterangan_risiko_tinggi4"),rs.getString("id_observation_risiko4"),rs.getString("risiko_tinggi5"),
+                        rs.getString("keterangan_risiko_tinggi5"),rs.getString("id_observation_risiko5"),rs.getString("kesimpulan"),rs.getString("id_observation_kesimpulan"),
+                        rs.getString("persyaratan_ekg_pre_streptase"),rs.getString("id_observation_ekg_pre"),rs.getString("persyaratan_ekg_post_streptase"),rs.getString("id_observation_ekg_post"),
+                        rs.getString("cek_troponin"),rs.getString("id_observation_troponin"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
+        }
+        LCount.setText(""+tabModeChecklistPemberianFibrinolitik.getRowCount());
+    }
+
+    private void ChkAccorRekonsiliasiObatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorRekonsiliasiObatActionPerformed
+        if(tbRekonsiliasiObat.getSelectedRow()!= -1){
+            isMenuRekonsiliasiObat();
+            getDataRekonsiliasiObat();
+        }else{
+            ChkAccorRekonsiliasiObat.setSelected(false);
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan detail obatnya...!!!!");
+        }
+    }//GEN-LAST:event_ChkAccorRekonsiliasiObatActionPerformed
+
+    private void tbRekonsiliasiObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRekonsiliasiObatMouseClicked
+        if(ChkAccorRekonsiliasiObat.isSelected()==true){
+            if(tbRekonsiliasiObat.getSelectedRow()!= -1){
+                getDataRekonsiliasiObat();
+            }
+        }
+    }//GEN-LAST:event_tbRekonsiliasiObatMouseClicked
+
+    private void tbRekonsiliasiObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbRekonsiliasiObatKeyPressed
+        if(tabModeRekonsiliasiObat.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                if(tbRekonsiliasiObat.getSelectedRow()!= -1){
+                    getDataRekonsiliasiObat();
+                }
+            }
+        }
+    }//GEN-LAST:event_tbRekonsiliasiObatKeyPressed
+
+    private void isMenuRekonsiliasiObat(){
+        if(ChkAccorRekonsiliasiObat.isSelected()==true){
+            ChkAccorRekonsiliasiObat.setVisible(false);
+            PanelAccorRekonsiliasiObat.setPreferredSize(new Dimension(620,HEIGHT));
+            ScrollHTMLRekonsiliasiObat.setVisible(true);
+            ChkAccorRekonsiliasiObat.setVisible(true);
+        }else if(ChkAccorRekonsiliasiObat.isSelected()==false){
+            ChkAccorRekonsiliasiObat.setVisible(false);
+            PanelAccorRekonsiliasiObat.setPreferredSize(new Dimension(15,HEIGHT));
+            ScrollHTMLRekonsiliasiObat.setVisible(false);
+            ChkAccorRekonsiliasiObat.setVisible(true);
+        }
+    }
+
+    private void getDataRekonsiliasiObat(){
+        StringBuilder htmlContent= new StringBuilder();
+        PreparedStatement psobat=null;
+        ResultSet rsobat=null;
+        try {
+            htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='20%'>Nama Obat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='10%'>Dosis</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='10%'>Frekuensi</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='15%'>Cara Pemberian</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='12%'>Pemberian Terakhir</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='8%'>Tindak Lanjut</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='15%'>Perubahan Aturan Pakai</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='10%'>ID Observation</td>").
+                        append("</tr>");
+            psobat=koneksi.prepareStatement(
+                "select rekonsiliasi_obat_detail_obat.nama_obat,rekonsiliasi_obat_detail_obat.dosis_obat,rekonsiliasi_obat_detail_obat.frekuensi,rekonsiliasi_obat_detail_obat.cara_pemberian,"+
+                "rekonsiliasi_obat_detail_obat.waktu_pemberian_terakhir,rekonsiliasi_obat_detail_obat.tindak_lanjut,rekonsiliasi_obat_detail_obat.perubahan_aturan_pakai,"+
+                "rekonsiliasi_obat_detail_obat.id_observation_obat from rekonsiliasi_obat_detail_obat where rekonsiliasi_obat_detail_obat.no_rekonsiliasi=?"
+            );
+            try {
+                psobat.setString(1,tbRekonsiliasiObat.getValueAt(tbRekonsiliasiObat.getSelectedRow(),9).toString());
+                rsobat=psobat.executeQuery();
+                while(rsobat.next()){
+                    htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(rsobat.getString("nama_obat")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("dosis_obat")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("frekuensi")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("cara_pemberian")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("waktu_pemberian_terakhir")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("tindak_lanjut")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("perubahan_aturan_pakai")).append("</td>").
+                                    append("<td valign='top'>").append(rsobat.getString("id_observation_obat")).append("</td>").
+                                append("</tr>");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rsobat!=null){
+                    rsobat.close();
+                }
+                if(psobat!=null){
+                    psobat.close();
+                }
+            }
+            LoadHTMLRekonsiliasiObat.setText(
+                "<html>"+
+                  "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                   htmlContent.toString()+
+                  "</table>"+
+                "</html>");
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        }
+        htmlContent=null;
+    }
+
+    private void tampilRekonsiliasiObat() {
+        Valid.tabelKosong(tabModeRekonsiliasiObat);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,date_format(rekonsiliasi_obat.tanggal_wawancara,'%Y-%m-%d %H:%i:%s') as tanggal,"+
+               "rekonsiliasi_obat.no_rekonsiliasi,rekonsiliasi_obat.rekonsiliasi_obat_saat,rekonsiliasi_obat.id_observation_saat,rekonsiliasi_obat.alergi_obat,rekonsiliasi_obat.manifestasi_alergi,"+
+               "rekonsiliasi_obat.dampak_alergi,rekonsiliasi_obat.id_observation_alergi,ifnull((select petugas.nama from petugas where petugas.nip=rekonsiliasi_obat.nip),'') as nip,rekonsiliasi_obat.id_observation_petugas,rekonsiliasi_obat.id_composition,"+
+               "ifnull(date_format(rekonsiliasi_obat_konfirmasi.diterima_farmasi,'%Y-%m-%d %H:%i:%s'),'') as diterima_farmasi,ifnull(rekonsiliasi_obat_konfirmasi.id_observation_diterima,'') as id_observation_diterima,ifnull(date_format(rekonsiliasi_obat_konfirmasi.dikonfirmasi_apoteker,'%Y-%m-%d %H:%i:%s'),'') as dikonfirmasi_apoteker,"+
+               "ifnull((select petugas.nama from petugas where petugas.nip=rekonsiliasi_obat_konfirmasi.nip),'') as nama_apoteker,ifnull(rekonsiliasi_obat_konfirmasi.id_observation_dikonfirmasi,'') as id_observation_dikonfirmasi,"+
+               "ifnull(date_format(rekonsiliasi_obat_konfirmasi.diserahkan_pasien,'%Y-%m-%d %H:%i:%s'),'') as diserahkan_pasien,ifnull(rekonsiliasi_obat_konfirmasi.id_observation_diserahkan,'') as id_observation_diserahkan "+
+               "from reg_periksa inner join rekonsiliasi_obat on reg_periksa.no_rawat=rekonsiliasi_obat.no_rawat inner join pegawai on rekonsiliasi_obat.nip=pegawai.nik "+
+               "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat left join rekonsiliasi_obat_konfirmasi on rekonsiliasi_obat.no_rekonsiliasi=rekonsiliasi_obat_konfirmasi.no_rekonsiliasi where rekonsiliasi_obat.tanggal_wawancara between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModeRekonsiliasiObat.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("no_rekonsiliasi"),rs.getString("rekonsiliasi_obat_saat"),rs.getString("id_observation_saat"),
+                        rs.getString("alergi_obat"),rs.getString("manifestasi_alergi"),rs.getString("dampak_alergi"),rs.getString("id_observation_alergi"),rs.getString("nip"),
+                        rs.getString("id_observation_petugas"),rs.getString("id_composition"),rs.getString("diterima_farmasi"),rs.getString("id_observation_diterima"),rs.getString("dikonfirmasi_apoteker"),rs.getString("nama_apoteker"),
+                        rs.getString("id_observation_dikonfirmasi"),rs.getString("diserahkan_pasien"),rs.getString("id_observation_diserahkan")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Rekonsiliasi Obat : "+e);
+        }
+        LCount.setText(""+tabModeRekonsiliasiObat.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -485351,6 +486700,9994 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         }
                     }
                     masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningKankerKolorektal() {
+        for(i=0;i<tbSkriningKankerKolorektal.getRowCount();i++){
+            if(tbSkriningKankerKolorektal.getValueAt(i,0).toString().equals("true")&&(!tbSkriningKankerKolorektal.getValueAt(i,4).toString().equals(""))&&(!tbSkriningKankerKolorektal.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningKankerKolorektal.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningKankerKolorektal.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Riwayat Polip Adenomatosa
+                    if(tbSkriningKankerKolorektal.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"429047008\"," +
+                                                    "\"display\": \"History of adenomatous polyp of colon\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat Polip Adenomatosa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,9).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_polip=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Polip Adenomatosa : "+e);
+                        }
+                    }
+
+                    //Riwayat BAB Berdarah Tanpa Hemoroid
+                    if(tbSkriningKankerKolorektal.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"405729008\"," +
+                                                    "\"display\": \"Hematochezia\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat BAB Berdarah Tanpa Hemoroid\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,11).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_bab_berdarah=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat BAB Berdarah Tanpa Hemoroid : "+e);
+                        }
+                    }
+
+                    //Riwayat Reseksi Kuratif Kanker Kolorektal
+                    if(tbSkriningKankerKolorektal.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat Reseksi Kuratif Kanker Kolorektal\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,13).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_reseksi=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Reseksi Kuratif Kanker Kolorektal : "+e);
+                        }
+                    }
+
+                    //Colok Dubur
+                    if(tbSkriningKankerKolorektal.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"410006001\"," +
+                                                    "\"display\": \"Digital rectal examination\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Colok Dubur\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,15).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_colok_dubur=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Colok Dubur : "+e);
+                        }
+                    }
+
+                    //Riwayat Kolorektal Di Keluarga
+                    if(tbSkriningKankerKolorektal.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"275937001\"," +
+                                                    "\"display\": \"Family history of malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat Kolorektal Di Keluarga\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,17).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_keluarga=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Kolorektal Di Keluarga : "+e);
+                        }
+                    }
+
+                    //Darah Samar Feses
+                    if(tbSkriningKankerKolorektal.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"59614000\"," +
+                                                    "\"display\": \"Occult blood in stools\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Darah Samar Feses\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,19).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_darah_samar=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Darah Samar Feses : "+e);
+                        }
+                    }
+
+                    //Rujuk Ke Fasilitas Tingkat Lanjut
+                    if(tbSkriningKankerKolorektal.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"3457005\"," +
+                                                    "\"display\": \"Patient referral\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Rujuk Ke Fasilitas Tingkat Lanjut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,21).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_rujuk=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rujuk Ke Fasilitas Tingkat Lanjut : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(tbSkriningKankerKolorektal.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kesimpulan : "+tbSkriningKankerKolorektal.getValueAt(i,23).toString()+"; Keterangan : "+tbSkriningKankerKolorektal.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_kesimpulan=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningKankerKolorektal.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,26).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,26).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(), i,27);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Kanker Kolorektal
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,10).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,12).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,14).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,16).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,18).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,20).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,22).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,25).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,27).toString().equals("")&&tbSkriningKankerKolorektal.getValueAt(i,28).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Kanker Kolorektal\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Riwayat Diri Sendiri\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,14).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Hasil Pemeriksaan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,22).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"III. Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,25).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,27).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_kanker_kolorektal","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbSkriningKankerKolorektal.getValueAt(i,1).toString()
+                                })==true){
+                                    tbSkriningKankerKolorektal.setValueAt(response.asText(),i,28);
+                                    tbSkriningKankerKolorektal.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Kanker Kolorektal : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningKankerKolorektal() {
+        for(i=0;i<tbSkriningKankerKolorektal.getRowCount();i++){
+            if(tbSkriningKankerKolorektal.getValueAt(i,0).toString().equals("true")&&(!tbSkriningKankerKolorektal.getValueAt(i,4).toString().equals(""))&&(!tbSkriningKankerKolorektal.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningKankerKolorektal.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningKankerKolorektal.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Riwayat Polip Adenomatosa
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,10).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,10).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"429047008\"," +
+                                                    "\"display\": \"History of adenomatous polyp of colon\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat Polip Adenomatosa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,9).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,9).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,10).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Polip Adenomatosa : "+e);
+                        }
+                    }
+
+                    //Riwayat BAB Berdarah Tanpa Hemoroid
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"405729008\"," +
+                                                    "\"display\": \"Hematochezia\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat BAB Berdarah Tanpa Hemoroid\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,11).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat BAB Berdarah Tanpa Hemoroid : "+e);
+                        }
+                    }
+
+                    //Riwayat Reseksi Kuratif Kanker Kolorektal
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat Reseksi Kuratif Kanker Kolorektal\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,13).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,13).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Reseksi Kuratif Kanker Kolorektal : "+e);
+                        }
+                    }
+
+                    //Colok Dubur
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"410006001\"," +
+                                                    "\"display\": \"Digital rectal examination\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Colok Dubur\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,15).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Colok Dubur : "+e);
+                        }
+                    }
+
+                    //Riwayat Kolorektal Di Keluarga
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"275937001\"," +
+                                                    "\"display\": \"Family history of malignant neoplasm\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Riwayat Kolorektal Di Keluarga\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,17).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Kolorektal Di Keluarga : "+e);
+                        }
+                    }
+
+                    //Darah Samar Feses
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"59614000\"," +
+                                                    "\"display\": \"Occult blood in stools\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Darah Samar Feses\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,19).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Darah Samar Feses : "+e);
+                        }
+                    }
+
+                    //Rujuk Ke Fasilitas Tingkat Lanjut
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"3457005\"," +
+                                                    "\"display\": \"Patient referral\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Rujuk Ke Fasilitas Tingkat Lanjut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,21).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rujuk Ke Fasilitas Tingkat Lanjut : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kesimpulan : "+tbSkriningKankerKolorektal.getValueAt(i,23).toString()+"; Keterangan : "+tbSkriningKankerKolorektal.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,25).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,27).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Kanker Kolorektal - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningKankerKolorektal.getValueAt(i,26).toString().equals("")?"-":tbSkriningKankerKolorektal.getValueAt(i,26).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,27).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningKankerKolorektal.getValueAt(i,27).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Kanker Kolorektal
+                    if(!tbSkriningKankerKolorektal.getValueAt(i,10).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,12).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,14).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,16).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,18).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,20).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,22).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,25).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,27).toString().equals("")&&!tbSkriningKankerKolorektal.getValueAt(i,28).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningKankerKolorektal.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningKankerKolorektal.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningKankerKolorektal.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Kanker Kolorektal\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Riwayat Diri Sendiri\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,14).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Hasil Pemeriksaan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,22).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"III. Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,25).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningKankerKolorektal.getValueAt(i,27).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningKankerKolorektal.getValueAt(i,28).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningKankerKolorektal.getValueAt(i,28).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningKankerKolorektal.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Kanker Kolorektal : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningFrailtySyndrome() {
+        for(i=0;i<tbSkriningFrailtySyndrome.getRowCount();i++){
+            if(tbSkriningFrailtySyndrome.getValueAt(i,0).toString().equals("true")&&(!tbSkriningFrailtySyndrome.getValueAt(i,4).toString().equals(""))&&(!tbSkriningFrailtySyndrome.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningFrailtySyndrome.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningFrailtySyndrome.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Resistensi - Kesulitan Naik 10 Anak Tangga
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Resistensi - Kesulitan Naik 10 Anak Tangga\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,9).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_resistensi=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Resistensi - Kesulitan Naik 10 Anak Tangga : "+e);
+                        }
+                    }
+
+                    //Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"84229001\"," +
+                                                    "\"display\": \"Fatigue\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,12).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_aktivitas=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu : "+e);
+                        }
+                    }
+
+                    //Penyakit - Tidak Pernah
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Tidak Pernah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,15).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_tidak_pernah=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,16);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Tidak Pernah : "+e);
+                        }
+                    }
+
+                    //Penyakit - Kanker
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"363346000\"," +
+                                                    "\"display\": \"Malignant neoplastic disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,17).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_kanker=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Kanker : "+e);
+                        }
+                    }
+
+                    //Penyakit - Gagal Jantung
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"84114007\"," +
+                                                    "\"display\": \"Heart failure\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Gagal Jantung\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,19).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_gagal_jantung=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Gagal Jantung : "+e);
+                        }
+                    }
+
+                    //Penyakit - Ginjal
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"90708001\"," +
+                                                    "\"display\": \"Kidney disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Ginjal\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,21).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_ginjal=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,22);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Ginjal : "+e);
+                        }
+                    }
+
+                    //Penyakit - Nyeri Dada
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"29857009\"," +
+                                                    "\"display\": \"Chest pain\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Nyeri Dada\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,23).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_nyeri_dada=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,24);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Nyeri Dada : "+e);
+                        }
+                    }
+
+                    //Penyakit - Serangan Jantung
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"22298006\"," +
+                                                    "\"display\": \"Myocardial infarction\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Serangan Jantung\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,25).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_serangan_jantung=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Serangan Jantung : "+e);
+                        }
+                    }
+
+                    //Penyakit - Stroke
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"230690007\"," +
+                                                    "\"display\": \"Cerebrovascular accident\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Stroke\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,27).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_stroke=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,28);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Stroke : "+e);
+                        }
+                    }
+
+                    //Penyakit - Asma
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"195967001\"," +
+                                                    "\"display\": \"Asthma\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Asma\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,29).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_asma=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,30);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Asma : "+e);
+                        }
+                    }
+
+                    //Penyakit - Nyeri Sendi
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"57676002\"," +
+                                                    "\"display\": \"Pain of joint\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Nyeri Sendi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,31).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_nyeri_sendi=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Nyeri Sendi : "+e);
+                        }
+                    }
+
+                    //Penyakit - Paru Kronis
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"413839001\"," +
+                                                    "\"display\": \"Chronic lung disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Paru Kronis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,33).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_paru_kronis=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,34);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Paru Kronis : "+e);
+                        }
+                    }
+
+                    //Penyakit - Hipertensi
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,36).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"38341003\"," +
+                                                    "\"display\": \"Hypertensive disorder, systemic arterial\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Hipertensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,35).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_hipertensi=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,36);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Hipertensi : "+e);
+                        }
+                    }
+
+                    //Penyakit - Diabetes
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"73211009\"," +
+                                                    "\"display\": \"Diabetes mellitus\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Diabetes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,37).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_diabetes=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,38);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Diabetes : "+e);
+                        }
+                    }
+
+                    //Skor Penyakit
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Skor Penyakit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningFrailtySyndrome.getValueAt(i,39).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_skor_penyakit=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,40);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Penyakit : "+e);
+                        }
+                    }
+
+                    //Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,43).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,41).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,42).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_usaha_berjalan=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,43);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter : "+e);
+                        }
+                    }
+
+                    //Hilangnya Berat Badan Dalam 1 Tahun
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,46).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89362005\"," +
+                                                    "\"display\": \"Weight loss\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Hilangnya Berat Badan Dalam 1 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,44).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,45).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_berat_badan=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,46);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hilangnya Berat Badan Dalam 1 Tahun : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,48).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningFrailtySyndrome.getValueAt(i,47).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_total=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,48);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,51).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil Skrining : "+tbSkriningFrailtySyndrome.getValueAt(i,49).toString()+"; Keterangan : "+tbSkriningFrailtySyndrome.getValueAt(i,50).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_hasil=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,51);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbSkriningFrailtySyndrome.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,52).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,52).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(), i,53);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Frailty Syndrome
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,11).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,14).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,16).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,18).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,20).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,22).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,24).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,26).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,28).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,30).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,32).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,34).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,36).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,38).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,40).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,43).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,46).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,48).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,51).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,53).toString().equals("")&&tbSkriningFrailtySyndrome.getValueAt(i,54).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Frailty Syndrome\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Anamnesis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,14).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Riwayat Penyakit\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,34).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,36).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,38).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,40).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Usaha Berjalan Dan Berat Badan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,43).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,46).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor Total\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,48).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,51).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,53).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_frailty_syndrome","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbSkriningFrailtySyndrome.getValueAt(i,1).toString()
+                                })==true){
+                                    tbSkriningFrailtySyndrome.setValueAt(response.asText(),i,54);
+                                    tbSkriningFrailtySyndrome.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Frailty Syndrome : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningFrailtySyndrome() {
+        for(i=0;i<tbSkriningFrailtySyndrome.getRowCount();i++){
+            if(tbSkriningFrailtySyndrome.getValueAt(i,0).toString().equals("true")&&(!tbSkriningFrailtySyndrome.getValueAt(i,4).toString().equals(""))&&(!tbSkriningFrailtySyndrome.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningFrailtySyndrome.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningFrailtySyndrome.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Resistensi - Kesulitan Naik 10 Anak Tangga
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Resistensi - Kesulitan Naik 10 Anak Tangga\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,9).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Resistensi - Kesulitan Naik 10 Anak Tangga : "+e);
+                        }
+                    }
+
+                    //Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"84229001\"," +
+                                                    "\"display\": \"Fatigue\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,12).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Aktivitas - Frekuensi Kelelahan Dalam 4 Minggu : "+e);
+                        }
+                    }
+
+                    //Penyakit - Tidak Pernah
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,16).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,16).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Tidak Pernah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,15).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,15).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,16).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Tidak Pernah : "+e);
+                        }
+                    }
+
+                    //Penyakit - Kanker
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"363346000\"," +
+                                                    "\"display\": \"Malignant neoplastic disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Kanker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,17).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,17).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Kanker : "+e);
+                        }
+                    }
+
+                    //Penyakit - Gagal Jantung
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"84114007\"," +
+                                                    "\"display\": \"Heart failure\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Gagal Jantung\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,19).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,19).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Gagal Jantung : "+e);
+                        }
+                    }
+
+                    //Penyakit - Ginjal
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,22).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,22).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"90708001\"," +
+                                                    "\"display\": \"Kidney disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Ginjal\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,21).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,21).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,22).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Ginjal : "+e);
+                        }
+                    }
+
+                    //Penyakit - Nyeri Dada
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,24).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,24).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"29857009\"," +
+                                                    "\"display\": \"Chest pain\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Nyeri Dada\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,23).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,23).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,24).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,24).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Nyeri Dada : "+e);
+                        }
+                    }
+
+                    //Penyakit - Serangan Jantung
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"22298006\"," +
+                                                    "\"display\": \"Myocardial infarction\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Serangan Jantung\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,25).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,25).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Serangan Jantung : "+e);
+                        }
+                    }
+
+                    //Penyakit - Stroke
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"230690007\"," +
+                                                    "\"display\": \"Cerebrovascular accident\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Stroke\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,27).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,27).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,28).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Stroke : "+e);
+                        }
+                    }
+
+                    //Penyakit - Asma
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,30).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,30).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"195967001\"," +
+                                                    "\"display\": \"Asthma\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Asma\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,29).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,29).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,30).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,30).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Asma : "+e);
+                        }
+                    }
+
+                    //Penyakit - Nyeri Sendi
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"57676002\"," +
+                                                    "\"display\": \"Pain of joint\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Nyeri Sendi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,31).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,31).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Nyeri Sendi : "+e);
+                        }
+                    }
+
+                    //Penyakit - Paru Kronis
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,34).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,34).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"413839001\"," +
+                                                    "\"display\": \"Chronic lung disease\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Paru Kronis\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,33).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,33).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,34).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,34).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Paru Kronis : "+e);
+                        }
+                    }
+
+                    //Penyakit - Hipertensi
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,36).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,36).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"38341003\"," +
+                                                    "\"display\": \"Hypertensive disorder, systemic arterial\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Hipertensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,35).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,35).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,36).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,36).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Hipertensi : "+e);
+                        }
+                    }
+
+                    //Penyakit - Diabetes
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"73211009\"," +
+                                                    "\"display\": \"Diabetes mellitus\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Penyakit - Diabetes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,37).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,37).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,38).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,38).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Penyakit - Diabetes : "+e);
+                        }
+                    }
+
+                    //Skor Penyakit
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,40).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,40).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Skor Penyakit\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningFrailtySyndrome.getValueAt(i,39).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,40).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,40).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Penyakit : "+e);
+                        }
+                    }
+
+                    //Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,43).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,43).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29762-2\"," +
+                                                    "\"display\": \"Social history note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,41).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,42).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,43).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,43).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Usaha Berjalan - Kesulitan Berjalan 100 Sampai 200 Meter : "+e);
+                        }
+                    }
+
+                    //Hilangnya Berat Badan Dalam 1 Tahun
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,46).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,46).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89362005\"," +
+                                                    "\"display\": \"Weight loss\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Hilangnya Berat Badan Dalam 1 Tahun\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbSkriningFrailtySyndrome.getValueAt(i,44).toString()+"; Skor : "+tbSkriningFrailtySyndrome.getValueAt(i,45).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,46).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,46).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hilangnya Berat Badan Dalam 1 Tahun : "+e);
+                        }
+                    }
+
+                    //Total Skor
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,48).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,48).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29545-1\"," +
+                                                    "\"display\": \"Physical findings note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Total Skor\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbSkriningFrailtySyndrome.getValueAt(i,47).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,48).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,48).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,51).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,51).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Hasil Skrining : "+tbSkriningFrailtySyndrome.getValueAt(i,49).toString()+"; Keterangan : "+tbSkriningFrailtySyndrome.getValueAt(i,50).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,51).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,51).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,53).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining Frailty Syndrome - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningFrailtySyndrome.getValueAt(i,52).toString().equals("")?"-":tbSkriningFrailtySyndrome.getValueAt(i,52).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,53).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,53).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Skrining Frailty Syndrome
+                    if(!tbSkriningFrailtySyndrome.getValueAt(i,11).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,14).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,16).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,18).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,20).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,22).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,24).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,26).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,28).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,30).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,32).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,34).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,36).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,38).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,40).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,43).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,46).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,48).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,51).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,53).toString().equals("")&&!tbSkriningFrailtySyndrome.getValueAt(i,54).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningFrailtySyndrome.getValueAt(i,54).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningFrailtySyndrome.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningFrailtySyndrome.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining Frailty Syndrome\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Anamnesis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,14).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Riwayat Penyakit\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,16).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,18).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,22).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,24).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,30).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,34).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,36).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,38).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,40).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Usaha Berjalan Dan Berat Badan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,43).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,46).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Skor Total\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,48).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Interpretasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,51).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningFrailtySyndrome.getValueAt(i,53).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningFrailtySyndrome.getValueAt(i,54).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningFrailtySyndrome.getValueAt(i,54).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningFrailtySyndrome.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining Frailty Syndrome : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimSkriningTOLAC() {
+        for(i=0;i<tbSkriningTOLAC.getRowCount();i++){
+            if(tbSkriningTOLAC.getValueAt(i,0).toString().equals("true")&&(!tbSkriningTOLAC.getValueAt(i,4).toString().equals(""))&&(!tbSkriningTOLAC.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningTOLAC.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningTOLAC.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //G P A
+                    if(tbSkriningTOLAC.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - G P A\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,11).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_gpa=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,12);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi G P A : "+e);
+                        }
+                    }
+
+                    //Riwayat SC Terakhir
+                    if(tbSkriningTOLAC.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Riwayat SC Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jumlah SC : "+tbSkriningTOLAC.getValueAt(i,13).toString()+"; Tahun SC Terakhir : "+tbSkriningTOLAC.getValueAt(i,14).toString()+"; Indikasi SC : "+tbSkriningTOLAC.getValueAt(i,15).toString()+"; Jenis Insisi : "+tbSkriningTOLAC.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_riwayat_sc=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat SC Terakhir : "+e);
+                        }
+                    }
+
+                    //Riwayat Pervaginam
+                    if(tbSkriningTOLAC.getValueAt(i,19).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Riwayat Pervaginam\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,18).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,18).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_pervaginam=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,19);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Pervaginam : "+e);
+                        }
+                    }
+
+                    //TBJ (Gram)
+                    if(tbSkriningTOLAC.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - TBJ (Gram)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,20).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,20).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_tbj=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,21);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi TBJ (Gram) : "+e);
+                        }
+                    }
+
+                    //Presentasi Janin
+                    if(tbSkriningTOLAC.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11876-0\"," +
+                                                    "\"display\": \"Fetal presentation palpation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Presentasi Janin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,22).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,22).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_presentasi_janin=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Presentasi Janin : "+e);
+                        }
+                    }
+
+                    //Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah
+                    if(tbSkriningTOLAC.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,24).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,24).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_inklusi_riwayat_sc=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah : "+e);
+                        }
+                    }
+
+                    //Inklusi - Panggul Klinis Adekuat
+                    if(tbSkriningTOLAC.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8707-2\"," +
+                                                    "\"display\": \"Physical findings of Pelvis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - Panggul Klinis Adekuat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,26).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,26).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_inklusi_panggul=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,27);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - Panggul Klinis Adekuat : "+e);
+                        }
+                    }
+
+                    //Inklusi - Janin Tunggal, Presentasi Kepala
+                    if(tbSkriningTOLAC.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - Janin Tunggal, Presentasi Kepala\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,28).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,28).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_inklusi_janin=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,29);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - Janin Tunggal, Presentasi Kepala : "+e);
+                        }
+                    }
+
+                    //Inklusi - TBJ Sesuai (Bukan Makrosomia Berat)
+                    if(tbSkriningTOLAC.getValueAt(i,31).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - TBJ Sesuai (Bukan Makrosomia Berat)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,30).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,30).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_inklusi_tbj=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,31);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - TBJ Sesuai (Bukan Makrosomia Berat) : "+e);
+                        }
+                    }
+
+                    //Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri
+                    if(tbSkriningTOLAC.getValueAt(i,33).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,32).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,32).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_eksklusi_klasik=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,33);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri : "+e);
+                        }
+                    }
+
+                    //Eksklusi - Riwayat SC 2 Kali Atau Lebih
+                    if(tbSkriningTOLAC.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Eksklusi - Riwayat SC 2 Kali Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,34).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,34).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_eksklusi_sc2x=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,35);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Eksklusi - Riwayat SC 2 Kali Atau Lebih : "+e);
+                        }
+                    }
+
+                    //Eksklusi - Plasenta Previa Atau Letak Lintang
+                    if(tbSkriningTOLAC.getValueAt(i,37).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Eksklusi - Plasenta Previa Atau Letak Lintang\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,36).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,36).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_eksklusi_plasenta=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,37);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Eksklusi - Plasenta Previa Atau Letak Lintang : "+e);
+                        }
+                    }
+
+                    //Edukasi Risiko Diberikan
+                    if(tbSkriningTOLAC.getValueAt(i,39).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"311401005\"," +
+                                                    "\"display\": \"Patient education\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Edukasi Risiko Diberikan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,38).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,38).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_edukasi=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,39);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Edukasi Risiko Diberikan : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(tbSkriningTOLAC.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Keterangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,40).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,40).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_keterangan=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,41);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Dokter
+                    if(tbSkriningTOLAC.getValueAt(i,43).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"158965000\"," +
+                                                    "\"display\": \"Medical practitioner\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Dokter\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,42).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,42).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_observation_dokter=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,43);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dokter : "+e);
+                        }
+                    }
+
+                    //Kesimpulan Skrining TOLAC
+                    if((tbSkriningTOLAC.getValueAt(i,45).toString().equals("")||tbSkriningTOLAC.getValueAt(i,45).toString().equals("-"))&&(!tbSkriningTOLAC.getValueAt(i,44).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,44).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Kesimpulan Skrining TOLAC\"," +
+                                        "\"description\": \""+tbSkriningTOLAC.getValueAt(i,44).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tbSkriningTOLAC.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_careplan_kesimpulan=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,45);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Intervensi : "+e);
+                        }
+                    }
+
+                    //Diagnosis
+                    if((tbSkriningTOLAC.getValueAt(i,10).toString().equals("")||tbSkriningTOLAC.getValueAt(i,10).toString().equals("-"))&&(!tbSkriningTOLAC.getValueAt(i,9).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,9).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbSkriningTOLAC.getValueAt(i,9).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_condition_diagnosa=?",2,new String[]{
+                                        response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(), i,10);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosis : "+e);
+                        }
+                    }
+                    if((!tbSkriningTOLAC.getValueAt(i,9).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,9).toString().equals("-"))&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbSkriningTOLAC.getValueAt(i,10).toString()).append("\"},");
+                    }
+
+                    //Composition Skrining TOLAC
+                    if((!(!tbSkriningTOLAC.getValueAt(i,9).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,9).toString().equals("-"))||(!tbSkriningTOLAC.getValueAt(i,10).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("-")))&&!tbSkriningTOLAC.getValueAt(i,12).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,17).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,19).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,21).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,23).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,25).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,27).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,29).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,31).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,33).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,35).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,37).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,39).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,41).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,43).toString().equals("")&&(!(!tbSkriningTOLAC.getValueAt(i,44).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,44).toString().equals("-"))||(!tbSkriningTOLAC.getValueAt(i,45).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("-")))&&tbSkriningTOLAC.getValueAt(i,46).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if((!tbSkriningTOLAC.getValueAt(i,44).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,44).toString().equals("-"))&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbSkriningTOLAC.getValueAt(i,45).toString()).append("\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining TOLAC\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Riwayat Obstetri\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,19).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Janin\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,21).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,23).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Kriteria Inklusi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,27).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,31).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Kriteria Eksklusi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,33).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,37).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Edukasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,39).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Keterangan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,41).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("skrining_tolac","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbSkriningTOLAC.getValueAt(i,1).toString()
+                                })==true){
+                                    tbSkriningTOLAC.setValueAt(response.asText(),i,46);
+                                    tbSkriningTOLAC.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining TOLAC : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateSkriningTOLAC() {
+        for(i=0;i<tbSkriningTOLAC.getRowCount();i++){
+            if(tbSkriningTOLAC.getValueAt(i,0).toString().equals("true")&&(!tbSkriningTOLAC.getValueAt(i,4).toString().equals(""))&&(!tbSkriningTOLAC.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbSkriningTOLAC.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbSkriningTOLAC.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder rencanabuilder = new StringBuilder();
+
+                    //G P A
+                    if(!tbSkriningTOLAC.getValueAt(i,12).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,12).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - G P A\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,11).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,11).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,12).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi G P A : "+e);
+                        }
+                    }
+
+                    //Riwayat SC Terakhir
+                    if(!tbSkriningTOLAC.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Riwayat SC Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jumlah SC : "+tbSkriningTOLAC.getValueAt(i,13).toString()+"; Tahun SC Terakhir : "+tbSkriningTOLAC.getValueAt(i,14).toString()+"; Indikasi SC : "+tbSkriningTOLAC.getValueAt(i,15).toString()+"; Jenis Insisi : "+tbSkriningTOLAC.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat SC Terakhir : "+e);
+                        }
+                    }
+
+                    //Riwayat Pervaginam
+                    if(!tbSkriningTOLAC.getValueAt(i,19).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,19).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10162-6\"," +
+                                                    "\"display\": \"History of pregnancies Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Riwayat Pervaginam\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,18).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,18).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,19).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,19).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Pervaginam : "+e);
+                        }
+                    }
+
+                    //TBJ (Gram)
+                    if(!tbSkriningTOLAC.getValueAt(i,21).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,21).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - TBJ (Gram)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,20).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,20).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,21).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,21).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi TBJ (Gram) : "+e);
+                        }
+                    }
+
+                    //Presentasi Janin
+                    if(!tbSkriningTOLAC.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11876-0\"," +
+                                                    "\"display\": \"Fetal presentation palpation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Presentasi Janin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,22).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,22).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Presentasi Janin : "+e);
+                        }
+                    }
+
+                    //Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah
+                    if(!tbSkriningTOLAC.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,24).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,24).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,25).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - Riwayat SC Maksimal 1 Kali, Insisi Transversal Rendah : "+e);
+                        }
+                    }
+
+                    //Inklusi - Panggul Klinis Adekuat
+                    if(!tbSkriningTOLAC.getValueAt(i,27).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,27).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8707-2\"," +
+                                                    "\"display\": \"Physical findings of Pelvis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - Panggul Klinis Adekuat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,26).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,26).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,27).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,27).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - Panggul Klinis Adekuat : "+e);
+                        }
+                    }
+
+                    //Inklusi - Janin Tunggal, Presentasi Kepala
+                    if(!tbSkriningTOLAC.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - Janin Tunggal, Presentasi Kepala\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,28).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,28).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,29).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,29).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - Janin Tunggal, Presentasi Kepala : "+e);
+                        }
+                    }
+
+                    //Inklusi - TBJ Sesuai (Bukan Makrosomia Berat)
+                    if(!tbSkriningTOLAC.getValueAt(i,31).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,31).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Inklusi - TBJ Sesuai (Bukan Makrosomia Berat)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,30).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,30).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,31).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,31).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Inklusi - TBJ Sesuai (Bukan Makrosomia Berat) : "+e);
+                        }
+                    }
+
+                    //Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri
+                    if(!tbSkriningTOLAC.getValueAt(i,33).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,33).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,32).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,32).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,33).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,33).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Eksklusi - Riwayat SC Klasik Atau Ruptur Uteri : "+e);
+                        }
+                    }
+
+                    //Eksklusi - Riwayat SC 2 Kali Atau Lebih
+                    if(!tbSkriningTOLAC.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Eksklusi - Riwayat SC 2 Kali Atau Lebih\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,34).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,34).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,35).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,35).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Eksklusi - Riwayat SC 2 Kali Atau Lebih : "+e);
+                        }
+                    }
+
+                    //Eksklusi - Plasenta Previa Atau Letak Lintang
+                    if(!tbSkriningTOLAC.getValueAt(i,37).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,37).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Eksklusi - Plasenta Previa Atau Letak Lintang\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,36).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,36).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,37).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,37).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Eksklusi - Plasenta Previa Atau Letak Lintang : "+e);
+                        }
+                    }
+
+                    //Edukasi Risiko Diberikan
+                    if(!tbSkriningTOLAC.getValueAt(i,39).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,39).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"311401005\"," +
+                                                    "\"display\": \"Patient education\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Edukasi Risiko Diberikan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,38).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,38).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,39).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,39).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Edukasi Risiko Diberikan : "+e);
+                        }
+                    }
+
+                    //Keterangan
+                    if(!tbSkriningTOLAC.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,41).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Keterangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,40).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,40).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,41).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,41).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keterangan : "+e);
+                        }
+                    }
+
+                    //Dokter
+                    if(!tbSkriningTOLAC.getValueAt(i,43).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,43).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"158965000\"," +
+                                                    "\"display\": \"Medical practitioner\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Skrining TOLAC - Dokter\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbSkriningTOLAC.getValueAt(i,42).toString().equals("")?"-":tbSkriningTOLAC.getValueAt(i,42).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,43).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbSkriningTOLAC.getValueAt(i,43).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dokter : "+e);
+                        }
+                    }
+
+                    //Kesimpulan Skrining TOLAC
+                    if(!tbSkriningTOLAC.getValueAt(i,45).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("-")&&(!tbSkriningTOLAC.getValueAt(i,44).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,44).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"CarePlan\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,45).toString()+"\"," +
+                                        "\"status\": \"active\"," +
+                                        "\"intent\": \"plan\"," +
+                                        "\"title\": \"Kesimpulan Skrining TOLAC\"," +
+                                        "\"description\": \""+tbSkriningTOLAC.getValueAt(i,44).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"," +
+                                        "\"subject\": {"+
+                                            "\"reference\": \"Patient/" + idpasien + "\""+
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://snomed.info/sct\"," +
+                                                        "\"code\": \"736353004\"," +
+                                                        "\"display\": \"Inpatient care plan\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {"+
+                                            "\"reference\": \"Encounter/" + tbSkriningTOLAC.getValueAt(i,5).toString() + "\""+
+                                        "}," +
+                                        "\"author\": {"+
+                                            "\"reference\": \"Practitioner/" + iddokter + "\""+
+                                        "}," +
+                                        "\"period\": {"+
+                                            "\"start\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/CarePlan/"+tbSkriningTOLAC.getValueAt(i,45).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbSkriningTOLAC.getValueAt(i,45).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Intervensi : "+e);
+                        }
+                    }
+
+                    //Diagnosis
+                    if(!tbSkriningTOLAC.getValueAt(i,10).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("-")&&(!tbSkriningTOLAC.getValueAt(i,9).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,9).toString().equals("-"))){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Condition\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,10).toString()+"\"," +
+                                        "\"clinicalStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
+                                                    "\"code\": \"active\"," +
+                                                    "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\"," +
+                                                        "\"code\": \"problem-list-item\"," +
+                                                        "\"display\": \"Problem List Item\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"text\": \""+tbSkriningTOLAC.getValueAt(i,9).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"recordedDate\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recorder\": {" +
+                                            "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                        "}" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Condition/"+tbSkriningTOLAC.getValueAt(i,10).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Condition/"+tbSkriningTOLAC.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosis : "+e);
+                        }
+                    }
+                    if((!tbSkriningTOLAC.getValueAt(i,9).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,9).toString().equals("-"))&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbSkriningTOLAC.getValueAt(i,10).toString()).append("\"},");
+                    }
+
+                    //Composition Skrining TOLAC
+                    if((!(!tbSkriningTOLAC.getValueAt(i,9).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,9).toString().equals("-"))||(!tbSkriningTOLAC.getValueAt(i,10).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,10).toString().equals("-")))&&!tbSkriningTOLAC.getValueAt(i,12).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,17).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,19).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,21).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,23).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,25).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,27).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,29).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,31).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,33).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,35).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,37).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,39).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,41).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,43).toString().equals("")&&(!(!tbSkriningTOLAC.getValueAt(i,44).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,44).toString().equals("-"))||(!tbSkriningTOLAC.getValueAt(i,45).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("-")))&&!tbSkriningTOLAC.getValueAt(i,46).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder2 = new StringBuilder();
+                            if((!tbSkriningTOLAC.getValueAt(i,44).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,44).toString().equals("-"))&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("")&&!tbSkriningTOLAC.getValueAt(i,45).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbSkriningTOLAC.getValueAt(i,45).toString()).append("\"},");
+                            }
+                            if(rencanabuilder.length()>0){
+                                rencanabuilder.setLength(rencanabuilder.length()-1);
+                                iyembuilder2.append("{\"title\": \"Rencana Intervensi\",\"entry\": [").append(rencanabuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbSkriningTOLAC.getValueAt(i,46).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbSkriningTOLAC.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbSkriningTOLAC.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Skrining TOLAC\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Riwayat Obstetri\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,19).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Pemeriksaan Janin\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,21).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,23).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Kriteria Inklusi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,27).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,31).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Kriteria Eksklusi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,33).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,37).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Edukasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,39).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Keterangan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbSkriningTOLAC.getValueAt(i,41).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbSkriningTOLAC.getValueAt(i,46).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbSkriningTOLAC.getValueAt(i,46).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbSkriningTOLAC.setValueAt(false,i,0);
+                            iyembuilder2=null;
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Skrining TOLAC : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimChecklistPemberianFibrinolitik() {
+        for(i=0;i<tbChecklistPemberianFibrinolitik.getRowCount();i++){
+            if(tbChecklistPemberianFibrinolitik.getValueAt(i,0).toString().equals("true")&&(!tbChecklistPemberianFibrinolitik.getValueAt(i,4).toString().equals(""))&&(!tbChecklistPemberianFibrinolitik.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbChecklistPemberianFibrinolitik.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbChecklistPemberianFibrinolitik.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"38341003\"," +
+                                                    "\"display\": \"Hypertensive disorder, systemic arterial\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,9).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra1=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,12).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra2=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,14);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"23853001\"," +
+                                                    "\"display\": \"Disorder of central nervous system\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,15).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra3=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"82271004\"," +
+                                                    "\"display\": \"Injury of head\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,18).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra4=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"422504002\"," +
+                                                    "\"display\": \"Ischemic stroke\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,21).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra5=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,24).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra6=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,26);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1386000\"," +
+                                                    "\"display\": \"Intracranial hemorrhage\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,27).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra7=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,29);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"131148009\"," +
+                                                    "\"display\": \"Bleeding (finding)\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,30).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra8=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,32);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 9 - Wanita Hamil
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"77386006\"," +
+                                                    "\"display\": \"Pregnancy\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 9 - Wanita Hamil\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,33).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra9=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,35);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 9 - Wanita Hamil : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,36).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kontra10=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,38);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat) : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,39).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,40).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_risiko1=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,41);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 2 - Edema Paru (Rales)
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"19242006\"," +
+                                                    "\"display\": \"Pulmonary edema\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 2 - Edema Paru (Rales)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,42).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,43).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_risiko2=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,44);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 2 - Edema Paru (Rales) : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"27942005\"," +
+                                                    "\"display\": \"Shock\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,45).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_risiko3=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,47);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab) : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,48).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,49).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_risiko4=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,50);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 5 - Memerlukan RJP
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89666000\"," +
+                                                    "\"display\": \"Cardiopulmonary resuscitation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 5 - Memerlukan RJP\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,51).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,52).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_risiko5=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,53);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 5 - Memerlukan RJP : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,54).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,54).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_kesimpulan=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,55);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Persyaratan EKG Pre Streptase
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11524-6\"," +
+                                                    "\"display\": \"EKG study\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Persyaratan EKG Pre Streptase\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,56).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,56).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_ekg_pre=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,57);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Persyaratan EKG Pre Streptase : "+e);
+                        }
+                    }
+
+                    //Persyaratan EKG Post Streptase
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11524-6\"," +
+                                                    "\"display\": \"EKG study\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Persyaratan EKG Post Streptase\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,58).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,58).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_ekg_post=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,59);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Persyaratan EKG Post Streptase : "+e);
+                        }
+                    }
+
+                    //Persyaratan Cek Troponin
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Persyaratan Cek Troponin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,60).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,60).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_troponin=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,61);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Persyaratan Cek Troponin : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,62).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,62).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(), i,63);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Check List Pemberian Fibrinolitik
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString().equals("")&&tbChecklistPemberianFibrinolitik.getValueAt(i,64).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Check List Pemberian Fibrinolitik\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Pasien Kontra Indikasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Pasien Risiko Tinggi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"III. Kesimpulan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"IV. Persyaratan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("checklist_pemberian_fibrinolitik","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbChecklistPemberianFibrinolitik.getValueAt(i,1).toString()
+                                })==true){
+                                    tbChecklistPemberianFibrinolitik.setValueAt(response.asText(),i,64);
+                                    tbChecklistPemberianFibrinolitik.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Check List Pemberian Fibrinolitik : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateChecklistPemberianFibrinolitik() {
+        for(i=0;i<tbChecklistPemberianFibrinolitik.getRowCount();i++){
+            if(tbChecklistPemberianFibrinolitik.getValueAt(i,0).toString().equals("true")&&(!tbChecklistPemberianFibrinolitik.getValueAt(i,4).toString().equals(""))&&(!tbChecklistPemberianFibrinolitik.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbChecklistPemberianFibrinolitik.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbChecklistPemberianFibrinolitik.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+
+                    //Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"38341003\"," +
+                                                    "\"display\": \"Hypertensive disorder, systemic arterial\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,9).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 1 - TD Sistolik >180-200 mmHg Atau Diastolik >100-110 mmHg : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,12).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,13).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 2 - Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"23853001\"," +
+                                                    "\"display\": \"Disorder of central nervous system\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,15).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,16).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 3 - Riwayat Penyakit Sistem Saraf Pusat Struktural : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"82271004\"," +
+                                                    "\"display\": \"Injury of head\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,18).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 4 - Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"422504002\"," +
+                                                    "\"display\": \"Ischemic stroke\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,21).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 5 - Stroke Iskemik >3 Jam Atau <3 Bulan : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,24).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,25).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 6 - Trauma Mayor, Pembedahan, Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"1386000\"," +
+                                                    "\"display\": \"Intracranial hemorrhage\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,27).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,28).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 7 - Riwayat Perdarahan Intrakranial : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"131148009\"," +
+                                                    "\"display\": \"Bleeding (finding)\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,30).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,31).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 8 - Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 9 - Wanita Hamil
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"77386006\"," +
+                                                    "\"display\": \"Pregnancy\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 9 - Wanita Hamil\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,33).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 9 - Wanita Hamil : "+e);
+                        }
+                    }
+
+                    //Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,36).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,37).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontra Indikasi 10 - Penyakit Sistemik Serius (Kanker Tingkat Lanjut, Penyakit Hati, Gagal Ginjal Berat) : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,39).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,40).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 1 - HR >100x/menit Dan TD Sistolik <100 mmHg : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 2 - Edema Paru (Rales)
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"19242006\"," +
+                                                    "\"display\": \"Pulmonary edema\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 2 - Edema Paru (Rales)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,42).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,43).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 2 - Edema Paru (Rales) : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"27942005\"," +
+                                                    "\"display\": \"Shock\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab)\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,45).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 3 - Tanda-tanda Syok (Dingin, Lembab) : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,48).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,49).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 4 - Kontradiksi Terapi Fibrinolitik : "+e);
+                        }
+                    }
+
+                    //Risiko Tinggi 5 - Memerlukan RJP
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"89666000\"," +
+                                                    "\"display\": \"Cardiopulmonary resuscitation\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Risiko Tinggi 5 - Memerlukan RJP\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Jawaban : "+tbChecklistPemberianFibrinolitik.getValueAt(i,51).toString()+"; Keterangan : "+tbChecklistPemberianFibrinolitik.getValueAt(i,52).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Risiko Tinggi 5 - Memerlukan RJP : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,54).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,54).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Persyaratan EKG Pre Streptase
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11524-6\"," +
+                                                    "\"display\": \"EKG study\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Persyaratan EKG Pre Streptase\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,56).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,56).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Persyaratan EKG Pre Streptase : "+e);
+                        }
+                    }
+
+                    //Persyaratan EKG Post Streptase
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11524-6\"," +
+                                                    "\"display\": \"EKG study\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Persyaratan EKG Post Streptase\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,58).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,58).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Persyaratan EKG Post Streptase : "+e);
+                        }
+                    }
+
+                    //Persyaratan Cek Troponin
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Persyaratan Cek Troponin\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,60).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,60).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Persyaratan Cek Troponin : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Check List Pemberian Fibrinolitik - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbChecklistPemberianFibrinolitik.getValueAt(i,62).toString().equals("")?"-":tbChecklistPemberianFibrinolitik.getValueAt(i,62).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Composition Check List Pemberian Fibrinolitik
+                    if(!tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString().equals("")&&!tbChecklistPemberianFibrinolitik.getValueAt(i,64).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,64).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbChecklistPemberianFibrinolitik.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbChecklistPemberianFibrinolitik.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Check List Pemberian Fibrinolitik\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Pasien Kontra Indikasi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,17).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,20).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,26).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,29).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,32).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,38).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Pasien Risiko Tinggi\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,41).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,44).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,50).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,53).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"III. Kesimpulan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,55).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"IV. Persyaratan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,57).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,61).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbChecklistPemberianFibrinolitik.getValueAt(i,63).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbChecklistPemberianFibrinolitik.getValueAt(i,64).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbChecklistPemberianFibrinolitik.getValueAt(i,64).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbChecklistPemberianFibrinolitik.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Check List Pemberian Fibrinolitik : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimRekonsiliasiObat() {
+        for(i=0;i<tbRekonsiliasiObat.getRowCount();i++){
+            if(tbRekonsiliasiObat.getValueAt(i,0).toString().equals("true")&&(!tbRekonsiliasiObat.getValueAt(i,4).toString().equals(""))&&(!tbRekonsiliasiObat.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbRekonsiliasiObat.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbRekonsiliasiObat.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder obatbuilder = new StringBuilder();
+                    StringBuilder konfbuilder = new StringBuilder();
+                    boolean detaillengkap = true;
+                    String idobat = "";
+
+                    //Rekonsiliasi Obat Saat
+                    if(tbRekonsiliasiObat.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Rekonsiliasi Obat Saat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("No.Rekonsiliasi : "+tbRekonsiliasiObat.getValueAt(i,9).toString()+"; Rekonsiliasi Obat Saat : "+tbRekonsiliasiObat.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat","no_rekonsiliasi=?","id_observation_saat=?",2,new String[]{
+                                        response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                    })==true){
+                                    tbRekonsiliasiObat.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rekonsiliasi Obat Saat : "+e);
+                        }
+                    }
+
+                    //Alergi Obat
+                    if(tbRekonsiliasiObat.getValueAt(i,15).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"609328004\"," +
+                                                    "\"display\": \"Allergic disposition\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Alergi Obat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Alergi Obat : "+tbRekonsiliasiObat.getValueAt(i,12).toString()+"; Manifestasi Alergi : "+tbRekonsiliasiObat.getValueAt(i,13).toString()+"; Dampak Alergi : "+tbRekonsiliasiObat.getValueAt(i,14).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat","no_rekonsiliasi=?","id_observation_alergi=?",2,new String[]{
+                                        response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                    })==true){
+                                    tbRekonsiliasiObat.setValueAt(response.asText(), i,15);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Alergi Obat : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbRekonsiliasiObat.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbRekonsiliasiObat.getValueAt(i,16).toString().equals("")?"-":tbRekonsiliasiObat.getValueAt(i,16).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat","no_rekonsiliasi=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                    })==true){
+                                    tbRekonsiliasiObat.setValueAt(response.asText(), i,17);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Obat Rekonsiliasi
+                    PreparedStatement psobat=null;
+                    ResultSet rsobat=null;
+                    try{
+                        psobat=koneksi.prepareStatement(
+                            "select rekonsiliasi_obat_detail_obat.nama_obat,rekonsiliasi_obat_detail_obat.dosis_obat,rekonsiliasi_obat_detail_obat.frekuensi,rekonsiliasi_obat_detail_obat.cara_pemberian,"+
+                            "rekonsiliasi_obat_detail_obat.waktu_pemberian_terakhir,rekonsiliasi_obat_detail_obat.tindak_lanjut,rekonsiliasi_obat_detail_obat.perubahan_aturan_pakai,"+
+                            "rekonsiliasi_obat_detail_obat.id_observation_obat from rekonsiliasi_obat_detail_obat where rekonsiliasi_obat_detail_obat.no_rekonsiliasi=?"
+                        );
+                        psobat.setString(1,tbRekonsiliasiObat.getValueAt(i,9).toString());
+                        rsobat=psobat.executeQuery();
+                        while(rsobat.next()){
+                            idobat = rsobat.getString("id_observation_obat");
+                            if(idobat.equals("")){
+                                try{
+                                    headers = new HttpHeaders();
+                                    headers.setContentType(MediaType.APPLICATION_JSON);
+                                    headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                    json = "{" +
+                                                "\"resourceType\": \"Observation\"," +
+                                                "\"status\": \"final\"," +
+                                                "\"category\": [" +
+                                                    "{" +
+                                                        "\"coding\": [" +
+                                                            "{" +
+                                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                                "\"code\": \"exam\"," +
+                                                                "\"display\": \"Exam\"" +
+                                                            "}" +
+                                                        "]" +
+                                                    "}" +
+                                                "]," +
+                                                "\"code\": {" +
+                                                    "\"coding\": [" +
+                                                        "{" +
+                                                            "\"system\": \"http://loinc.org\"," +
+                                                            "\"code\": \"10160-0\"," +
+                                                            "\"display\": \"History of Medication use Narrative\"" +
+                                                        "}" +
+                                                    "]," +
+                                                    "\"text\": \"Rekonsiliasi Obat - Obat\"" +
+                                                "}," +
+                                                "\"subject\": {" +
+                                                    "\"reference\": \"Patient/"+idpasien+"\"" +
+                                                "}," +
+                                                "\"performer\": [" +
+                                                    "{" +
+                                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                    "}" +
+                                                "]," +
+                                                "\"encounter\": {" +
+                                                    "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                                "}," +
+                                                "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                                "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                                "\"valueString\": \""+("Nama Obat : "+rsobat.getString("nama_obat")+"; Dosis : "+rsobat.getString("dosis_obat")+"; Frekuensi : "+rsobat.getString("frekuensi")+"; Cara Pemberian : "+rsobat.getString("cara_pemberian")+"; Pemberian Terakhir : "+rsobat.getString("waktu_pemberian_terakhir")+"; Tindak Lanjut : "+rsobat.getString("tindak_lanjut")+"; Perubahan Aturan Pakai : "+rsobat.getString("perubahan_aturan_pakai")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                           "}";
+                                    System.out.println("URL : "+link+"/Observation");
+                                    System.out.println("Request JSON : "+json);
+                                    requestEntity = new HttpEntity(json,headers);
+                                    json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                                    System.out.println("Result JSON : "+json);
+                                    root = mapper.readTree(json);
+                                    response = root.path("id");
+                                    if(!response.asText().equals("")){
+                                        if(Sequel.mengedittf("rekonsiliasi_obat_detail_obat","no_rekonsiliasi=? and nama_obat=? and dosis_obat=? and frekuensi=? and cara_pemberian=? and waktu_pemberian_terakhir=?","id_observation_obat=?",7,new String[]{
+                                                response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString(),rsobat.getString("nama_obat"),rsobat.getString("dosis_obat"),rsobat.getString("frekuensi"),rsobat.getString("cara_pemberian"),rsobat.getString("waktu_pemberian_terakhir")
+                                            })==true){
+                                                idobat=response.asText();
+                                        }
+                                    }
+                                }catch(Exception e){
+                                    System.out.println("Notifikasi Obat Rekonsiliasi : "+e);
+                                }
+                            }
+                            if(idobat.equals("")){
+                                detaillengkap=false;
+                            }else{
+                                obatbuilder.append("{\"reference\": \"Observation/").append(idobat).append("\"},");
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Obat Rekonsiliasi : "+e);
+                        detaillengkap=false;
+                    }finally{
+                        if(rsobat!=null){
+                            rsobat.close();
+                        }
+                        if(psobat!=null){
+                            psobat.close();
+                        }
+                    }
+
+                    //Konfirmasi Farmasi - Diterima Farmasi
+                    if(!tbRekonsiliasiObat.getValueAt(i,19).toString().equals("")&&tbRekonsiliasiObat.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Konfirmasi Diterima Farmasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,19).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,19).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Diterima Farmasi : "+tbRekonsiliasiObat.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat_konfirmasi","no_rekonsiliasi=?","id_observation_diterima=?",2,new String[]{
+                                        response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                    })==true){
+                                        tbRekonsiliasiObat.setValueAt(response.asText(), i,20);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Konfirmasi Diterima Farmasi : "+e);
+                        }
+                    }
+                    if(!tbRekonsiliasiObat.getValueAt(i,19).toString().equals("")){
+                        if(tbRekonsiliasiObat.getValueAt(i,20).toString().equals("")){
+                            detaillengkap=false;
+                        }else{
+                            konfbuilder.append("{\"reference\": \"Observation/").append(tbRekonsiliasiObat.getValueAt(i,20).toString()).append("\"},");
+                        }
+                    }
+
+                    //Konfirmasi Farmasi - Dikonfirmasi Apoteker
+                    if(!tbRekonsiliasiObat.getValueAt(i,21).toString().equals("")&&tbRekonsiliasiObat.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Konfirmasi Dikonfirmasi Apoteker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,21).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,21).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dikonfirmasi Apoteker : "+tbRekonsiliasiObat.getValueAt(i,21).toString()+"; Apoteker : "+tbRekonsiliasiObat.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat_konfirmasi","no_rekonsiliasi=?","id_observation_dikonfirmasi=?",2,new String[]{
+                                        response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                    })==true){
+                                        tbRekonsiliasiObat.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Konfirmasi Dikonfirmasi Apoteker : "+e);
+                        }
+                    }
+                    if(!tbRekonsiliasiObat.getValueAt(i,21).toString().equals("")){
+                        if(tbRekonsiliasiObat.getValueAt(i,23).toString().equals("")){
+                            detaillengkap=false;
+                        }else{
+                            konfbuilder.append("{\"reference\": \"Observation/").append(tbRekonsiliasiObat.getValueAt(i,23).toString()).append("\"},");
+                        }
+                    }
+
+                    //Konfirmasi Farmasi - Diserahkan Ke Pasien
+                    if(!tbRekonsiliasiObat.getValueAt(i,24).toString().equals("")&&tbRekonsiliasiObat.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Konfirmasi Diserahkan Ke Pasien\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,24).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,24).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Diserahkan Ke Pasien : "+tbRekonsiliasiObat.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat_konfirmasi","no_rekonsiliasi=?","id_observation_diserahkan=?",2,new String[]{
+                                        response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                    })==true){
+                                        tbRekonsiliasiObat.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Konfirmasi Diserahkan Ke Pasien : "+e);
+                        }
+                    }
+                    if(!tbRekonsiliasiObat.getValueAt(i,24).toString().equals("")){
+                        if(tbRekonsiliasiObat.getValueAt(i,25).toString().equals("")){
+                            detaillengkap=false;
+                        }else{
+                            konfbuilder.append("{\"reference\": \"Observation/").append(tbRekonsiliasiObat.getValueAt(i,25).toString()).append("\"},");
+                        }
+                    }
+
+                    //Composition Rekonsiliasi Obat
+                    if(!tbRekonsiliasiObat.getValueAt(i,11).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,15).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,17).toString().equals("")&&tbRekonsiliasiObat.getValueAt(i,18).toString().equals("")&&detaillengkap){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder4 = new StringBuilder();
+                            if(obatbuilder.length()>0){
+                                obatbuilder.setLength(obatbuilder.length()-1);
+                                iyembuilder4.append("{\"title\": \"Obat Rekonsiliasi\",\"entry\": [").append(obatbuilder.toString()).append("]}");
+                            }
+                            if(konfbuilder.length()>0){
+                                konfbuilder.setLength(konfbuilder.length()-1);
+                                if(iyembuilder4.length()>0){
+                                    iyembuilder4.append(",");
+                                }
+                                iyembuilder4.append("{\"title\": \"Konfirmasi Farmasi\",\"entry\": [").append(konfbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Rekonsiliasi Obat\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Rekonsiliasi Obat\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbRekonsiliasiObat.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbRekonsiliasiObat.getValueAt(i,15).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbRekonsiliasiObat.getValueAt(i,17).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder4.length()>0?","+iyembuilder4.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("rekonsiliasi_obat","no_rekonsiliasi=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbRekonsiliasiObat.getValueAt(i,9).toString()
+                                })==true){
+                                    tbRekonsiliasiObat.setValueAt(response.asText(),i,18);
+                                    tbRekonsiliasiObat.setValueAt(false,i,0);
+                                }
+                            }
+                            iyembuilder3=null;
+                            iyembuilder4=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Rekonsiliasi Obat : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    obatbuilder=null;
+                    konfbuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdateRekonsiliasiObat() {
+        for(i=0;i<tbRekonsiliasiObat.getRowCount();i++){
+            if(tbRekonsiliasiObat.getValueAt(i,0).toString().equals("true")&&(!tbRekonsiliasiObat.getValueAt(i,4).toString().equals(""))&&(!tbRekonsiliasiObat.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbRekonsiliasiObat.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbRekonsiliasiObat.getValueAt(i,4).toString());
+                    StringBuilder masalahbuilder = new StringBuilder();
+                    StringBuilder obatbuilder = new StringBuilder();
+                    StringBuilder konfbuilder = new StringBuilder();
+                    boolean detaillengkap = true;
+                    String idobat = "";
+
+                    //Rekonsiliasi Obat Saat
+                    if(!tbRekonsiliasiObat.getValueAt(i,11).toString().equals("")&&detaillengkap){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Rekonsiliasi Obat Saat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("No.Rekonsiliasi : "+tbRekonsiliasiObat.getValueAt(i,9).toString()+"; Rekonsiliasi Obat Saat : "+tbRekonsiliasiObat.getValueAt(i,10).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rekonsiliasi Obat Saat : "+e);
+                        }
+                    }
+
+                    //Alergi Obat
+                    if(!tbRekonsiliasiObat.getValueAt(i,15).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,15).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"609328004\"," +
+                                                    "\"display\": \"Allergic disposition\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Alergi Obat\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Alergi Obat : "+tbRekonsiliasiObat.getValueAt(i,12).toString()+"; Manifestasi Alergi : "+tbRekonsiliasiObat.getValueAt(i,13).toString()+"; Dampak Alergi : "+tbRekonsiliasiObat.getValueAt(i,14).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,15).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,15).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Alergi Obat : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbRekonsiliasiObat.getValueAt(i,17).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,17).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+((tbRekonsiliasiObat.getValueAt(i,16).toString().equals("")?"-":tbRekonsiliasiObat.getValueAt(i,16).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,17).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,17).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Obat Rekonsiliasi
+                    PreparedStatement psobat=null;
+                    ResultSet rsobat=null;
+                    try{
+                        psobat=koneksi.prepareStatement(
+                            "select rekonsiliasi_obat_detail_obat.nama_obat,rekonsiliasi_obat_detail_obat.dosis_obat,rekonsiliasi_obat_detail_obat.frekuensi,rekonsiliasi_obat_detail_obat.cara_pemberian,"+
+                            "rekonsiliasi_obat_detail_obat.waktu_pemberian_terakhir,rekonsiliasi_obat_detail_obat.tindak_lanjut,rekonsiliasi_obat_detail_obat.perubahan_aturan_pakai,"+
+                            "rekonsiliasi_obat_detail_obat.id_observation_obat from rekonsiliasi_obat_detail_obat where rekonsiliasi_obat_detail_obat.no_rekonsiliasi=?"
+                        );
+                        psobat.setString(1,tbRekonsiliasiObat.getValueAt(i,9).toString());
+                        rsobat=psobat.executeQuery();
+                        while(rsobat.next()){
+                            idobat = rsobat.getString("id_observation_obat");
+                            if(!idobat.equals("")){
+                                try{
+                                    headers = new HttpHeaders();
+                                    headers.setContentType(MediaType.APPLICATION_JSON);
+                                    headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                    json = "{" +
+                                                "\"resourceType\": \"Observation\"," +
+                                                "\"id\": \""+idobat+"\"," +
+                                                "\"status\": \"final\"," +
+                                                "\"category\": [" +
+                                                    "{" +
+                                                        "\"coding\": [" +
+                                                            "{" +
+                                                                "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                                "\"code\": \"exam\"," +
+                                                                "\"display\": \"Exam\"" +
+                                                            "}" +
+                                                        "]" +
+                                                    "}" +
+                                                "]," +
+                                                "\"code\": {" +
+                                                    "\"coding\": [" +
+                                                        "{" +
+                                                            "\"system\": \"http://loinc.org\"," +
+                                                            "\"code\": \"10160-0\"," +
+                                                            "\"display\": \"History of Medication use Narrative\"" +
+                                                        "}" +
+                                                    "]," +
+                                                    "\"text\": \"Rekonsiliasi Obat - Obat\"" +
+                                                "}," +
+                                                "\"subject\": {" +
+                                                    "\"reference\": \"Patient/"+idpasien+"\"" +
+                                                "}," +
+                                                "\"performer\": [" +
+                                                    "{" +
+                                                        "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                                    "}" +
+                                                "]," +
+                                                "\"encounter\": {" +
+                                                    "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                                "}," +
+                                                "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                                "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                                "\"valueString\": \""+("Nama Obat : "+rsobat.getString("nama_obat")+"; Dosis : "+rsobat.getString("dosis_obat")+"; Frekuensi : "+rsobat.getString("frekuensi")+"; Cara Pemberian : "+rsobat.getString("cara_pemberian")+"; Pemberian Terakhir : "+rsobat.getString("waktu_pemberian_terakhir")+"; Tindak Lanjut : "+rsobat.getString("tindak_lanjut")+"; Perubahan Aturan Pakai : "+rsobat.getString("perubahan_aturan_pakai")).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                           "}";
+                                    System.out.println("URL : "+link+"/Observation/"+idobat);
+                                    System.out.println("Request JSON : "+json);
+                                    requestEntity = new HttpEntity(json,headers);
+                                    json=api.getRest().exchange(link+"/Observation/"+idobat, HttpMethod.PUT, requestEntity, String.class).getBody();
+                                    System.out.println("Result JSON : "+json);
+                                }catch(Exception e){
+                                    System.out.println("Notifikasi Obat Rekonsiliasi : "+e);
+                                }
+                            }
+                            if(idobat.equals("")){
+                                detaillengkap=false;
+                            }else{
+                                obatbuilder.append("{\"reference\": \"Observation/").append(idobat).append("\"},");
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi Obat Rekonsiliasi : "+e);
+                        detaillengkap=false;
+                    }finally{
+                        if(rsobat!=null){
+                            rsobat.close();
+                        }
+                        if(psobat!=null){
+                            psobat.close();
+                        }
+                    }
+
+                    //Konfirmasi Farmasi - Diterima Farmasi
+                    if(!tbRekonsiliasiObat.getValueAt(i,19).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,20).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,20).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Konfirmasi Diterima Farmasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,19).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,19).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Diterima Farmasi : "+tbRekonsiliasiObat.getValueAt(i,19).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,20).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Konfirmasi Diterima Farmasi : "+e);
+                        }
+                    }
+                    if(!tbRekonsiliasiObat.getValueAt(i,19).toString().equals("")){
+                        if(tbRekonsiliasiObat.getValueAt(i,20).toString().equals("")){
+                            detaillengkap=false;
+                        }else{
+                            konfbuilder.append("{\"reference\": \"Observation/").append(tbRekonsiliasiObat.getValueAt(i,20).toString()).append("\"},");
+                        }
+                    }
+
+                    //Konfirmasi Farmasi - Dikonfirmasi Apoteker
+                    if(!tbRekonsiliasiObat.getValueAt(i,21).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Konfirmasi Dikonfirmasi Apoteker\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,21).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,21).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dikonfirmasi Apoteker : "+tbRekonsiliasiObat.getValueAt(i,21).toString()+"; Apoteker : "+tbRekonsiliasiObat.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,23).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Konfirmasi Dikonfirmasi Apoteker : "+e);
+                        }
+                    }
+                    if(!tbRekonsiliasiObat.getValueAt(i,21).toString().equals("")){
+                        if(tbRekonsiliasiObat.getValueAt(i,23).toString().equals("")){
+                            detaillengkap=false;
+                        }else{
+                            konfbuilder.append("{\"reference\": \"Observation/").append(tbRekonsiliasiObat.getValueAt(i,23).toString()).append("\"},");
+                        }
+                    }
+
+                    //Konfirmasi Farmasi - Diserahkan Ke Pasien
+                    if(!tbRekonsiliasiObat.getValueAt(i,24).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Rekonsiliasi Obat - Konfirmasi Diserahkan Ke Pasien\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbRekonsiliasiObat.getValueAt(i,24).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbRekonsiliasiObat.getValueAt(i,24).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Diserahkan Ke Pasien : "+tbRekonsiliasiObat.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,25).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbRekonsiliasiObat.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Konfirmasi Diserahkan Ke Pasien : "+e);
+                        }
+                    }
+                    if(!tbRekonsiliasiObat.getValueAt(i,24).toString().equals("")){
+                        if(tbRekonsiliasiObat.getValueAt(i,25).toString().equals("")){
+                            detaillengkap=false;
+                        }else{
+                            konfbuilder.append("{\"reference\": \"Observation/").append(tbRekonsiliasiObat.getValueAt(i,25).toString()).append("\"},");
+                        }
+                    }
+
+                    //Composition Rekonsiliasi Obat
+                    if(!tbRekonsiliasiObat.getValueAt(i,11).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,15).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,17).toString().equals("")&&!tbRekonsiliasiObat.getValueAt(i,18).toString().equals("")){
+                        try{
+                            StringBuilder iyembuilder3 = new StringBuilder();
+                            if(masalahbuilder.length()>0){
+                                masalahbuilder.setLength(masalahbuilder.length()-1);
+                                iyembuilder3.append("{\"title\": \"Diagnosa\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"11450-4\",\"display\": \"Problem list - Reported\"}]},\"entry\": [").append(masalahbuilder.toString()).append("]}");
+                            }
+                            StringBuilder iyembuilder4 = new StringBuilder();
+                            if(obatbuilder.length()>0){
+                                obatbuilder.setLength(obatbuilder.length()-1);
+                                iyembuilder4.append("{\"title\": \"Obat Rekonsiliasi\",\"entry\": [").append(obatbuilder.toString()).append("]}");
+                            }
+                            if(konfbuilder.length()>0){
+                                konfbuilder.setLength(konfbuilder.length()-1);
+                                if(iyembuilder4.length()>0){
+                                    iyembuilder4.append(",");
+                                }
+                                iyembuilder4.append("{\"title\": \"Konfirmasi Farmasi\",\"entry\": [").append(konfbuilder.toString()).append("]}");
+                            }
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbRekonsiliasiObat.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbRekonsiliasiObat.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbRekonsiliasiObat.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Rekonsiliasi Obat\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"Rekonsiliasi Obat\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbRekonsiliasiObat.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbRekonsiliasiObat.getValueAt(i,15).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbRekonsiliasiObat.getValueAt(i,17).toString()+"\"}" +
+                                                "]" +
+                                            "}"+
+                                            (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
+                                            (iyembuilder4.length()>0?","+iyembuilder4.toString():"")+
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbRekonsiliasiObat.getValueAt(i,18).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbRekonsiliasiObat.getValueAt(i,18).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbRekonsiliasiObat.setValueAt(false,i,0);
+                            iyembuilder3=null;
+                            iyembuilder4=null;
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Rekonsiliasi Obat : "+e);
+                        }
+                    }
+                    masalahbuilder=null;
+                    obatbuilder=null;
+                    konfbuilder=null;
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }

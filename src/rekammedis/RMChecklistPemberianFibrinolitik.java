@@ -3386,7 +3386,7 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_pemberian_fibrinolitik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",37,new String[]{
+        if(Sequel.menyimpantf("checklist_pemberian_fibrinolitik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",37,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             KontraIndikasi1.getSelectedItem().toString(),KeteranganKontraIndikasi1.getText(),KontraIndikasi2.getSelectedItem().toString(),KeteranganKontraIndikasi2.getText(),
             KontraIndikasi3.getSelectedItem().toString(),KeteranganKontraIndikasi3.getText(),KontraIndikasi4.getSelectedItem().toString(),KeteranganKontraIndikasi4.getText(),

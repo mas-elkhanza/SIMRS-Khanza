@@ -20,6 +20,7 @@ import fungsi.akses;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
@@ -78,14 +79,16 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private int i=0,umur=0;    
+    private int i=0,umur=0,umurbulan=0;
+    private double beratbadan=0,tinggibadan=0,nilai=0,bakul=0,bakum=0,bakus=0,sd3=0;
     private String finger="",json="";
     private ObjectMapper mapper= new ObjectMapper();
-    private JsonNode root;
+    private JsonNode root,standar,baku;
+    private FileReader myObj;
     private DlgCariPetugas petugas;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private String alergi_telur, alergi_susu_sapi, alergi_kacang, alergi_gluten, alergi_udang, alergi_ikan, alergi_hazelnut,sttsumur="";
+    private String alergi_telur, alergi_susu_sapi, alergi_kacang, alergi_gluten, alergi_udang, alergi_ikan, alergi_hazelnut,sttsumur="",jk="",statusgizi="";
     private String TANGGALMUNDUR="yes";
     
     /** Creates new form DlgRujuk
@@ -115,8 +118,8 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         LoadHTML.setDocument(doc);
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tgl.Asuhan","BB(Kg)","TB(Cm)","IMT(Kg/Cm)","LiLA(Cm)","TL(Cm)",
-            "ULNA(Cm)","BB Ideal(Kg)","BB/U(%)","TB/U(%)","BB/TB(%)","LiLA/U(%)","Biokimia","Fisik/Klinis","Telur","Susu Sapi",
+            "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tgl.Asuhan","BB(Kg)","TB(Cm)","IMT(Kg/m²)","LiLA(Cm)","TL(Cm)",
+            "ULNA(Cm)","BB Ideal(Kg)","BB/U(SD)","TB/U(SD)","BB/TB(SD)","LiLA/U(SD)","Biokimia","Fisik/Klinis","Telur","Susu Sapi",
             "Kacang","Gluten","Udang","Ikan","Hazelnut","Pola Makan","Riwayat Personal","Diagnosis Gizi","Intervensi Gizi",
             "Monitoring & Evaluasi","NIP","Nama Petugas"
         }){
@@ -380,6 +383,8 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         jLabel34 = new widget.Label();
         LiLAPerU = new widget.TextBox();
         jLabel35 = new widget.Label();
+        jLabel56 = new widget.Label();
+        StatusGizi = new widget.TextBox();
         jLabel36 = new widget.Label();
         jLabel37 = new widget.Label();
         PolaMakan = new widget.TextBox();
@@ -893,7 +898,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(250, 255, 245));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(100, 755));
+        FormInput.setPreferredSize(new java.awt.Dimension(100, 785));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -927,7 +932,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
-        label14.setBounds(0, 720, 130, 23);
+        label14.setBounds(0, 750, 130, 23);
 
         KdPetugas.setEditable(false);
         KdPetugas.setName("KdPetugas"); // NOI18N
@@ -938,13 +943,13 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdPetugas);
-        KdPetugas.setBounds(134, 720, 130, 23);
+        KdPetugas.setBounds(134, 750, 130, 23);
 
         NmPetugas.setEditable(false);
         NmPetugas.setName("NmPetugas"); // NOI18N
         NmPetugas.setPreferredSize(new java.awt.Dimension(207, 23));
         FormInput.add(NmPetugas);
-        NmPetugas.setBounds(266, 720, 300, 23);
+        NmPetugas.setBounds(266, 750, 300, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter.setMnemonic('2');
@@ -962,7 +967,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter);
-        BtnDokter.setBounds(569, 720, 28, 23);
+        BtnDokter.setBounds(569, 750, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
         jLabel8.setName("jLabel8"); // NOI18N
@@ -977,7 +982,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         jLabel9.setText("Biokimia :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(0, 180, 130, 23);
+        jLabel9.setBounds(0, 210, 130, 23);
 
         Jk.setHighlighter(null);
         Jk.setName("Jk"); // NOI18N
@@ -1053,7 +1058,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         jLabel15.setBounds(290, 90, 50, 23);
 
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel16.setText("Kg/Cm");
+        jLabel16.setText("Kg/m²");
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(583, 90, 50, 23);
@@ -1247,6 +1252,17 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         FormInput.add(jLabel35);
         jLabel35.setBounds(583, 150, 50, 23);
 
+        jLabel56.setText("Status Gizi :");
+        jLabel56.setName("jLabel56"); // NOI18N
+        FormInput.add(jLabel56);
+        jLabel56.setBounds(0, 180, 160, 23);
+
+        StatusGizi.setEditable(false);
+        StatusGizi.setHighlighter(null);
+        StatusGizi.setName("StatusGizi"); // NOI18N
+        FormInput.add(StatusGizi);
+        StatusGizi.setBounds(164, 180, 615, 23);
+
         jLabel36.setText("Antropometri :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
@@ -1255,7 +1271,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         jLabel37.setText("Fisik/Klinis :");
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
-        jLabel37.setBounds(0, 250, 130, 23);
+        jLabel37.setBounds(0, 280, 130, 23);
 
         PolaMakan.setFocusTraversalPolicyProvider(true);
         PolaMakan.setName("PolaMakan"); // NOI18N
@@ -1265,182 +1281,182 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
             }
         });
         FormInput.add(PolaMakan);
-        PolaMakan.setBounds(164, 450, 615, 23);
+        PolaMakan.setBounds(164, 480, 615, 23);
 
         jLabel38.setText("Riwayat Personal :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(0, 480, 130, 23);
+        jLabel38.setBounds(0, 510, 130, 23);
 
         jLabel40.setText("Diagnosis Gizi :");
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
-        jLabel40.setBounds(0, 510, 130, 23);
+        jLabel40.setBounds(0, 540, 130, 23);
 
         jLabel41.setText("Intervensi Gizi :");
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
-        jLabel41.setBounds(0, 580, 130, 23);
+        jLabel41.setBounds(0, 610, 130, 23);
 
         jLabel42.setText("Monitoring & Evaluasi :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
-        jLabel42.setBounds(0, 650, 130, 23);
+        jLabel42.setBounds(0, 680, 130, 23);
 
         jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel39.setText("Telur");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(165, 360, 170, 23);
+        jLabel39.setBounds(165, 390, 170, 23);
 
         jLabel43.setText("Riwayat Gizi :");
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
-        jLabel43.setBounds(0, 320, 130, 23);
+        jLabel43.setBounds(0, 350, 130, 23);
 
         jLabel44.setText("Pola Makan :");
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
-        jLabel44.setBounds(0, 450, 160, 23);
+        jLabel44.setBounds(0, 480, 160, 23);
 
         buttonGroup1.add(TelurYa);
         TelurYa.setText("Ya");
         TelurYa.setName("TelurYa"); // NOI18N
         TelurYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(TelurYa);
-        TelurYa.setBounds(340, 360, 45, 23);
+        TelurYa.setBounds(340, 390, 45, 23);
 
         buttonGroup1.add(TelurTidak);
         TelurTidak.setSelected(true);
         TelurTidak.setText("Tidak");
         TelurTidak.setName("TelurTidak"); // NOI18N
         FormInput.add(TelurTidak);
-        TelurTidak.setBounds(390, 360, 60, 23);
+        TelurTidak.setBounds(390, 390, 60, 23);
 
         buttonGroup2.add(SusuTidak);
         SusuTidak.setSelected(true);
         SusuTidak.setText("Tidak");
         SusuTidak.setName("SusuTidak"); // NOI18N
         FormInput.add(SusuTidak);
-        SusuTidak.setBounds(390, 380, 60, 23);
+        SusuTidak.setBounds(390, 410, 60, 23);
 
         buttonGroup2.add(SusuYa);
         SusuYa.setText("Ya");
         SusuYa.setName("SusuYa"); // NOI18N
         SusuYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(SusuYa);
-        SusuYa.setBounds(340, 380, 45, 23);
+        SusuYa.setBounds(340, 410, 45, 23);
 
         jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel45.setText("Susu sapi dan produk olahannya");
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
-        jLabel45.setBounds(165, 380, 170, 23);
+        jLabel45.setBounds(165, 410, 170, 23);
 
         jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel46.setText("Kacang kedelai / tanah");
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
-        jLabel46.setBounds(165, 400, 170, 23);
+        jLabel46.setBounds(165, 430, 170, 23);
 
         buttonGroup3.add(KacangYa);
         KacangYa.setText("Ya");
         KacangYa.setName("KacangYa"); // NOI18N
         KacangYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(KacangYa);
-        KacangYa.setBounds(340, 400, 45, 23);
+        KacangYa.setBounds(340, 430, 45, 23);
 
         buttonGroup3.add(KacangTidak);
         KacangTidak.setSelected(true);
         KacangTidak.setText("Tidak");
         KacangTidak.setName("KacangTidak"); // NOI18N
         FormInput.add(KacangTidak);
-        KacangTidak.setBounds(390, 400, 60, 23);
+        KacangTidak.setBounds(390, 430, 60, 23);
 
         jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel47.setText("Gluten / gandum");
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
-        jLabel47.setBounds(165, 420, 170, 23);
+        jLabel47.setBounds(165, 450, 170, 23);
 
         buttonGroup4.add(GlutenYa);
         GlutenYa.setText("Ya");
         GlutenYa.setName("GlutenYa"); // NOI18N
         GlutenYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(GlutenYa);
-        GlutenYa.setBounds(340, 420, 45, 23);
+        GlutenYa.setBounds(340, 450, 45, 23);
 
         buttonGroup4.add(GlutenTidak);
         GlutenTidak.setSelected(true);
         GlutenTidak.setText("Tidak");
         GlutenTidak.setName("GlutenTidak"); // NOI18N
         FormInput.add(GlutenTidak);
-        GlutenTidak.setBounds(390, 420, 60, 23);
+        GlutenTidak.setBounds(390, 450, 60, 23);
 
         jLabel48.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel48.setText("Udang");
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
-        jLabel48.setBounds(545, 360, 100, 23);
+        jLabel48.setBounds(545, 390, 100, 23);
 
         buttonGroup5.add(UdangYa);
         UdangYa.setText("Ya");
         UdangYa.setName("UdangYa"); // NOI18N
         UdangYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(UdangYa);
-        UdangYa.setBounds(650, 360, 45, 23);
+        UdangYa.setBounds(650, 390, 45, 23);
 
         buttonGroup5.add(UdangTidak);
         UdangTidak.setSelected(true);
         UdangTidak.setText("Tidak");
         UdangTidak.setName("UdangTidak"); // NOI18N
         FormInput.add(UdangTidak);
-        UdangTidak.setBounds(700, 360, 60, 23);
+        UdangTidak.setBounds(700, 390, 60, 23);
 
         jLabel49.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel49.setText("Ikan");
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
-        jLabel49.setBounds(545, 380, 100, 23);
+        jLabel49.setBounds(545, 410, 100, 23);
 
         buttonGroup6.add(IkanYa);
         IkanYa.setText("Ya");
         IkanYa.setName("IkanYa"); // NOI18N
         IkanYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(IkanYa);
-        IkanYa.setBounds(650, 380, 45, 23);
+        IkanYa.setBounds(650, 410, 45, 23);
 
         buttonGroup6.add(IkanTidak);
         IkanTidak.setSelected(true);
         IkanTidak.setText("Tidak");
         IkanTidak.setName("IkanTidak"); // NOI18N
         FormInput.add(IkanTidak);
-        IkanTidak.setBounds(700, 380, 60, 23);
+        IkanTidak.setBounds(700, 410, 60, 23);
 
         buttonGroup7.add(HazelnutYa);
         HazelnutYa.setText("Ya");
         HazelnutYa.setName("HazelnutYa"); // NOI18N
         HazelnutYa.setPreferredSize(new java.awt.Dimension(40, 20));
         FormInput.add(HazelnutYa);
-        HazelnutYa.setBounds(650, 400, 45, 23);
+        HazelnutYa.setBounds(650, 430, 45, 23);
 
         buttonGroup7.add(HazelnutTidak);
         HazelnutTidak.setSelected(true);
         HazelnutTidak.setText("Tidak");
         HazelnutTidak.setName("HazelnutTidak"); // NOI18N
         FormInput.add(HazelnutTidak);
-        HazelnutTidak.setBounds(700, 400, 60, 23);
+        HazelnutTidak.setBounds(700, 430, 60, 23);
 
         jLabel51.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel51.setText("Hazelnut / almont");
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
-        jLabel51.setBounds(545, 400, 100, 23);
+        jLabel51.setBounds(545, 430, 100, 23);
 
         jLabel50.setText("Alergi Makanan :");
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
-        jLabel50.setBounds(0, 340, 160, 23);
+        jLabel50.setBounds(0, 370, 160, 23);
 
         RiwayatPersonal.setFocusTraversalPolicyProvider(true);
         RiwayatPersonal.setName("RiwayatPersonal"); // NOI18N
@@ -1450,7 +1466,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
             }
         });
         FormInput.add(RiwayatPersonal);
-        RiwayatPersonal.setBounds(134, 480, 645, 23);
+        RiwayatPersonal.setBounds(134, 510, 645, 23);
 
         scrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane1.setName("scrollPane1"); // NOI18N
@@ -1467,7 +1483,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         scrollPane1.setViewportView(FisikKlinis);
 
         FormInput.add(scrollPane1);
-        scrollPane1.setBounds(134, 250, 645, 63);
+        scrollPane1.setBounds(134, 280, 645, 63);
 
         scrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane2.setName("scrollPane2"); // NOI18N
@@ -1484,7 +1500,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         scrollPane2.setViewportView(Biokimia);
 
         FormInput.add(scrollPane2);
-        scrollPane2.setBounds(134, 180, 645, 63);
+        scrollPane2.setBounds(134, 210, 645, 63);
 
         scrollPane3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane3.setName("scrollPane3"); // NOI18N
@@ -1501,7 +1517,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         scrollPane3.setViewportView(Monitoring);
 
         FormInput.add(scrollPane3);
-        scrollPane3.setBounds(134, 650, 645, 63);
+        scrollPane3.setBounds(134, 680, 645, 63);
 
         scrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane4.setName("scrollPane4"); // NOI18N
@@ -1518,7 +1534,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         scrollPane4.setViewportView(IntervensiGizi);
 
         FormInput.add(scrollPane4);
-        scrollPane4.setBounds(134, 580, 645, 63);
+        scrollPane4.setBounds(134, 610, 645, 63);
 
         scrollPane5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane5.setName("scrollPane5"); // NOI18N
@@ -1535,7 +1551,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         scrollPane5.setViewportView(DiagnosisGizi);
 
         FormInput.add(scrollPane5);
-        scrollPane5.setBounds(134, 510, 645, 63);
+        scrollPane5.setBounds(134, 540, 645, 63);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1821,15 +1837,15 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Asuhan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT(Kg/Cm)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT(Kg/m²)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TL(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ULNA(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB Ideal(Kg)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/U(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB/U(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/TB(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA/U(%)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/U(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB/U(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/TB(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA/U(SD)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biokimia</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Fisik/Klinis</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Telur</b></td>").
@@ -1921,15 +1937,15 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Asuhan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT(Kg/Cm)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT(Kg/m²)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TL(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ULNA(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB Ideal(Kg)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/U(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB/U(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/TB(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA/U(%)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/U(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB/U(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/TB(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA/U(SD)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biokimia</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Fisik/Klinis</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Telur</b></td>").
@@ -2021,15 +2037,15 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Asuhan</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT(Kg/Cm)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT(Kg/m²)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TL(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ULNA(Cm)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB Ideal(Kg)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/U(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB/U(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/TB(%)</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA/U(%)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/U(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB/U(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB/TB(SD)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LiLA/U(SD)</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biokimia</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Fisik/Klinis</b></td>").
                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Telur</b></td>").
@@ -2105,7 +2121,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tgl.Asuhan\";\"BB(Kg)\";\"TB(Cm)\";\"IMT(Kg/Cm)\";\"LiLA(Cm)\";\"TL(Cm)\";\"ULNA(Cm)\";\"BB Ideal(Kg)\";\"BB/U(%)\";\"TB/U(%)\";\"BB/TB(%)\";\"LiLA/U(%)\";\"Biokimia\";\"Fisik/Klinis\";\"Telur\";\"Susu Sapi\";\"Kacang\";\"Gluten\";\"Udang\";\"Ikan\";\"Hazelnut\";\"Pola Makan\";\"Riwayat Personal\";\"Diagnosis Gizi\";\"Intervensi Gizi\";\"Monitoring & Evaluasi\";\"NIP\";\"Nama Petugas\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tgl.Asuhan\";\"BB(Kg)\";\"TB(Cm)\";\"IMT(Kg/m²)\";\"LiLA(Cm)\";\"TL(Cm)\";\"ULNA(Cm)\";\"BB Ideal(Kg)\";\"BB/U(SD)\";\"TB/U(SD)\";\"BB/TB(SD)\";\"LiLA/U(SD)\";\"Biokimia\";\"Fisik/Klinis\";\"Telur\";\"Susu Sapi\";\"Kacang\";\"Gluten\";\"Udang\";\"Ikan\";\"Hazelnut\";\"Pola Makan\";\"Riwayat Personal\";\"Diagnosis Gizi\";\"Intervensi Gizi\";\"Monitoring & Evaluasi\";\"NIP\";\"Nama Petugas\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\"\n");
@@ -2698,6 +2714,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private widget.ScrollPane Scroll;
     private widget.RadioButton SusuTidak;
     private widget.RadioButton SusuYa;
+    private widget.TextBox StatusGizi;
     private widget.TextBox TB;
     private widget.TextBox TBPerU;
     private widget.TextBox TCari;
@@ -2751,6 +2768,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private widget.Label jLabel33;
     private widget.Label jLabel34;
     private widget.Label jLabel35;
+    private widget.Label jLabel56;
     private widget.Label jLabel36;
     private widget.Label jLabel37;
     private widget.Label jLabel38;
@@ -2796,8 +2814,8 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            /*"No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tgl.Asuhan","BB(Kg)","TB(Cm)","IMT(Kg/Cm)","LiLA(Cm)","TL(Cm)",
-            "ULNA(Cm)","BB Ideal(Kg)","BB/U(%)","TB/U(%)","BB/TB(%)","LiLA/U(%)","Biokimia","Fisik/Klinis","Telur","Susu Sapi",
+            /*"No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tgl.Asuhan","BB(Kg)","TB(Cm)","IMT(Kg/m²)","LiLA(Cm)","TL(Cm)",
+            "ULNA(Cm)","BB Ideal(Kg)","BB/U(SD)","TB/U(SD)","BB/TB(SD)","LiLA/U(SD)","Biokimia","Fisik/Klinis","Telur","Susu Sapi",
             "Kacang","Gluten","Udang","Ikan","Hazelnut","Pola Makan","Riwayat Personal","Diagnosis Gizi","Intervensi Gizi",
             "Monitoring & Evaluasi","NIP","Nama Petugas"*/
             if(TCari.getText().equals("")){
@@ -2899,6 +2917,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
         TBPerU.setText("");
         BBPerTB.setText("");
         LiLAPerU.setText("");
+        StatusGizi.setText("");
         Biokimia.setText("");
         FisikKlinis.setText("");
         RiwayatPersonal.setText("");
@@ -2935,6 +2954,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
             TBPerU.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());  
             BBPerTB.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());  
             LiLAPerU.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());     
+            isStatusGizi();
             Biokimia.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());         
             FisikKlinis.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());          
             if(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString().equals("Ya")){
@@ -2984,7 +3004,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private void isRawat() {
         try {
             ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rkm_medis,pasien.nm_pasien,if(jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,"+
+                    "select reg_periksa.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.jk as jkpasien,pasien.tgl_lahir,reg_periksa.tgl_registrasi,"+
                     "reg_periksa.umurdaftar,reg_periksa.sttsumur from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "where reg_periksa.no_rawat=?");
             try {
@@ -2998,6 +3018,21 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
                     TglLahir.setText(rs.getString("tgl_lahir"));
                     umur=rs.getInt("umurdaftar");
                     sttsumur=rs.getString("sttsumur");
+                    jk=rs.getString("jkpasien");
+                    if(sttsumur.equals("Th")){
+                        umurbulan=umur*12;
+                    }else if(sttsumur.equals("Bl")){
+                        umurbulan=umur;
+                    }else{
+                        umurbulan=0;
+                    }
+                    if(umurbulan<24){
+                        jLabel30.setText("PB/U :");
+                        jLabel32.setText("BB/PB :");
+                    }else{
+                        jLabel30.setText("TB/U :");
+                        jLabel32.setText("BB/TB :");
+                    }
                     DiagnosaMasukRanap.setText(Sequel.cariIsi("select kamar_inap.diagnosa_awal from kamar_inap where kamar_inap.no_rawat='"+TNoRw.getText()+"' order by kamar_inap.tgl_masuk asc,kamar_inap.jam_masuk asc limit 1"));
                 }
             } catch (Exception e) {
@@ -3063,27 +3098,151 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     }
     
     private void isBMI(){
-        if((!TB.getText().equals(""))&&(!BB.getText().equals(""))){
-            try {
-                IMT.setText(Valid.SetAngka8(Valid.SetAngka(BB.getText())/((Valid.SetAngka(TB.getText())/100)*(Valid.SetAngka(TB.getText())/100)),1)+"");
-            } catch (Exception e) {
-                IMT.setText("");
-            }
-                
-            if(sttsumur.equals("Bl")){
+        beratbadan=Valid.SetAngka(BB.getText());
+        tinggibadan=Valid.SetAngka(TB.getText());
+        if((beratbadan>0)&&(tinggibadan>0)){
+            IMT.setText(""+(Math.round(beratbadan/((tinggibadan/100)*(tinggibadan/100))*10)/10.0));
+        }else{
+            IMT.setText("");
+        }
+        if((umurbulan<=60)&&(!jk.equals(""))){
+            if(standar==null){
                 try {
-                    BBPerU.setText(Valid.SetAngka8(Valid.SetAngka(BB.getText())/umur,1)+"");
+                    myObj=new FileReader("./cache/standarantropometrianak.iyem");
+                    standar=mapper.readTree(myObj);
+                    myObj.close();
                 } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+            if(standar!=null){
+                if(beratbadan>0){
+                    BBPerU.setText(zscore(standar.path("BBU"+jk).path(umurbulan),beratbadan,true));
+                }else{
                     BBPerU.setText("");
                 }
-                    
-                try {
-                    TBPerU.setText(Valid.SetAngka8(Valid.SetAngka(TB.getText())/umur,1)+"");
-                } catch (Exception e) {
+                if(tinggibadan>0){
+                    if(umurbulan<24){
+                        TBPerU.setText(zscore(standar.path("PBU"+jk).path(umurbulan),tinggibadan,false));
+                        baku=standar.path("BBPB"+jk).path((int)Math.round((tinggibadan-45)*2));
+                    }else{
+                        TBPerU.setText(zscore(standar.path("TBU"+jk).path(umurbulan-24),tinggibadan,false));
+                        baku=standar.path("BBTB"+jk).path((int)Math.round((tinggibadan-65)*2));
+                    }
+                    if(baku.isMissingNode()==false){
+                        BBIdeal.setText(""+(Math.round(baku.path("M").asDouble()*10)/10.0));
+                    }else{
+                        BBIdeal.setText("");
+                    }
+                    if(beratbadan>0){
+                        BBPerTB.setText(zscore(baku,beratbadan,true));
+                    }else{
+                        BBPerTB.setText("");
+                    }
+                }else{
                     TBPerU.setText("");
-                }   
+                    BBPerTB.setText("");
+                    BBIdeal.setText("");
+                }
+            }
+        }else if(umurbulan>=216){
+            if(tinggibadan>0){
+                if((jk.equals("L")&&(tinggibadan<160))||(jk.equals("P")&&(tinggibadan<150))){
+                    BBIdeal.setText(""+(Math.round((tinggibadan-100)*10)/10.0));
+                }else{
+                    BBIdeal.setText(""+(Math.round((tinggibadan-100)*9)/10.0));
+                }
+            }else{
+                BBIdeal.setText("");
             }
         }
+        isStatusGizi();
+    }
+
+    private String zscore(JsonNode data,double ukuran,boolean dibatasi){
+        if(data.isMissingNode()){
+            return "";
+        }
+        bakul=data.path("L").asDouble();
+        bakum=data.path("M").asDouble();
+        bakus=data.path("S").asDouble();
+        nilai=(Math.pow(ukuran/bakum,bakul)-1)/(bakus*bakul);
+        if(dibatasi==true){
+            if(nilai>3){
+                sd3=bakum*Math.pow(1+(bakul*bakus*3),1/bakul);
+                nilai=3+((ukuran-sd3)/(sd3-(bakum*Math.pow(1+(bakul*bakus*2),1/bakul))));
+            }else if(nilai<-3){
+                sd3=bakum*Math.pow(1-(bakul*bakus*3),1/bakul);
+                nilai=-3+((ukuran-sd3)/((bakum*Math.pow(1-(bakul*bakus*2),1/bakul))-sd3));
+            }
+        }
+        return ""+(Math.round(nilai*100)/100.0);
+    }
+
+    private void isStatusGizi(){
+        statusgizi="";
+        if(umurbulan<=60){
+            try {
+                nilai=Double.parseDouble(BBPerU.getText());
+                if(nilai<-3){
+                    statusgizi="BB/U : Berat Badan Sangat Kurang";
+                }else if(nilai<-2){
+                    statusgizi="BB/U : Berat Badan Kurang";
+                }else if(nilai<=1){
+                    statusgizi="BB/U : Berat Badan Normal";
+                }else{
+                    statusgizi="BB/U : Risiko Berat Badan Lebih";
+                }
+            } catch (Exception e) {
+            }
+            try {
+                nilai=Double.parseDouble(TBPerU.getText());
+                if(nilai<-3){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel30.getText()+" Sangat Pendek";
+                }else if(nilai<-2){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel30.getText()+" Pendek";
+                }else if(nilai<=3){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel30.getText()+" Normal";
+                }else{
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel30.getText()+" Tinggi";
+                }
+            } catch (Exception e) {
+            }
+            try {
+                nilai=Double.parseDouble(BBPerTB.getText());
+                if(nilai<-3){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel32.getText()+" Gizi Buruk";
+                }else if(nilai<-2){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel32.getText()+" Gizi Kurang";
+                }else if(nilai<=1){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel32.getText()+" Gizi Baik";
+                }else if(nilai<=2){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel32.getText()+" Berisiko Gizi Lebih";
+                }else if(nilai<=3){
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel32.getText()+" Gizi Lebih";
+                }else{
+                    statusgizi=statusgizi+(statusgizi.equals("")?"":", ")+jLabel32.getText()+" Obesitas";
+                }
+            } catch (Exception e) {
+            }
+        }else if(umurbulan>=216){
+            try {
+                nilai=Double.parseDouble(IMT.getText());
+                if(nilai<17){
+                    statusgizi="IMT : Sangat Kurus";
+                }else if(nilai<18.5){
+                    statusgizi="IMT : Kurus";
+                }else if(nilai<=25){
+                    statusgizi="IMT : Normal";
+                }else if(nilai<=27){
+                    statusgizi="IMT : Gemuk";
+                }else{
+                    statusgizi="IMT : Obesitas";
+                }
+            } catch (Exception e) {
+            }
+        }
+        StatusGizi.setText(statusgizi);
     }
 
     private void ganti() {
