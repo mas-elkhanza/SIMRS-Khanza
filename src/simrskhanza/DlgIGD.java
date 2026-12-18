@@ -248,6 +248,7 @@ import rekammedis.RMHasilPemeriksaanSpirometri;
 import rekammedis.RMHasilPersalinanTOLAC;
 import rekammedis.RMLaporanMESO;
 import rekammedis.RMPenilaianBishop;
+import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
 import rekammedis.RMPenilaianGRACE;
 import rekammedis.RMProfilRingkasRawatJalan;
 import rekammedis.RMReaksiTransfusi;
@@ -944,8 +945,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnDataTriaseIGDActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnDataTriaseIGD);
-
+        
         MnPenilaianAwalKeperawatanIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianAwalKeperawatanIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPenilaianAwalKeperawatanIGD.setForeground(new java.awt.Color(50, 50, 50));
@@ -960,8 +960,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPenilaianAwalKeperawatanIGDActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPenilaianAwalKeperawatanIGD);
-
+        
         MnPeniliaianAwalMedisIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnPeniliaianAwalMedisIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPeniliaianAwalMedisIGD.setForeground(new java.awt.Color(50, 50, 50));
@@ -976,8 +975,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPeniliaianAwalMedisIGDActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPeniliaianAwalMedisIGD);
-
+        
         MnPeniliaianAwalMedisIGDPsikiatri.setBackground(new java.awt.Color(255, 255, 254));
         MnPeniliaianAwalMedisIGDPsikiatri.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPeniliaianAwalMedisIGDPsikiatri.setForeground(new java.awt.Color(50, 50, 50));
@@ -992,8 +990,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPeniliaianAwalMedisIGDPsikiatriActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPeniliaianAwalMedisIGDPsikiatri);
-
+        
         MnPenilaianPasienKeracunan.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianPasienKeracunan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPenilaianPasienKeracunan.setForeground(new java.awt.Color(50, 50, 50));
@@ -1008,8 +1005,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPenilaianPasienKeracunanActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPenilaianPasienKeracunan);
-
+        
         MnCatatanObservasiIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnCatatanObservasiIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnCatatanObservasiIGD.setForeground(new java.awt.Color(50, 50, 50));
@@ -1039,8 +1035,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPengkajianRestrainActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPengkajianRestrain);
-
+        
         MnPemantauanPEWSAnak.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanPEWSAnak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPemantauanPEWSAnak.setForeground(new java.awt.Color(50, 50, 50));
@@ -1055,8 +1050,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanPEWSAnakActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanPEWSAnak);
-
+        
         MnPemantauanPEWSDewasa.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanPEWSDewasa.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPemantauanPEWSDewasa.setForeground(new java.awt.Color(50, 50, 50));
@@ -1071,8 +1065,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanPEWSDewasaActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanPEWSDewasa);
-
+        
         MnPemantauanMEOWS.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanMEOWS.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPemantauanMEOWS.setForeground(new java.awt.Color(50, 50, 50));
@@ -1087,8 +1080,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanMEOWSActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanMEOWS);
-
+        
         MnPemantauanEWSNeonatus.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanEWSNeonatus.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPemantauanEWSNeonatus.setForeground(new java.awt.Color(50, 50, 50));
@@ -1103,8 +1095,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanEWSNeonatusActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanEWSNeonatus);
-
+        
         MnPeniliaianAwalMedisHemodialisa.setBackground(new java.awt.Color(255, 255, 254));
         MnPeniliaianAwalMedisHemodialisa.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnPeniliaianAwalMedisHemodialisa.setForeground(new java.awt.Color(50, 50, 50));
@@ -1119,8 +1110,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPeniliaianAwalMedisHemodialisaActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPeniliaianAwalMedisHemodialisa);
-
+        
         MnRMOperasi.setBackground(new java.awt.Color(255, 255, 254));
         MnRMOperasi.setForeground(new java.awt.Color(50, 50, 50));
         MnRMOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
@@ -13586,6 +13576,28 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
     }
     
+    private void MnPenilaianAwalKeperawatanInvasifNonBedahActionPerformed(java.awt.event.ActionEvent evt) {
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
+            TNoRM.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+        }else{
+            if(tbPetugas.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                RMPenilaianAwalKeperawatanInvasifNonBedah form=new RMPenilaianAwalKeperawatanInvasifNonBedah(null,false);
+                form.isCek();
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+                form.setVisible(true);
+                form.emptTeks();
+                form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+        }
+    }
+    
     private void MnProfilRingkasRawatJalanActionPerformed(java.awt.event.ActionEvent evt) {
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
@@ -14052,7 +14064,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                                   MnHasilPemeriksaanTreadmill,MnHasilPemeriksaanECHOPediatrik,MnSkriningInstrumenESAT,MnSkriningCURB65,MnSkriningGiziKehamilan,MnSerahTerimaBarangAnggotaTubuh,MnPermintaanKonsultasiMedik,
                                   MnPermintaanKonsultasiPerawat,MnPersetujuanBimbinganRohani,MnPermintaanPerlindunganDariKekerasan,MnSuratPermohonanPrivasi,MnSuratPermintaanSecondOpinion,MnCetakSuratKeteranganBerobat,
                                   MnSuratPenolakanResusitasi,MnCatatanObservasiRuangOperasi,MnIntervensiNyeriFarmakologi,MnIntervensiNyeriNonFarmakologi,MnPengajuanCutiPerawatanPasien,MnCheckListKriteriaMasukIsolasi,
-                                  MnSkriningTOLAC,MnAdmisiSkoringTOLAC,MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianGRACEScore,MnPenilaianBISHOPScore,MnProfilRingkasRawatJalan,
+                                  MnSkriningTOLAC,MnAdmisiSkoringTOLAC,MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianGRACEScore,MnPenilaianBISHOPScore,MnPenilaianAwalKeperawatanInvasifNonBedah,MnProfilRingkasRawatJalan,
                                   MnHasilPemeriksaanSpirometri,MnSuratPernyataanBersediaDirujuk,MnSuratPernyataanBersediaMenungguDiIGD,MnLaporanMESO;
     private widget.Menu MnRMSkrining,MnEdukasi,MnRMSkriningRisikoKanker,MnRMSkriningKesehatanGigiMulut,MnSuratPersetujuan,MnSkriningInstrumen,MnSkriningParu,MnCatatanObservasi,MnHasilPemeriksaanAlat;
     
@@ -14480,6 +14492,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnLaporanReaksiTranfusi.setEnabled(akses.getlaporan_reaksi_transfusi());
         MnPenilaianGRACEScore.setEnabled(akses.getpenilaian_grace_scor());
         MnPenilaianBISHOPScore.setEnabled(akses.getpenilaian_bishop_scor());
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setEnabled(akses.getpenilaian_awal_keperawatan_invasif_non_bedah());
         MnProfilRingkasRawatJalan.setEnabled(akses.getprofil_ringkas_rawat_jalan());
         MnSkorAldrettePascaAnestesi.setEnabled(akses.getskor_aldrette_pasca_anestesi());
         MnSkorStewardPascaAnestesi.setEnabled(akses.getskor_steward_pasca_anestesi());
@@ -15745,6 +15758,18 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnPenilaianBISHOPScore.setName("MnPenilaianBISHOPScore");
         MnPenilaianBISHOPScore.setPreferredSize(new java.awt.Dimension(240, 26));
         MnPenilaianBISHOPScore.addActionListener(this::MnPenilaianBISHOPScoreActionPerformed);
+
+        MnPenilaianAwalKeperawatanInvasifNonBedah = new widget.MenuItem();
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setBackground(new java.awt.Color(255, 255, 254));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setForeground(new java.awt.Color(50, 50, 50));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); 
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setText("Pengkajian Awal Keperawatan Invasif Non Bedah");
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setName("MnPenilaianAwalKeperawatanInvasifNonBedah");
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setPreferredSize(new java.awt.Dimension(300, 26));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.addActionListener(this::MnPenilaianAwalKeperawatanInvasifNonBedahActionPerformed);
         
         MnProfilRingkasRawatJalan = new widget.MenuItem();
         MnProfilRingkasRawatJalan.setBackground(new java.awt.Color(255, 255, 254));
@@ -15897,6 +15922,18 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnRMOperasi.add(MnCatatanPengkajianPaskaOperasi);
         MnRMOperasi.add(MnCatatanObservasiRuangOperasi);
         
+        MnRMIGD.add(MnDataTriaseIGD);
+        MnRMIGD.add(MnPenilaianAwalKeperawatanIGD);
+        MnRMIGD.add(MnPenilaianAwalKeperawatanInvasifNonBedah);
+        MnRMIGD.add(MnPeniliaianAwalMedisIGD);
+        MnRMIGD.add(MnPeniliaianAwalMedisIGDPsikiatri);
+        MnRMIGD.add(MnPenilaianPasienKeracunan);
+        MnRMIGD.add(MnPengkajianRestrain);
+        MnRMIGD.add(MnPemantauanPEWSAnak);
+        MnRMIGD.add(MnPemantauanPEWSDewasa);
+        MnRMIGD.add(MnPemantauanMEOWS);
+        MnRMIGD.add(MnPemantauanEWSNeonatus);
+        MnRMIGD.add(MnPeniliaianAwalMedisHemodialisa);
         MnRMIGD.add(MnPenilaianGRACEScore);
         MnRMIGD.add(MnPenilaianBISHOPScore);
         MnRMIGD.add(MnHasilPemeriksaanAlat);

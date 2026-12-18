@@ -265,12 +265,12 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         NmDokter = new widget.TextBox();
         BtnDokter = new widget.Button();
         jSeparator1 = new javax.swing.JSeparator();
-        jLabel_Alergi = new widget.Label();
         Alergi = new widget.TextBox();
-        jLabel_DiagnosisUtama = new widget.Label();
+        jLabel_Alergi = new widget.Label();
         DiagnosisUtama = new widget.TextBox();
-        jLabel_DiagnosisSekunder = new widget.Label();
+        jLabel_DiagnosisUtama = new widget.Label();
         DiagnosisSekunder = new widget.TextBox();
+        jLabel_DiagnosisSekunder = new widget.Label();
         jLabel_RiwayatPenyakit = new widget.Label();
         scrollRiwayatPenyakit = new widget.ScrollPane();
         RiwayatPenyakit = new widget.TextArea();
@@ -293,6 +293,16 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         jLabel_Keterangan = new widget.Label();
         Keterangan = new widget.TextBox();
         jLabel39 = new widget.Label();
+        jLabel40 = new widget.Label();
+        jLabel41 = new widget.Label();
+        jLabel42 = new widget.Label();
+        jLabel47 = new widget.Label();
+        jLabel48 = new widget.Label();
+        jLabel49 = new widget.Label();
+        jLabel50 = new widget.Label();
+        jLabel51 = new widget.Label();
+        jLabel52 = new widget.Label();
+        jLabel53 = new widget.Label();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -662,7 +672,7 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-11-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -676,7 +686,7 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
 
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-11-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
@@ -824,7 +834,7 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
 
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-11-2026 08:26:24" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026 07:41:05" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -875,11 +885,6 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         FormInput.add(jSeparator1);
         jSeparator1.setBounds(0, 70, 807, 1);
 
-        jLabel_Alergi.setText("Alergi :");
-        jLabel_Alergi.setName("jLabel_Alergi"); // NOI18N
-        FormInput.add(jLabel_Alergi);
-        jLabel_Alergi.setBounds(0, 80, 140, 23);
-
         Alergi.setHighlighter(null);
         Alergi.setName("Alergi"); // NOI18N
         Alergi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -888,12 +893,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alergi);
-        Alergi.setBounds(144, 80, 645, 23);
+        Alergi.setBounds(60, 80, 729, 23);
 
-        jLabel_DiagnosisUtama.setText("Diagnosis Utama :");
-        jLabel_DiagnosisUtama.setName("jLabel_DiagnosisUtama"); // NOI18N
-        FormInput.add(jLabel_DiagnosisUtama);
-        jLabel_DiagnosisUtama.setBounds(0, 110, 140, 23);
+        jLabel_Alergi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_Alergi.setText("Alergi");
+        jLabel_Alergi.setName("jLabel_Alergi"); // NOI18N
+        FormInput.add(jLabel_Alergi);
+        jLabel_Alergi.setBounds(20, 80, 140, 23);
 
         DiagnosisUtama.setHighlighter(null);
         DiagnosisUtama.setName("DiagnosisUtama"); // NOI18N
@@ -903,12 +909,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
             }
         });
         FormInput.add(DiagnosisUtama);
-        DiagnosisUtama.setBounds(144, 110, 645, 23);
+        DiagnosisUtama.setBounds(113, 110, 676, 23);
 
-        jLabel_DiagnosisSekunder.setText("Diagnosis Sekunder :");
-        jLabel_DiagnosisSekunder.setName("jLabel_DiagnosisSekunder"); // NOI18N
-        FormInput.add(jLabel_DiagnosisSekunder);
-        jLabel_DiagnosisSekunder.setBounds(0, 140, 140, 23);
+        jLabel_DiagnosisUtama.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_DiagnosisUtama.setText("Diagnosis Utama");
+        jLabel_DiagnosisUtama.setName("jLabel_DiagnosisUtama"); // NOI18N
+        FormInput.add(jLabel_DiagnosisUtama);
+        jLabel_DiagnosisUtama.setBounds(20, 110, 140, 23);
 
         DiagnosisSekunder.setHighlighter(null);
         DiagnosisSekunder.setName("DiagnosisSekunder"); // NOI18N
@@ -918,12 +925,19 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
             }
         });
         FormInput.add(DiagnosisSekunder);
-        DiagnosisSekunder.setBounds(144, 140, 645, 23);
+        DiagnosisSekunder.setBounds(127, 140, 662, 23);
 
-        jLabel_RiwayatPenyakit.setText("Riwayat Penyakit :");
+        jLabel_DiagnosisSekunder.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_DiagnosisSekunder.setText("Diagnosis Sekunder");
+        jLabel_DiagnosisSekunder.setName("jLabel_DiagnosisSekunder"); // NOI18N
+        FormInput.add(jLabel_DiagnosisSekunder);
+        jLabel_DiagnosisSekunder.setBounds(20, 140, 140, 23);
+
+        jLabel_RiwayatPenyakit.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_RiwayatPenyakit.setText("Riwayat Penyakit");
         jLabel_RiwayatPenyakit.setName("jLabel_RiwayatPenyakit"); // NOI18N
         FormInput.add(jLabel_RiwayatPenyakit);
-        jLabel_RiwayatPenyakit.setBounds(0, 170, 140, 23);
+        jLabel_RiwayatPenyakit.setBounds(20, 170, 140, 23);
 
         scrollRiwayatPenyakit.setName("scrollRiwayatPenyakit"); // NOI18N
 
@@ -938,12 +952,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         scrollRiwayatPenyakit.setViewportView(RiwayatPenyakit);
 
         FormInput.add(scrollRiwayatPenyakit);
-        scrollRiwayatPenyakit.setBounds(144, 170, 645, 43);
+        scrollRiwayatPenyakit.setBounds(114, 170, 675, 43);
 
-        jLabel_Anamnesis.setText("Anamnesis :");
+        jLabel_Anamnesis.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_Anamnesis.setText("Anamnesis");
         jLabel_Anamnesis.setName("jLabel_Anamnesis"); // NOI18N
         FormInput.add(jLabel_Anamnesis);
-        jLabel_Anamnesis.setBounds(0, 220, 140, 23);
+        jLabel_Anamnesis.setBounds(20, 220, 140, 23);
 
         scrollAnamnesis.setName("scrollAnamnesis"); // NOI18N
 
@@ -958,12 +973,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         scrollAnamnesis.setViewportView(Anamnesis);
 
         FormInput.add(scrollAnamnesis);
-        scrollAnamnesis.setBounds(144, 220, 645, 43);
+        scrollAnamnesis.setBounds(84, 220, 705, 43);
 
-        jLabel_PemeriksaanFisik.setText("Pemeriksaan Fisik :");
+        jLabel_PemeriksaanFisik.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_PemeriksaanFisik.setText("Pemeriksaan Fisik");
         jLabel_PemeriksaanFisik.setName("jLabel_PemeriksaanFisik"); // NOI18N
         FormInput.add(jLabel_PemeriksaanFisik);
-        jLabel_PemeriksaanFisik.setBounds(0, 270, 140, 23);
+        jLabel_PemeriksaanFisik.setBounds(20, 270, 140, 23);
 
         scrollPemeriksaanFisik.setName("scrollPemeriksaanFisik"); // NOI18N
 
@@ -978,12 +994,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         scrollPemeriksaanFisik.setViewportView(PemeriksaanFisik);
 
         FormInput.add(scrollPemeriksaanFisik);
-        scrollPemeriksaanFisik.setBounds(144, 270, 645, 43);
+        scrollPemeriksaanFisik.setBounds(119, 270, 670, 43);
 
-        jLabel_PemeriksaanPenunjang.setText("Pemeriksaan Penunjang :");
+        jLabel_PemeriksaanPenunjang.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_PemeriksaanPenunjang.setText("Pemeriksaan Penunjang");
         jLabel_PemeriksaanPenunjang.setName("jLabel_PemeriksaanPenunjang"); // NOI18N
         FormInput.add(jLabel_PemeriksaanPenunjang);
-        jLabel_PemeriksaanPenunjang.setBounds(0, 320, 140, 23);
+        jLabel_PemeriksaanPenunjang.setBounds(20, 320, 140, 23);
 
         scrollPemeriksaanPenunjang.setName("scrollPemeriksaanPenunjang"); // NOI18N
 
@@ -998,12 +1015,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         scrollPemeriksaanPenunjang.setViewportView(PemeriksaanPenunjang);
 
         FormInput.add(scrollPemeriksaanPenunjang);
-        scrollPemeriksaanPenunjang.setBounds(144, 320, 645, 43);
+        scrollPemeriksaanPenunjang.setBounds(147, 320, 642, 43);
 
-        jLabel_Terapi.setText("Terapi / Obat :");
+        jLabel_Terapi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_Terapi.setText("Terapi / Obat");
         jLabel_Terapi.setName("jLabel_Terapi"); // NOI18N
         FormInput.add(jLabel_Terapi);
-        jLabel_Terapi.setBounds(0, 370, 140, 23);
+        jLabel_Terapi.setBounds(20, 370, 140, 23);
 
         scrollTerapi.setName("scrollTerapi"); // NOI18N
 
@@ -1018,12 +1036,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         scrollTerapi.setViewportView(Terapi);
 
         FormInput.add(scrollTerapi);
-        scrollTerapi.setBounds(144, 370, 645, 43);
+        scrollTerapi.setBounds(97, 370, 692, 43);
 
-        jLabel_Tindakan.setText("Tindakan / Prosedur :");
+        jLabel_Tindakan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_Tindakan.setText("Tindakan / Prosedur");
         jLabel_Tindakan.setName("jLabel_Tindakan"); // NOI18N
         FormInput.add(jLabel_Tindakan);
-        jLabel_Tindakan.setBounds(0, 420, 140, 23);
+        jLabel_Tindakan.setBounds(20, 420, 140, 23);
 
         Tindakan.setHighlighter(null);
         Tindakan.setName("Tindakan"); // NOI18N
@@ -1033,12 +1052,13 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
             }
         });
         FormInput.add(Tindakan);
-        Tindakan.setBounds(144, 420, 645, 23);
+        Tindakan.setBounds(129, 420, 660, 23);
 
-        jLabel_TindakLanjut.setText("Rencana Tindak Lanjut :");
+        jLabel_TindakLanjut.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel_TindakLanjut.setText("Rencana Tindak Lanjut");
         jLabel_TindakLanjut.setName("jLabel_TindakLanjut"); // NOI18N
         FormInput.add(jLabel_TindakLanjut);
-        jLabel_TindakLanjut.setBounds(0, 450, 140, 23);
+        jLabel_TindakLanjut.setBounds(20, 450, 140, 23);
 
         TindakLanjut.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kontrol Ulang", "Dirujuk", "Rawat Inap", "Selesai" }));
         TindakLanjut.setName("TindakLanjut"); // NOI18N
@@ -1048,7 +1068,7 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
             }
         });
         FormInput.add(TindakLanjut);
-        TindakLanjut.setBounds(144, 450, 110, 23);
+        TindakLanjut.setBounds(142, 450, 110, 23);
 
         jLabel_Keterangan.setText("Keterangan :");
         jLabel_Keterangan.setName("jLabel_Keterangan"); // NOI18N
@@ -1069,6 +1089,56 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(0, 40, 75, 23);
+
+        jLabel40.setText(":");
+        jLabel40.setName("jLabel40"); // NOI18N
+        FormInput.add(jLabel40);
+        jLabel40.setBounds(0, 80, 56, 23);
+
+        jLabel41.setText(":");
+        jLabel41.setName("jLabel41"); // NOI18N
+        FormInput.add(jLabel41);
+        jLabel41.setBounds(0, 110, 109, 23);
+
+        jLabel42.setText(":");
+        jLabel42.setName("jLabel42"); // NOI18N
+        FormInput.add(jLabel42);
+        jLabel42.setBounds(0, 140, 123, 23);
+
+        jLabel47.setText(":");
+        jLabel47.setName("jLabel47"); // NOI18N
+        FormInput.add(jLabel47);
+        jLabel47.setBounds(0, 170, 110, 23);
+
+        jLabel48.setText(":");
+        jLabel48.setName("jLabel48"); // NOI18N
+        FormInput.add(jLabel48);
+        jLabel48.setBounds(0, 220, 80, 23);
+
+        jLabel49.setText(":");
+        jLabel49.setName("jLabel49"); // NOI18N
+        FormInput.add(jLabel49);
+        jLabel49.setBounds(0, 270, 115, 23);
+
+        jLabel50.setText(":");
+        jLabel50.setName("jLabel50"); // NOI18N
+        FormInput.add(jLabel50);
+        jLabel50.setBounds(0, 320, 143, 23);
+
+        jLabel51.setText(":");
+        jLabel51.setName("jLabel51"); // NOI18N
+        FormInput.add(jLabel51);
+        jLabel51.setBounds(0, 370, 93, 23);
+
+        jLabel52.setText(":");
+        jLabel52.setName("jLabel52"); // NOI18N
+        FormInput.add(jLabel52);
+        jLabel52.setBounds(0, 420, 125, 23);
+
+        jLabel53.setText(":");
+        jLabel53.setName("jLabel53"); // NOI18N
+        FormInput.add(jLabel53);
+        jLabel53.setBounds(0, 450, 138, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1971,10 +2041,20 @@ public final class RMProfilRingkasRawatJalan extends javax.swing.JDialog {
     private widget.Label jLabel23;
     private widget.Label jLabel39;
     private widget.Label jLabel4;
+    private widget.Label jLabel40;
+    private widget.Label jLabel41;
+    private widget.Label jLabel42;
     private widget.Label jLabel43;
     private widget.Label jLabel44;
     private widget.Label jLabel45;
     private widget.Label jLabel46;
+    private widget.Label jLabel47;
+    private widget.Label jLabel48;
+    private widget.Label jLabel49;
+    private widget.Label jLabel50;
+    private widget.Label jLabel51;
+    private widget.Label jLabel52;
+    private widget.Label jLabel53;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
