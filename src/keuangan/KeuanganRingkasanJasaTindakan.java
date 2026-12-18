@@ -11,7 +11,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -41,6 +40,7 @@ public class KeuanganRingkasanJasaTindakan extends javax.swing.JDialog {
     private double subjasasarana=0,subjasamedis=0,subjasamenejemen=0,subbhp=0,subtotal=0,
                    ttljasasarana=0,ttljasamedis=0,ttljasamenejemen=0,ttlbhp=0,ttltotal=0,
                    jasasarana=0,jasamedis=0,jasamenejemen=0,bhp=0,total=0;
+    private DlgCariPegawai dokter;
     /** Creates new form DlgProgramStudi
      * @param parent
      * @param modal */
@@ -729,16 +729,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         StringBuilder htmlContent = new StringBuilder();
-        htmlContent.append(
-            "<tr class='isi'>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='44%'>Unit/Bagian</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Sarana</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Medis</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Menejemen</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Paket Obat/BHP</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Total</td>"+
-            "</tr>"
-        );
+        htmlContent.append("<tr class='isi'>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='44%'>Unit/Bagian</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Sarana</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Medis</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Menejemen</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Paket Obat/BHP</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Total</td>").
+            append("</tr>");
         LoadHTML.setText(
             "<html>"+
               "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -830,32 +828,34 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     }//GEN-LAST:event_btnDokterKeyPressed
 
     private void btnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDokterActionPerformed
-        DlgCariPegawai dokter=new DlgCariPegawai(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                    NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                }  
-                KdDokter.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {dokter.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
-        dokter.setAlwaysOnTop(false);
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariPegawai(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    }
+                    KdDokter.requestFocus();
+                    dokter=null;
+                }
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    dokter.emptTeks();
+                }
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (dokter == null) return;
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
         dokter.setVisible(true);
     }//GEN-LAST:event_btnDokterActionPerformed
 

@@ -17,7 +17,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -36,11 +35,35 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import simrskhanza.DlgCariPerusahaan;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
+    private String json="",emailpenandatangan="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
     private Jurnal jur=new Jurnal();
@@ -52,6 +75,8 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private String Piutang_Jasa_Perusahaan=Sequel.cariIsi("select set_akun2.Piutang_Jasa_Perusahaan from set_akun2"),
                    Pendapatan_Piutang_Jasa_Perusahaan=Sequel.cariIsi("select set_akun2.Pendapatan_Piutang_Jasa_Perusahaan from set_akun2");
+    private DlgCariPerusahaan perusahaan;
+    private DlgCariPetugas petugas;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -59,6 +84,8 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
     public KeuanganCariPiutangJasaPerusahaan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -125,9 +152,29 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         LoadHTML.setName("LoadHTML"); // NOI18N
         jPopupMenu1 = new widget.PopupMenu();
         ppCetakNota = new widget.MenuItem();
+        ppCetakNotaESign = new widget.MenuItem();
+        ppCetakNotaSertisign = new widget.MenuItem();
         ppHapus = new widget.MenuItem();
         MnDetailCicilan = new widget.MenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -182,6 +229,40 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         });
         jPopupMenu1.add(ppCetakNota);
 
+        ppCetakNotaESign.setBackground(new java.awt.Color(255, 255, 254));
+        ppCetakNotaESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppCetakNotaESign.setForeground(new java.awt.Color(50, 50, 50));
+        ppCetakNotaESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppCetakNotaESign.setText("Cetak Ulang Tagihan PDF E-Sign");
+        ppCetakNotaESign.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        ppCetakNotaESign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppCetakNotaESign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppCetakNotaESign.setName("ppCetakNotaESign"); // NOI18N
+        ppCetakNotaESign.setPreferredSize(new java.awt.Dimension(210, 25));
+        ppCetakNotaESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppCetakNotaESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppCetakNotaESign);
+
+        ppCetakNotaSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        ppCetakNotaSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppCetakNotaSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        ppCetakNotaSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppCetakNotaSertisign.setText("Cetak Ulang Tagihan PDF Sertisign");
+        ppCetakNotaSertisign.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        ppCetakNotaSertisign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppCetakNotaSertisign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppCetakNotaSertisign.setName("ppCetakNotaSertisign"); // NOI18N
+        ppCetakNotaSertisign.setPreferredSize(new java.awt.Dimension(225, 25));
+        ppCetakNotaSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppCetakNotaSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppCetakNotaSertisign);
+
         ppHapus.setBackground(new java.awt.Color(255, 255, 254));
         ppHapus.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         ppHapus.setForeground(new java.awt.Color(50, 50, 50));
@@ -213,6 +294,152 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(MnDetailCicilan);
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43"); // NOI18N
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44"); // NOI18N
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45"); // NOI18N
+        internalFrame8.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -512,76 +739,76 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 */
 
     private void BtnPerusahaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPerusahaanActionPerformed
-        DlgCariPerusahaan perusahaan=new DlgCariPerusahaan(null,false);
-        perusahaan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(perusahaan.getTable().getSelectedRow()!= -1){
-                    KdPerusahaan.setText(perusahaan.getTable().getValueAt(perusahaan.getTable().getSelectedRow(),0).toString());
-                    NmPerusahaan.setText(perusahaan.getTable().getValueAt(perusahaan.getTable().getSelectedRow(),1).toString());
-                    BtnPerusahaan.requestFocus();
-                }  
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        perusahaan.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    perusahaan.dispose();
+        if (perusahaan == null || !perusahaan.isDisplayable()) {
+            perusahaan=new DlgCariPerusahaan(null,false);
+            perusahaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            perusahaan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(perusahaan.getTable().getSelectedRow()!= -1){
+                        KdPerusahaan.setText(perusahaan.getTable().getValueAt(perusahaan.getTable().getSelectedRow(),0).toString());
+                        NmPerusahaan.setText(perusahaan.getTable().getValueAt(perusahaan.getTable().getSelectedRow(),1).toString());
+                        BtnPerusahaan.requestFocus();
+                    }
+                    perusahaan=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        perusahaan.isCek();
-        perusahaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        perusahaan.setLocationRelativeTo(internalFrame1);
-        perusahaan.setVisible(true); 
+            });
+
+            perusahaan.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        perusahaan.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            perusahaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            perusahaan.setLocationRelativeTo(internalFrame1);
+        }
+        if (perusahaan == null) return;
+        if (!perusahaan.isVisible()) {
+            perusahaan.isCek();
+        }
+
+        if (perusahaan.isVisible()) {
+            perusahaan.toFront();
+            return;
+        }
+        perusahaan.setVisible(true);
     }//GEN-LAST:event_BtnPerusahaanActionPerformed
 
     private void BtnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPetugasActionPerformed
-        DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(petugas.getTable().getSelectedRow()!= -1){                   
-                    KdPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                    NmPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                }   
-                KdPetugas.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        petugas.emptTeks();
-        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(petugas.getTable().getSelectedRow()!= -1){
+                        KdPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                        NmPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                    }
+                    KdPetugas.requestFocus();
+                    petugas=null;
+                }
+            });
+
+            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            petugas.setLocationRelativeTo(internalFrame1);
+        }
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.emptTeks();
+        }
+
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
         petugas.setVisible(true);
     }//GEN-LAST:event_BtnPetugasActionPerformed
 
@@ -665,36 +892,33 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='7' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>TRANSAKSI PIUTANG JASA PERUSAHAAN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>TRANSAKSI PIUTANG JASA PERUSAHAAN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,6).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -716,36 +940,33 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='7' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>TRANSAKSI PIUTANG JASA PERUSAHAAN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>TRANSAKSI PIUTANG JASA PERUSAHAAN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,6).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -767,36 +988,33 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='7' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>TRANSAKSI PIUTANG JASA PERUSAHAAN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>TRANSAKSI PIUTANG JASA PERUSAHAAN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jatuh Tempo</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Instansi/Perusahaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,6).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -822,9 +1040,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             "\"No.Piutang\";\"Tgl.Piutang\";\"Jatuh Tempo\";\"Instansi/Perusahaan\";\"Petugas\";\"Keterangan\";\"Status\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbDokter.getValueAt(i,0).toString()+"\";\""+tbDokter.getValueAt(i,1).toString()+"\";\""+tbDokter.getValueAt(i,2).toString()+"\";\""+tbDokter.getValueAt(i,3).toString()+"\";\""+tbDokter.getValueAt(i,4).toString()+"\";\""+tbDokter.getValueAt(i,5).toString()+"\";\""+tbDokter.getValueAt(i,6).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(tbDokter.getValueAt(i,5).toString()).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\"\n");
                         }
                         f = new File("TransaksiPiutangJasaPerusahaan.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -984,6 +1200,417 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_ppCetakNotaActionPerformed
 
+    private void ppCetakNotaESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCetakNotaESignActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(tbDokter.getSelectedRow()<= -1){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+        }else{
+            if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals(">>")){
+                Valid.textKosong(TCari,"No.Piutang");
+            }else {
+                boolean bisatandatangan=false;
+                try{
+                    ps=koneksi.prepareStatement(
+                        "select piutang_jasa_perusahaan.tgl_piutang,piutang_jasa_perusahaan.jatuh_tempo,petugas.nama,perusahaan_pasien.nama_perusahaan,piutang_jasa_perusahaan.keterangan,piutang_jasa_perusahaan.grand_total,"+
+                        "piutang_jasa_perusahaan.persen_jasa_menejemen,piutang_jasa_perusahaan.jasa_menejemen,piutang_jasa_perusahaan.dpp_lain,piutang_jasa_perusahaan.persen_ppn,piutang_jasa_perusahaan.nip,"+
+                        "piutang_jasa_perusahaan.ppn,piutang_jasa_perusahaan.persen_pph,piutang_jasa_perusahaan.pph,piutang_jasa_perusahaan.totalpiutang,piutang_jasa_perusahaan.sisapiutang,"+
+                        "piutang_jasa_perusahaan.status from piutang_jasa_perusahaan inner join petugas on piutang_jasa_perusahaan.nip=petugas.nip "+
+                        "inner join perusahaan_pasien on piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where piutang_jasa_perusahaan.no_piutang=?"
+                    );
+                    try {
+                        ps.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                        rs=ps.executeQuery();
+                        if(rs.next()){
+                            if(akses.getkode().equals(rs.getString("nip"))){
+                                bisatandatangan=true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }
+                if(bisatandatangan){
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                }
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ppCetakNotaESignActionPerformed
+
+    private void ppCetakNotaSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCetakNotaSertisignActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(tbDokter.getSelectedRow()<= -1){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+        }else{
+            if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals(">>")){
+                Valid.textKosong(TCari,"No.Piutang");
+            }else {
+                try{
+                    ps=koneksi.prepareStatement(
+                        "select piutang_jasa_perusahaan.tgl_piutang,piutang_jasa_perusahaan.jatuh_tempo,petugas.nama,perusahaan_pasien.nama_perusahaan,piutang_jasa_perusahaan.keterangan,piutang_jasa_perusahaan.grand_total,"+
+                        "piutang_jasa_perusahaan.persen_jasa_menejemen,piutang_jasa_perusahaan.jasa_menejemen,piutang_jasa_perusahaan.dpp_lain,piutang_jasa_perusahaan.persen_ppn,piutang_jasa_perusahaan.nip,"+
+                        "piutang_jasa_perusahaan.ppn,piutang_jasa_perusahaan.persen_pph,piutang_jasa_perusahaan.pph,piutang_jasa_perusahaan.totalpiutang,piutang_jasa_perusahaan.sisapiutang,"+
+                        "piutang_jasa_perusahaan.status from piutang_jasa_perusahaan inner join petugas on piutang_jasa_perusahaan.nip=petugas.nip "+
+                        "inner join perusahaan_pasien on piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where piutang_jasa_perusahaan.no_piutang=?"
+                    );
+                    try {
+                        ps.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                        rs=ps.executeQuery();
+                        if(rs.next()){
+                            if(akses.getkode().equals(rs.getString("nip"))){
+                                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                ps2=koneksi.prepareStatement(
+                                     "select detail_piutang_jasa_perusahaan.kode_kategori,kategori_piutang_jasa_perusahaan.nama_kategori,detail_piutang_jasa_perusahaan.jml,"+
+                                     "detail_piutang_jasa_perusahaan.harga,detail_piutang_jasa_perusahaan.subtotal,detail_piutang_jasa_perusahaan.besar_diskon,"+
+                                     "detail_piutang_jasa_perusahaan.total,detail_piutang_jasa_perusahaan.diskon from detail_piutang_jasa_perusahaan inner join kategori_piutang_jasa_perusahaan "+
+                                     "on kategori_piutang_jasa_perusahaan.kode_kategori=detail_piutang_jasa_perusahaan.kode_kategori "+
+                                     "where detail_piutang_jasa_perusahaan.no_piutang=? order by detail_piutang_jasa_perusahaan.kode_kategori"
+                                );
+                                try{
+                                    ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                                    rs2=ps2.executeQuery();
+                                    i=0;
+                                    while(rs2.next()){
+                                        Sequel.menyimpan(
+                                            "temporary","'"+i+"','"+rs2.getString("nama_kategori")+"','"+rs2.getString("jml")+"','"+Valid.SetAngka(rs2.getDouble("harga"))+"','"+Valid.SetAngka(rs2.getDouble("subtotal"))+"','"+Valid.SetAngka(rs2.getDouble("diskon"))+"',"+
+                                            "'"+Valid.SetAngka(rs2.getDouble("besar_diskon"))+"','"+Valid.SetAngka(rs2.getDouble("total"))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan"
+                                        );
+                                        i++;
+                                    }
+                                } catch (Exception e) {
+                                    System.out.println("Notifikasi : "+e);
+                                } finally{
+                                    if(rs2!=null){
+                                        rs2.close();
+                                    }
+                                    if(ps2!=null){
+                                        ps2.close();
+                                    }
+                                }
+                                Map<String, Object> param = new HashMap<>();
+                                param.put("namars",akses.getnamars());
+                                param.put("alamatrs",akses.getalamatrs());
+                                param.put("kotars",akses.getkabupatenrs());
+                                param.put("propinsirs",akses.getpropinsirs());
+                                param.put("kontakrs",akses.getkontakrs());
+                                param.put("emailrs",akses.getemailrs());
+                                param.put("keterangan",rs.getString("keterangan"));
+                                param.put("perusahaan",rs.getString("nama_perusahaan"));
+                                param.put("notagihan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                                param.put("jatuhtempo",Valid.SetTgl3(rs.getString("jatuh_tempo")));
+                                param.put("tanggalpiutang",Valid.SetTgl3(rs.getString("tgl_piutang")));
+                                param.put("petugas",rs.getString("nama"));
+                                param.put("jabatanpetugas",Sequel.cariIsi("select pegawai.jbtn from pegawai where pegawai.nik=?",rs.getString("nip")));
+                                param.put("grandtotal",Valid.SetAngka(rs.getDouble("grand_total")));
+                                param.put("besarmenejemen",Valid.SetAngka(rs.getDouble("jasa_menejemen")));
+                                param.put("persenmenejemen",rs.getString("persen_jasa_menejemen")+"");
+                                param.put("dpplain",Valid.SetAngka(rs.getDouble("dpp_lain")));
+                                param.put("besarppn",Valid.SetAngka(rs.getDouble("ppn")));
+                                param.put("persenppn",rs.getString("persen_ppn")+"");
+                                param.put("besarpph",Valid.SetAngka(rs.getDouble("pph")));
+                                param.put("persenpph",rs.getString("persen_pph")+"");
+                                param.put("totaltagihan",Valid.SetAngka(rs.getDouble("totalpiutang")));
+                                param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang")));
+                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("finger","#1A");
+                                if(Valid.MyReportqryPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param)){
+                                    File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
+                                    emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                                    if(emailpenandatangan.equals("")){
+                                        emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                                    }
+                                    try {
+                                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                                        post.addHeader("Accept","application/json");
+                                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                            .addTextBody("signer",emailpenandatangan)
+                                            .addTextBody("keyword","#1A")
+                                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(rs.getString("tgl_piutang")))
+                                            .addTextBody("w", "40")
+                                            .addTextBody("h", "40");
+                                        HttpEntity entity = entityBuilder.build();
+                                        post.setEntity(entity);
+                                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                            if (response.getCode() == 200) {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Respon Kirim File : " + json);
+                                                root = mapper.readTree(json);
+                                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                                WindowURLSertisign.setAlwaysOnTop(true);
+                                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                                WindowURLSertisign.setVisible(true);
+                                            } else {
+                                                json=EntityUtils.toString(response.getEntity());
+                                                System.out.println("Notifikasi : " + json);
+                                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                            }
+                                        } catch (Exception a) {
+                                            System.out.println("Notifikasi : " + a);
+                                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notifikasi : " + e);
+                                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                                    }
+                                }
+                                this.setCursor(Cursor.getDefaultCursor());
+                            }else{
+                                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                }catch(Exception e){
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ppCetakNotaSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            if(tabMode.getRowCount()==0){
+                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                TCari.requestFocus();
+            }else if(tbDokter.getSelectedRow()<= -1){
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+            }else{
+                if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals(">>")){
+                    Valid.textKosong(TCari,"No.Piutang");
+                }else {
+                    try{
+                        ps=koneksi.prepareStatement(
+                            "select piutang_jasa_perusahaan.tgl_piutang,piutang_jasa_perusahaan.jatuh_tempo,petugas.nama,perusahaan_pasien.nama_perusahaan,piutang_jasa_perusahaan.keterangan,piutang_jasa_perusahaan.grand_total,"+
+                            "piutang_jasa_perusahaan.persen_jasa_menejemen,piutang_jasa_perusahaan.jasa_menejemen,piutang_jasa_perusahaan.dpp_lain,piutang_jasa_perusahaan.persen_ppn,piutang_jasa_perusahaan.nip,"+
+                            "piutang_jasa_perusahaan.ppn,piutang_jasa_perusahaan.persen_pph,piutang_jasa_perusahaan.pph,piutang_jasa_perusahaan.totalpiutang,piutang_jasa_perusahaan.sisapiutang,"+
+                            "piutang_jasa_perusahaan.status from piutang_jasa_perusahaan inner join petugas on piutang_jasa_perusahaan.nip=petugas.nip "+
+                            "inner join perusahaan_pasien on piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where piutang_jasa_perusahaan.no_piutang=?"
+                        );
+                        try {
+                            ps.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                            rs=ps.executeQuery();
+                            if(rs.next()){
+                                if(akses.getkode().equals(rs.getString("nip"))){
+                                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                    ps2=koneksi.prepareStatement(
+                                         "select detail_piutang_jasa_perusahaan.kode_kategori,kategori_piutang_jasa_perusahaan.nama_kategori,detail_piutang_jasa_perusahaan.jml,"+
+                                         "detail_piutang_jasa_perusahaan.harga,detail_piutang_jasa_perusahaan.subtotal,detail_piutang_jasa_perusahaan.besar_diskon,"+
+                                         "detail_piutang_jasa_perusahaan.total,detail_piutang_jasa_perusahaan.diskon from detail_piutang_jasa_perusahaan inner join kategori_piutang_jasa_perusahaan "+
+                                         "on kategori_piutang_jasa_perusahaan.kode_kategori=detail_piutang_jasa_perusahaan.kode_kategori "+
+                                         "where detail_piutang_jasa_perusahaan.no_piutang=? order by detail_piutang_jasa_perusahaan.kode_kategori"
+                                    );
+                                    try{
+                                        ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                                        rs2=ps2.executeQuery();
+                                        i=0;
+                                        while(rs2.next()){
+                                            Sequel.menyimpan(
+                                                "temporary","'"+i+"','"+rs2.getString("nama_kategori")+"','"+rs2.getString("jml")+"','"+Valid.SetAngka(rs2.getDouble("harga"))+"','"+Valid.SetAngka(rs2.getDouble("subtotal"))+"','"+Valid.SetAngka(rs2.getDouble("diskon"))+"',"+
+                                                "'"+Valid.SetAngka(rs2.getDouble("besar_diskon"))+"','"+Valid.SetAngka(rs2.getDouble("total"))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan"
+                                            );
+                                            i++;
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notifikasi : "+e);
+                                    } finally{
+                                        if(rs2!=null){
+                                            rs2.close();
+                                        }
+                                        if(ps2!=null){
+                                            ps2.close();
+                                        }
+                                    }
+                                    Map<String, Object> param = new HashMap<>();
+                                    param.put("namars",akses.getnamars());
+                                    param.put("alamatrs",akses.getalamatrs());
+                                    param.put("kotars",akses.getkabupatenrs());
+                                    param.put("propinsirs",akses.getpropinsirs());
+                                    param.put("kontakrs",akses.getkontakrs());
+                                    param.put("emailrs",akses.getemailrs());
+                                    param.put("keterangan",rs.getString("keterangan"));
+                                    param.put("perusahaan",rs.getString("nama_perusahaan"));
+                                    param.put("notagihan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
+                                    param.put("jatuhtempo",Valid.SetTgl3(rs.getString("jatuh_tempo")));
+                                    param.put("tanggalpiutang",Valid.SetTgl3(rs.getString("tgl_piutang")));
+                                    param.put("petugas",rs.getString("nama"));
+                                    param.put("jabatanpetugas",Sequel.cariIsi("select pegawai.jbtn from pegawai where pegawai.nik=?",rs.getString("nip")));
+                                    param.put("grandtotal",Valid.SetAngka(rs.getDouble("grand_total")));
+                                    param.put("besarmenejemen",Valid.SetAngka(rs.getDouble("jasa_menejemen")));
+                                    param.put("persenmenejemen",rs.getString("persen_jasa_menejemen")+"");
+                                    param.put("dpplain",Valid.SetAngka(rs.getDouble("dpp_lain")));
+                                    param.put("besarppn",Valid.SetAngka(rs.getDouble("ppn")));
+                                    param.put("persenppn",rs.getString("persen_ppn")+"");
+                                    param.put("besarpph",Valid.SetAngka(rs.getDouble("pph")));
+                                    param.put("persenpph",rs.getString("persen_pph")+"");
+                                    param.put("totaltagihan",Valid.SetAngka(rs.getDouble("totalpiutang")));
+                                    param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang")));
+                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("finger","#");
+                                    if(Valid.MyReportqryPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param)){
+                                        File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
+                                        try {
+                                            HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                            post.setHeader("Content-Type", "application/json");
+                                            post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                            post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                            post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                            byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                            json="{" +
+                                                     "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                                     "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                                     "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                                     "\"tampilan\":\"visible\"," +
+                                                     "\"image\":\"false\"," +
+                                                     "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+rs.getString("nama")+" ID "+rs.getString("nip")+" Tanggal "+Valid.SetTgl3(rs.getString("tgl_piutang")))+"," +
+                                                     "\"width\":\"55\"," +
+                                                     "\"height\":\"55\"," +
+                                                     "\"tag_koordinat\":\"#\"" +
+                                                  "}";
+
+                                            System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                            post.setEntity(new StringEntity(json));
+                                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                                System.out.println("Response Status : " + response.getCode());
+                                                json=EntityUtils.toString(response.getEntity());
+                                                root = mapper.readTree(json);
+                                                if (response.getCode() == 200) {
+                                                    try (FileOutputStream fos = new FileOutputStream(new File("KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                                        byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                        fos.write(fileBytes);
+                                                        WindowPhrase.dispose();
+                                                        JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                        Desktop.getDesktop().browse(new File("KeuanganCariPiutangJasaPerusahaan"+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                                    } catch (Exception e) {
+                                                        WindowPhrase.dispose();
+                                                        JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                        System.out.println("Notif : " +e);
+                                                    }
+                                                } else {
+                                                    WindowPhrase.dispose();
+                                                    JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                                }
+                                            } catch (IOException a) {
+                                                System.out.println("Notifikasi : " + a);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,""+a);
+                                            }
+                                        } catch (Exception e) {
+                                            System.out.println("Notifikasi : " + e);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,""+e);
+                                        }
+                                    }
+                                    this.setCursor(Cursor.getDefaultCursor());
+                                }
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        } finally{
+                            if(rs!=null){
+                                rs.close();
+                            }
+                            if(ps!=null){
+                                ps.close();
+                            }
+                        }
+                    }catch(Exception e){
+                        System.out.println("Notifikasi : "+e);
+                    }
+                }
+            }
+            this.setCursor(Cursor.getDefaultCursor());
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
+
 private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
     if(tabMode.getRowCount()==0){
         JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
@@ -1103,17 +1730,24 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnKeluar;
     private widget.Button BtnPerusahaan;
     private widget.Button BtnPetugas;
     private widget.Button BtnPrint;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.TextBox KdPerusahaan;
     private widget.TextBox KdPetugas;
     private widget.MenuItem MnDetailCicilan;
     private widget.TextBox NmPerusahaan;
     private widget.TextBox NmPetugas;
     private widget.TextBox NoPiutang;
+    private widget.PasswordBox Phrase;
     private widget.RadioButton RPiutang;
     private widget.RadioButton RTempo;
     private widget.ComboBox Status;
@@ -1122,8 +1756,17 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     private widget.Tanggal TglPiutang2;
     private widget.Tanggal TglTempo1;
     private widget.Tanggal TglTempo2;
+    private widget.TextBox URLSertisign;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private javax.swing.ButtonGroup buttonGroup1;
     private widget.InternalFrame internalFrame1;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
+    private widget.Label jLabel43;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
     private widget.PopupMenu jPopupMenu1;
     private widget.Label label10;
     private widget.Label label12;
@@ -1137,7 +1780,11 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     private widget.Label label9;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.MenuItem ppCetakNota;
+    private widget.MenuItem ppCetakNotaESign;
+    private widget.MenuItem ppCetakNotaSertisign;
     private widget.MenuItem ppHapus;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
@@ -1295,6 +1942,8 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         MnDetailCicilan.setEnabled(akses.getbayar_piutang_jasa_perusahaan());
         BtnPrint.setEnabled(akses.getpiutang_jasa_perusahaan());
         ppCetakNota.setEnabled(akses.getpiutang_jasa_perusahaan());
+        ppCetakNotaESign.setEnabled(akses.getpiutang_jasa_perusahaan());
+        ppCetakNotaSertisign.setEnabled(akses.getpiutang_jasa_perusahaan());
         ppHapus.setEnabled(akses.getpiutang_jasa_perusahaan());
     }
  

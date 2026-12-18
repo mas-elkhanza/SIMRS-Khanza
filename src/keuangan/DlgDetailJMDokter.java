@@ -12,7 +12,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -55,6 +54,7 @@ public class DlgDetailJMDokter extends javax.swing.JDialog {
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariDokter dokter;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -818,37 +818,40 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_BtnAllKeyPressed
 
 private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                    nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                    kelas=false;
-                    ranapgabung=false;
-                    runBackground(() ->prosesCari());
-                }   
-                kddokter.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {dokter.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
-        dokter.setAlwaysOnTop(false);
-        dokter.setVisible(true);
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        kelas=false;
+                        ranapgabung=false;
+                        runBackground(() ->prosesCari());
+                    }
+                    kddokter.requestFocus();
+                    dokter=null;
+                }
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    dokter.emptTeks();
+                }
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+        }else{
+            dokter.setVisible(true);
+        }
 }//GEN-LAST:event_BtnSeek2ActionPerformed
 
 private void BtnSeek2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSeek2KeyPressed
@@ -4133,10 +4136,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                     "<td valign='middle' align='center'>").append(rstindakan.getDouble("jml")).append("</td>").append(
                                                     "<td valign='middle' align='right'>").append(Valid.SetAngka(rstindakan.getDouble("total"))).append("</td>").append(
                                                     "<td valign='middle' align='right'>0</td>").append(
-                                                    "<td valign='middle' align='right'>").append(Valid.SetAngka(rstindakan.getDouble("biayaoperator3"))).append("</td>").append(
-                                                    "<td valign='middle' align='right'>0</td>"+
-                                               "</tr>"
-                                            );
+                                                    "<td valign='middle' align='right'>").append(Valid.SetAngka(rstindakan.getDouble("biayaoperator3"))).append("</td>").append("<td valign='middle' align='right'>0</td>").
+                                               append("</tr>");
                                             c++;
                                         }else{
                                             htmlContent.append(
@@ -5371,11 +5372,9 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         }
                     }  
                     
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                 }
                     
@@ -7365,9 +7364,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                                         ); 
                                                         c++;
                                                     }else{
-                                                        htmlContent.append(
-                                                            "<tr class='isi'>"+
-                                                                 "<td valign='middle' align='left'></td>").append(
+                                                        htmlContent.append("<tr class='isi'>").
+                                                                 append("<td valign='middle' align='left'></td>").append(
                                                                  "<td valign='middle' align='left'>").append(tanggal).append("</td>").append(
                                                                  "<td valign='middle' align='left'>").append(norm).append("</td>").append(
                                                                  "<td valign='middle' align='left'>").append(pasien).append("</td>").append(

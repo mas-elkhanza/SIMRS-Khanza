@@ -19,7 +19,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -35,6 +34,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -50,6 +51,7 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
     private int kolom=0,i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCatatan catatan;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -316,28 +318,25 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='3' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>LAPORAN CATATAN PASIEN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='3' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>LAPORAN CATATAN PASIEN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -359,28 +358,25 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='3' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>LAPORAN CATATAN PASIEN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='3' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>LAPORAN CATATAN PASIEN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -402,28 +398,25 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='3' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>LAPORAN CATATAN PASIEN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='3' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>LAPORAN CATATAN PASIEN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -449,9 +442,7 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
                             "\"No.R.M.\";\"Nama Pasien\";\"Catatan\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbBangsal.getValueAt(i,0).toString()).append("\";\"").append(tbBangsal.getValueAt(i,1).toString()).append("\";\"").append(tbBangsal.getValueAt(i,2).toString()).append("\"\n");
                         }
                         f = new File("LaporanCatatanPasien.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -518,29 +509,29 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
             if(evt.getClickCount()==2){
                 kolom=tbBangsal.getSelectedColumn();
                 if((kolom==0)||(kolom==1)||(kolom==2)){
-                    DlgCatatan catatan=new DlgCatatan(null,true);
-                    catatan.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            runBackground(() ->tampil());
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-                    catatan.setSize(720,330);
-                    catatan.setLocationRelativeTo(internalFrame1);
-                    catatan.setVisible(true);
+                    if (catatan == null || !catatan.isDisplayable()) {
+                        catatan=new DlgCatatan(null,true);
+                        catatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        catatan.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                runBackground(() ->tampil());
+                                catatan=null;
+                            }
+                        });
+
+                        catatan.setSize(720,330);
+                        catatan.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!catatan.isVisible()) {
+                        catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
+                    }
+
+                    if (catatan.isVisible()) {
+                        catatan.toFront();
+                    }else{
+                        catatan.setVisible(true);
+                    }
                 }
             }
         }
@@ -550,29 +541,29 @@ public final class DlgLhtCatatanPasien extends javax.swing.JDialog {
         if(tabMode.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_SPACE){
                 if((kolom==1)||(kolom==2)||(kolom==0)){
-                    DlgCatatan catatan=new DlgCatatan(null,true);
-                    catatan.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            runBackground(() ->tampil());
-                        }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
-                    });
-                    catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-                    catatan.setSize(720,330);
-                    catatan.setLocationRelativeTo(internalFrame1);
-                    catatan.setVisible(true);                                       
+                    if (catatan == null || !catatan.isDisplayable()) {
+                        catatan=new DlgCatatan(null,true);
+                        catatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        catatan.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                runBackground(() ->tampil());
+                                catatan=null;
+                            }
+                        });
+
+                        catatan.setSize(720,330);
+                        catatan.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (!catatan.isVisible()) {
+                        catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
+                    }
+
+                    if (catatan.isVisible()) {
+                        catatan.toFront();
+                    }else{
+                        catatan.setVisible(true);
+                    }
                 }             
             }
         }
@@ -605,28 +596,29 @@ private void MnCatatanPasienActionPerformed(java.awt.event.ActionEvent evt) {//G
         JOptionPane.showMessageDialog(null,"Maaf, data pasien sudah habis...!!!!");
         TCari.requestFocus();
     }else if(tbBangsal.getSelectedRow()!= -1){
-        DlgCatatan catatan=new DlgCatatan(null,true);
-        catatan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                runBackground(() ->tampil());
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
-        catatan.setSize(720,330);
-        catatan.setLocationRelativeTo(internalFrame1);
+        if (catatan == null || !catatan.isDisplayable()) {
+            catatan=new DlgCatatan(null,true);
+            catatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            catatan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    runBackground(() ->tampil());
+                    catatan=null;
+                }
+            });
+
+            catatan.setSize(720,330);
+            catatan.setLocationRelativeTo(internalFrame1);
+        }
+        if (catatan == null) return;
+        if (!catatan.isVisible()) {
+            catatan.setNoRm(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString());
+        }
+
+        if (catatan.isVisible()) {
+            catatan.toFront();
+            return;
+        }
         catatan.setVisible(true);
     }
 }//GEN-LAST:event_MnCatatanPasienActionPerformed

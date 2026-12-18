@@ -379,9 +379,15 @@ public class InventarisRuang extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"Nama Ruang");
         }else{
-            Sequel.menyimpan("inventaris_ruang","'"+TKd.getText()+"','"+TNm.getText()+"'","ID Ruang");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("inventaris_ruang","?,?","ID Ruang",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

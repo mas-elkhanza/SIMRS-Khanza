@@ -265,37 +265,37 @@ public final class YaskiReferensiKabupaten extends javax.swing.JDialog {
 
     private void BtnPropinsiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPropinsiActionPerformed
         if (propinsi == null || !propinsi.isDisplayable()) {
-                propinsi=new YaskiReferensiPropinsi(null,false);
-                propinsi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-                propinsi.addWindowListener(new WindowAdapter() {
-                    @Override
-                    public void windowClosed(WindowEvent e) {
-                        if(propinsi.getTable().getSelectedRow()!= -1){   
-                            KdProp.setText(propinsi.getTable().getValueAt(propinsi.getTable().getSelectedRow(),1).toString());
-                            NmProp.setText(propinsi.getTable().getValueAt(propinsi.getTable().getSelectedRow(),2).toString().toUpperCase());
-                        } 
-                        propinsi=null;
+            propinsi=new YaskiReferensiPropinsi(null,false);
+            propinsi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            propinsi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(propinsi.getTable().getSelectedRow()!= -1){
+                        KdProp.setText(propinsi.getTable().getValueAt(propinsi.getTable().getSelectedRow(),1).toString());
+                        NmProp.setText(propinsi.getTable().getValueAt(propinsi.getTable().getSelectedRow(),2).toString().toUpperCase());
                     }
-                }); 
+                    propinsi=null;
+                }
+            });
 
-                propinsi.getTable().addKeyListener(new KeyAdapter() {
-                    @Override
-                    public void keyPressed(KeyEvent e) {
-                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            propinsi.dispose();
-                        } 
+            propinsi.getTable().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        propinsi.dispose();
                     }
-                });   
-                propinsi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                propinsi.setLocationRelativeTo(internalFrame1);
-            }
+                }
+            });
+            propinsi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            propinsi.setLocationRelativeTo(internalFrame1);
+        }
 
-            if (propinsi == null) return;
-            if (propinsi.isVisible()) {
-                propinsi.toFront();
-                return;
-            }    
-            propinsi.setVisible(true);
+        if (propinsi == null) return;
+        if (propinsi.isVisible()) {
+            propinsi.toFront();
+            return;
+        }
+        propinsi.setVisible(true);
     }//GEN-LAST:event_BtnPropinsiActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

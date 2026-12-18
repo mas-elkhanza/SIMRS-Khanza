@@ -379,9 +379,15 @@ public class K3RSBagianTubuh extends javax.swing.JDialog {
         }else if(TNm.getText().trim().equals("")){
             Valid.textKosong(TNm,"Bagian Tubuh");
         }else{
-            Sequel.menyimpan("k3rs_bagian_tubuh","'"+TKd.getText()+"','"+TNm.getText()+"'","Kode Bagian");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("k3rs_bagian_tubuh","?,?","Kode Bagian",2,new String[]{
+                TKd.getText(),TNm.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    TKd.getText(),TNm.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

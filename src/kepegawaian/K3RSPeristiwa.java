@@ -28,7 +28,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -54,6 +53,8 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.data.category.DefaultCategoryDataset;
 import org.jfree.data.general.DefaultPieDataset;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -71,6 +72,14 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     private int i=0;
     private LocalDate birthday;
     private Period p;
+    private K3RSJenisPekerjaan jenispekerjaan;
+    private K3RSLokasiKejadian lokasikejadian;
+    private K3RSPenyebab penyebab;
+    private DlgCariPegawai pegawai;
+    private K3RSJenisCidera jeniscidera;
+    private K3RSJenisLuka jenisluka;
+    private K3RSBagianTubuh bagiantubuh;
+    private K3RSDampakCidera dampakcidera;
 
     /** Creates new form DlgJnsPerawatan
      * @param parent
@@ -1991,94 +2000,91 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='36' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA KEJADIAN KECELAKAAN KERJA<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Laporan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Insiden</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Pelaporan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Lokasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kronologi Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Aspek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aspek Penyebab</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Korban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Korban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LT(Hari)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Luka</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Luka</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Bagian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Tubuh</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Tidak Aman</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan Tidak Aman</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pribadi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dampak</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dampak Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Pelapor</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barang Bukti</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Target</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wewenang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Tim K3</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tim K3</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='36' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA KEJADIAN KECELAKAAN KERJA<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Laporan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Insiden</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Pelaporan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Lokasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kronologi Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Aspek</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aspek Penyebab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Korban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Korban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LT(Hari)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Luka</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Luka</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Bagian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Tubuh</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Tidak Aman</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan Tidak Aman</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pribadi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dampak</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dampak Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Pelapor</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barang Bukti</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Target</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wewenang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Tim K3</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tim K3</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,31).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,32).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,33).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,34).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,35).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,24).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,25).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,26).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,27).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,28).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,29).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,30).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,31).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,32).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,33).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,34).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,35).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -2100,94 +2106,91 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='36' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA KEJADIAN KECELAKAAN KERJA<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Laporan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Insiden</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Pelaporan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Lokasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kronologi Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Aspek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aspek Penyebab</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Korban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Korban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LT(Hari)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Luka</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Luka</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Bagian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Tubuh</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Tidak Aman</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan Tidak Aman</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pribadi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dampak</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dampak Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Pelapor</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barang Bukti</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Target</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wewenang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Tim K3</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tim K3</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='36' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA KEJADIAN KECELAKAAN KERJA<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Laporan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Insiden</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Pelaporan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Lokasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kronologi Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Aspek</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aspek Penyebab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Korban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Korban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LT(Hari)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Luka</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Luka</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Bagian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Tubuh</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Tidak Aman</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan Tidak Aman</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pribadi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dampak</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dampak Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Pelapor</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barang Bukti</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Target</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wewenang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Tim K3</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tim K3</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,31).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,32).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,33).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,34).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,35).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,24).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,25).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,26).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,27).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,28).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,29).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,30).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,31).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,32).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,33).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,34).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,35).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -2209,94 +2212,91 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='36' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA KEJADIAN KECELAKAAN KERJA<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Laporan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Insiden</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Pelaporan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Lokasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kronologi Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Aspek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aspek Penyebab</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Korban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Korban</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LT(Hari)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Cidera</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Luka</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Luka</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Bagian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Tubuh</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Tidak Aman</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan Tidak Aman</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pribadi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dampak</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dampak Kejadian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Pelapor</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barang Bukti</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Tindakan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Target</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wewenang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Tim K3</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tim K3</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='36' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA KEJADIAN KECELAKAAN KERJA<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Laporan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Insiden</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DTPCari Pelaporan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Lokasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lokasi Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kronologi Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Aspek</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Aspek Penyebab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Korban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Korban</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LT(Hari)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Cidera</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Luka</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Luka</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Bagian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Bagian Tubuh</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kondisi Tidak Aman</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tindakan Tidak Aman</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pribadi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pekerjaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dampak</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dampak Kejadian</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Pelapor</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barang Bukti</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Tindakan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Target</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Wewenang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Catatan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK Tim K3</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tim K3</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,14).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,15).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,16).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,17).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,18).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,19).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,20).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,21).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,22).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,23).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,24).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,25).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,26).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,27).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,28).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,29).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,30).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,31).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,32).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,33).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,34).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,35).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,24).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,25).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,26).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,27).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,28).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,29).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,30).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,31).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,32).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,33).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,34).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,35).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -2322,9 +2322,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
                             "\"No.Laporan\";\"DTPCari Insiden\";\"Kd.Pekerjaan\";\"Jenis Pekerjaan\";\"DTPCari Pelaporan\";\"Kd.Lokasi\";\"Lokasi Kejadian\";\"Kronologi Kejadian\";\"Kd.Aspek\";\"Aspek Penyebab\";\"NIK Korban\";\"Nama Korban\";\"Kategori Cidera\";\"LT(Hari)\";\"Kd.Cidera\";\"Jenis Cidera\";\"Kd.Luka\";\"Jenis Luka\";\"Kd.Bagian\";\"Bagian Tubuh\";\"Kondisi Tidak Aman\";\"Tindakan Tidak Aman\";\"Pribadi\";\"Pekerjaan\";\"Kd.Dampak\";\"Dampak Kejadian\";\"NIK Pelapor\";\"Nama Pelapor\";\"Barang Bukti\";\"Jenis Tindakan\";\"Rencana Tindakan\";\"Target\";\"Wewenang\";\"Catatan\";\"NIK Tim K3\";\"Nama Tim K3\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,3).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,4).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,5).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,6).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,7).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,8).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,9).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,10).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,11).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,12).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,13).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,14).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,15).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,16).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,17).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,18).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,19).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,20).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,21).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,22).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,23).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,24).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,25).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,26).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,27).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,28).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,29).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,30).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,31).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,32).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,33).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,34).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,35).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,15).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,16).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,17).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,18).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,19).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,20).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,21).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,22).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,23).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,24).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,25).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,26).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,27).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,28).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,29).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,30).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,31).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,32).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,33).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,34).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,35).toString()).append("\"\n");
                         }
                         f = new File("DataKejadianKecelakaanKerja.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -2504,180 +2502,177 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     }//GEN-LAST:event_KronologiKeyPressed
 
     private void BtnJenisPekerjaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJenisPekerjaanActionPerformed
-        K3RSJenisPekerjaan jenispekerjaan=new K3RSJenisPekerjaan(null,false);
-        jenispekerjaan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(jenispekerjaan.getTable().getSelectedRow()!= -1){
-                    KdJenisPekerjaan.setText(jenispekerjaan.getTable().getValueAt(jenispekerjaan.getTable().getSelectedRow(),0).toString());
-                    NmJenisPekerjaan.setText(jenispekerjaan.getTable().getValueAt(jenispekerjaan.getTable().getSelectedRow(),1).toString());
-                }  
-                BtnJenisPekerjaan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        jenispekerjaan.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    jenispekerjaan.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        jenispekerjaan.isCek();
-        jenispekerjaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        jenispekerjaan.setLocationRelativeTo(internalFrame1);
+        if (jenispekerjaan == null || !jenispekerjaan.isDisplayable()) {
+            jenispekerjaan=new K3RSJenisPekerjaan(null,false);
+            jenispekerjaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jenispekerjaan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(jenispekerjaan.getTable().getSelectedRow()!= -1){
+                        KdJenisPekerjaan.setText(jenispekerjaan.getTable().getValueAt(jenispekerjaan.getTable().getSelectedRow(),0).toString());
+                        NmJenisPekerjaan.setText(jenispekerjaan.getTable().getValueAt(jenispekerjaan.getTable().getSelectedRow(),1).toString());
+                    }
+                    BtnJenisPekerjaan.requestFocus();
+                    jenispekerjaan=null;
+                }
+            });
+
+            jenispekerjaan.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        jenispekerjaan.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            jenispekerjaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            jenispekerjaan.setLocationRelativeTo(internalFrame1);
+        }
+        if (jenispekerjaan == null) return;
+        if (!jenispekerjaan.isVisible()) {
+            jenispekerjaan.isCek();
+        }
+
+        if (jenispekerjaan.isVisible()) {
+            jenispekerjaan.toFront();
+            return;
+        }
         jenispekerjaan.setVisible(true);
     }//GEN-LAST:event_BtnJenisPekerjaanActionPerformed
 
     private void btnLokasiKejadianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLokasiKejadianActionPerformed
-        K3RSLokasiKejadian lokasikejadian=new K3RSLokasiKejadian(null,false);
-        lokasikejadian.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(lokasikejadian.getTable().getSelectedRow()!= -1){
-                    KdLokasiKejadian.setText(lokasikejadian.getTable().getValueAt(lokasikejadian.getTable().getSelectedRow(),0).toString());
-                    NmLokasiKejadian.setText(lokasikejadian.getTable().getValueAt(lokasikejadian.getTable().getSelectedRow(),1).toString());
-                }  
-                btnLokasiKejadian.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        lokasikejadian.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    lokasikejadian.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        lokasikejadian.isCek();
-        lokasikejadian.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        lokasikejadian.setLocationRelativeTo(internalFrame1);
+        if (lokasikejadian == null || !lokasikejadian.isDisplayable()) {
+            lokasikejadian=new K3RSLokasiKejadian(null,false);
+            lokasikejadian.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            lokasikejadian.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(lokasikejadian.getTable().getSelectedRow()!= -1){
+                        KdLokasiKejadian.setText(lokasikejadian.getTable().getValueAt(lokasikejadian.getTable().getSelectedRow(),0).toString());
+                        NmLokasiKejadian.setText(lokasikejadian.getTable().getValueAt(lokasikejadian.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnLokasiKejadian.requestFocus();
+                    lokasikejadian=null;
+                }
+            });
+
+            lokasikejadian.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        lokasikejadian.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            lokasikejadian.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            lokasikejadian.setLocationRelativeTo(internalFrame1);
+        }
+        if (lokasikejadian == null) return;
+        if (!lokasikejadian.isVisible()) {
+            lokasikejadian.isCek();
+        }
+
+        if (lokasikejadian.isVisible()) {
+            lokasikejadian.toFront();
+            return;
+        }
         lokasikejadian.setVisible(true);
     }//GEN-LAST:event_btnLokasiKejadianActionPerformed
 
     private void BtnPenyebabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPenyebabActionPerformed
-        K3RSPenyebab penyebab=new K3RSPenyebab(null,false);
-        penyebab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penyebab.getTable().getSelectedRow()!= -1){
-                    KdPenyebab.setText(penyebab.getTable().getValueAt(penyebab.getTable().getSelectedRow(),0).toString());
-                    NmPenyebab.setText(penyebab.getTable().getValueAt(penyebab.getTable().getSelectedRow(),1).toString());
-                }  
-                BtnPenyebab.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        penyebab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penyebab.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penyebab.isCek();
-        penyebab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penyebab.setLocationRelativeTo(internalFrame1);
+        if (penyebab == null || !penyebab.isDisplayable()) {
+            penyebab=new K3RSPenyebab(null,false);
+            penyebab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penyebab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penyebab.getTable().getSelectedRow()!= -1){
+                        KdPenyebab.setText(penyebab.getTable().getValueAt(penyebab.getTable().getSelectedRow(),0).toString());
+                        NmPenyebab.setText(penyebab.getTable().getValueAt(penyebab.getTable().getSelectedRow(),1).toString());
+                    }
+                    BtnPenyebab.requestFocus();
+                    penyebab=null;
+                }
+            });
+
+            penyebab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penyebab.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penyebab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penyebab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penyebab == null) return;
+        if (!penyebab.isVisible()) {
+            penyebab.isCek();
+        }
+
+        if (penyebab.isVisible()) {
+            penyebab.toFront();
+            return;
+        }
         penyebab.setVisible(true);
     }//GEN-LAST:event_BtnPenyebabActionPerformed
 
     private void btnKorbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKorbanActionPerformed
-        DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pegawai.getTable().getSelectedRow()!= -1){   
-                    NIKKorban.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),0).toString());
-                    NmKorban.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),1).toString());
-                    JK.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),2).toString().replaceAll("Wanita","P").replaceAll("Pria","L"));
-                    Jabatan.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),3).toString());
-                    Bidang.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),6).toString());
-                    Departemen.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),5).toString());
-                    Valid.SetTgl(TglLahir,pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),12).toString());
-                    TglInsidenItemStateChanged(null);
-                    btnKorban.requestFocus();  
-                }   
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pegawai.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pegawai.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
+        if (pegawai == null || !pegawai.isDisplayable()) {
+            pegawai=new DlgCariPegawai(null,false);
+            pegawai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pegawai.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pegawai.getTable().getSelectedRow()!= -1){
+                        NIKKorban.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),0).toString());
+                        NmKorban.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),1).toString());
+                        JK.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),2).toString().replaceAll("Wanita","P").replaceAll("Pria","L"));
+                        Jabatan.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),3).toString());
+                        Bidang.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),6).toString());
+                        Departemen.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),5).toString());
+                        Valid.SetTgl(TglLahir,pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),12).toString());
+                        TglInsidenItemStateChanged(null);
+                        btnKorban.requestFocus();
+                    }
+                    pegawai=null;
+                }
+            });
+
+            pegawai.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pegawai.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pegawai.setLocationRelativeTo(internalFrame1);
+        }
+        if (pegawai == null) return;
+
+        if (pegawai.isVisible()) {
+            pegawai.toFront();
+            return;
+        }
         pegawai.setVisible(true);
     }//GEN-LAST:event_btnKorbanActionPerformed
 
@@ -2712,131 +2707,131 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     }//GEN-LAST:event_btnBagianTubuhKeyPressed
 
     private void btnJenisCideraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJenisCideraActionPerformed
-        K3RSJenisCidera jeniscidera=new K3RSJenisCidera(null,false);
-        jeniscidera.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(jeniscidera.getTable().getSelectedRow()!= -1){
-                    KdJenisCidera.setText(jeniscidera.getTable().getValueAt(jeniscidera.getTable().getSelectedRow(),0).toString());
-                    NmJenisCidera.setText(jeniscidera.getTable().getValueAt(jeniscidera.getTable().getSelectedRow(),1).toString());
-                }  
-                btnJenisCidera.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        jeniscidera.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    jeniscidera.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        jeniscidera.isCek();
-        jeniscidera.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        jeniscidera.setLocationRelativeTo(internalFrame1);
+        if (jeniscidera == null || !jeniscidera.isDisplayable()) {
+            jeniscidera=new K3RSJenisCidera(null,false);
+            jeniscidera.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jeniscidera.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(jeniscidera.getTable().getSelectedRow()!= -1){
+                        KdJenisCidera.setText(jeniscidera.getTable().getValueAt(jeniscidera.getTable().getSelectedRow(),0).toString());
+                        NmJenisCidera.setText(jeniscidera.getTable().getValueAt(jeniscidera.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnJenisCidera.requestFocus();
+                    jeniscidera=null;
+                }
+            });
+
+            jeniscidera.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        jeniscidera.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            jeniscidera.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            jeniscidera.setLocationRelativeTo(internalFrame1);
+        }
+        if (jeniscidera == null) return;
+        if (!jeniscidera.isVisible()) {
+            jeniscidera.isCek();
+        }
+
+        if (jeniscidera.isVisible()) {
+            jeniscidera.toFront();
+            return;
+        }
         jeniscidera.setVisible(true);
     }//GEN-LAST:event_btnJenisCideraActionPerformed
 
     private void btnJenisLukaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJenisLukaActionPerformed
-        K3RSJenisLuka jenisluka=new K3RSJenisLuka(null,false);
-        jenisluka.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(jenisluka.getTable().getSelectedRow()!= -1){
-                    KdJenisLuka.setText(jenisluka.getTable().getValueAt(jenisluka.getTable().getSelectedRow(),0).toString());
-                    NmJenisLuka.setText(jenisluka.getTable().getValueAt(jenisluka.getTable().getSelectedRow(),1).toString());
-                }  
-                btnJenisLuka.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        jenisluka.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    jenisluka.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        jenisluka.isCek();
-        jenisluka.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        jenisluka.setLocationRelativeTo(internalFrame1);
+        if (jenisluka == null || !jenisluka.isDisplayable()) {
+            jenisluka=new K3RSJenisLuka(null,false);
+            jenisluka.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jenisluka.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(jenisluka.getTable().getSelectedRow()!= -1){
+                        KdJenisLuka.setText(jenisluka.getTable().getValueAt(jenisluka.getTable().getSelectedRow(),0).toString());
+                        NmJenisLuka.setText(jenisluka.getTable().getValueAt(jenisluka.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnJenisLuka.requestFocus();
+                    jenisluka=null;
+                }
+            });
+
+            jenisluka.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        jenisluka.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            jenisluka.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            jenisluka.setLocationRelativeTo(internalFrame1);
+        }
+        if (jenisluka == null) return;
+        if (!jenisluka.isVisible()) {
+            jenisluka.isCek();
+        }
+
+        if (jenisluka.isVisible()) {
+            jenisluka.toFront();
+            return;
+        }
         jenisluka.setVisible(true);
     }//GEN-LAST:event_btnJenisLukaActionPerformed
 
     private void btnBagianTubuhActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBagianTubuhActionPerformed
-        K3RSBagianTubuh bagiantubuh=new K3RSBagianTubuh(null,false);
-        bagiantubuh.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(bagiantubuh.getTable().getSelectedRow()!= -1){
-                    KdBagianTubuh.setText(bagiantubuh.getTable().getValueAt(bagiantubuh.getTable().getSelectedRow(),0).toString());
-                    NmBagianTubuh.setText(bagiantubuh.getTable().getValueAt(bagiantubuh.getTable().getSelectedRow(),1).toString());
-                }  
-                btnBagianTubuh.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        bagiantubuh.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    bagiantubuh.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        bagiantubuh.isCek();
-        bagiantubuh.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        bagiantubuh.setLocationRelativeTo(internalFrame1);
+        if (bagiantubuh == null || !bagiantubuh.isDisplayable()) {
+            bagiantubuh=new K3RSBagianTubuh(null,false);
+            bagiantubuh.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bagiantubuh.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(bagiantubuh.getTable().getSelectedRow()!= -1){
+                        KdBagianTubuh.setText(bagiantubuh.getTable().getValueAt(bagiantubuh.getTable().getSelectedRow(),0).toString());
+                        NmBagianTubuh.setText(bagiantubuh.getTable().getValueAt(bagiantubuh.getTable().getSelectedRow(),1).toString());
+                    }
+                    btnBagianTubuh.requestFocus();
+                    bagiantubuh=null;
+                }
+            });
+
+            bagiantubuh.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        bagiantubuh.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            bagiantubuh.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            bagiantubuh.setLocationRelativeTo(internalFrame1);
+        }
+        if (bagiantubuh == null) return;
+        if (!bagiantubuh.isVisible()) {
+            bagiantubuh.isCek();
+        }
+
+        if (bagiantubuh.isVisible()) {
+            bagiantubuh.toFront();
+            return;
+        }
         bagiantubuh.setVisible(true);
     }//GEN-LAST:event_btnBagianTubuhActionPerformed
 
@@ -2857,45 +2852,45 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     }//GEN-LAST:event_PekerjaanKeyPressed
 
     private void BtnDampakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDampakActionPerformed
-        K3RSDampakCidera dampakcidera=new K3RSDampakCidera(null,false);
-        dampakcidera.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dampakcidera.getTable().getSelectedRow()!= -1){
-                    KdDampak.setText(dampakcidera.getTable().getValueAt(dampakcidera.getTable().getSelectedRow(),0).toString());
-                    NmDampak.setText(dampakcidera.getTable().getValueAt(dampakcidera.getTable().getSelectedRow(),1).toString());
-                }  
-                BtnDampak.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        dampakcidera.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    dampakcidera.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        dampakcidera.isCek();
-        dampakcidera.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dampakcidera.setLocationRelativeTo(internalFrame1);
+        if (dampakcidera == null || !dampakcidera.isDisplayable()) {
+            dampakcidera=new K3RSDampakCidera(null,false);
+            dampakcidera.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dampakcidera.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dampakcidera.getTable().getSelectedRow()!= -1){
+                        KdDampak.setText(dampakcidera.getTable().getValueAt(dampakcidera.getTable().getSelectedRow(),0).toString());
+                        NmDampak.setText(dampakcidera.getTable().getValueAt(dampakcidera.getTable().getSelectedRow(),1).toString());
+                    }
+                    BtnDampak.requestFocus();
+                    dampakcidera=null;
+                }
+            });
+
+            dampakcidera.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        dampakcidera.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            dampakcidera.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dampakcidera.setLocationRelativeTo(internalFrame1);
+        }
+        if (dampakcidera == null) return;
+        if (!dampakcidera.isVisible()) {
+            dampakcidera.isCek();
+        }
+
+        if (dampakcidera.isVisible()) {
+            dampakcidera.toFront();
+            return;
+        }
         dampakcidera.setVisible(true);
     }//GEN-LAST:event_BtnDampakActionPerformed
 
@@ -2912,47 +2907,44 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     }//GEN-LAST:event_BarangBuktiKeyPressed
 
     private void btnPelaporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPelaporActionPerformed
-        DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pegawai.getTable().getSelectedRow()!= -1){  
-                    NIKPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),0).toString());
-                    NmPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),1).toString());
-                    BidangPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),6).toString());
-                    DepartemenPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),5).toString());
-                    btnPelapor.requestFocus();
-                }   
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pegawai.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pegawai.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
+        if (pegawai == null || !pegawai.isDisplayable()) {
+            pegawai=new DlgCariPegawai(null,false);
+            pegawai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pegawai.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pegawai.getTable().getSelectedRow()!= -1){
+                        NIKPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),0).toString());
+                        NmPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),1).toString());
+                        BidangPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),6).toString());
+                        DepartemenPelapor.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),5).toString());
+                        btnPelapor.requestFocus();
+                    }
+                    pegawai=null;
+                }
+            });
+
+            pegawai.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pegawai.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pegawai.setLocationRelativeTo(internalFrame1);
+        }
+        if (pegawai == null) return;
+
+        if (pegawai.isVisible()) {
+            pegawai.toFront();
+            return;
+        }
         pegawai.setVisible(true);
     }//GEN-LAST:event_btnPelaporActionPerformed
 
@@ -2981,44 +2973,41 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     }//GEN-LAST:event_btnTIMK3KeyPressed
 
     private void btnTIMK3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTIMK3ActionPerformed
-        DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pegawai.getTable().getSelectedRow()!= -1){   
-                    NIKK3.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),0).toString());
-                    NmPetugasK3.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),1).toString());
-                }   
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pegawai.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pegawai.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
+        if (pegawai == null || !pegawai.isDisplayable()) {
+            pegawai=new DlgCariPegawai(null,false);
+            pegawai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pegawai.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pegawai.getTable().getSelectedRow()!= -1){
+                        NIKK3.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),0).toString());
+                        NmPetugasK3.setText(pegawai.tbKamar.getValueAt(pegawai.tbKamar.getSelectedRow(),1).toString());
+                    }
+                    pegawai=null;
+                }
+            });
+
+            pegawai.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pegawai.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pegawai.setLocationRelativeTo(internalFrame1);
+        }
+        if (pegawai == null) return;
+
+        if (pegawai.isVisible()) {
+            pegawai.toFront();
+            return;
+        }
         pegawai.setVisible(true);
     }//GEN-LAST:event_btnTIMK3ActionPerformed
 

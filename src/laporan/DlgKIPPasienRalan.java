@@ -7,7 +7,6 @@ import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -22,6 +21,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class DlgKIPPasienRalan extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
@@ -40,6 +41,7 @@ public class DlgKIPPasienRalan extends javax.swing.JDialog {
                 stth5s14l="",stth5s14p="",stth15s24l="",stth15s24p="",stth25s44l="",stth25s44p="",stth45s64l="",stth45s64p="",
                 stlbth65l="",stlbth65p="",diagnosa="",stpulang="",strawat="",strujuk="",
                 stkbl="",stkbp="",stkll="",stklp="";
+    private DlgCariPenyakit penyakit;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -378,32 +380,33 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
 }//GEN-LAST:event_btnCariKeyPressed
 
     private void btnBangsalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBangsalActionPerformed
-        DlgCariPenyakit penyakit=new DlgCariPenyakit(null,false);
-        penyakit.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penyakit.getTable().getSelectedRow()!= -1){                   
-                    kdpenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
-                    nmpenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
-                }     
-                kdpenyakit.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        penyakit.isCek();
-        penyakit.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penyakit.setLocationRelativeTo(internalFrame1);
+        if (penyakit == null || !penyakit.isDisplayable()) {
+            penyakit=new DlgCariPenyakit(null,false);
+            penyakit.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penyakit.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penyakit.getTable().getSelectedRow()!= -1){
+                        kdpenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),0).toString());
+                        nmpenyakit.setText(penyakit.getTable().getValueAt(penyakit.getTable().getSelectedRow(),1).toString());
+                    }
+                    kdpenyakit.requestFocus();
+                    penyakit=null;
+                }
+            });
+
+            penyakit.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penyakit.setLocationRelativeTo(internalFrame1);
+        }
+        if (penyakit == null) return;
+        if (!penyakit.isVisible()) {
+            penyakit.isCek();
+        }
+
+        if (penyakit.isVisible()) {
+            penyakit.toFront();
+            return;
+        }
         penyakit.setVisible(true);
     }//GEN-LAST:event_btnBangsalActionPerformed
 
@@ -690,7 +693,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             carabayar[z]="V";
                             jumlahcarabayar[z]++;
                         }
-                        htmlContent.append("<td valign='middle' align='center'>"+carabayar[z]+"</td>");
+                        htmlContent.append("<td valign='middle' align='center'>").append(carabayar[z]).append("</td>");
                     }
                     htmlContent.append(
                         "</tr>"
@@ -711,7 +714,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             if((i-1)>0){
                 htmlContent.append("<tr class='isi'><td valign='middle' align='right' colspan='5'>Total : </td><td valign='middle' align='center'>").append(hr0s6l).append("</td><td valign='middle' align='center'>").append(hr0s6p).append("</td><td valign='middle' align='center'>").append(hr7s28l).append("</td><td valign='middle' align='center'>").append(hr7s28p).append("</td><td valign='middle' align='center'>").append(hr28s1thl).append("</td><td valign='middle' align='center'>").append(hr28s1thp).append("</td><td valign='middle' align='center'>").append(th1s4l).append("</td><td valign='middle' align='center'>").append(th1s4p).append("</td><td valign='middle' align='center'>").append(th5s14l).append("</td><td valign='middle' align='center'>").append(th5s14p).append("</td><td valign='middle' align='center'>").append(th15s24l).append("</td><td valign='middle' align='center'>").append(th15s24p).append("</td><td valign='middle' align='center'>").append(th25s44l).append("</td><td valign='middle' align='center'>").append(th25s44p).append("</td><td valign='middle' align='center'>").append(th45s64l).append("</td><td valign='middle' align='center'>").append(th45s64p).append("</td><td valign='middle' align='center'>").append(lbth65l).append("</td><td valign='middle' align='center'>").append(lbth65p).append("</td><td valign='middle' align='center'></td><td valign='middle' align='center'>").append(pulang).append("</td><td valign='middle' align='center'>").append(rawat).append("</td><td valign='middle' align='center'>").append(rujuk).append("</td><td valign='middle' align='center'>").append(kbl).append("</td><td valign='middle' align='center'>").append(kbp).append("</td><td valign='middle' align='center'>").append(kll).append("</td><td valign='middle' align='center'>").append(klp).append("</td>");
                 for(z=0;z<kolom;z++){
-                    htmlContent.append("<td valign='middle' align='center'>"+jumlahcarabayar[z]+"</td>");
+                    htmlContent.append("<td valign='middle' align='center'>").append(jumlahcarabayar[z]).append("</td>");
                 }
                 htmlContent.append(
                     "</tr>"

@@ -30,7 +30,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -51,6 +50,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import javax.swing.SwingUtilities;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -75,6 +76,8 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariPemberiHutang pemberihutang;
+    private MandiriCariKodeTransaksiTujuanTransfer kodetransaksibank;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -1100,38 +1103,35 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='8' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>BAYAR BEBAN HUTANG LAIN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemberi Hutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cicilan(Rp)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Hutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bukti</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='8' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>BAYAR BEBAN HUTANG LAIN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemberi Hutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cicilan(Rp)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Hutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bukti</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1153,38 +1153,35 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='8' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>BAYAR BEBAN HUTANG LAIN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemberi Hutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cicilan(Rp)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Hutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bukti</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='8' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>BAYAR BEBAN HUTANG LAIN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemberi Hutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cicilan(Rp)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Hutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bukti</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1206,38 +1203,35 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='8' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>BAYAR BEBAN HUTANG LAIN<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemberi Hutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cicilan(Rp)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Hutang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bukti</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='8' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>BAYAR BEBAN HUTANG LAIN<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemberi Hutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cicilan(Rp)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Hutang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Akun Bayar</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Bukti</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,8).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,8).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1263,9 +1257,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                             "\"Tgl.Bayar\";\"Kode\";\"Pemberi Hutang\";\"Cicilan(Rp)\";\"Keterangan\";\"No.Hutang\";\"Akun Bayar\";\"No.Bukti\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\";\""+tbKamar.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))+"\";\""+tbKamar.getValueAt(i,4).toString()+"\";\""+tbKamar.getValueAt(i,5).toString()+"\";\""+tbKamar.getValueAt(i,7).toString()+"\";\""+tbKamar.getValueAt(i,8).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\";\"").append(tbKamar.getValueAt(i,2).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbKamar.getValueAt(i,3).toString()))).append("\";\"").append(tbKamar.getValueAt(i,4).toString()).append("\";\"").append(tbKamar.getValueAt(i,5).toString()).append("\";\"").append(tbKamar.getValueAt(i,7).toString()).append("\";\"").append(tbKamar.getValueAt(i,8).toString()).append("\"\n");
                         }
                         f = new File("BayarBebanHutangLain.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1404,50 +1396,52 @@ private void KeteranganKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPeminjamActionPerformed
         kontraakun="";
         namakontraakun="";
-        DlgCariPemberiHutang pemberihutang=new DlgCariPemberiHutang(null,false);
-        pemberihutang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pemberihutang.getTable().getSelectedRow()!= -1){
-                    KdPemberiHutang.setText(pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),0).toString());
-                    NmPemberiHutang.setText(pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),1).toString());
-                    kontraakun=pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),4).toString();
-                    namakontraakun=pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),5).toString();
-                    BtnPeminjam.requestFocus();
-                }      
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {pemberihutang.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        pemberihutang.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pemberihutang.dispose();
+        if (pemberihutang == null || !pemberihutang.isDisplayable()) {
+            pemberihutang=new DlgCariPemberiHutang(null,false);
+            pemberihutang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pemberihutang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pemberihutang.getTable().getSelectedRow()!= -1){
+                        KdPemberiHutang.setText(pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),0).toString());
+                        NmPemberiHutang.setText(pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),1).toString());
+                        kontraakun=pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),4).toString();
+                        namakontraakun=pemberihutang.getTable().getValueAt(pemberihutang.getTable().getSelectedRow(),5).toString();
+                        BtnPeminjam.requestFocus();
+                    }
+                    pemberihutang=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pemberihutang.emptTeks();
-        pemberihutang.isCek();
-        pemberihutang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pemberihutang.setLocationRelativeTo(internalFrame1);
-        pemberihutang.setAlwaysOnTop(false);
-        pemberihutang.setVisible(true);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    pemberihutang.emptTeks();
+                }
+            });
+
+            pemberihutang.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pemberihutang.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pemberihutang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pemberihutang.setLocationRelativeTo(internalFrame1);
+        }
+        if (!pemberihutang.isVisible()) {
+            pemberihutang.emptTeks();
+            pemberihutang.isCek();
+        }
+
+        if (pemberihutang.isVisible()) {
+            pemberihutang.toFront();
+        }else{
+            pemberihutang.setVisible(true);
+        }
 }//GEN-LAST:event_BtnPeminjamActionPerformed
 
     private void AkunBayarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AkunBayarKeyPressed
@@ -1620,51 +1614,49 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 
     private void BtnPetugas1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPetugas1ActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        MandiriCariKodeTransaksiTujuanTransfer kodetransaksibank=new MandiriCariKodeTransaksiTujuanTransfer(null, false);
-        kodetransaksibank.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kodetransaksibank.getTable().getSelectedRow()!= -1){
-                    KodeMetode.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),0).toString());
-                    MetodePembayaran.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),1).toString());
-                    BiayaTransaksi.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),2).toString());
-                    KodeBank.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),3).toString());
-                    BankTujuan.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),4).toString());
-                    KodeTransaksi.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),5).toString());
+        if (kodetransaksibank == null || !kodetransaksibank.isDisplayable()) {
+            kodetransaksibank=new MandiriCariKodeTransaksiTujuanTransfer(null, false);
+            kodetransaksibank.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kodetransaksibank.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kodetransaksibank.getTable().getSelectedRow()!= -1){
+                        KodeMetode.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),0).toString());
+                        MetodePembayaran.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),1).toString());
+                        BiayaTransaksi.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),2).toString());
+                        KodeBank.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),3).toString());
+                        BankTujuan.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),4).toString());
+                        KodeTransaksi.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),5).toString());
+                    }
+                    kodetransaksibank=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        kodetransaksibank.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    kodetransaksibank.dispose();
+            kodetransaksibank.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        kodetransaksibank.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        kodetransaksibank.setCari(BankTujuan.getText());
-        kodetransaksibank.isCek();
-        kodetransaksibank.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kodetransaksibank.setLocationRelativeTo(internalFrame1);
-        kodetransaksibank.setAlwaysOnTop(false);
-        kodetransaksibank.setVisible(true);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            kodetransaksibank.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kodetransaksibank.setLocationRelativeTo(internalFrame1);
+        }
+        if (!kodetransaksibank.isVisible()) {
+            kodetransaksibank.setCari(BankTujuan.getText());
+            kodetransaksibank.isCek();
+        }
+
+        if (kodetransaksibank.isVisible()) {
+            kodetransaksibank.toFront();
+        }else{
+            kodetransaksibank.setVisible(true);
+        }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPetugas1ActionPerformed
 

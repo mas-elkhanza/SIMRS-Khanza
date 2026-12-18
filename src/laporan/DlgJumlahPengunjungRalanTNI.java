@@ -579,8 +579,8 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             htmlContent
                 .append("<tr class='isi'>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='80px'>Pengunjung / Kunjungan</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN TNI</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN TNI</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>")
                 .append("</tr>")
                 .append("<tr class='isi'>");
@@ -592,7 +592,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_golongan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_golongan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -608,7 +608,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -629,17 +629,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.golongan_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             // --- KUNJUNGAN ---
@@ -652,17 +652,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.golongan_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             LoadHTML.setText(
@@ -689,8 +689,8 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             htmlContent
                 .append("<tr class='isi'>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='80px'>Pengunjung / Kunjungan</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN TNI</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN TNI</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>")
                 .append("</tr>")
                 .append("<tr class='isi'>");
@@ -702,7 +702,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_satuan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_satuan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -718,7 +718,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -739,17 +739,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.satuan_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             // --- KUNJUNGAN ---
@@ -762,17 +762,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.satuan_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             LoadHTML.setText(
@@ -799,8 +799,8 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             htmlContent
                 .append("<tr class='isi'>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='80px'>Pengunjung / Kunjungan</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN TNI</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN TNI</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>")
                 .append("</tr>")
                 .append("<tr class='isi'>");
@@ -812,7 +812,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_pangkat")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_pangkat")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -828,7 +828,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -849,17 +849,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.pangkat_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             // --- KUNJUNGAN ---
@@ -872,17 +872,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.pangkat_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             LoadHTML.setText(
@@ -909,8 +909,8 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             htmlContent
                 .append("<tr class='isi'>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='80px'>Pengunjung / Kunjungan</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN TNI</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN TNI</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>")
                 .append("</tr>")
                 .append("<tr class='isi'>");
@@ -922,7 +922,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_jabatan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_jabatan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -938,7 +938,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -959,17 +959,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.jabatan_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             // --- KUNJUNGAN ---
@@ -982,17 +982,17 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa inner join pasien_tni on reg_periksa.no_rkm_medis=pasien_tni.no_rkm_medis "+
                     "where pasien_tni.jabatan_tni=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_tni.no_rkm_medis from pasien_tni) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             LoadHTML.setText(

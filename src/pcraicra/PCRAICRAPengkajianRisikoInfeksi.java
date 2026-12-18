@@ -39,6 +39,23 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPegawai;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 
 /**
  *
@@ -50,6 +67,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
+    private String json="",templatetandatangan="",emailpenandatangan="";
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0,jml=0,index=0;
@@ -77,6 +95,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     public PCRAICRAPengkajianRisikoInfeksi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
 
         tabMode=new DefaultTableModel(null,new Object[]{
                 "No.ICRA","No.PCRA","Nama Proyek","Lokasi Proyek","Pelaksana","Mulai","Selesai","Uraian Pekerjaan","Tgl.Pengkajian","Lokasi/Ruang Sekitar",
@@ -337,6 +357,29 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
         LoadHTML = new widget.editorpane();
         jPopupMenu1 = new widget.PopupMenu();
         MnFormulir = new widget.MenuItem();
+        MnFormulirESign = new widget.MenuItem();
+        MnFormulirSertisign = new widget.MenuItem();
+        MnIzinKerja = new widget.MenuItem();
+        MnIzinKerjaESign = new widget.MenuItem();
+        MnIzinKerjaSertisign = new widget.MenuItem();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -503,6 +546,222 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(MnFormulir);
+
+        MnFormulirESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnFormulirESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnFormulirESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnFormulirESign.setText("Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA PDF E-Sign");
+        MnFormulirESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnFormulirESign.setName("MnFormulirESign"); // NOI18N
+        MnFormulirESign.setPreferredSize(new java.awt.Dimension(395, 26));
+        MnFormulirESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnFormulirESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnFormulirESign);
+
+        MnFormulirSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnFormulirSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnFormulirSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnFormulirSertisign.setText("Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA PDF Sertisign");
+        MnFormulirSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnFormulirSertisign.setName("MnFormulirSertisign"); // NOI18N
+        MnFormulirSertisign.setPreferredSize(new java.awt.Dimension(410, 26));
+        MnFormulirSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnFormulirSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnFormulirSertisign);
+
+        MnIzinKerja.setBackground(new java.awt.Color(255, 255, 254));
+        MnIzinKerja.setForeground(new java.awt.Color(50, 50, 50));
+        MnIzinKerja.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnIzinKerja.setText("Izin Kerja Pengendalian Infeksi/ICRA");
+        MnIzinKerja.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnIzinKerja.setName("MnIzinKerja"); // NOI18N
+        MnIzinKerja.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnIzinKerja.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnIzinKerjaActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnIzinKerja);
+
+        MnIzinKerjaESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnIzinKerjaESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnIzinKerjaESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnIzinKerjaESign.setText("Izin Kerja Pengendalian Infeksi/ICRA PDF E-Sign");
+        MnIzinKerjaESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnIzinKerjaESign.setName("MnIzinKerjaESign"); // NOI18N
+        MnIzinKerjaESign.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnIzinKerjaESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnIzinKerjaESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnIzinKerjaESign);
+
+        MnIzinKerjaSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnIzinKerjaSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnIzinKerjaSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnIzinKerjaSertisign.setText("Izin Kerja Pengendalian Infeksi/ICRA PDF Sertisign");
+        MnIzinKerjaSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnIzinKerjaSertisign.setName("MnIzinKerjaSertisign"); // NOI18N
+        MnIzinKerjaSertisign.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnIzinKerjaSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnIzinKerjaSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnIzinKerjaSertisign);
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43"); // NOI18N
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44"); // NOI18N
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45"); // NOI18N
+        internalFrame8.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1913,54 +2172,52 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='36' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>No.ICRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.PCRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Nama Proyek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi Proyek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Uraian Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Pengkajian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi/Ruang Sekitar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Rute Pekerja/Material</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Waktu Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Area Beroperasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Ket. Operasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kode Risiko</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Risiko Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Tipe Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Kode Kewaspadaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='80px'><b>Kelas ICRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Perlu Izin</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Alasan Penetapan Kelas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Keputusan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Persyaratan/Catatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Pemohon</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Pemohon</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP IPSRS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>IPSRS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP K3RS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>K3RS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP PPI</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Tim PPI</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajemen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Manajemen</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='36' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>No.ICRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.PCRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Nama Proyek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi Proyek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Mulai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Selesai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Uraian Pekerjaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Pengkajian</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi/Ruang Sekitar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Rute Pekerja/Material</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Mulai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Selesai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Waktu Kerja</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Area Beroperasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Ket. Operasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kode Risiko</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Risiko Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Tipe Pekerjaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Kode Kewaspadaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='80px'><b>Kelas ICRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Perlu Izin</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Alasan Penetapan Kelas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Keputusan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Persyaratan/Catatan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Pemohon</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Pemohon</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP IPSRS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>IPSRS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP K3RS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>K3RS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP PPI</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Tim PPI</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Manajemen</b></td>").
+                                    append("</tr>");
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'><td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td></tr>");
                         }
@@ -1984,54 +2241,52 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='36' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>No.ICRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.PCRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Nama Proyek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi Proyek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Uraian Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Pengkajian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi/Ruang Sekitar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Rute Pekerja/Material</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Waktu Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Area Beroperasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Ket. Operasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kode Risiko</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Risiko Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Tipe Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Kode Kewaspadaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='80px'><b>Kelas ICRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Perlu Izin</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Alasan Penetapan Kelas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Keputusan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Persyaratan/Catatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Pemohon</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Pemohon</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP IPSRS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>IPSRS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP K3RS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>K3RS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP PPI</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Tim PPI</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajemen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Manajemen</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='36' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>No.ICRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.PCRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Nama Proyek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi Proyek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Mulai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Selesai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Uraian Pekerjaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Pengkajian</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi/Ruang Sekitar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Rute Pekerja/Material</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Mulai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Selesai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Waktu Kerja</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Area Beroperasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Ket. Operasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kode Risiko</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Risiko Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Tipe Pekerjaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Kode Kewaspadaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='80px'><b>Kelas ICRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Perlu Izin</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Alasan Penetapan Kelas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Keputusan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Persyaratan/Catatan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Pemohon</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Pemohon</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP IPSRS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>IPSRS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP K3RS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>K3RS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP PPI</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Tim PPI</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Manajemen</b></td>").
+                                    append("</tr>");
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'><td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td></tr>");
                         }
@@ -2055,54 +2310,52 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='36' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>No.ICRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.PCRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Nama Proyek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi Proyek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Uraian Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Pengkajian</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi/Ruang Sekitar</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Rute Pekerja/Material</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Waktu Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Area Beroperasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Ket. Operasi</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kode Risiko</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Risiko Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Tipe Pekerjaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Kode Kewaspadaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='80px'><b>Kelas ICRA</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Perlu Izin</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Alasan Penetapan Kelas</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Keputusan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Persyaratan/Catatan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Pemohon</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Pemohon</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP IPSRS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>IPSRS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP K3RS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>K3RS</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP PPI</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Tim PPI</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajemen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Manajemen</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='36' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PENGENDALIAN INFEKSI/ICRA<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='95px'><b>No.ICRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.PCRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Nama Proyek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi Proyek</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Mulai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Selesai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Uraian Pekerjaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tgl.Pengkajian</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Lokasi/Ruang Sekitar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Rute Pekerja/Material</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Mulai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Jam Selesai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Waktu Kerja</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Area Beroperasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='130px'><b>Ket. Operasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Kode Risiko</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Risiko Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Tipe Pekerjaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Kode Kewaspadaan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='80px'><b>Kelas ICRA</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Perlu Izin</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Alasan Penetapan Kelas</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Keputusan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Persyaratan/Catatan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Pemohon</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Pemohon</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP IPSRS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>IPSRS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP K3RS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>K3RS</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP PPI</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Tim PPI</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Manajemen</b></td>").
+                                    append("</tr>");
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'><td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,29).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,30).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,31).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,32).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,33).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,34).toString()).append("</td><td valign='top'>").append(tbObat.getValueAt(i,35).toString()).append("</td></tr>");
                         }
@@ -2130,9 +2383,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
                             "\"No.ICRA\";\"No.PCRA\";\"Nama Proyek\";\"Lokasi Proyek\";\"Pelaksana\";\"Mulai\";\"Selesai\";\"Uraian Pekerjaan\";\"Tgl.Pengkajian\";\"Lokasi/Ruang Sekitar\";\"Rute Pekerja/Material\";\"Jam Mulai\";\"Jam Selesai\";\"Waktu Kerja\";\"Area Beroperasi\";\"Ket. Operasi\";\"Kode Risiko\";\"Risiko Pasien\";\"Kode Aktivitas\";\"Tipe Pekerjaan\";\"Kode Kewaspadaan\";\"Kelas ICRA\";\"Perlu Izin\";\"Alasan Penetapan Kelas\";\"Keputusan\";\"Persyaratan/Catatan\";\"NIP Pemohon\";\"Pemohon\";\"NIP IPSRS\";\"IPSRS\";\"NIP K3RS\";\"K3RS\";\"NIP PPI\";\"Tim PPI\";\"NIP Manajemen\";\"Manajemen\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\";\""+tbObat.getValueAt(i,29).toString()+"\";\""+tbObat.getValueAt(i,30).toString()+"\";\""+tbObat.getValueAt(i,31).toString()+"\";\""+tbObat.getValueAt(i,32).toString()+"\";\""+tbObat.getValueAt(i,33).toString()+"\";\""+tbObat.getValueAt(i,34).toString()+"\";\""+tbObat.getValueAt(i,35).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\"\n");
                         }
                         f = new File("DataPCRAICRAPengkajianRisikoInfeksi.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -2291,6 +2542,1794 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             );
         }
     }//GEN-LAST:event_MnFormulirActionPerformed
+
+    private void MnFormulirESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnFormulirESignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())){
+                templatetandatangan="MnFormulir";
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+            }
+        }
+    }//GEN-LAST:event_MnFormulirESignActionPerformed
+
+    private void MnFormulirSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnFormulirSertisignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString())){
+                String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("finger","#1A");
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                    "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                    "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                    "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                    "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                    "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                    "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                    "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                )){
+                    File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                    emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                    if(emailpenandatangan.equals("")){
+                        emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                    }
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",emailpenandatangan)
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+            }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString())){
+                String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                param.put("finger2","#1A");
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                    "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                    "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                    "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                    "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                    "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                    "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                    "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                )){
+                    File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                    emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                    if(emailpenandatangan.equals("")){
+                        emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                    }
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",emailpenandatangan)
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+            }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString())){
+                String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                param.put("finger3","#1A");
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                    "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                    "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                    "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                    "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                    "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                    "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                    "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                )){
+                    File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                    emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                    if(emailpenandatangan.equals("")){
+                        emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                    }
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",emailpenandatangan)
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+            }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString())){
+                String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                param.put("finger4","#1A");
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                    "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                    "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                    "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                    "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                    "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                    "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                    "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                )){
+                    File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                    emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                    if(emailpenandatangan.equals("")){
+                        emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                    }
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",emailpenandatangan)
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+            }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())){
+                String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                param.put("finger5","#1A");
+                if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                    "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                    "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                    "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                    "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                    "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                    "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                    "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                    "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                    "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                    "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                    "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                    "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                    "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                    "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                    "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                    "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                    "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                    "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                )){
+                    File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                    emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                    if(emailpenandatangan.equals("")){
+                        emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                    }
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",emailpenandatangan)
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+            }
+        }
+    }//GEN-LAST:event_MnFormulirSertisignActionPerformed
+
+    private void MnIzinKerjaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnIzinKerjaActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(!"Ya".equals(tbObat.getValueAt(tbObat.getSelectedRow(),22))){
+                JOptionPane.showMessageDialog(null,"Maaf, kelas ICRA pada pengkajian ini tidak memerlukan izin kerja...!!!!");
+            }else if(!("Disetujui".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24))||"Disetujui Dengan Persyaratan".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24)))){
+                JOptionPane.showMessageDialog(null,"Maaf, izin kerja hanya bisa dicetak untuk pengkajian yang Disetujui/Disetujui Dengan Persyaratan...!!!!");
+            }else{
+                String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                Valid.MyReportqry("rptIzinKerjaPCRAICRAPengendalianInfeksi.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                );
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
+    }//GEN-LAST:event_MnIzinKerjaActionPerformed
+
+    private void MnIzinKerjaESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnIzinKerjaESignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(!"Ya".equals(tbObat.getValueAt(tbObat.getSelectedRow(),22))){
+                JOptionPane.showMessageDialog(null,"Maaf, kelas ICRA pada pengkajian ini tidak memerlukan izin kerja...!!!!");
+            }else if(!("Disetujui".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24))||"Disetujui Dengan Persyaratan".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24)))){
+                JOptionPane.showMessageDialog(null,"Maaf, izin kerja hanya bisa dicetak untuk pengkajian yang Disetujui/Disetujui Dengan Persyaratan...!!!!");
+            }else{
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())){
+                    templatetandatangan="MnIzinKerja";
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
+    }//GEN-LAST:event_MnIzinKerjaESignActionPerformed
+
+    private void MnIzinKerjaSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnIzinKerjaSertisignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(!"Ya".equals(tbObat.getValueAt(tbObat.getSelectedRow(),22))){
+                JOptionPane.showMessageDialog(null,"Maaf, kelas ICRA pada pengkajian ini tidak memerlukan izin kerja...!!!!");
+            }else if(!("Disetujui".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24))||"Disetujui Dengan Persyaratan".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24)))){
+                JOptionPane.showMessageDialog(null,"Maaf, izin kerja hanya bisa dicetak untuk pengkajian yang Disetujui/Disetujui Dengan Persyaratan...!!!!");
+            }else{
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString())){
+                    String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("finger","#1A");
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                    param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                    param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                    if(Valid.MyReportqryPDF2("rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                    "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                    "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                    "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                    "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                    "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                    "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                    "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                    "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                    )){
+                        File f = new File("./report/rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.pdf");
+                        emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                        if(emailpenandatangan.equals("")){
+                            emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                        }
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",emailpenandatangan)
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString())){
+                    String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                    param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                    param.put("finger2","#1A");
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                    param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                    if(Valid.MyReportqryPDF2("rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                    "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                    "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                    "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                    "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                    "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                    "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                    "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                    "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                    )){
+                        File f = new File("./report/rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.pdf");
+                        emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                        if(emailpenandatangan.equals("")){
+                            emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                        }
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",emailpenandatangan)
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())){
+                    String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                    param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                    param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                    param.put("finger3","#1A");
+                    if(Valid.MyReportqryPDF2("rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                    "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                    "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                    "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                    "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                    "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                    "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                    "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                    "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                    "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                    "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                    "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                    "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                    "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                    "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                    )){
+                        File f = new File("./report/rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.pdf");
+                        emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
+                        if(emailpenandatangan.equals("")){
+                            emailpenandatangan=Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?",akses.getkode());
+                        }
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",emailpenandatangan)
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
+    }//GEN-LAST:event_MnIzinKerjaSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(templatetandatangan.equals("MnFormulir")){
+                if(tbObat.getSelectedRow()>-1){
+                    if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString())){
+                        String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("finger","#");
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                        param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                        param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                        param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                        param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                            "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                            "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                            "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                            "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                            "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                            "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                            "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                            "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                            "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                            "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                            "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                            "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                            "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                            "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                        )){
+                            File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),26).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString())){
+                        String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                        param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        param.put("finger2","#");
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                        param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                        param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                        param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                            "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                            "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                            "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                            "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                            "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                            "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                            "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                            "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                            "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                            "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                            "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                            "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                            "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                            "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                        )){
+                            File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),28).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString())){
+                        String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                        param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                        param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        param.put("finger3","#");
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                        param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                        param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                            "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                            "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                            "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                            "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                            "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                            "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                            "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                            "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                            "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                            "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                            "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                            "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                            "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                            "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                        )){
+                            File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),30).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString())){
+                        String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                        param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                        param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                        param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        param.put("finger4","#");
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                        param.put("finger5","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                            "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                            "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                            "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                            "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                            "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                            "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                            "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                            "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                            "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                            "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                            "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                            "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                            "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                            "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                        )){
+                            File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())){
+                        String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                        param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
+                        param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),29).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),28).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
+                        param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),31).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),30).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                        param.put("finger4","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                        param.put("finger5","#");
+                        if(Valid.MyReportqryPDF2("rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.jasper","report","::[ Formulir Pengkajian Risiko Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,"+
+                            "pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_pengkajian_risiko_infeksi.alasan_kelas,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,"+
+                            "ipsrs.nama as nama_ipsrs,k3rs.nama as nama_k3rs,ppi.nama as nama_ppi,manajemen.nama as nama_manajemen,daftar_jenis.urut,daftar_jenis.jenis,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic "+
+                            "from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra "+
+                            "inner join pcra_icra_jenis_aktivitas_proyek on pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas "+
+                            "inner join pcra_icra_kelas_risiko_pencegahan on pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko "+
+                            "inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan "+
+                            "inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi "+
+                            "inner join pegawai as ipsrs on ipsrs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ipsrs inner join pegawai as k3rs on k3rs.nik=pcra_icra_pengkajian_risiko_infeksi.nik_k3rs "+
+                            "inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as urut,'Risiko Teridentifikasi (dari PCRA)' as jenis union all "+
+                            "select 2,'Kelompok Pasien / Area Terdampak' union all select 3,'Rencana Pengendalian') as daftar_jenis left join (select 1 as urut,risiko.nama_risiko as uraian,'' as keterangan,'' as pic "+
+                            "from (select pcra_icra_identifkasi_risiko_infeksi.nama_risiko from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_infeksi "+
+                            "on pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_identifkasi_risiko_infeksi "+
+                            "on pcra_icra_identifkasi_risiko_infeksi.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_infeksi.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_kebakaran.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_kebakaran on pcra_icra_identifkasi_risiko_kebakaran.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_keselamatan.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_keselamatan on pcra_icra_identifkasi_risiko_keselamatan.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' union all select pcra_icra_identifkasi_risiko_utilitas.nama_risiko from "+
+                            "pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi_utilitas on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join "+
+                            "pcra_icra_identifkasi_risiko_utilitas on pcra_icra_identifkasi_risiko_utilitas.kode_risiko=pcra_icra_pengkajian_risiko_prakonstruksi_utilitas.kode_risiko where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"') as risiko union all select 2,pcra_icra_lokasi_kelompok_risiko_area.nama_area as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from pcra_icra_pengkajian_risiko_infeksi_area inner join "+
+                            "pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 3,pcra_icra_tindakan_pengendalian.nama_pengendalian as "+
+                            "uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on isi_jenis.urut=daftar_jenis.urut where "+
+                            "pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                        )){
+                            File f = new File("./report/rptFormulirPCRAICRAPengkajianRisikoInfeksiTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),34).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                    }
+                }
+            }else if(templatetandatangan.equals("MnIzinKerja")){
+                if(tbObat.getSelectedRow()>-1){
+                    if(!"Ya".equals(tbObat.getValueAt(tbObat.getSelectedRow(),22))){
+                        JOptionPane.showMessageDialog(null,"Maaf, kelas ICRA pada pengkajian ini tidak memerlukan izin kerja...!!!!");
+                    }else if(!("Disetujui".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24))||"Disetujui Dengan Persyaratan".equals(tbObat.getValueAt(tbObat.getSelectedRow(),24)))){
+                        JOptionPane.showMessageDialog(null,"Maaf, izin kerja hanya bisa dicetak untuk pengkajian yang Disetujui/Disetujui Dengan Persyaratan...!!!!");
+                    }else{
+                        if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString())){
+                            String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("finger","#");
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                            param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                            if(Valid.MyReportqryPDF2("rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                            "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                            "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                            "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                            "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                            "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                            "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                            "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                            "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                            "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                            )){
+                                File f = new File("./report/rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.pdf");
+                                try {
+                                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                    post.setHeader("Content-Type", "application/json");
+                                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                    json="{" +
+                                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                             "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                             "\"tampilan\":\"visible\"," +
+                                             "\"image\":\"false\"," +
+                                             "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),26).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                             "\"width\":\"55\"," +
+                                             "\"height\":\"55\"," +
+                                             "\"tag_koordinat\":\"#\"" +
+                                          "}";
+
+                                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                    post.setEntity(new StringEntity(json));
+                                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                        System.out.println("Response Status : " + response.getCode());
+                                        json=EntityUtils.toString(response.getEntity());
+                                        root = mapper.readTree(json);
+                                        if (response.getCode() == 200) {
+                                            try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                fos.write(fileBytes);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                            } catch (Exception e) {
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                System.out.println("Notif : " +e);
+                                            }
+                                        } else {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                        }
+                                    } catch (IOException a) {
+                                        System.out.println("Notifikasi : " + a);
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,""+a);
+                                    }
+                                } catch (Exception e) {
+                                    System.out.println("Notifikasi : " + e);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+e);
+                                }
+                            }
+                        }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString())){
+                            String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                            param.put("finger2","#");
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
+                            param.put("finger3","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),34).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                            if(Valid.MyReportqryPDF2("rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                            "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                            "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                            "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                            "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                            "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                            "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                            "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                            "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                            "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                            )){
+                                File f = new File("./report/rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.pdf");
+                                try {
+                                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                    post.setHeader("Content-Type", "application/json");
+                                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                    json="{" +
+                                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                             "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                             "\"tampilan\":\"visible\"," +
+                                             "\"image\":\"false\"," +
+                                             "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),32).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                             "\"width\":\"55\"," +
+                                             "\"height\":\"55\"," +
+                                             "\"tag_koordinat\":\"#\"" +
+                                          "}";
+
+                                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                    post.setEntity(new StringEntity(json));
+                                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                        System.out.println("Response Status : " + response.getCode());
+                                        json=EntityUtils.toString(response.getEntity());
+                                        root = mapper.readTree(json);
+                                        if (response.getCode() == 200) {
+                                            try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                fos.write(fileBytes);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                            } catch (Exception e) {
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                System.out.println("Notif : " +e);
+                                            }
+                                        } else {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                        }
+                                    } catch (IOException a) {
+                                        System.out.println("Notifikasi : " + a);
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,""+a);
+                                    }
+                                } catch (Exception e) {
+                                    System.out.println("Notifikasi : " + e);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+e);
+                                }
+                            }
+                        }else if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())){
+                            String noicra=tbObat.getValueAt(tbObat.getSelectedRow(),0).toString();
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
+                            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),27).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),26).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
+                            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),33).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),32).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10));
+                            param.put("finger3","#");
+                            if(Valid.MyReportqryPDF2("rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.jasper","report","::[ Izin Kerja Pengendalian Infeksi/ICRA ]::",
+                            "select pcra_icra_pengkajian_risiko_infeksi.no_icra,pcra_icra_pengkajian_risiko_infeksi.no_pcra,pcra_icra_pengkajian_risiko_infeksi.tanggal_pengkajian,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,"+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.deskripsi_pekerjaan,pcra_icra_pengkajian_risiko_infeksi.lokasi_sekitar,pcra_icra_pengkajian_risiko_infeksi.rute_pekerja,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.jam_mulai,pcra_icra_pengkajian_risiko_infeksi.jam_selesai,pcra_icra_pengkajian_risiko_infeksi.waktu_kerja,pcra_icra_pengkajian_risiko_infeksi.area_tetap_beroperasi,"+
+                            "pcra_icra_pengkajian_risiko_infeksi.keterangan_operasi,pcra_icra_jenis_aktivitas_proyek.nama_aktivitas,pcra_icra_kelas_risiko_pencegahan.nama_kelas as risiko_pasien,"+
+                            "pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_pengkajian_risiko_infeksi.keputusan,pcra_icra_pengkajian_risiko_infeksi.persyaratan,pemohon.nama as nama_pemohon,ppi.nama as nama_ppi,"+
+                            "manajemen.nama as nama_manajemen,daftar_jenis.urut,isi_jenis.uraian,isi_jenis.keterangan,isi_jenis.pic from pcra_icra_pengkajian_risiko_infeksi inner join pcra_icra_pengkajian_risiko_prakonstruksi on "+
+                            "pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_jenis_aktivitas_proyek on "+
+                            "pcra_icra_jenis_aktivitas_proyek.kode_aktivitas=pcra_icra_pengkajian_risiko_infeksi.kode_aktivitas inner join pcra_icra_kelas_risiko_pencegahan on "+
+                            "pcra_icra_kelas_risiko_pencegahan.kode_kelas=pcra_icra_pengkajian_risiko_infeksi.kode_kelas_risiko inner join pcra_icra_kelas_kewaspadaan on "+
+                            "pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai as pemohon on pemohon.nik=pcra_icra_pengkajian_risiko_infeksi.nik_pemohon inner "+
+                            "join pegawai as ppi on ppi.nik=pcra_icra_pengkajian_risiko_infeksi.nik_ppi inner join pegawai as manajemen on manajemen.nik=pcra_icra_pengkajian_risiko_infeksi.nik_manajemen inner join (select 1 as "+
+                            "urut union all select 2) as daftar_jenis left join (select 1 as urut,pcra_icra_lokasi_kelompok_risiko_area.nama_area as uraian,pcra_icra_pengkajian_risiko_infeksi_area.keterangan,'' as pic from "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area inner join pcra_icra_lokasi_kelompok_risiko_area on pcra_icra_lokasi_kelompok_risiko_area.kode_area=pcra_icra_pengkajian_risiko_infeksi_area.kode_area where "+
+                            "pcra_icra_pengkajian_risiko_infeksi_area.no_icra='"+noicra+"' union all select 2,pcra_icra_tindakan_pengendalian.nama_pengendalian as uraian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana as "+
+                            "keterangan,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_pengkajian_risiko_infeksi_pengendalian inner join pcra_icra_tindakan_pengendalian on "+
+                            "pcra_icra_tindakan_pengendalian.kode_pengendalian=pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra='"+noicra+"') as isi_jenis on "+
+                            "isi_jenis.urut=daftar_jenis.urut where pcra_icra_pengkajian_risiko_infeksi.no_icra='"+noicra+"' order by daftar_jenis.urut,isi_jenis.uraian",param
+                            )){
+                                File f = new File("./report/rptIzinKerjaPCRAICRAPengendalianInfeksiTTE.pdf");
+                                try {
+                                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                    post.setHeader("Content-Type", "application/json");
+                                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                    json="{" +
+                                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                             "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                             "\"tampilan\":\"visible\"," +
+                                             "\"image\":\"false\"," +
+                                             "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),35).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),34).toString()+" Tanggal "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString().substring(0,10))+"," +
+                                             "\"width\":\"55\"," +
+                                             "\"height\":\"55\"," +
+                                             "\"tag_koordinat\":\"#\"" +
+                                          "}";
+
+                                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                    post.setEntity(new StringEntity(json));
+                                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                        System.out.println("Response Status : " + response.getCode());
+                                        json=EntityUtils.toString(response.getEntity());
+                                        root = mapper.readTree(json);
+                                        if (response.getCode() == 200) {
+                                            try (FileOutputStream fos = new FileOutputStream(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                fos.write(fileBytes);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                Desktop.getDesktop().browse(new File("PCRAICRAPengkajianRisikoInfeksi"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                            } catch (Exception e) {
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                System.out.println("Notif : " +e);
+                                            }
+                                        } else {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                        }
+                                    } catch (IOException a) {
+                                        System.out.println("Notifikasi : " + a);
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,""+a);
+                                    }
+                                } catch (Exception e) {
+                                    System.out.println("Notifikasi : " + e);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+e);
+                                }
+                            }
+                        }
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+                }
+            }
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(Valid.daysOld("./cache/pcrapengkajianarea.iyem")>30){
@@ -2587,7 +4626,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAktivitasKeyPressed
 
     private void AlasanKelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanKelasKeyPressed
-        Valid.pindah(evt,AlasanKelas,TCariPengendalian);
+        Valid.pindah(evt,BtnAktivitas,TCariPengendalian);
     }//GEN-LAST:event_AlasanKelasKeyPressed
 
     private void TCariPengendalianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariPengendalianKeyPressed
@@ -2901,9 +4940,14 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.Button BtnAllArea;
     private widget.Button BtnAllPengendalian;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
     private widget.Button BtnCariArea;
     private widget.Button BtnCariPengendalian;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnIPSRS;
@@ -2915,6 +4959,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.Button BtnPemohon;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.Button BtnTambahArea;
     private widget.Button BtnTambahPengendalian;
     private widget.CekBox ChkAccor;
@@ -2942,6 +4987,11 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.TextBox LokasiProyek;
     private widget.TextBox LokasiSekitar;
     private widget.MenuItem MnFormulir;
+    private widget.MenuItem MnFormulirESign;
+    private widget.MenuItem MnFormulirSertisign;
+    private widget.MenuItem MnIzinKerja;
+    private widget.MenuItem MnIzinKerjaESign;
+    private widget.MenuItem MnIzinKerjaSertisign;
     private widget.TextBox NamaAktivitas;
     private widget.TextBox NamaIPSRS;
     private widget.TextBox NamaK3RS;
@@ -2957,6 +5007,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.TextBox Pelaksana;
     private widget.TextBox PerluIzin;
     private widget.TextBox Persyaratan;
+    private widget.PasswordBox Phrase;
     private widget.TextBox ProyekMulai;
     private widget.TextBox ProyekSelesai;
     private widget.TextBox RutePekerja;
@@ -2970,8 +5021,11 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.TextBox TNoICRAData;
     private widget.TabPane TabRawat;
     private widget.Tanggal TanggalPengkajian;
+    private widget.TextBox URLSertisign;
     private widget.TextBox UraianPekerjaan;
     private widget.ComboBox WaktuKerja;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.Label icLabel1;
     private widget.Label icLabel10;
     private widget.Label icLabel11;
@@ -3027,14 +5081,22 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel19;
     private widget.Label jLabel21;
+    private widget.Label jLabel43;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabelICRAData;
     private widget.PopupMenu jPopupMenu1;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.ScrollPane scrollAreaData;
     private widget.ScrollPane scrollInput;
     private widget.ScrollPane scrollPengendalianData;
@@ -3190,7 +5252,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }
 
     private void getData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             NoICRA.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             NoPCRA.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             NamaProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -3259,7 +5321,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
     }
 
     private void tampilData() {
-        if(tbObat.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbObat.getSelectedRow()!= -1)){
             TNoICRAData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNamaProyekData.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             try {
@@ -3293,8 +5355,10 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             try {
                 Valid.tabelKosong(tabModePengendalianData);
                 ps=koneksi.prepareStatement(
-                    "select pcra_icra_tindakan_pengendalian.kode_pengendalian,pcra_icra_tindakan_pengendalian.nama_pengendalian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana,pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_tindakan_pengendalian "+
-                    "inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
+                    "select pcra_icra_tindakan_pengendalian.kode_pengendalian,pcra_icra_tindakan_pengendalian.nama_pengendalian,pcra_icra_pengkajian_risiko_infeksi_pengendalian.rencana,"+
+                    "pcra_icra_pengkajian_risiko_infeksi_pengendalian.pic from pcra_icra_tindakan_pengendalian "+
+                    "inner join pcra_icra_pengkajian_risiko_infeksi_pengendalian on pcra_icra_pengkajian_risiko_infeksi_pengendalian.kode_pengendalian=pcra_icra_tindakan_pengendalian.kode_pengendalian "+
+                    "where pcra_icra_pengkajian_risiko_infeksi_pengendalian.no_icra=?"
                 );
                 try {
                     ps.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
@@ -3494,6 +5558,7 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             pilih=null;
             kode=null;
             nama=null;
+            ket=null;
 
             myObj = new FileReader("./cache/pcrapengkajianarea.iyem");
             root = mapper.readTree(myObj);
@@ -3604,6 +5669,8 @@ public final class PCRAICRAPengkajianRisikoInfeksi extends javax.swing.JDialog {
             pilih=null;
             kode=null;
             nama=null;
+            rencana=null;
+            pic=null;
 
             myObj = new FileReader("./cache/pcrapengkajianpengendalian.iyem");
             root = mapper.readTree(myObj);

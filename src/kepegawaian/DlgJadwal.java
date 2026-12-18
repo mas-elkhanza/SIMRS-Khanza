@@ -27,7 +27,6 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -43,6 +42,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import simrskhanza.DlgCariPoli;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -57,6 +58,8 @@ public class DlgJadwal extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariDokter dokter;
+    private DlgCariPoli poli;
 
     /** Creates new form DlgJadwal
      * @param parent
@@ -786,36 +789,33 @@ public class DlgJadwal extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='7' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>JADWAL PRAKTEK DOKTER<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kuota</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>JADWAL PRAKTEK DOKTER<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Mulai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Selesai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kuota</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,7).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -837,36 +837,33 @@ public class DlgJadwal extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='7' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>JADWAL PRAKTEK DOKTER<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kuota</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>JADWAL PRAKTEK DOKTER<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Mulai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Selesai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kuota</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,7).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -888,36 +885,33 @@ public class DlgJadwal extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='7' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>JADWAL PRAKTEK DOKTER<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Mulai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Selesai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kuota</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='7' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>JADWAL PRAKTEK DOKTER<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Mulai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Selesai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kuota</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,7).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,7).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -943,9 +937,7 @@ public class DlgJadwal extends javax.swing.JDialog {
                             "\"Kode Dokter\";\"Nama Dokter\";\"Hari Kerja\";\"Jam Mulai\";\"Jam Selesai\";\"Poliklinik\";\"Kuota\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\";\""+tbJadwal.getValueAt(i,5).toString()+"\";\""+tbJadwal.getValueAt(i,6).toString()+"\";\""+tbJadwal.getValueAt(i,7).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbJadwal.getValueAt(i,1).toString()).append("\";\"").append(tbJadwal.getValueAt(i,2).toString()).append("\";\"").append(tbJadwal.getValueAt(i,3).toString()).append("\";\"").append(tbJadwal.getValueAt(i,4).toString()).append("\";\"").append(tbJadwal.getValueAt(i,5).toString()).append("\";\"").append(tbJadwal.getValueAt(i,6).toString()).append("\";\"").append(tbJadwal.getValueAt(i,7).toString()).append("\"\n");
                         }
                         f = new File("JadwalPraktekDokter.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1049,33 +1041,33 @@ public class DlgJadwal extends javax.swing.JDialog {
 }//GEN-LAST:event_tbJadwalKeyPressed
 
 private void btnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDokterActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                    nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                } 
-                kddokter.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
-        dokter.setVisible(true);
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    }
+                    kddokter.requestFocus();
+                    dokter=null;
+                }
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+        }else{
+            dokter.setVisible(true);
+        }
 }//GEN-LAST:event_btnDokterActionPerformed
 
 private void kddokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kddokterKeyPressed
@@ -1097,33 +1089,33 @@ private void KdPoliKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Kd
 }//GEN-LAST:event_KdPoliKeyPressed
 
 private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPoliActionPerformed
-    DlgCariPoli poli=new DlgCariPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+    if (poli == null || !poli.isDisplayable()) {
+        poli=new DlgCariPoli(null,false);
+        poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        poli.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(poli.getTable().getSelectedRow()!= -1){
                     KdPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
                     TPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
-                } 
+                }
                 KdPoli.requestFocus();
+                poli=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
-        poli.isCek();
+
         poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         poli.setLocationRelativeTo(internalFrame1);
+    }
+    if (!poli.isVisible()) {
+        poli.isCek();
+    }
+
+    if (poli.isVisible()) {
+        poli.toFront();
+    }else{
         poli.setVisible(true);
+    }
 }//GEN-LAST:event_BtnPoliActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened

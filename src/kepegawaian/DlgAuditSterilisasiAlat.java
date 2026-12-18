@@ -24,7 +24,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -42,6 +41,8 @@ import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 
 /**
@@ -62,6 +63,7 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
     private double audit1=0,audit2=0,audit3=0,audit4=0,audit5=0,audit6=0,audit7=0,audit8=0,audit9=0,audit10=0,audit11=0,pembagi=0,
                    naaudit1=0,naaudit2=0,naaudit3=0,naaudit4=0,naaudit5=0,naaudit6=0,naaudit7=0,naaudit8=0,naaudit9=0,naaudit10=0,naaudit11=0,
                    ttlaudit1=0,ttlaudit2=0,ttlaudit3=0,ttlaudit4=0,ttlaudit5=0,ttlaudit6=0,ttlaudit7=0,ttlaudit8=0,ttlaudit9=0,ttlaudit10=0,ttlaudit11=0,ttlpenilaian=0;
+    private DlgCariRuangAuditKepatuhan ruang;
     
     /** Creates new form DlgRujuk
      * @param parent
@@ -924,52 +926,49 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='15' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT STERILISASI ALAT<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Perendaman alat sampai seluruh permukaan alat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Perendaman menggunakan cairan enzymatic selama 10-15 menit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat </b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas mengeringkan alat yang telah dibersihkan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas melepaskan APD yang sudah dipakai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas melakukan kebersihan tangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas melakukan pengepakan alat dan pelebelan alat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='15' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT STERILISASI ALAT<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Perendaman alat sampai seluruh permukaan alat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Perendaman menggunakan cairan enzymatic selama 10-15 menit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat </b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas mengeringkan alat yang telah dibersihkan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas melepaskan APD yang sudah dipakai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas melakukan kebersihan tangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas melakukan pengepakan alat dan pelebelan alat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -991,52 +990,49 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='15' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT STERILISASI ALAT<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Perendaman alat sampai seluruh permukaan alat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Perendaman menggunakan cairan enzymatic selama 10-15 menit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat </b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas mengeringkan alat yang telah dibersihkan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas melepaskan APD yang sudah dipakai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas melakukan kebersihan tangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas melakukan pengepakan alat dan pelebelan alat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='15' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT STERILISASI ALAT<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Perendaman alat sampai seluruh permukaan alat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Perendaman menggunakan cairan enzymatic selama 10-15 menit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat </b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas mengeringkan alat yang telah dibersihkan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas melepaskan APD yang sudah dipakai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas melakukan kebersihan tangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas melakukan pengepakan alat dan pelebelan alat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1058,52 +1054,49 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='15' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA AUDIT STERILISASI ALAT<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Perendaman alat sampai seluruh permukaan alat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Perendaman menggunakan cairan enzymatic selama 10-15 menit</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat </b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas mengeringkan alat yang telah dibersihkan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas melepaskan APD yang sudah dipakai</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas melakukan kebersihan tangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas melakukan pengepakan alat dan pelebelan alat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='15' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA AUDIT STERILISASI ALAT<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Perendaman alat sampai seluruh permukaan alat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Perendaman menggunakan cairan enzymatic selama 10-15 menit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat </b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Petugas mengeringkan alat yang telah dibersihkan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7.Petugas melepaskan APD yang sudah dipakai</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8.Petugas melakukan kebersihan tangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9.Petugas melakukan pengepakan alat dan pelebelan alat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1129,9 +1122,7 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
                             "\"Tanggal Audit\";\"ID Ruang\";\"Ruang/Unit\";\"1.Petugas pakai alat pelindung diri ( masker, sarung tangan, gaun) lengkap\";\"2.Perendaman alat sampai seluruh permukaan alat\";\"3.Perendaman menggunakan cairan enzymatic selama 10-15 menit\";\"4.Petugas membersihkan alat dengan sikat lembut dan sampai ke sela - sela alat \";\"5.Peralatan dibersihkan dengan air mengalir setelah direndam dengan enzmatic\";\"6.Petugas mengeringkan alat yang telah dibersihkan\";\"7.Petugas melepaskan APD yang sudah dipakai\";\"8.Petugas melakukan kebersihan tangan\";\"9.Petugas melakukan pengepakan alat dan pelebelan alat\";\"10.Petugas membawa alat yang sudah siap untuk disterilkan ke ruang steril\";\"11.Alat yang sudah steril disimpan dalam lemari tertutup dengan jarak dari lantai ± 60cm tidak tercampur dengan barang lain\";\"Ttl.Nilai(%)\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\"\n");
                         }
                         f = new File("DataAuditSterilisasiAlat.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1276,32 +1267,33 @@ public final class DlgAuditSterilisasiAlat extends javax.swing.JDialog {
     }//GEN-LAST:event_KdRuangKeyPressed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariRuangAuditKepatuhan ruang=new DlgCariRuangAuditKepatuhan(null,false);
-        ruang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(ruang.getTable().getSelectedRow()!= -1){                   
-                    KdRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
-                    NmRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
-                }  
-                KdRuang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        ruang.emptTeks();
-        ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        ruang.setLocationRelativeTo(internalFrame1);
+        if (ruang == null || !ruang.isDisplayable()) {
+            ruang=new DlgCariRuangAuditKepatuhan(null,false);
+            ruang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ruang.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(ruang.getTable().getSelectedRow()!= -1){
+                        KdRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),0).toString());
+                        NmRuang.setText(ruang.getTable().getValueAt(ruang.getTable().getSelectedRow(),1).toString());
+                    }
+                    KdRuang.requestFocus();
+                    ruang=null;
+                }
+            });
+
+            ruang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            ruang.setLocationRelativeTo(internalFrame1);
+        }
+        if (ruang == null) return;
+        if (!ruang.isVisible()) {
+            ruang.emptTeks();
+        }
+
+        if (ruang.isVisible()) {
+            ruang.toFront();
+            return;
+        }
         ruang.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 

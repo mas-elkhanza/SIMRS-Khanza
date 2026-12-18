@@ -61,8 +61,6 @@ public final class PCRAICRAIdentifikasiRisikoKeselamatan extends javax.swing.JDi
         };
 
         tbJabatan.setModel(tabMode);
-        //runBackground(() ->tampil());
-        //tbJabatan.setDefaultRenderer(Object.class, new WarnaTable(Scroll.getBackground(),Color.GREEN));
         tbJabatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbJabatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 

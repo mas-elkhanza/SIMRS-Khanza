@@ -604,6 +604,10 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
 
     private void tampil() {
         Valid.tabelKosong(tabMode);
+        Valid.tabelKosong(tabModeAreaData);
+        Valid.tabelKosong(tabModePengendalianData);
+        TNoICRAData.setText("");
+        TNamaProyekData.setText("");
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
@@ -713,7 +717,7 @@ public final class PCRAICRACariICRA extends javax.swing.JDialog {
     }
 
     private void tampilData() {
-        if(tbKamar.getSelectedRow()!= -1){
+        if((ceksukses==false)&&(tbKamar.getSelectedRow()!= -1)){
             TNoICRAData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
             TNamaProyekData.setText(tbKamar.getValueAt(tbKamar.getSelectedRow(),2).toString());
             try {

@@ -12,7 +12,7 @@
 	<parameter name="logo" class="java.io.InputStream"/>
 	<parameter name="finger" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,pcra_icra_monitoring_infeksi.tekanan_diferensial,pcra_icra_monitoring_infeksi.suhu,pcra_icra_monitoring_infeksi.kelembapan,pcra_icra_monitoring_infeksi.temuan,pcra_icra_monitoring_infeksi.tindak_lanjut,pcra_icra_monitoring_infeksi.kesimpulan,pcra_icra_monitoring_infeksi.pengawas_pelaksana,pegawai.nama,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring_infeksi.nik_ppi inner join pcra_icra_monitoring_infeksi_item on pcra_icra_monitoring_infeksi_item.no_monitoring=pcra_icra_monitoring_infeksi.no_monitoring inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item where pcra_icra_monitoring_infeksi.no_monitoring='' order by pcra_icra_item_monitoring_infeksi.kode_item]]>
+		<![CDATA[select pcra_icra_monitoring_infeksi.no_monitoring,pcra_icra_monitoring_infeksi.no_icra,pcra_icra_monitoring_infeksi.tanggal_monitoring,pcra_icra_pengkajian_risiko_prakonstruksi.no_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.nama_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.lokasi_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.pelaksana_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.mulai_proyek,pcra_icra_pengkajian_risiko_prakonstruksi.perkiraan_selesai,pcra_icra_kelas_kewaspadaan.nama_kewaspadaan,pcra_icra_kelas_kewaspadaan.perlu_izin,pcra_icra_monitoring_infeksi.lokasi_pengukuran,pcra_icra_monitoring_infeksi.partikel,pcra_icra_monitoring_infeksi.tekanan_diferensial,pcra_icra_monitoring_infeksi.suhu,pcra_icra_monitoring_infeksi.kelembapan,pcra_icra_monitoring_infeksi.temuan,pcra_icra_monitoring_infeksi.tindak_lanjut,pcra_icra_monitoring_infeksi.kesimpulan,pcra_icra_monitoring_infeksi.pengawas_pelaksana,pegawai.nama,pcra_icra_item_monitoring_infeksi.nama_item,pcra_icra_monitoring_infeksi_item.hasil,pcra_icra_monitoring_infeksi_item.keterangan,pcra_icra_monitoring_infeksi_item.tindakan_koreksi,pcra_icra_monitoring_infeksi_item.pic from pcra_icra_monitoring_infeksi inner join pcra_icra_pengkajian_risiko_infeksi on pcra_icra_pengkajian_risiko_infeksi.no_icra=pcra_icra_monitoring_infeksi.no_icra inner join pcra_icra_pengkajian_risiko_prakonstruksi on pcra_icra_pengkajian_risiko_prakonstruksi.no_pcra=pcra_icra_pengkajian_risiko_infeksi.no_pcra inner join pcra_icra_kelas_kewaspadaan on pcra_icra_kelas_kewaspadaan.kode_kewaspadaan=pcra_icra_pengkajian_risiko_infeksi.kode_kewaspadaan inner join pegawai on pegawai.nik=pcra_icra_monitoring_infeksi.nik_ppi inner join pcra_icra_monitoring_infeksi_item on pcra_icra_monitoring_infeksi_item.no_monitoring=pcra_icra_monitoring_infeksi.no_monitoring inner join pcra_icra_item_monitoring_infeksi on pcra_icra_item_monitoring_infeksi.kode_item=pcra_icra_monitoring_infeksi_item.kode_item where pcra_icra_monitoring_infeksi.no_monitoring='' order by pcra_icra_item_monitoring_infeksi.kode_item]]>
 	</queryString>
 	<field name="no_monitoring" class="java.lang.String"/>
 	<field name="no_icra" class="java.lang.String"/>
@@ -38,6 +38,8 @@
 	<field name="nama_item" class="java.lang.String"/>
 	<field name="hasil" class="java.lang.String"/>
 	<field name="keterangan" class="java.lang.String"/>
+	<field name="tindakan_koreksi" class="java.lang.String"/>
+	<field name="pic" class="java.lang.String"/>
 	<group name="mon">
 		<groupExpression><![CDATA[$F{no_monitoring}]]></groupExpression>
 		<groupHeader>
@@ -322,7 +324,7 @@
 				<textFieldExpression><![CDATA["No"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="24" y="16" width="300" height="14" uuid="3590d9b0-77be-4ea6-b964-dd015957420a"></reportElement>
+				<reportElement x="24" y="16" width="188" height="14" uuid="3590d9b0-77be-4ea6-b964-dd015957420a"></reportElement>
 				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -332,7 +334,7 @@
 				<textFieldExpression><![CDATA["Item Monitoring"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="324" y="16" width="90" height="14" uuid="ecfd25f5-6576-4a2d-b789-4a14aa5328e6"></reportElement>
+				<reportElement x="212" y="16" width="62" height="14" uuid="ecfd25f5-6576-4a2d-b789-4a14aa5328e6"></reportElement>
 				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -342,7 +344,7 @@
 				<textFieldExpression><![CDATA["Hasil"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
-				<reportElement x="414" y="16" width="143" height="14" uuid="cd521aff-d51b-4910-9cfb-9451c1f81b17"></reportElement>
+				<reportElement x="274" y="16" width="110" height="14" uuid="cd521aff-d51b-4910-9cfb-9451c1f81b17"></reportElement>
 				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -350,6 +352,26 @@
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Keterangan"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="384" y="16" width="110" height="14" uuid="72de708c-0c10-46ca-86a2-29a0f0380011"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tindakan Koreksi"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="false" isBlankWhenNull="true">
+				<reportElement x="494" y="16" width="63" height="14" uuid="f54f7c92-1012-4728-8afa-d1798c7f340a"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PIC"]]></textFieldExpression>
 			</textField>
 		</band>
 		</groupHeader>
@@ -734,7 +756,7 @@
 				<textFieldExpression><![CDATA[$V{mon_COUNT}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="24" y="0" width="300" height="14" uuid="3708d3b6-c0e5-421d-9635-239fab76338f"></reportElement>
+				<reportElement stretchType="RelativeToTallestObject" x="24" y="0" width="188" height="14" uuid="3708d3b6-c0e5-421d-9635-239fab76338f"></reportElement>
 				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -744,7 +766,7 @@
 				<textFieldExpression><![CDATA[$F{nama_item}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="324" y="0" width="90" height="14" uuid="5b035f6d-24f2-45c5-b370-576b51c8333a"></reportElement>
+				<reportElement stretchType="RelativeToTallestObject" x="212" y="0" width="62" height="14" uuid="5b035f6d-24f2-45c5-b370-576b51c8333a"></reportElement>
 				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -754,7 +776,7 @@
 				<textFieldExpression><![CDATA[$F{hasil}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="414" y="0" width="143" height="14" uuid="a32212d6-efd5-4fb5-8493-7d3811545d4f"></reportElement>
+				<reportElement stretchType="RelativeToTallestObject" x="274" y="0" width="110" height="14" uuid="a32212d6-efd5-4fb5-8493-7d3811545d4f"></reportElement>
 				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 				
 				<textElement textAlignment="Left" verticalAlignment="Middle">
@@ -762,6 +784,26 @@
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="384" y="0" width="110" height="14" uuid="514b4a01-6f5e-4e47-8713-ca5287224354"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tindakan_koreksi}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="494" y="0" width="63" height="14" uuid="89da086d-ff39-4fcf-a35e-ac104c59789c"></reportElement>
+				<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
+				
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pic}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

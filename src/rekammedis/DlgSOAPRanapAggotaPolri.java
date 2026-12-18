@@ -10,7 +10,6 @@ import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -32,6 +31,8 @@ import simrskhanza.DlgGolonganPolri;
 import simrskhanza.DlgJabatanPolri;
 import simrskhanza.DlgPangkatPolri;
 import simrskhanza.DlgSatuanPolri;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class DlgSOAPRanapAggotaPolri extends javax.swing.JDialog {
     private final sekuel Sequel=new sekuel();
@@ -42,6 +43,12 @@ public class DlgSOAPRanapAggotaPolri extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String dokterdpjp="",ruang="";
+    private DlgSatuanPolri satuanpolri;
+    private DlgGolonganPolri golonganpolri;
+    private DlgJabatanPolri jabatanpolri;
+    private DlgPangkatPolri pangkatpolri;
+    private DlgCariBangsal kamar;
+    private DlgCariCaraBayar penjab;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -625,239 +632,244 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgSatuanPolri satuanpolri=new DlgSatuanPolri(null,false);
-        satuanpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(satuanpolri.getTable().getSelectedRow()!= -1){
-                    Satuan.setText(satuanpolri.getTable().getValueAt(satuanpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Satuan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        satuanpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
+        if (satuanpolri == null || !satuanpolri.isDisplayable()) {
+            satuanpolri=new DlgSatuanPolri(null,false);
+            satuanpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            satuanpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(satuanpolri.getTable().getSelectedRow()!= -1){
+                        Satuan.setText(satuanpolri.getTable().getValueAt(satuanpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Satuan.requestFocus();
+                    satuanpolri=null;
+                }
+            });
+
+            satuanpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
                     if(e.getKeyCode()==KeyEvent.VK_SPACE){
                         satuanpolri.dispose();
-                    }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        satuanpolri.isCek();
-        satuanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        satuanpolri.setLocationRelativeTo(internalFrame1);
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            satuanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            satuanpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (satuanpolri == null) return;
+        if (!satuanpolri.isVisible()) {
+            satuanpolri.isCek();
+        }
+
+        if (satuanpolri.isVisible()) {
+            satuanpolri.toFront();
+            return;
+        }
         satuanpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
     private void BtnSeek4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek4ActionPerformed
-        DlgGolonganPolri golonganpolri=new DlgGolonganPolri(null,false);
-        golonganpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(golonganpolri.getTable().getSelectedRow()!= -1){
-                    Golongan.setText(golonganpolri.getTable().getValueAt(golonganpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Golongan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        golonganpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    golonganpolri.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        golonganpolri.isCek();
-        golonganpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        golonganpolri.setLocationRelativeTo(internalFrame1);
+        if (golonganpolri == null || !golonganpolri.isDisplayable()) {
+            golonganpolri=new DlgGolonganPolri(null,false);
+            golonganpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            golonganpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(golonganpolri.getTable().getSelectedRow()!= -1){
+                        Golongan.setText(golonganpolri.getTable().getValueAt(golonganpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Golongan.requestFocus();
+                    golonganpolri=null;
+                }
+            });
+
+            golonganpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        golonganpolri.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            golonganpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            golonganpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (golonganpolri == null) return;
+        if (!golonganpolri.isVisible()) {
+            golonganpolri.isCek();
+        }
+
+        if (golonganpolri.isVisible()) {
+            golonganpolri.toFront();
+            return;
+        }
         golonganpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek4ActionPerformed
 
     private void BtnSeek5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek5ActionPerformed
-        DlgJabatanPolri jabatanpolri=new DlgJabatanPolri(null,false);
-        jabatanpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(jabatanpolri.getTable().getSelectedRow()!= -1){
-                    Jabatan.setText(jabatanpolri.getTable().getValueAt(jabatanpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Jabatan.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        jabatanpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    jabatanpolri.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        jabatanpolri.isCek();
-        jabatanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        jabatanpolri.setLocationRelativeTo(internalFrame1);
+        if (jabatanpolri == null || !jabatanpolri.isDisplayable()) {
+            jabatanpolri=new DlgJabatanPolri(null,false);
+            jabatanpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jabatanpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(jabatanpolri.getTable().getSelectedRow()!= -1){
+                        Jabatan.setText(jabatanpolri.getTable().getValueAt(jabatanpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Jabatan.requestFocus();
+                    jabatanpolri=null;
+                }
+            });
+
+            jabatanpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        jabatanpolri.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            jabatanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            jabatanpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (jabatanpolri == null) return;
+        if (!jabatanpolri.isVisible()) {
+            jabatanpolri.isCek();
+        }
+
+        if (jabatanpolri.isVisible()) {
+            jabatanpolri.toFront();
+            return;
+        }
         jabatanpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 
     private void BtnSeek6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek6ActionPerformed
-        DlgPangkatPolri pangkatpolri=new DlgPangkatPolri(null,false);
-        pangkatpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pangkatpolri.getTable().getSelectedRow()!= -1){
-                    Pangkat.setText(pangkatpolri.getTable().getValueAt(pangkatpolri.getTable().getSelectedRow(),1).toString());
-                }  
-                Pangkat.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pangkatpolri.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pangkatpolri.dispose();
-                }                
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pangkatpolri.isCek();
-        pangkatpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pangkatpolri.setLocationRelativeTo(internalFrame1);
+        if (pangkatpolri == null || !pangkatpolri.isDisplayable()) {
+            pangkatpolri=new DlgPangkatPolri(null,false);
+            pangkatpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pangkatpolri.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pangkatpolri.getTable().getSelectedRow()!= -1){
+                        Pangkat.setText(pangkatpolri.getTable().getValueAt(pangkatpolri.getTable().getSelectedRow(),1).toString());
+                    }
+                    Pangkat.requestFocus();
+                    pangkatpolri=null;
+                }
+            });
+
+            pangkatpolri.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pangkatpolri.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pangkatpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pangkatpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (pangkatpolri == null) return;
+        if (!pangkatpolri.isVisible()) {
+            pangkatpolri.isCek();
+        }
+
+        if (pangkatpolri.isVisible()) {
+            pangkatpolri.toFront();
+            return;
+        }
         pangkatpolri.setVisible(true);
     }//GEN-LAST:event_BtnSeek6ActionPerformed
 
     private void BtnSeek7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek7ActionPerformed
-        DlgCariBangsal kamar=new DlgCariBangsal(null,false);
-        kamar.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                    if(kamar.getTable().getSelectedRow()!= -1){   
-                        Bangsal.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());  
-                    }                  
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        kamar.isCek();
-        kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kamar.setLocationRelativeTo(internalFrame1);
+        if (kamar == null || !kamar.isDisplayable()) {
+            kamar=new DlgCariBangsal(null,false);
+            kamar.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kamar.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kamar.getTable().getSelectedRow()!= -1){
+                        Bangsal.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());
+                    }
+                    kamar=null;
+                }
+            });
+
+            kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kamar.setLocationRelativeTo(internalFrame1);
+        }
+        if (kamar == null) return;
+        if (!kamar.isVisible()) {
+            kamar.isCek();
+        }
+
+        if (kamar.isVisible()) {
+            kamar.toFront();
+            return;
+        }
         kamar.setVisible(true);
     }//GEN-LAST:event_BtnSeek7ActionPerformed
 
     private void BtnSeek8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek8ActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    CaraBayar.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                }      
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });   
-        
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        CaraBayar.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                    }
+                    penjab=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
+            });
+
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_BtnSeek8ActionPerformed
 
@@ -921,29 +933,27 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Masuk</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>NRP/NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='180px'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Golongan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Pangkat</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Kesatuan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Diagnosa</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>DPJP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Ruang/Bangsal</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Cara Bayar</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='90px'>Tgl & Jam SOAP</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='150px'>Dilakukan</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Subjek</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Objek</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Asesmen</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Plan</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Instruksi</td>"+
-                    "<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Evaluasi</td>"+
-                "</tr>"
-            );     
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'>Masuk</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>NRP/NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='180px'>Nama Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Golongan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Pangkat</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Kesatuan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Diagnosa</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>DPJP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Ruang/Bangsal</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'>Cara Bayar</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='90px'>Tgl & Jam SOAP</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='150px'>Dilakukan</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Subjek</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Objek</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Asesmen</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Plan</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Instruksi</td>").
+                    append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='200px'>Evaluasi</td>").
+                append("</tr>");     
             if(Pangkat.getText().trim().equals("")&&Satuan.getText().trim().equals("")&&Golongan.getText().trim().equals("")&&
                     Jabatan.getText().trim().equals("")&&CaraBayar.getText().trim().equals("")&&Bangsal.getText().trim().equals("")
                        &&TCari.getText().trim().equals("")){
@@ -1059,40 +1069,38 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     }
                         
                     if(ruang.toLowerCase().contains(Bangsal.getText().toLowerCase())){
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='top' align='center'>"+rs.getString("tgl_registrasi")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("nrp")+"</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("nm_pasien")+" / "+rs.getString("jk")+" / "+rs.getString("umur")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("nama_golongan")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("nama_pangkat")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("nama_satuan")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("nama_jabatan")+"</td>"+
-                                "<td valign='top' align='center'>"+Sequel.cariIsi("select penyakit.nm_penyakit from penyakit inner join diagnosa_pasien on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat=?",rs.getString("no_rawat"))+"</td>"+
-                                "<td valign='top' align='center'>"+dokterdpjp+"</td>"+
-                                "<td valign='top' align='center'>"+ruang+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("png_jawab")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("tgl_perawatan")+"<br>"+rs.getString("jam_rawat")+"</td>"+
-                                "<td valign='top' align='center'>"+rs.getString("nip")+"<br>"+rs.getString("nama")+"</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("keluhan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+
-                                (rs.getString("alergi").equals("")?"":"<br>Alergi : "+rs.getString("alergi"))+
-                                (rs.getString("suhu_tubuh").equals("")?"":"<br>Suhu(C) : "+rs.getString("suhu_tubuh"))+
-                                (rs.getString("tensi").equals("")?"":"<br>Tensi : "+rs.getString("tensi"))+
-                                (rs.getString("nadi").equals("")?"":"<br>Nadi(/menit) : "+rs.getString("nadi"))+
-                                (rs.getString("respirasi").equals("")?"":"<br>Respirasi(/menit) : "+rs.getString("respirasi"))+
-                                (rs.getString("tinggi").equals("")?"":"<br>Tinggi(Cm) : "+rs.getString("tinggi"))+
-                                (rs.getString("berat").equals("")?"":"<br>Berat(Kg) : "+rs.getString("berat"))+
-                                (rs.getString("spo2").equals("")?"":"<br>SpO2(%) : "+rs.getString("spo2"))+
-                                (rs.getString("gcs").equals("")?"":"<br>GCS(E,V,M) : "+rs.getString("gcs"))+
-                                (rs.getString("kesadaran").equals("")?"":"<br>Kesadaran : "+rs.getString("kesadaran"))+
-                                "</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                                "<td valign='top' align='left'>"+rs.getString("evaluasi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "</tr>"
-                         );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='top' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("nrp")).append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("nm_pasien")).append(" / ").append(rs.getString("jk")).append(" / ").append(rs.getString("umur")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("nama_golongan")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("nama_pangkat")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("nama_satuan")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("nama_jabatan")).append("</td>").
+                                append("<td valign='top' align='center'>").append(Sequel.cariIsi("select penyakit.nm_penyakit from penyakit inner join diagnosa_pasien on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat=?",rs.getString("no_rawat"))).append("</td>").
+                                append("<td valign='top' align='center'>").append(dokterdpjp).append("</td>").
+                                append("<td valign='top' align='center'>").append(ruang).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("png_jawab")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("tgl_perawatan")).append("<br>").append(rs.getString("jam_rawat")).append("</td>").
+                                append("<td valign='top' align='center'>").append(rs.getString("nip")).append("<br>").append(rs.getString("nama")).append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("keluhan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("pemeriksaan").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).
+                                append((rs.getString("alergi").equals("")?"":"<br>Alergi : "+rs.getString("alergi"))).
+                                append((rs.getString("suhu_tubuh").equals("")?"":"<br>Suhu(C) : "+rs.getString("suhu_tubuh"))).
+                                append((rs.getString("tensi").equals("")?"":"<br>Tensi : "+rs.getString("tensi"))).
+                                append((rs.getString("nadi").equals("")?"":"<br>Nadi(/menit) : "+rs.getString("nadi"))).
+                                append((rs.getString("respirasi").equals("")?"":"<br>Respirasi(/menit) : "+rs.getString("respirasi"))).
+                                append((rs.getString("tinggi").equals("")?"":"<br>Tinggi(Cm) : "+rs.getString("tinggi"))).
+                                append((rs.getString("berat").equals("")?"":"<br>Berat(Kg) : "+rs.getString("berat"))).
+                                append((rs.getString("spo2").equals("")?"":"<br>SpO2(%) : "+rs.getString("spo2"))).
+                                append((rs.getString("gcs").equals("")?"":"<br>GCS(E,V,M) : "+rs.getString("gcs"))).
+                                append((rs.getString("kesadaran").equals("")?"":"<br>Kesadaran : "+rs.getString("kesadaran"))).
+                                append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("penilaian").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("rtl").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("instruksi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                                append("<td valign='top' align='left'>").append(rs.getString("evaluasi").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("</tr>");
                     }
                 }
             } catch (Exception e) {

@@ -10,7 +10,6 @@ import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -31,6 +30,8 @@ import simrskhanza.DlgKelurahan;
 import simrskhanza.DlgCariCaraBayar;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.SwingUtilities;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
@@ -50,6 +51,12 @@ public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
                 ttlth1519l=0,ttlth1519p=0,ttlth2044l=0,ttlth2044p=0,ttlth4554l=0,ttlth4554p=0,ttlth5559l=0,ttlth5559p=0,
                 ttlth6069l=0,ttlth6069p=0,ttlthl70l=0,ttlthl70p=0,ttlhr830l=0,ttlhr830p=0,ttltotall=0,ttltotalp=0,ttltotallp=0,
                 ttlregistrasibaru=0,ttlregistrasilama=0,ttlpolilama=0,ttlpolibaru=0;
+    private DlgCariPoli poli;
+    private DlgCariDokter dokter;
+    private DlgCariCaraBayar penjab;
+    private DlgKabupaten kabupaten;
+    private DlgKecamatan kecamatan;
+    private DlgKelurahan kelurahan;
     
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -825,163 +832,174 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgCariPoli poli=new DlgCariPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(poli.getTable().getSelectedRow()!= -1){
-                    kdpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
-                    nmpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+        if (poli == null || !poli.isDisplayable()) {
+            poli=new DlgCariPoli(null,false);
+            poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            poli.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(poli.getTable().getSelectedRow()!= -1){
+                        kdpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
+                        nmpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                    }
+                    kdpoli.requestFocus();
+                    poli=null;
                 }
-                kdpoli.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {poli.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        poli.isCek();
-        poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        poli.setLocationRelativeTo(internalFrame1);
-        poli.setAlwaysOnTop(false);
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    poli.emptTeks();
+                }
+            });
+
+            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            poli.setLocationRelativeTo(internalFrame1);
+        }
+        if (poli == null) return;
+        if (!poli.isVisible()) {
+            poli.isCek();
+        }
+
+        if (poli.isVisible()) {
+            poli.toFront();
+            return;
+        }
         poli.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
     private void BtnSeek4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek4ActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                    nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        nmdokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    }
+                    kddokter.requestFocus();
+                    dokter=null;
                 }
-                kddokter.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {dokter.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    dokter.emptTeks();
+                }
+            });
 
-        dokter.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    dokter.dispose();
+            dokter.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        dokter.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
-        dokter.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (dokter == null) return;
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
         dokter.setVisible(true);
     }//GEN-LAST:event_BtnSeek4ActionPerformed
 
     private void BtnSeek3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek3ActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
-                    nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
+                        nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                    }
+                    kdpenjab.requestFocus();
+                    penjab=null;
                 }
-                kdpenjab.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
+            });
 
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
-        penjab.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_BtnSeek3ActionPerformed
 
     private void BtnSeek5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek5ActionPerformed
-        DlgKabupaten kabupaten=new DlgKabupaten(null,false);
-        kabupaten.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kabupaten.getTable().getSelectedRow()!= -1){
-                    nmkabupaten.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),0).toString());
+        if (kabupaten == null || !kabupaten.isDisplayable()) {
+            kabupaten=new DlgKabupaten(null,false);
+            kabupaten.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kabupaten.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kabupaten.getTable().getSelectedRow()!= -1){
+                        nmkabupaten.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),0).toString());
+                    }
+                    nmkabupaten.requestFocus();
+                    kabupaten=null;
                 }
-                nmkabupaten.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {kabupaten.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    kabupaten.emptTeks();
+                }
+            });
 
-        kabupaten.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    kabupaten.dispose();
+            kabupaten.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        kabupaten.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        kabupaten.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kabupaten.setLocationRelativeTo(internalFrame1);
-        kabupaten.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            kabupaten.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kabupaten.setLocationRelativeTo(internalFrame1);
+        }
+        if (kabupaten == null) return;
+
+        if (kabupaten.isVisible()) {
+            kabupaten.toFront();
+            return;
+        }
         kabupaten.setVisible(true);
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 
@@ -989,44 +1007,45 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         if(nmkabupaten.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Silahkan pilih Kabupaten terlebih dahulu..!!");
         }else{
-            DlgKecamatan kecamatan=new DlgKecamatan(null,false);
-            kecamatan.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kecamatan.getTable().getSelectedRow()!= -1){
-                        nmkecamatan.setText(kecamatan.getTable().getValueAt(kecamatan.getTable().getSelectedRow(),0).toString());
+            if (kecamatan == null || !kecamatan.isDisplayable()) {
+                kecamatan=new DlgKecamatan(null,false);
+                kecamatan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                kecamatan.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(kecamatan.getTable().getSelectedRow()!= -1){
+                            nmkecamatan.setText(kecamatan.getTable().getValueAt(kecamatan.getTable().getSelectedRow(),0).toString());
+                        }
+                        nmkecamatan.requestFocus();
+                        kecamatan=null;
                     }
-                    nmkecamatan.requestFocus();
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {kecamatan.emptTeks();}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
+                    @Override
+                    public void windowActivated(WindowEvent e) {
+                        kecamatan.emptTeks();
+                    }
+                });
 
-            kecamatan.getTable().addKeyListener(new KeyListener() {
-                @Override
-                public void keyTyped(KeyEvent e) {}
-                @Override
-                public void keyPressed(KeyEvent e) {
-                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                        kecamatan.dispose();
+                kecamatan.getTable().addKeyListener(new KeyListener() {
+                    @Override
+                    public void keyTyped(KeyEvent e) {}
+                    @Override
+                    public void keyPressed(KeyEvent e) {
+                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                            kecamatan.dispose();
+                        }
                     }
-                }
-                @Override
-                public void keyReleased(KeyEvent e) {}
-            });
-            kecamatan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            kecamatan.setLocationRelativeTo(internalFrame1);
-            kecamatan.setAlwaysOnTop(false);
+                    @Override
+                    public void keyReleased(KeyEvent e) {}
+                });
+                kecamatan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                kecamatan.setLocationRelativeTo(internalFrame1);
+            }
+            if (kecamatan == null) return;
+
+            if (kecamatan.isVisible()) {
+                kecamatan.toFront();
+                return;
+            }
             kecamatan.setVisible(true);
         }
     }//GEN-LAST:event_BtnSeek6ActionPerformed
@@ -1035,44 +1054,45 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         if(nmkecamatan.getText().equals("")){
             JOptionPane.showMessageDialog(null,"Silahkan pilih Kecamatan terlebih dahulu..!!");
         }else{
-            DlgKelurahan kelurahan=new DlgKelurahan(null,false);
-            kelurahan.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(kelurahan.getTable().getSelectedRow()!= -1){
-                        nmkelurahan.setText(kelurahan.getTable().getValueAt(kelurahan.getTable().getSelectedRow(),0).toString());
+            if (kelurahan == null || !kelurahan.isDisplayable()) {
+                kelurahan=new DlgKelurahan(null,false);
+                kelurahan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                kelurahan.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(kelurahan.getTable().getSelectedRow()!= -1){
+                            nmkelurahan.setText(kelurahan.getTable().getValueAt(kelurahan.getTable().getSelectedRow(),0).toString());
+                        }
+                        nmkelurahan.requestFocus();
+                        kelurahan=null;
                     }
-                    nmkelurahan.requestFocus();
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {kelurahan.emptTeks();}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
+                    @Override
+                    public void windowActivated(WindowEvent e) {
+                        kelurahan.emptTeks();
+                    }
+                });
 
-            kelurahan.getTable().addKeyListener(new KeyListener() {
-                @Override
-                public void keyTyped(KeyEvent e) {}
-                @Override
-                public void keyPressed(KeyEvent e) {
-                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                        kelurahan.dispose();
+                kelurahan.getTable().addKeyListener(new KeyListener() {
+                    @Override
+                    public void keyTyped(KeyEvent e) {}
+                    @Override
+                    public void keyPressed(KeyEvent e) {
+                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                            kelurahan.dispose();
+                        }
                     }
-                }
-                @Override
-                public void keyReleased(KeyEvent e) {}
-            });
-            kelurahan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            kelurahan.setLocationRelativeTo(internalFrame1);
-            kelurahan.setAlwaysOnTop(false);
+                    @Override
+                    public void keyReleased(KeyEvent e) {}
+                });
+                kelurahan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                kelurahan.setLocationRelativeTo(internalFrame1);
+            }
+            if (kelurahan == null) return;
+
+            if (kelurahan.isVisible()) {
+                kelurahan.toFront();
+                return;
+            }
             kelurahan.setVisible(true);
         }
     }//GEN-LAST:event_BtnSeek7ActionPerformed
@@ -1214,64 +1234,62 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
             querytambahan=querydokter+querypoli+querycarabayar;
                     
             if(!nmkelurahan.getText().equals("")){
-                htmlContent.append(                             
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Desa/Alamat</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>"+
-                    "</tr>"+  
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>"+
-                    "</tr>"+
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Desa/Alamat</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
+                    append("</tr>").  
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
+                    append("</tr>").
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                    append("</tr>");
 
                 ps=koneksi.prepareStatement("select pasien.alamat as nama,kelurahan.kd_kel,"+
                           "kabupaten.kd_kab,kecamatan.kd_kec from reg_periksa "+
@@ -1636,84 +1654,80 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         ttlpolilama=ttlpolilama+polilama;
                         ttlpolibaru=ttlpolibaru+polibaru;
 
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' align='center'>"+i+"</td>"+
-                                "<td valign='middle' align='left'>"+rs.getString("nama")+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07p+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830p+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1l+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1p+"</td>"+
-                                "<td valign='middle' align='center'>"+th14l+"</td>"+
-                                "<td valign='middle' align='center'>"+th14p+"</td>"+
-                                "<td valign='middle' align='center'>"+th59l+"</td>"+
-                                "<td valign='middle' align='center'>"+th59p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519p+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044l+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044p+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554l+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554p+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559l+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559p+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069l+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069p+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70l+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70p+"</td>"+
-                                "<td valign='middle' align='center'>"+totall+"</td>"+
-                                "<td valign='middle' align='center'>"+totalp+"</td>"+
-                                "<td valign='middle' align='center'>"+totallp+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasilama+"</td>"+
-                                "<td valign='middle' align='center'>"+polibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+polilama+"</td>"+
-                                "<td valign='middle' align='center'>"+(polibaru+polilama)+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totall).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totalp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totallp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
+                            append("</tr>");
                         i++;
                     }
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'></td>"+
-                            "<td valign='middle' align='left'>TOTAL</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotall+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotalp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotallp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasilama+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolilama+"</td>"+
-                            "<td valign='middle' align='center'>"+(ttlpolibaru+ttlpolilama)+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'></td>").
+                            append("<td valign='middle' align='left'>TOTAL</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
+                        append("</tr>");
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
                 } finally{
@@ -1725,64 +1739,62 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     }
                 } 
             }else if(!nmkecamatan.getText().equals("")){
-                htmlContent.append(                             
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kelurahan</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>"+
-                    "</tr>"+  
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>"+
-                    "</tr>"+
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kelurahan</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
+                    append("</tr>").  
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
+                    append("</tr>").
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                    append("</tr>");
 
                 ps=koneksi.prepareStatement("select kelurahan.kd_kel as kode,kelurahan.nm_kel as nama,"+
                           "kabupaten.kd_kab,kecamatan.kd_kec from reg_periksa "+
@@ -2118,84 +2130,80 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         ttlpolilama=ttlpolilama+polilama;
                         ttlpolibaru=ttlpolibaru+polibaru;
 
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' align='center'>"+i+"</td>"+
-                                "<td valign='middle' align='left'>"+rs.getString("nama")+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07p+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830p+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1l+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1p+"</td>"+
-                                "<td valign='middle' align='center'>"+th14l+"</td>"+
-                                "<td valign='middle' align='center'>"+th14p+"</td>"+
-                                "<td valign='middle' align='center'>"+th59l+"</td>"+
-                                "<td valign='middle' align='center'>"+th59p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519p+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044l+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044p+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554l+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554p+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559l+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559p+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069l+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069p+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70l+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70p+"</td>"+
-                                "<td valign='middle' align='center'>"+totall+"</td>"+
-                                "<td valign='middle' align='center'>"+totalp+"</td>"+
-                                "<td valign='middle' align='center'>"+totallp+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasilama+"</td>"+
-                                "<td valign='middle' align='center'>"+polibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+polilama+"</td>"+
-                                "<td valign='middle' align='center'>"+(polibaru+polilama)+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totall).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totalp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totallp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
+                            append("</tr>");
                         i++;
                     }
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'></td>"+
-                            "<td valign='middle' align='left'>TOTAL</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotall+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotalp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotallp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasilama+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolilama+"</td>"+
-                            "<td valign='middle' align='center'>"+(ttlpolibaru+ttlpolilama)+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'></td>").
+                            append("<td valign='middle' align='left'>TOTAL</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
+                        append("</tr>");
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
                 } finally{
@@ -2207,64 +2215,62 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     }
                 } 
             }else if(!nmkabupaten.getText().equals("")){
-                htmlContent.append(                             
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kecamatan</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>"+
-                    "</tr>"+  
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>"+
-                    "</tr>"+
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kecamatan</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
+                    append("</tr>").  
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
+                    append("</tr>").
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                    append("</tr>");
 
                 ps=koneksi.prepareStatement("select kecamatan.kd_kec as kode,kecamatan.nm_kec as nama,kabupaten.kd_kab from reg_periksa "+
                           "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -2570,84 +2576,80 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         ttlpolilama=ttlpolilama+polilama;
                         ttlpolibaru=ttlpolibaru+polibaru;
 
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' align='center'>"+i+"</td>"+
-                                "<td valign='middle' align='left'>"+rs.getString("nama")+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07p+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830p+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1l+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1p+"</td>"+
-                                "<td valign='middle' align='center'>"+th14l+"</td>"+
-                                "<td valign='middle' align='center'>"+th14p+"</td>"+
-                                "<td valign='middle' align='center'>"+th59l+"</td>"+
-                                "<td valign='middle' align='center'>"+th59p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519p+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044l+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044p+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554l+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554p+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559l+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559p+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069l+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069p+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70l+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70p+"</td>"+
-                                "<td valign='middle' align='center'>"+totall+"</td>"+
-                                "<td valign='middle' align='center'>"+totalp+"</td>"+
-                                "<td valign='middle' align='center'>"+totallp+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasilama+"</td>"+
-                                "<td valign='middle' align='center'>"+polibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+polilama+"</td>"+
-                                "<td valign='middle' align='center'>"+(polibaru+polilama)+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totall).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totalp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totallp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
+                            append("</tr>");
                         i++;
                     }
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'></td>"+
-                            "<td valign='middle' align='left'>TOTAL</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotall+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotalp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotallp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasilama+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolilama+"</td>"+
-                            "<td valign='middle' align='center'>"+(ttlpolibaru+ttlpolilama)+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'></td>").
+                            append("<td valign='middle' align='left'>TOTAL</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
+                        append("</tr>");
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
                 } finally{
@@ -2659,64 +2661,62 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     }
                 } 
             }else if(nmkabupaten.getText().equals("")){
-                htmlContent.append(                             
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kabupaten</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>"+
-                    "</tr>"+  
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>"+
-                    "</tr>"+
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>"+
-                    "</tr>"
-                );
+                htmlContent.append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='3'>No.</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%' rowspan='3'>Kabupaten</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%' colspan='26'>Jumlah Kunjungan/Golongan Umur</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%' rowspan='3'>Total</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' colspan='2'>Jenis Kunjungan</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='13%' colspan='3'>Jumlah Kunjungan/Kasus</td>").
+                    append("</tr>").  
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>0-7Hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>8-30hr</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&lt;1Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>1-4Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>5-9Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>10-14Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>15-19Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>20-44Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>45-54Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>55-59Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>60-69Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>&gt;=70Th</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='2'>Total<br>L|P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Baru</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Lama</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2'>Total</td>").
+                    append("</tr>").
+                    append("<tr class='isi'>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>L</td>").
+                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'>P</td>").
+                    append("</tr>");
 
                 ps=koneksi.prepareStatement("select kabupaten.kd_kab as kode,kabupaten.nm_kab as nama from reg_periksa "+
                           "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -2992,84 +2992,80 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         ttlpolilama=ttlpolilama+polilama;
                         ttlpolibaru=ttlpolibaru+polibaru;
 
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' align='center'>"+i+"</td>"+
-                                "<td valign='middle' align='left'>"+rs.getString("nama")+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr07p+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830l+"</td>"+
-                                "<td valign='middle' align='center'>"+hr830p+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1l+"</td>"+
-                                "<td valign='middle' align='center'>"+thk1p+"</td>"+
-                                "<td valign='middle' align='center'>"+th14l+"</td>"+
-                                "<td valign='middle' align='center'>"+th14p+"</td>"+
-                                "<td valign='middle' align='center'>"+th59l+"</td>"+
-                                "<td valign='middle' align='center'>"+th59p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1014p+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519l+"</td>"+
-                                "<td valign='middle' align='center'>"+th1519p+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044l+"</td>"+
-                                "<td valign='middle' align='center'>"+th2044p+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554l+"</td>"+
-                                "<td valign='middle' align='center'>"+th4554p+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559l+"</td>"+
-                                "<td valign='middle' align='center'>"+th5559p+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069l+"</td>"+
-                                "<td valign='middle' align='center'>"+th6069p+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70l+"</td>"+
-                                "<td valign='middle' align='center'>"+thl70p+"</td>"+
-                                "<td valign='middle' align='center'>"+totall+"</td>"+
-                                "<td valign='middle' align='center'>"+totalp+"</td>"+
-                                "<td valign='middle' align='center'>"+totallp+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+registrasilama+"</td>"+
-                                "<td valign='middle' align='center'>"+polibaru+"</td>"+
-                                "<td valign='middle' align='center'>"+polilama+"</td>"+
-                                "<td valign='middle' align='center'>"+(polibaru+polilama)+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                append("<td valign='middle' align='left'>").append(rs.getString("nama")).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr07p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(hr830p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thk1p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th14p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th59p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1014p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th1519p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th2044p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th4554p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th5559p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(th6069p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70l).append("</td>").
+                                append("<td valign='middle' align='center'>").append(thl70p).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totall).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totalp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(totallp).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(registrasilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polibaru).append("</td>").
+                                append("<td valign='middle' align='center'>").append(polilama).append("</td>").
+                                append("<td valign='middle' align='center'>").append((polibaru+polilama)).append("</td>").
+                            append("</tr>");
                         i++;
                     }
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'></td>"+
-                            "<td valign='middle' align='left'>TOTAL</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr07p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlhr830p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthk1p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth14p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth59p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1014p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth1519p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth2044p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth4554p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth5559p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlth6069p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70l+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlthl70p+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotall+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotalp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttltotallp+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlregistrasilama+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolibaru+"</td>"+
-                            "<td valign='middle' align='center'>"+ttlpolilama+"</td>"+
-                            "<td valign='middle' align='center'>"+(ttlpolibaru+ttlpolilama)+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'></td>").
+                            append("<td valign='middle' align='left'>TOTAL</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr07p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlhr830p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthk1p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth14p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth59p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1014p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth1519p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth2044p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth4554p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth5559p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlth6069p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70l).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlthl70p).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotall).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotalp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttltotallp).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlregistrasilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolibaru).append("</td>").
+                            append("<td valign='middle' align='center'>").append(ttlpolilama).append("</td>").
+                            append("<td valign='middle' align='center'>").append((ttlpolibaru+ttlpolilama)).append("</td>").
+                        append("</tr>");
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);
                 } finally{

@@ -57,14 +57,6 @@ import simrskhanza.DlgCariBangsal;
  */
 public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
     private Timer timerJam;
-
-    @Override
-    public void dispose() {
-        if (timerJam != null) {
-            timerJam.stop();
-        }
-        super.dispose();
-    }
     private final DefaultTableModel tabModeobat,tabModeObatRacikan,tabModeDetailObatRacikan;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -1392,16 +1384,15 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             resepiter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             resepiter.setLocationRelativeTo(internalFrame1);
                         }
-                        if (resepiter == null) return;
                         if (!resepiter.isVisible()) {
                             resepiter.setNoRm(TNoRW.getText(),TNoRM.getText(),NmPasien.getText(),DTPTgl.getDate(),KdDPJP.getText(),Iterasi.getSelectedItem().toString(),NoResep.getText());
                         }
                         
                         if (resepiter.isVisible()) {
                             resepiter.toFront();
-                            return;
+                        }else{
+                            resepiter.setVisible(true);
                         }
-                        resepiter.setVisible(true);
                     }
                     dispose();
                 }
@@ -2203,6 +2194,14 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         timerJam.start();
     }
     
+    @Override
+    public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        super.dispose();
+    }
+
     @Override
     public void addNotify() {
         super.addNotify();

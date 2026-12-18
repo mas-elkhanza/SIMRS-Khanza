@@ -730,40 +730,37 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='9' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA KOMPONEN DARAH<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Komponen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lama(Hari)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Manajemen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembatalan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='9' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA KOMPONEN DARAH<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Komponen</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lama(Hari)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Manajemen</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembatalan</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabModeKomponen.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,8).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,8).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -785,40 +782,37 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='9' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA KOMPONEN DARAH<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Komponen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lama(Hari)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Manajemen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembatalan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='9' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA KOMPONEN DARAH<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Komponen</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lama(Hari)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Manajemen</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembatalan</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabModeKomponen.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,8).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,8).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -840,40 +834,37 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='9' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>DATA KOMPONEN DARAH<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Komponen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lama(Hari)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Manajemen</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembatalan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='9' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA KOMPONEN DARAH<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Komponen</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lama(Hari)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jasa Sarana</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Paket BHP</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KSO</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Manajemen</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembatalan</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabModeKomponen.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,7).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKomponen.getValueAt(i,8).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKomponen.getValueAt(i,8).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -899,9 +890,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
                             "\"Kode\";\"Nama Komponen\";\"Lama(Hari)\";\"Jasa Sarana\";\"Paket BHP\";\"KSO\";\"Manajemen\";\"Total\";\"Pembatalan\"\n"
                         );
                         for(i=0;i<tabModeKomponen.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbKomponen.getValueAt(i,0).toString()+"\";\""+tbKomponen.getValueAt(i,1).toString()+"\";\""+tbKomponen.getValueAt(i,2).toString()+"\";\""+tbKomponen.getValueAt(i,3).toString()+"\";\""+tbKomponen.getValueAt(i,4).toString()+"\";\""+tbKomponen.getValueAt(i,5).toString()+"\";\""+tbKomponen.getValueAt(i,6).toString()+"\";\""+tbKomponen.getValueAt(i,7).toString()+"\";\""+tbKomponen.getValueAt(i,8).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbKomponen.getValueAt(i,0).toString()).append("\";\"").append(tbKomponen.getValueAt(i,1).toString()).append("\";\"").append(tbKomponen.getValueAt(i,2).toString()).append("\";\"").append(tbKomponen.getValueAt(i,3).toString()).append("\";\"").append(tbKomponen.getValueAt(i,4).toString()).append("\";\"").append(tbKomponen.getValueAt(i,5).toString()).append("\";\"").append(tbKomponen.getValueAt(i,6).toString()).append("\";\"").append(tbKomponen.getValueAt(i,7).toString()).append("\";\"").append(tbKomponen.getValueAt(i,8).toString()).append("\"\n");
                         }
                         f = new File("DataKomponenDarah.csv");
                         bw = new BufferedWriter(new FileWriter(f));

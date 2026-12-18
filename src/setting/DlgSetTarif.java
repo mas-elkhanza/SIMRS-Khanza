@@ -466,14 +466,18 @@ public class DlgSetTarif extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(tabMode.getRowCount()==0){
-            Sequel.menyimpan("set_tarif","?,?,?,?,?,?,?,?,?,?,?,?","Set Tarif",12,new String[]{
-                YesNo1.getSelectedItem().toString(),YesNo2.getSelectedItem().toString(),YesNo3.getSelectedItem().toString(),
-                YesNo4.getSelectedItem().toString(),YesNo5.getSelectedItem().toString(),YesNo6.getSelectedItem().toString(),
-                YesNo7.getSelectedItem().toString(),YesNo8.getSelectedItem().toString(),YesNo9.getSelectedItem().toString(),
-                YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString(),YesNo12.getSelectedItem().toString()
-            });
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("set_tarif","?,?,?,?,?,?,?,?,?,?,?,?","Set Tarif",12,new String[]{
+                YesNo1.getSelectedItem().toString(),YesNo2.getSelectedItem().toString(),YesNo3.getSelectedItem().toString(),YesNo4.getSelectedItem().toString(),
+                YesNo5.getSelectedItem().toString(),YesNo6.getSelectedItem().toString(),YesNo7.getSelectedItem().toString(),YesNo8.getSelectedItem().toString(),
+                YesNo9.getSelectedItem().toString(),YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString(),YesNo12.getSelectedItem().toString()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    YesNo1.getSelectedItem().toString(),YesNo2.getSelectedItem().toString(),YesNo3.getSelectedItem().toString(),YesNo4.getSelectedItem().toString(),
+                    YesNo5.getSelectedItem().toString(),YesNo6.getSelectedItem().toString(),YesNo7.getSelectedItem().toString(),YesNo8.getSelectedItem().toString(),
+                    YesNo9.getSelectedItem().toString(),YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString(),YesNo12.getSelectedItem().toString()
+                });
+                emptTeks();
+            }
         }else if(tabMode.getRowCount()>0){
             JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu record ...!!!!");
             

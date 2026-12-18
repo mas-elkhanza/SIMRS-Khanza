@@ -22,7 +22,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -37,6 +36,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -52,6 +53,9 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariTemplateLaborat pemeriksaan;
+    private SatuSehatReferensiSnomed referensisnomed;
+    private SatuSehatReferensiLOINC referensiloinc;
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -623,45 +627,42 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangActionPerformed
-        DlgCariTemplateLaborat pemeriksaan=new DlgCariTemplateLaborat(null,false);
-        pemeriksaan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pemeriksaan.getTable().getSelectedRow()!= -1){                    
-                    KodePemeriksaan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),2).toString());
-                    NamaPemeriksaan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),3).toString());
+        if (pemeriksaan == null || !pemeriksaan.isDisplayable()) {
+            pemeriksaan=new DlgCariTemplateLaborat(null,false);
+            pemeriksaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pemeriksaan.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pemeriksaan.getTable().getSelectedRow()!= -1){
+                        KodePemeriksaan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),2).toString());
+                        NamaPemeriksaan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),3).toString());
+                    }
+                    btnBarang.requestFocus();
+                    pemeriksaan=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        
-        pemeriksaan.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pemeriksaan.dispose();
-                }  
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        pemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pemeriksaan.setLocationRelativeTo(internalFrame1);
-        pemeriksaan.setVisible(true);
+            });
+
+            pemeriksaan.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pemeriksaan.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pemeriksaan.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (pemeriksaan.isVisible()) {
+            pemeriksaan.toFront();
+        }else{
+            pemeriksaan.setVisible(true);
+        }
 }//GEN-LAST:event_btnBarangActionPerformed
 
     private void btnBarangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnBarangKeyPressed
@@ -813,38 +814,35 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='8' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>MAPPING PEMERIKSAAN LABORATORIUM SATU SEHAT KEMENKES<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Periksa Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan System</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Detail</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Display</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel System</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Display</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='8' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>MAPPING PEMERIKSAAN LABORATORIUM SATU SEHAT KEMENKES<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Periksa Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Detail</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Display</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -866,38 +864,35 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='8' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>MAPPING PEMERIKSAAN LABORATORIUM SATU SEHAT KEMENKES<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Periksa Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan System</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Detail</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Display</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel System</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Display</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='8' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>MAPPING PEMERIKSAAN LABORATORIUM SATU SEHAT KEMENKES<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Periksa Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Detail</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Display</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -919,38 +914,35 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi2'>"+
-                                "<td valign='top' colspan='8' align='center'>"+
-                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                    "<font size='2' face='Tahoma'>MAPPING PEMERIKSAAN LABORATORIUM SATU SEHAT KEMENKES<br><br></font>"+
-                                "</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Periksa Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan System</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Detail</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Display</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel System</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Display</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='8' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>MAPPING PEMERIKSAAN LABORATORIUM SATU SEHAT KEMENKES<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Periksa Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Detail</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Detail Pemeriksaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pemeriksaan Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sampel Display</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -976,9 +968,7 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
                             "\"Periksa Code\";\"Pemeriksaan System\";\"ID Detail\";\"Detail Pemeriksaan\";\"Pemeriksaan Display\";\"Sampel Code\";\"Sampel System\";\"Sampel Display\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,3).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,4).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,5).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,6).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,7).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\"\n");
                         }
                         f = new File("MappingPemeriksaanLaboratoriumSatuSehatKemenkes.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1125,46 +1115,44 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void BtnSnomedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSnomedActionPerformed
-        SatuSehatReferensiSnomed referensi=new SatuSehatReferensiSnomed(null,false);
-        referensi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(referensi.getTable().getSelectedRow()!= -1){
-                    Code.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),0).toString());
-                    Display.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),1).toString());
-                    RadiologiSystem.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),2).toString());
+        if (referensisnomed == null || !referensisnomed.isDisplayable()) {
+            referensisnomed=new SatuSehatReferensiSnomed(null,false);
+            referensisnomed.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            referensisnomed.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(referensisnomed.getTable().getSelectedRow()!= -1){
+                        Code.setText(referensisnomed.getTable().getValueAt(referensisnomed.getTable().getSelectedRow(),0).toString());
+                        Display.setText(referensisnomed.getTable().getValueAt(referensisnomed.getTable().getSelectedRow(),1).toString());
+                        RadiologiSystem.setText(referensisnomed.getTable().getValueAt(referensisnomed.getTable().getSelectedRow(),2).toString());
+                    }
+                    btnBarang.requestFocus();
+                    referensisnomed=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        referensi.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    referensi.dispose();
+            referensisnomed.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        referensisnomed.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        referensi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        referensi.setLocationRelativeTo(internalFrame1);
-        referensi.setVisible(true);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            referensisnomed.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            referensisnomed.setLocationRelativeTo(internalFrame1);
+        }
+        if (referensisnomed == null) return;
+
+        if (referensisnomed.isVisible()) {
+            referensisnomed.toFront();
+            return;
+        }
+        referensisnomed.setVisible(true);
     }//GEN-LAST:event_BtnSnomedActionPerformed
 
     private void BtnSnomedKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSnomedKeyPressed
@@ -1172,46 +1160,44 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSnomedKeyPressed
 
     private void BtnLoincActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLoincActionPerformed
-        SatuSehatReferensiLOINC referensi=new SatuSehatReferensiLOINC(null,false);
-        referensi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(referensi.getTable().getSelectedRow()!= -1){
-                    Code.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),0).toString());
-                    Display.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),1).toString());
-                    RadiologiSystem.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),2).toString());
+        if (referensiloinc == null || !referensiloinc.isDisplayable()) {
+            referensiloinc=new SatuSehatReferensiLOINC(null,false);
+            referensiloinc.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            referensiloinc.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(referensiloinc.getTable().getSelectedRow()!= -1){
+                        Code.setText(referensiloinc.getTable().getValueAt(referensiloinc.getTable().getSelectedRow(),0).toString());
+                        Display.setText(referensiloinc.getTable().getValueAt(referensiloinc.getTable().getSelectedRow(),1).toString());
+                        RadiologiSystem.setText(referensiloinc.getTable().getValueAt(referensiloinc.getTable().getSelectedRow(),2).toString());
+                    }
+                    btnBarang.requestFocus();
+                    referensiloinc=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        referensi.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    referensi.dispose();
+            referensiloinc.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        referensiloinc.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        referensi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        referensi.setLocationRelativeTo(internalFrame1);
-        referensi.setVisible(true);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            referensiloinc.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            referensiloinc.setLocationRelativeTo(internalFrame1);
+        }
+        if (referensiloinc == null) return;
+
+        if (referensiloinc.isVisible()) {
+            referensiloinc.toFront();
+            return;
+        }
+        referensiloinc.setVisible(true);
     }//GEN-LAST:event_BtnLoincActionPerformed
 
     private void BtnLoincKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnLoincKeyPressed
@@ -1219,46 +1205,44 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnLoincKeyPressed
 
     private void BtnSnomed1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSnomed1ActionPerformed
-        SatuSehatReferensiSnomed referensi=new SatuSehatReferensiSnomed(null,false);
-        referensi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(referensi.getTable().getSelectedRow()!= -1){
-                    SampelCode.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),0).toString());
-                    SampelDisplay.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),1).toString());
-                    SampelRadiologiSystem.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),2).toString());
+        if (referensisnomed == null || !referensisnomed.isDisplayable()) {
+            referensisnomed=new SatuSehatReferensiSnomed(null,false);
+            referensisnomed.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            referensisnomed.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(referensisnomed.getTable().getSelectedRow()!= -1){
+                        SampelCode.setText(referensisnomed.getTable().getValueAt(referensisnomed.getTable().getSelectedRow(),0).toString());
+                        SampelDisplay.setText(referensisnomed.getTable().getValueAt(referensisnomed.getTable().getSelectedRow(),1).toString());
+                        SampelRadiologiSystem.setText(referensisnomed.getTable().getValueAt(referensisnomed.getTable().getSelectedRow(),2).toString());
+                    }
+                    btnBarang.requestFocus();
+                    referensisnomed=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        referensi.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    referensi.dispose();
+            referensisnomed.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        referensisnomed.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        referensi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        referensi.setLocationRelativeTo(internalFrame1);
-        referensi.setVisible(true);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            referensisnomed.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            referensisnomed.setLocationRelativeTo(internalFrame1);
+        }
+        if (referensisnomed == null) return;
+
+        if (referensisnomed.isVisible()) {
+            referensisnomed.toFront();
+            return;
+        }
+        referensisnomed.setVisible(true);
     }//GEN-LAST:event_BtnSnomed1ActionPerformed
 
     private void BtnSnomed1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSnomed1KeyPressed
@@ -1266,46 +1250,44 @@ public final class SatuSehatMapingLaborat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSnomed1KeyPressed
 
     private void BtnLoinc1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLoinc1ActionPerformed
-        SatuSehatReferensiLOINC referensi=new SatuSehatReferensiLOINC(null,false);
-        referensi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(referensi.getTable().getSelectedRow()!= -1){
-                    SampelCode.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),0).toString());
-                    SampelDisplay.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),1).toString());
-                    SampelRadiologiSystem.setText(referensi.getTable().getValueAt(referensi.getTable().getSelectedRow(),2).toString());
+        if (referensiloinc == null || !referensiloinc.isDisplayable()) {
+            referensiloinc=new SatuSehatReferensiLOINC(null,false);
+            referensiloinc.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            referensiloinc.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(referensiloinc.getTable().getSelectedRow()!= -1){
+                        SampelCode.setText(referensiloinc.getTable().getValueAt(referensiloinc.getTable().getSelectedRow(),0).toString());
+                        SampelDisplay.setText(referensiloinc.getTable().getValueAt(referensiloinc.getTable().getSelectedRow(),1).toString());
+                        SampelRadiologiSystem.setText(referensiloinc.getTable().getValueAt(referensiloinc.getTable().getSelectedRow(),2).toString());
+                    }
+                    btnBarang.requestFocus();
+                    referensiloinc=null;
                 }
-                btnBarang.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        referensi.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    referensi.dispose();
+            referensiloinc.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        referensiloinc.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        referensi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        referensi.setLocationRelativeTo(internalFrame1);
-        referensi.setVisible(true);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            referensiloinc.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            referensiloinc.setLocationRelativeTo(internalFrame1);
+        }
+        if (referensiloinc == null) return;
+
+        if (referensiloinc.isVisible()) {
+            referensiloinc.toFront();
+            return;
+        }
+        referensiloinc.setVisible(true);
     }//GEN-LAST:event_BtnLoinc1ActionPerformed
 
     private void BtnLoinc1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnLoinc1KeyPressed

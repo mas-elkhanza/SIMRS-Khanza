@@ -37,14 +37,6 @@ import javax.swing.table.TableColumn;
  */
 public final class DlgUbahNilaiLab extends javax.swing.JDialog {
     private Timer timerJam;
-
-    @Override
-    public void dispose() {
-        if (timerJam != null) {
-            timerJam.stop();
-        }
-        super.dispose();
-    }
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -473,6 +465,14 @@ public final class DlgUbahNilaiLab extends javax.swing.JDialog {
     }
 
     
+    @Override
+    public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        super.dispose();
+    }
+
     @Override
     public void addNotify() {
         super.addNotify();

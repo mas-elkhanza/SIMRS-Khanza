@@ -396,7 +396,7 @@ public final class DlgCariSKPKategoriPenilaian extends javax.swing.JDialog {
                         replaceAll("5","5. Mengurangi Risiko Infeksi Akibat Perawatan Kesehatan").
                         replaceAll("6","6. Mengurangi Risiko Cidera Pasien Akibat Terjatuh")
                     });
-                    iyembuilder.append("{\"Kode\":\""+rs.getString(1)+"\",\"Kategori\":\""+rs.getString(2).replaceAll("\"","")+"\",\"Sasaran\":\""+rs.getString(3).replaceAll("\"","").replaceAll("1","1. Mengidentifikasi Pasien Dengan Benar").replaceAll("2","2. Meningkatkan Komunikasi Yang Efektif").replaceAll("3","3. Meningkatkan Keamanan Obat-obatan Yang Harus Diwaspadai").replaceAll("4","4. Memastikan Lokasi Pembedahan Yang Benar, Prosedur Yang Benar, Pembedahan Pada Pasien Yang Benar").replaceAll("5","5. Mengurangi Risiko Infeksi Akibat Perawatan Kesehatan").replaceAll("6","6. Mengurangi Risiko Cidera Pasien Akibat Terjatuh")+"\"},");
+                    iyembuilder.append("{\"Kode\":\"").append(rs.getString(1)).append("\",\"Kategori\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"Sasaran\":\"").append(rs.getString(3).replaceAll("\"","").replaceAll("1","1. Mengidentifikasi Pasien Dengan Benar").replaceAll("2","2. Meningkatkan Komunikasi Yang Efektif").replaceAll("3","3. Meningkatkan Keamanan Obat-obatan Yang Harus Diwaspadai").replaceAll("4","4. Memastikan Lokasi Pembedahan Yang Benar, Prosedur Yang Benar, Pembedahan Pada Pasien Yang Benar").replaceAll("5","5. Mengurangi Risiko Infeksi Akibat Perawatan Kesehatan").replaceAll("6","6. Mengurangi Risiko Cidera Pasien Akibat Terjatuh")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println(e);

@@ -407,9 +407,15 @@ public class PerpustakaanDenda extends javax.swing.JDialog {
         }else if(BesarDenda.getText().trim().equals("")){
             Valid.textKosong(BesarDenda,"Besarnya Denda");
         }else{
-            Sequel.menyimpan("perpustakaan_denda","'"+KodeDenda.getText()+"','"+NmDenda.getText()+"','"+BesarDenda.getText()+"'","Kode Denda");
-            runBackground(() ->tampil());
-            emptTeks();
+            if(Sequel.menyimpantf("perpustakaan_denda","?,?,?","Kode Denda",3,new String[]{
+                KodeDenda.getText(),NmDenda.getText(),BesarDenda.getText()
+            })==true){
+                tabMode.addRow(new Object[]{
+                    KodeDenda.getText(),NmDenda.getText(),BesarDenda.getText()
+                });
+                LCount.setText(""+tabMode.getRowCount());
+                emptTeks();
+            }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 

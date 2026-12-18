@@ -61,8 +61,6 @@ public final class PCRAICRAPersyaratanHarusDipenuhi extends javax.swing.JDialog 
         };
 
         tbPersyaratan.setModel(tabMode);
-        //runBackground(() ->tampil());
-        //tbJabatan.setDefaultRenderer(Object.class, new WarnaTable(Scroll.getBackground(),Color.GREEN));
         tbPersyaratan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbPersyaratan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 

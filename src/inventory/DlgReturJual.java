@@ -1022,29 +1022,29 @@ private void BtnBrgActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                         nmbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),2).toString());
                         Satuanbar.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),6).toString());
                         if(Jenisjual.getSelectedItem().equals("Jual Bebas")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),20).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),20).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Karyawan")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),21).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),21).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Beli Luar")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),19).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),19).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Rawat Jalan")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),12).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),12).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 1")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),13).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),13).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 2")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),14).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),14).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),15).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),15).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),16).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),16).toString());
                         }else if(Jenisjual.getSelectedItem().equals("VIP")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),17).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),17).toString());
                         }else if(Jenisjual.getSelectedItem().equals("VVIP")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),18).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),18).toString());
                         }else if(Jenisjual.getSelectedItem().equals("Harga Beli")){
-                               Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),11).toString()); 
+                            Hargaretur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),11).toString());
                         }        
-                        
+
                         if(aktifkanbatch.equals("yes")){
                             NoBatch.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),32).toString());
                             NoFaktur.setText(barang.getTable().getValueAt(barang.getTable().getSelectedRow(),33).toString());
@@ -1066,7 +1066,7 @@ private void BtnBrgActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
             barang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             barang.setLocationRelativeTo(internalFrame1);
         }
-               
+
         if (barang == null) return;
         if (!barang.isVisible()) {
             if(aktifkanbatch.equals("yes")){
