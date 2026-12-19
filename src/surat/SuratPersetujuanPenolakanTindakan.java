@@ -65,6 +65,9 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private MasterCariTemplatePersetujuanPenolakanTindakan template;
     private String finger="",finger2="",lokasifile="",lokasifile2="";
     private String TANGGALMUNDUR="yes",jamFoto1="",jamFoto2="";
+    private DlgCariDokter dokterPemberi;
+    private DlgCariPetugas petugasPemberi;
+    private boolean muatData=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     
@@ -80,7 +83,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             "Indikasi Tindakan","Ya/Tidak","Tata Cara","Ya/Tidak","Tujuan","Ya/Tidak","Risiko","Ya/Tidak","Komplikasi","Ya/Tidak","Prognosis","Ya/Tidak",
             "Alternatif & Resikonya","Ya/Tidak","Lain-lain","Ya/Tidak","Biaya","Ya/Tidak","Kode Dokter","Nama Dokter","Nip","Saksi II Perawat",
             "Penerima Informasi","Alasan Jika Diwakilkan","J.K. P.I","Tgl.Lahir P.I.","Umur P.I.","Alamat Penerima Informasi", "No.H.P. P.I",
-            "Hubungan Dengan Pasien","Pernyataan","Saksi I Keluarga"
+            "Hubungan Dengan Pasien","Pernyataan","Saksi I Keluarga","Pemberi Informasi","Jenis Pemberi Informasi"
         }){
           @Override 
               public boolean isCellEditable(int rowIndex, int colIndex){
@@ -97,7 +100,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -109,7 +112,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 43; i++) {
+        for (i = 0; i < 45; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(95);
@@ -197,6 +200,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 column.setPreferredWidth(100);
             }else if(i==42){
                 column.setPreferredWidth(150);
+            }else if(i==43){
+                column.setPreferredWidth(150);
+            }else if(i==44){
+                column.setPreferredWidth(100);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -359,6 +366,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         jLabel42 = new widget.Label();
         SaksiKeluarga = new widget.TextBox();
         BtnTemplate = new widget.Button();
+        labelPemberi = new widget.Label();
+        JenisPemberi = new widget.ComboBox();
+        NmPemberi = new widget.TextBox();
+        BtnPemberi = new widget.Button();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1177,6 +1188,49 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         FormInput.add(BtnTemplate);
         BtnTemplate.setBounds(224, 440, 28, 23);
 
+        labelPemberi.setText("Pemberi Informasi :");
+        labelPemberi.setName("labelPemberi"); // NOI18N
+        FormInput.add(labelPemberi);
+        labelPemberi.setBounds(300, 440, 120, 23);
+
+        JenisPemberi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Dokter", "Perawat" }));
+        JenisPemberi.setName("JenisPemberi"); // NOI18N
+        JenisPemberi.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                JenisPemberiItemStateChanged(evt);
+            }
+        });
+        JenisPemberi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                JenisPemberiKeyPressed(evt);
+            }
+        });
+        FormInput.add(JenisPemberi);
+        JenisPemberi.setBounds(424, 440, 80, 23);
+
+        NmPemberi.setEditable(false);
+        NmPemberi.setName("NmPemberi"); // NOI18N
+        NmPemberi.setPreferredSize(new java.awt.Dimension(207, 23));
+        FormInput.add(NmPemberi);
+        NmPemberi.setBounds(508, 440, 316, 23);
+
+        BtnPemberi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnPemberi.setToolTipText("Pilih pemberi informasi");
+        BtnPemberi.setName("BtnPemberi"); // NOI18N
+        BtnPemberi.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnPemberi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPemberiActionPerformed(evt);
+            }
+        });
+        BtnPemberi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnPemberiKeyPressed(evt);
+            }
+        });
+        FormInput.add(BtnPemberi);
+        BtnPemberi.setBounds(826, 440, 28, 23);
+
         scrollInput.setViewportView(FormInput);
 
         internalFrame2.add(scrollInput, java.awt.BorderLayout.CENTER);
@@ -1412,6 +1466,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             Valid.textKosong(TindakanKedokteran,"Tindakan");
         }else if(PenerimaInformasi.getText().trim().equals("")){
             Valid.textKosong(PenerimaInformasi,"Penerima Informasi");
+        }else if(NmPemberi.getText().trim().equals("")){
+            Valid.textKosong(BtnPemberi,"Pemberi Informasi");
         }else if(NmPerawat.getText().trim().equals("")){
             Valid.textKosong(NmPerawat,"Saksi II Perawat");
         }else if(SaksiKeluarga.getText().trim().equals("")){
@@ -1419,12 +1475,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         }else if(Biaya.getText().trim().equals("")){
             Valid.textKosong(Biaya,"Biaya");
         }else{
-            if(Sequel.menyimpantf("persetujuan_penolakan_tindakan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Pernyataan",37,new String[]{
+            if(Sequel.menyimpantf("persetujuan_penolakan_tindakan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Pernyataan",39,new String[]{
                     NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Diagnosa.getText(),"false",TindakanKedokteran.getText(),"false",
                     IndikasiTindakan.getText(),"false",TataCara.getText(),"false",Tujuan.getText(),"false",Risiko.getText(),"false",Komplikasi.getText(),"false",Prognosis.getText(), 
                     "false",AlternatifResiko.getText(),"false",Biaya.getText(),"false",LainLain.getText(),"false",KdDokter.getText(),KdPerawat.getText(),PenerimaInformasi.getText(),
                     AlasanDiwakilkan.getText(),JKPenerima.getSelectedItem().toString().substring(0,1),Valid.SetTgl(TglLahirPenerima.getSelectedItem()+""),UmurPenerima.getText(),
-                    AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),"Belum Dikonfirmasi",SaksiKeluarga.getText()
+                    AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),"Belum Dikonfirmasi",SaksiKeluarga.getText(),NmPemberi.getText(),JenisPemberi.getSelectedItem().toString()
                 })==true){
                 runBackground(() ->tampil());
                 emptTeks();
@@ -1486,6 +1542,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             Valid.textKosong(TindakanKedokteran,"Tindakan");
         }else if(PenerimaInformasi.getText().trim().equals("")){
             Valid.textKosong(PenerimaInformasi,"Penerima Informasi");
+        }else if(NmPemberi.getText().trim().equals("")){
+            Valid.textKosong(BtnPemberi,"Pemberi Informasi");
         }else if(NmPerawat.getText().trim().equals("")){
             Valid.textKosong(NmPerawat,"Saksi II Perawat");
         }else if(SaksiKeluarga.getText().trim().equals("")){
@@ -1559,7 +1617,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                             "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,"+
                             "persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,"+
                             "persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,"+
-                            "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga "+
+                            "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,"+
+                        "persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi "+
                             "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                             "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter "+
@@ -1577,7 +1636,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                             "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,"+
                             "persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,"+
                             "persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,"+
-                            "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga "+
+                            "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,"+
+                        "persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi "+
                             "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                             "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter "+
@@ -1652,6 +1712,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemberi Informasi</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Jenis Pemberi Informasi</td>"+
                                     "</tr>"
                                 );
                                 while(rs.next()){
@@ -1700,6 +1762,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                             "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
                                             "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
                                             "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
+                                            "<td valign='top'>"+rs.getString("pemberi_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("jenis_pemberi_informasi")+"</td>"+
                                         "</tr>"
                                     );
                                 }
@@ -1765,6 +1829,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
                                         "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemberi Informasi</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Jenis Pemberi Informasi</td>"+
                                     "</tr>"
                                 );
                                 while(rs.next()){
@@ -1813,6 +1879,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                             "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
                                             "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
                                             "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
+                                            "<td valign='top'>"+rs.getString("pemberi_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("jenis_pemberi_informasi")+"</td>"+
                                         "</tr>"
                                     );
                                 }
@@ -1834,11 +1902,11 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         case "Laporan 3 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(                             
-                                    "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Diagnosa\";\"Ya/Tidak\";\"Tindakan Kedokteran\";\"Ya/Tidak\";\"Indikasi Tindakan\";\"Ya/Tidak\";\"Tata Cara\";\"Ya/Tidak\";\"Tujuan\";\"Ya/Tidak\";\"Risiko\";\"Ya/Tidak\";\"Komplikasi\";\"Ya/Tidak\";\"Prognosis\";\"Ya/Tidak\";\"Alternatif & Resikonya\";\"Ya/Tidak\";\"Lain-lain\";\"Ya/Tidak\";\"Biaya\";\"Ya/Tidak\";\"Kode Dokter\";\"Nama Dokter\";\"Nip\";\"Saksi II Perawat\";\"Penerima Informasi\";\"Alasan Jika Diwakilkan\";\"J.K. P.I\";\"Tgl.Lahir P.I.\";\"Umur P.I.\";\"Alamat Penerima Informasi\";\"No.H.P. P.I\";\"Hubungan Dengan Pasien\";\"Pernyataan\";\"Saksi I Keluarga\"\n"
+                                    "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Diagnosa\";\"Ya/Tidak\";\"Tindakan Kedokteran\";\"Ya/Tidak\";\"Indikasi Tindakan\";\"Ya/Tidak\";\"Tata Cara\";\"Ya/Tidak\";\"Tujuan\";\"Ya/Tidak\";\"Risiko\";\"Ya/Tidak\";\"Komplikasi\";\"Ya/Tidak\";\"Prognosis\";\"Ya/Tidak\";\"Alternatif & Resikonya\";\"Ya/Tidak\";\"Lain-lain\";\"Ya/Tidak\";\"Biaya\";\"Ya/Tidak\";\"Kode Dokter\";\"Nama Dokter\";\"Nip\";\"Saksi II Perawat\";\"Penerima Informasi\";\"Alasan Jika Diwakilkan\";\"J.K. P.I\";\"Tgl.Lahir P.I.\";\"Umur P.I.\";\"Alamat Penerima Informasi\";\"No.H.P. P.I\";\"Hubungan Dengan Pasien\";\"Pernyataan\";\"Saksi I Keluarga\";\"Pemberi Informasi\";\"Jenis Pemberi Informasi\"\n"
                                 ); 
                                 while(rs.next()){
                                     htmlContent.append(
-                                        "\""+rs.getString("no_pernyataan")+"\";\""+rs.getString("no_rawat")+"\";\" "+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+tglJam(rs.getString("tanggal"))+"\";\""+rs.getString("diagnosa")+"\";\""+rs.getString("diagnosa_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tindakan")+"\";\""+rs.getString("tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("indikasi_tindakan")+"\";\""+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tata_cara")+"\";\""+rs.getString("tata_cara_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tujuan")+"\";\""+rs.getString("tujuan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("risiko")+"\";\""+rs.getString("risiko_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("komplikasi")+"\";\""+rs.getString("komplikasi_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("prognosis")+"\";\""+rs.getString("prognosis_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("alternatif_dan_risikonya")+"\";\""+rs.getString("alternatif_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("lain_lain")+"\";\""+rs.getString("lain_lain_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("biaya")+"\";\""+rs.getString("biaya_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("nip")+"\";\""+rs.getString("nama")+"\";\""+rs.getString("penerima_informasi")+"\";\""+rs.getString("alasan_diwakilkan_penerima_informasi")+"\";\""+rs.getString("jk_penerima_informasi")+"\";\""+rs.getString("tanggal_lahir_penerima_informasi")+"\";\""+rs.getString("umur_penerima_informasi")+"\";\""+rs.getString("alamat_penerima_informasi")+"\";\""+rs.getString("no_hp")+"\";\""+rs.getString("hubungan_penerima_informasi")+"\";\""+rs.getString("pernyataan")+"\";\""+rs.getString("saksi_keluarga")+"\"\n"
+                                        "\""+rs.getString("no_pernyataan")+"\";\""+rs.getString("no_rawat")+"\";\" "+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+tglJam(rs.getString("tanggal"))+"\";\""+rs.getString("diagnosa")+"\";\""+rs.getString("diagnosa_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tindakan")+"\";\""+rs.getString("tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("indikasi_tindakan")+"\";\""+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tata_cara")+"\";\""+rs.getString("tata_cara_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("tujuan")+"\";\""+rs.getString("tujuan_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("risiko")+"\";\""+rs.getString("risiko_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("komplikasi")+"\";\""+rs.getString("komplikasi_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("prognosis")+"\";\""+rs.getString("prognosis_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("alternatif_dan_risikonya")+"\";\""+rs.getString("alternatif_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("lain_lain")+"\";\""+rs.getString("lain_lain_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("biaya")+"\";\""+rs.getString("biaya_konfirmasi").replaceAll("true","Ya").replaceAll("false","Tidak")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("nip")+"\";\""+rs.getString("nama")+"\";\""+rs.getString("penerima_informasi")+"\";\""+rs.getString("alasan_diwakilkan_penerima_informasi")+"\";\""+rs.getString("jk_penerima_informasi")+"\";\""+rs.getString("tanggal_lahir_penerima_informasi")+"\";\""+rs.getString("umur_penerima_informasi")+"\";\""+rs.getString("alamat_penerima_informasi")+"\";\""+rs.getString("no_hp")+"\";\""+rs.getString("hubungan_penerima_informasi")+"\";\""+rs.getString("pernyataan")+"\";\""+rs.getString("saksi_keluarga")+"\";\""+rs.getString("pemberi_informasi")+"\";\""+rs.getString("jenis_pemberi_informasi")+"\"\n"
                                     );
                                 }
                                 f = new File("PersetujuanPenolakanTindakan.csv");            
@@ -1956,8 +2024,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){
+                        String namaDokterLama=NmDokter.getText();
                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        if((JenisPemberi.getSelectedIndex()==0)&&(NmPemberi.getText().trim().equals("")||NmPemberi.getText().equals(namaDokterLama))){
+                            NmPemberi.setText(NmDokter.getText());
+                        }
                         KdDokter.requestFocus();
                     }  
                     dokter=null;
@@ -1984,7 +2056,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_BtnDokterKeyPressed
 
     private void HubunganDenganPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_HubunganDenganPasienKeyPressed
-        Valid.pindah(evt,Biaya,AlasanDiwakilkan);
+        Valid.pindah(evt,BtnPemberi,AlasanDiwakilkan);
     }//GEN-LAST:event_HubunganDenganPasienKeyPressed
 
     private void TglPernyataanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TglPernyataanKeyPressed
@@ -2092,7 +2164,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }//GEN-LAST:event_NoPenyataanKeyPressed
 
     private void BiayaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BiayaKeyPressed
-        Valid.pindah(evt,LainLain,HubunganDenganPasien);
+        Valid.pindah(evt,LainLain,JenisPemberi);
     }//GEN-LAST:event_BiayaKeyPressed
 
     private void AlasanDiwakilkanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanDiwakilkanKeyPressed
@@ -2204,6 +2276,84 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         }
     }//GEN-LAST:event_BtnRefreshPhoto1ActionPerformed
 
+    private void JenisPemberiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisPemberiItemStateChanged
+        if((evt.getStateChange()==java.awt.event.ItemEvent.SELECTED)&&(!muatData)){
+            if(JenisPemberi.getSelectedIndex()==0){
+                NmPemberi.setText(NmDokter.getText());
+            }else{
+                NmPemberi.setText("");
+            }
+        }
+    }//GEN-LAST:event_JenisPemberiItemStateChanged
+
+    private void JenisPemberiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JenisPemberiKeyPressed
+        Valid.pindah(evt,Biaya,BtnPemberi);
+    }//GEN-LAST:event_JenisPemberiKeyPressed
+
+    private void BtnPemberiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPemberiActionPerformed
+        if(JenisPemberi.getSelectedIndex()==0){
+            if (dokterPemberi == null || !dokterPemberi.isDisplayable()) {
+                dokterPemberi=new DlgCariDokter(null,false);
+                dokterPemberi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                dokterPemberi.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(dokterPemberi.getTable().getSelectedRow()!= -1){
+                            NmPemberi.setText(dokterPemberi.getTable().getValueAt(dokterPemberi.getTable().getSelectedRow(),1).toString());
+                            BtnPemberi.requestFocus();
+                        }
+                        dokterPemberi=null;
+                    }
+                });
+                dokterPemberi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                dokterPemberi.setLocationRelativeTo(internalFrame1);
+            }
+
+            if (dokterPemberi == null) return;
+            if (!dokterPemberi.isVisible()) {
+                dokterPemberi.isCek();
+                dokterPemberi.emptTeks();
+            }
+            if (dokterPemberi.isVisible()) {
+                dokterPemberi.toFront();
+                return;
+            }
+            dokterPemberi.setVisible(true);
+        }else{
+            if (petugasPemberi == null || !petugasPemberi.isDisplayable()) {
+                petugasPemberi=new DlgCariPetugas(null,false);
+                petugasPemberi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                petugasPemberi.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(petugasPemberi.getTable().getSelectedRow()!= -1){
+                            NmPemberi.setText(petugasPemberi.getTable().getValueAt(petugasPemberi.getTable().getSelectedRow(),1).toString());
+                            BtnPemberi.requestFocus();
+                        }
+                        petugasPemberi=null;
+                    }
+                });
+                petugasPemberi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                petugasPemberi.setLocationRelativeTo(internalFrame1);
+            }
+
+            if (petugasPemberi == null) return;
+            if (!petugasPemberi.isVisible()) {
+                petugasPemberi.isCek();
+                petugasPemberi.emptTeks();
+            }
+            if (petugasPemberi.isVisible()) {
+                petugasPemberi.toFront();
+                return;
+            }
+            petugasPemberi.setVisible(true);
+        }
+    }//GEN-LAST:event_BtnPemberiActionPerformed
+
+    private void BtnPemberiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPemberiKeyPressed
+        Valid.pindah(evt,JenisPemberi,HubunganDenganPasien);
+    }//GEN-LAST:event_BtnPemberiKeyPressed
+
     private void BtnTemplateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTemplateActionPerformed
         if (template == null || !template.isDisplayable()) {
             template=new MasterCariTemplatePersetujuanPenolakanTindakan(null,false);
@@ -2292,7 +2442,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
 		    "persetujuan_penolakan_tindakan.tindakan_konfirmasi,persetujuan_penolakan_tindakan.indikasi_tindakan,persetujuan_penolakan_tindakan.indikasi_tindakan_konfirmasi,persetujuan_penolakan_tindakan.tata_cara,persetujuan_penolakan_tindakan.tata_cara_konfirmasi,persetujuan_penolakan_tindakan.tujuan,persetujuan_penolakan_tindakan.tujuan_konfirmasi,persetujuan_penolakan_tindakan.risiko,persetujuan_penolakan_tindakan.risiko_konfirmasi,"+
                     "persetujuan_penolakan_tindakan.komplikasi,persetujuan_penolakan_tindakan.komplikasi_konfirmasi,persetujuan_penolakan_tindakan.prognosis,persetujuan_penolakan_tindakan.prognosis_konfirmasi,persetujuan_penolakan_tindakan.alternatif_dan_risikonya,persetujuan_penolakan_tindakan.alternatif_konfirmasi,persetujuan_penolakan_tindakan.biaya,persetujuan_penolakan_tindakan.biaya_konfirmasi,persetujuan_penolakan_tindakan.lain_lain,"+
 		    "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,"+
-                    "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,reg_periksa.umurdaftar,reg_periksa.sttsumur from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
+                    "persetujuan_penolakan_tindakan.alamat_penerima_informasi,persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi,reg_periksa.umurdaftar,reg_periksa.sttsumur from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
 		    "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter inner join petugas on petugas.nip=persetujuan_penolakan_tindakan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
                     "where persetujuan_penolakan_tindakan.no_pernyataan='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
             }
@@ -2370,6 +2520,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
+    private widget.Button BtnPemberi;
     private widget.Button BtnPerawat;
     private widget.Button BtnPrint;
     private widget.Button BtnPrint1;
@@ -2390,6 +2541,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.ComboBox HubunganDenganPasien;
     private javax.swing.JTextArea IndikasiTindakan;
     private widget.ComboBox JKPenerima;
+    private widget.ComboBox JenisPemberi;
     private widget.TextBox Jk;
     private widget.TextBox KdDokter;
     private widget.TextBox KdPerawat;
@@ -2399,6 +2551,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.editorpane LoadHTML2;
     private widget.editorpane LoadHTML3;
     private widget.TextBox NmDokter;
+    private widget.TextBox NmPemberi;
     private widget.TextBox NmPerawat;
     private widget.TextBox NoHPPenerima;
     private widget.TextBox NoPenyataan;
@@ -2465,6 +2618,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     private widget.Label label11;
     private widget.Label label14;
     private widget.Label label15;
+    private widget.Label labelPemberi;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.ScrollPane scrollInput;
@@ -2496,7 +2650,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,"+
                         "persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,"+
                         "persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,"+
-                        "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga "+
+                        "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,"+
+                        "persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi "+
                         "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                         "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter "+
@@ -2514,7 +2669,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         "persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,"+
                         "persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,"+
                         "persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,"+
-                        "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga "+
+                        "persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,"+
+                        "persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi "+
                         "from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat "+
                         "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis "+
                         "inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter "+
@@ -2550,7 +2706,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         rs.getString("biaya"),rs.getBoolean("biaya_konfirmasi"),rs.getString("kd_dokter"),rs.getString("nm_dokter"),rs.getString("nip"),rs.getString("nama"),
                         rs.getString("penerima_informasi"),rs.getString("alasan_diwakilkan_penerima_informasi"),rs.getString("jk_penerima_informasi"),rs.getString("tanggal_lahir_penerima_informasi"),
                         rs.getString("umur_penerima_informasi"),rs.getString("alamat_penerima_informasi"),rs.getString("no_hp"),rs.getString("hubungan_penerima_informasi"),rs.getString("pernyataan"),
-                        rs.getString("saksi_keluarga")                  
+                        rs.getString("saksi_keluarga"),rs.getString("pemberi_informasi"),rs.getString("jenis_pemberi_informasi")
                     });
                 }
             } catch (Exception e) {
@@ -2597,6 +2753,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
         KdPerawat.setText("");
         NmPerawat.setText("");
         SaksiKeluarga.setText("");
+        muatData=true;
+        JenisPemberi.setSelectedIndex(0);
+        muatData=false;
+        NmPemberi.setText(NmDokter.getText());
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(persetujuan_penolakan_tindakan.no_pernyataan,3),signed)),0) from persetujuan_penolakan_tindakan where persetujuan_penolakan_tindakan.tanggal between '"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+" 23:59:59' ",
                 "PM"+TglPernyataan.getSelectedItem().toString().substring(6,10)+TglPernyataan.getSelectedItem().toString().substring(3,5)+TglPernyataan.getSelectedItem().toString().substring(0,2),3,NoPenyataan);
         TabRawat.setSelectedIndex(0);
@@ -2636,6 +2796,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
             NoHPPenerima.setText(tbObat.getValueAt(tbObat.getSelectedRow(),39).toString());
             HubunganDenganPasien.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),40).toString());
             SaksiKeluarga.setText(tbObat.getValueAt(tbObat.getSelectedRow(),42).toString());
+            muatData=true;
+            JenisPemberi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),44).toString());
+            muatData=false;
+            NmPemberi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),43).toString());
             Valid.SetTgl2(TglPernyataan,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             isiJamDariTabel(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Valid.SetTgl2(TglLahirPenerima,tbObat.getValueAt(tbObat.getSelectedRow(),36).toString());
@@ -2705,6 +2869,9 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 KdDokter.setText("");
                 JOptionPane.showMessageDialog(null,"User login bukan Dokter...!!");
             }
+            if((JenisPemberi.getSelectedIndex()==0)&&NmPemberi.getText().trim().equals("")){
+                NmPemberi.setText(NmDokter.getText());
+            }
         }
         if(TANGGALMUNDUR.equals("no")){
             if(!akses.getkode().equals("Admin Utama")){
@@ -2735,12 +2902,12 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("persetujuan_penolakan_tindakan","no_pernyataan=?","no_pernyataan=?,no_rawat=?,tanggal=?,diagnosa=?,diagnosa_konfirmasi=?,tindakan=?,tindakan_konfirmasi=?,indikasi_tindakan=?,indikasi_tindakan_konfirmasi=?,tata_cara=?,tata_cara_konfirmasi=?,tujuan=?,tujuan_konfirmasi=?,risiko=?,risiko_konfirmasi=?,komplikasi=?,komplikasi_konfirmasi=?,prognosis=?,prognosis_konfirmasi=?,alternatif_dan_risikonya=?,alternatif_konfirmasi=?,biaya=?,biaya_konfirmasi=?,lain_lain=?,lain_lain_konfirmasi=?,kd_dokter=?,nip=?,penerima_informasi=?,alasan_diwakilkan_penerima_informasi=?,jk_penerima_informasi=?,tanggal_lahir_penerima_informasi=?,umur_penerima_informasi=?,alamat_penerima_informasi=?,no_hp=?,hubungan_penerima_informasi=?,pernyataan=?,saksi_keluarga=?",38,new String[]{
+        if(Sequel.mengedittf("persetujuan_penolakan_tindakan","no_pernyataan=?","no_pernyataan=?,no_rawat=?,tanggal=?,diagnosa=?,diagnosa_konfirmasi=?,tindakan=?,tindakan_konfirmasi=?,indikasi_tindakan=?,indikasi_tindakan_konfirmasi=?,tata_cara=?,tata_cara_konfirmasi=?,tujuan=?,tujuan_konfirmasi=?,risiko=?,risiko_konfirmasi=?,komplikasi=?,komplikasi_konfirmasi=?,prognosis=?,prognosis_konfirmasi=?,alternatif_dan_risikonya=?,alternatif_konfirmasi=?,biaya=?,biaya_konfirmasi=?,lain_lain=?,lain_lain_konfirmasi=?,kd_dokter=?,nip=?,penerima_informasi=?,alasan_diwakilkan_penerima_informasi=?,jk_penerima_informasi=?,tanggal_lahir_penerima_informasi=?,umur_penerima_informasi=?,alamat_penerima_informasi=?,no_hp=?,hubungan_penerima_informasi=?,pernyataan=?,saksi_keluarga=?,pemberi_informasi=?,jenis_pemberi_informasi=?",40,new String[]{
                 NoPenyataan.getText(),TNoRw.getText(),Valid.SetTgl(TglPernyataan.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Diagnosa.getText(),"false",TindakanKedokteran.getText(),"false",
                 IndikasiTindakan.getText(),"false",TataCara.getText(),"false",Tujuan.getText(),"false",Risiko.getText(),"false",Komplikasi.getText(),"false",Prognosis.getText(), 
                 "false",AlternatifResiko.getText(),"false",Biaya.getText(),"false",LainLain.getText(),"false",KdDokter.getText(),KdPerawat.getText(),PenerimaInformasi.getText(),
                 AlasanDiwakilkan.getText(),JKPenerima.getSelectedItem().toString().substring(0,1),Valid.SetTgl(TglLahirPenerima.getSelectedItem()+""),UmurPenerima.getText(),
-                AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),"Belum Dikonfirmasi",SaksiKeluarga.getText(),
+                AlamatPenerima.getText(),NoHPPenerima.getText(),HubunganDenganPasien.getSelectedItem().toString(),"Belum Dikonfirmasi",SaksiKeluarga.getText(),NmPemberi.getText(),JenisPemberi.getSelectedItem().toString(),
                 tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
                runBackground(() ->tampil());

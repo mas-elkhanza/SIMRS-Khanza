@@ -38,7 +38,8 @@
 				persetujuan_penolakan_tindakan.lain_lain_konfirmasi,persetujuan_penolakan_tindakan.kd_dokter,dokter.nm_dokter,persetujuan_penolakan_tindakan.nip,petugas.nama,reg_periksa.sttsumur,
 				persetujuan_penolakan_tindakan.penerima_informasi,persetujuan_penolakan_tindakan.alasan_diwakilkan_penerima_informasi,persetujuan_penolakan_tindakan.jk_penerima_informasi,
 				persetujuan_penolakan_tindakan.tanggal_lahir_penerima_informasi,persetujuan_penolakan_tindakan.umur_penerima_informasi,persetujuan_penolakan_tindakan.alamat_penerima_informasi,
-				persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga 
+				persetujuan_penolakan_tindakan.no_hp,persetujuan_penolakan_tindakan.hubungan_penerima_informasi,persetujuan_penolakan_tindakan.pernyataan,persetujuan_penolakan_tindakan.saksi_keluarga,
+					persetujuan_penolakan_tindakan.pemberi_informasi,persetujuan_penolakan_tindakan.jenis_pemberi_informasi 
 				from persetujuan_penolakan_tindakan inner join reg_periksa on persetujuan_penolakan_tindakan.no_rawat=reg_periksa.no_rawat 
 				inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis 
 				inner join dokter on dokter.kd_dokter=persetujuan_penolakan_tindakan.kd_dokter 
@@ -95,6 +96,8 @@
 	<field name="hubungan_penerima_informasi" class="java.lang.String"/>
 	<field name="pernyataan" class="java.lang.String"/>
 	<field name="saksi_keluarga" class="java.lang.String"/>
+	<field name="pemberi_informasi" class="java.lang.String"/>
+	<field name="jenis_pemberi_informasi" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -1499,7 +1502,7 @@
 					<font fontName="Tahoma" size="8" isBold="false" isItalic="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{pemberi_informasi}==null||$F{pemberi_informasi}.trim().equals(""))?$F{nm_dokter}:$F{pemberi_informasi}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement x="192" y="157" width="349" height="10" uuid="9eac8fbc-8b0f-4733-af91-6e553116a82c">
