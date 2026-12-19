@@ -1833,7 +1833,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
 
     private void tampil2(){        
         try {
-            Valid.tabelKosong(tabmode); 
+            Valid.tabelKosong(tabmode2); 
             ps=koneksi.prepareStatement(
                "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,"+
                "pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,poliklinik.nm_poli,reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,"+
@@ -1908,7 +1908,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                     if(perujuk.equals("")){
                         rujukan++;
                     }
-                    tabmode.addRow(new Object[]{
+                    tabmode2.addRow(new Object[]{
                         i+"",rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getDate("tgl_lahir"),
                         rs.getString("tgl_registrasi"),rs.getString("nm_poli"),rs.getString("nm_dokter"),
                         rs.getString("jk"),perujuk,rs.getString("umur"),rs.getString("png_jawab"),
@@ -1933,13 +1933,13 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
                 }
             }
             if((jkl>0)||(jkp>0)||(pengunjungbaru>0)||(pengunjunglama>0)||(statuspolibaru>0)||(statuspolilama>0)||(rujukan>0)){
-                tabmode.addRow(new Object[]{
+                tabmode2.addRow(new Object[]{
                     "","","","","","","","","","","","","","","","","","","","",""
                 }); 
-                tabmode.addRow(new Object[]{
+                tabmode2.addRow(new Object[]{
                     "","","Laki-Laki",": "+jkl,"","Pengunjung Baru",": "+pengunjungbaru,"","Jenis Kunjungan Baru",": "+statuspolibaru,"","Rujukan",": "+rujukan,"","","","","","","",""
                 });  
-                tabmode.addRow(new Object[]{
+                tabmode2.addRow(new Object[]{
                     "","","Perempuan",": "+jkp,"","Pengunjung Lama",": "+pengunjunglama,"","Jenis Kunjungan Lama",": "+statuspolilama,"","","","","","","","","","",""
                 });
             }                

@@ -3595,7 +3595,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf2("laporan_meso","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",46,new String[]{
+        if(Sequel.menyimpantf2("laporan_meso","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','',''",46,new String[]{
             NoLaporan.getText(),TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),
             BeratBadan.getText(),Anamnesa.getText(),PenyakitUtama.getText(),KesudahanPenyakit.getSelectedItem().toString(),(GangguanGinjal.isSelected()?"Ya":"Tidak"),
             (GangguanHati.isSelected()?"Ya":"Tidak"),(Alergi.isSelected()?"Ya":"Tidak"),(KondisiMedisLain.isSelected()?"Ya":"Tidak"),(FaktorIndustri.isSelected()?"Ya":"Tidak"),
@@ -3622,7 +3622,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
                 LCount.setText(""+tabMode.getRowCount());
                 Valid.tabelKosong(tabModeObatData);
                 for(i=0;i<tabModeObat.getRowCount();i++){
-                    if(Sequel.menyimpantf2("laporan_meso_obat","?,?,?,?,?,?,?,?,?,?,?",11,new String[]{
+                    if(Sequel.menyimpantf2("laporan_meso_obat","?,?,?,?,?,?,?,?,?,?,?,''",11,new String[]{
                             NoLaporan.getText(),tabModeObat.getValueAt(i,0).toString(),tabModeObat.getValueAt(i,1).toString(),tabModeObat.getValueAt(i,2).toString(),
                             tabModeObat.getValueAt(i,3).toString(),tabModeObat.getValueAt(i,4).toString(),tabModeObat.getValueAt(i,5).toString(),tabModeObat.getValueAt(i,6).toString(),
                             tabModeObat.getValueAt(i,7).toString(),tabModeObat.getValueAt(i,8).toString(),tabModeObat.getValueAt(i,9).toString()
@@ -3712,7 +3712,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             Sequel.meghapus("laporan_meso_obat","no_laporan",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             Valid.tabelKosong(tabModeObatData);
             for(i=0;i<tabModeObat.getRowCount();i++){
-                if(Sequel.menyimpantf2("laporan_meso_obat","?,?,?,?,?,?,?,?,?,?,?",11,new String[]{
+                if(Sequel.menyimpantf2("laporan_meso_obat","?,?,?,?,?,?,?,?,?,?,?,''",11,new String[]{
                         NoLaporan.getText(),tabModeObat.getValueAt(i,0).toString(),tabModeObat.getValueAt(i,1).toString(),tabModeObat.getValueAt(i,2).toString(),
                         tabModeObat.getValueAt(i,3).toString(),tabModeObat.getValueAt(i,4).toString(),tabModeObat.getValueAt(i,5).toString(),tabModeObat.getValueAt(i,6).toString(),
                         tabModeObat.getValueAt(i,7).toString(),tabModeObat.getValueAt(i,8).toString(),tabModeObat.getValueAt(i,9).toString()
