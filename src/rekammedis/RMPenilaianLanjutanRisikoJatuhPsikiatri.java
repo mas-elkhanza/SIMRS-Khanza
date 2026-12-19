@@ -133,7 +133,7 @@ public final class RMPenilaianLanjutanRisikoJatuhPsikiatri extends javax.swing.J
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
         HasilSkrining.setDocument(new batasInput((int)200).getKata(HasilSkrining));
-        Saran.setDocument(new batasInput((int)200).getKata(Saran));
+        initSaranCeklis();
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         ChkInput.setSelected(false);
@@ -1025,7 +1025,9 @@ public final class RMPenilaianLanjutanRisikoJatuhPsikiatri extends javax.swing.J
         }else if(HasilSkrining.getText().trim().equals("")){
             Valid.textKosong(HasilSkrining,"Hasil Skrining");
         }else if(Saran.getText().trim().equals("")){
-            Valid.textKosong(Saran,"Saran");
+            saranKosong();
+        }else if(!saranMuat()){
+            cekSaran.get(0).requestFocus();
         }else{
             if(Sequel.menyimpantf("penilaian_lanjutan_resiko_jatuh_psikiatri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",18,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
@@ -1050,7 +1052,7 @@ public final class RMPenilaianLanjutanRisikoJatuhPsikiatri extends javax.swing.J
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnSimpanActionPerformed(null);
         }else{
-            Valid.pindah(evt,Saran,BtnBatal);
+            Valid.pindah(evt,SaranLain,BtnBatal);
         }
 }//GEN-LAST:event_BtnSimpanKeyPressed
 
@@ -1098,7 +1100,9 @@ public final class RMPenilaianLanjutanRisikoJatuhPsikiatri extends javax.swing.J
         }else if(HasilSkrining.getText().trim().equals("")){
             Valid.textKosong(HasilSkrining,"Hasil Skrining");
         }else if(Saran.getText().trim().equals("")){
-            Valid.textKosong(Saran,"Saran");
+            saranKosong();
+        }else if(!saranMuat()){
+            cekSaran.get(0).requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -1456,7 +1460,7 @@ public final class RMPenilaianLanjutanRisikoJatuhPsikiatri extends javax.swing.J
     }//GEN-LAST:event_SkalaResiko6KeyPressed
 
     private void HasilSkriningKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_HasilSkriningKeyPressed
-        Valid.pindah2(evt,SkalaResiko6,Saran);
+        pindahKeSaran(evt,SkalaResiko6);
     }//GEN-LAST:event_HasilSkriningKeyPressed
 
     private void SaranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SaranKeyPressed
@@ -1502,6 +1506,298 @@ public final class RMPenilaianLanjutanRisikoJatuhPsikiatri extends javax.swing.J
             });
             dialog.setVisible(true);
         });
+    }
+
+    // ======================= SARAN BERUPA CEKLIS (menggantikan isian bebas) =======================
+    // Komponen "Saran" (TextArea) tetap dipakai sebagai penampung nilai (simpan, ganti, tampil tabel, hapus, riwayat tidak berubah);
+    // petugas mengisinya lewat ceklis dan setiap ceklis mengubah isi Saran, sebaliknya isi Saran (mis. data lama) mengubah ceklis.
+    private static final String[] SARAN_STANDAR={
+        "Orientasikan pasien terhadap lingkungan ruang rawat dan tata tertib ruangan",
+        "Pastikan tempat tidur dalam posisi rendah dan rem terkunci",
+        "Pastikan lantai kering dan tidak licin, pencahayaan cukup, dan jalur di sekitar tempat tidur bebas hambatan",
+        "Anjurkan pasien menggunakan alas kaki yang tidak licin",
+        "Observasi perilaku, tingkat kesadaran, dan keseimbangan pasien secara berkala",
+        "Bantu pasien saat bangun dari tempat tidur dan berjalan, terutama setelah pemberian obat psikotropika",
+        "Edukasi pasien dan keluarga tentang pencegahan jatuh",
+        "Lakukan penilaian ulang risiko jatuh bila ada perubahan kondisi, perilaku, atau pengobatan"
+    };
+
+    private static final String[] SARAN_TINGGI={
+        "Lakukan seluruh intervensi jatuh standar",
+        "Pakaikan gelang risiko jatuh berwarna kuning dan pasang tanda risiko jatuh warna kuning pada tempat tidur",
+        "Tempatkan pasien di kamar yang mudah diawasi dan dekat dengan nurse station",
+        "Tingkatkan frekuensi observasi/pengawasan pasien oleh perawat sesuai kondisi dan instruksi dokter",
+        "Dampingi pasien saat mobilisasi dan ke kamar mandi, jangan tinggalkan sendiri di toilet",
+        "Pantau efek samping obat (sedasi, pusing, hipotensi ortostatik) dan laporkan ke dokter",
+        "Singkirkan benda/perabot yang berpotensi membahayakan dan pastikan lingkungan bebas hambatan",
+        "Libatkan keluarga untuk menemani dan melaporkan perubahan perilaku/kondisi pasien",
+        "Lakukan penilaian ulang risiko jatuh setiap shift"
+    };
+
+    private final java.util.List<widget.CekBox> cekSaran=new java.util.ArrayList<>();
+    private widget.CekBox ChkSaranStandar,ChkSaranTinggi;
+    private widget.TextBox SaranLain;
+    private boolean sinkronSaran=false;
+    private int batasSaran=65535;
+
+    private void initSaranCeklis() {
+        scrollPane2.setVisible(false);
+        try {
+            java.sql.PreparedStatement pst=koneksi.prepareStatement("select character_maximum_length from information_schema.columns where table_schema=database() and table_name='penilaian_lanjutan_resiko_jatuh_psikiatri' and column_name='saran'");
+            try {
+                java.sql.ResultSet rst=pst.executeQuery();
+                if(rst.next()){
+                    batasSaran=rst.getInt(1);
+                    if(rst.wasNull()||batasSaran<=0){
+                        batasSaran=65535;
+                    }
+                }
+                rst.close();
+            } finally {
+                pst.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        }
+        int x=34;
+        int lebar=755;
+        int y=jLabel31.getY();
+        jLabel31.setText("Saran (centang tindakan yang disarankan) :");
+        jLabel31.setBounds(jLabel31.getX(),y,420,23);
+        y+=26;
+        y=tambahBagianSaran("Intervensi Pencegahan Risiko Jatuh Standar (risiko rendah/sedang) :",SARAN_STANDAR,true,x,lebar,y);
+        y+=8;
+        y=tambahBagianSaran("Intervensi Risiko Jatuh Tinggi (dilakukan bersama intervensi standar) :",SARAN_TINGGI,false,x,lebar,y);
+        y+=8;
+        javax.swing.JLabel lbl=new javax.swing.JLabel("Saran lain (bila ada) :");
+        lbl.setFont(new java.awt.Font("Tahoma",0,11));
+        FormInput.add(lbl);
+        lbl.setBounds(x,y,130,23);
+        SaranLain=new widget.TextBox();
+        SaranLain.setName("SaranLain");
+        FormInput.add(SaranLain);
+        SaranLain.setBounds(x+130,y,lebar-130,23);
+        SaranLain.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { saranDariCeklis(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { saranDariCeklis(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { saranDariCeklis(); }
+        });
+        SaranLain.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override public void keyPressed(java.awt.event.KeyEvent evt) {
+                int k=evt.getKeyCode();
+                if(k==java.awt.event.KeyEvent.VK_ENTER||k==java.awt.event.KeyEvent.VK_DOWN||k==java.awt.event.KeyEvent.VK_PAGE_DOWN){
+                    BtnSimpan.requestFocus();
+                }else if(k==java.awt.event.KeyEvent.VK_UP||k==java.awt.event.KeyEvent.VK_PAGE_UP){
+                    cekSaran.get(cekSaran.size()-1).requestFocus();
+                }
+            }
+        });
+        y+=23+14;
+        FormInput.setPreferredSize(new Dimension(FormInput.getPreferredSize().width,y));
+        Saran.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { ceklisDariSaran(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { ceklisDariSaran(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { ceklisDariSaran(); }
+        });
+        ceklisDariSaran();
+    }
+
+    private int tambahBagianSaran(String judul,String[] butir,boolean standar,int x,int lebar,int y) {
+        javax.swing.JLabel lbl=new javax.swing.JLabel(judul);
+        lbl.setFont(new java.awt.Font("Tahoma",1,11));
+        FormInput.add(lbl);
+        lbl.setBounds(x,y,lebar-130,23);
+        final widget.CekBox semua=new widget.CekBox();
+        semua.setText("Pilih semua");
+        semua.setFont(new java.awt.Font("Tahoma",0,11));
+        semua.setOpaque(false);
+        semua.setName(standar?"ChkSaranStandar":"ChkSaranTinggi");
+        FormInput.add(semua);
+        semua.setBounds(x+lebar-120,y,120,23);
+        if(standar){
+            ChkSaranStandar=semua;
+        }else{
+            ChkSaranTinggi=semua;
+        }
+        final java.util.List<widget.CekBox> grup=new java.util.ArrayList<>();
+        semua.addActionListener(new java.awt.event.ActionListener() {
+            @Override public void actionPerformed(java.awt.event.ActionEvent e) {
+                for(widget.CekBox c:grup){
+                    c.setSelected(semua.isSelected());
+                }
+                saranDariCeklis();
+            }
+        });
+        y+=26;
+        for(int k=0;k<butir.length;k++){
+            final widget.CekBox c=new widget.CekBox();
+            c.setName((standar?"SaranStandar":"SaranTinggi")+(k+1));
+            c.putClientProperty("saran",butir[k]);
+            c.setFont(new java.awt.Font("Tahoma",0,11));
+            c.setOpaque(false);
+            c.setText("<html>"+bungkusSaran((k+1)+". "+butir[k],100)+"</html>");
+            FormInput.add(c);
+            int h=Math.max(23,c.getPreferredSize().height+2);
+            c.setBounds(x+10,y,lebar-10,h);
+            y+=h+2;
+            c.addActionListener(new java.awt.event.ActionListener() {
+                @Override public void actionPerformed(java.awt.event.ActionEvent e) {
+                    saranDariCeklis();
+                }
+            });
+            final int urut=cekSaran.size();
+            c.addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override public void keyPressed(java.awt.event.KeyEvent evt) {
+                    pindahCekSaran(evt,urut);
+                }
+            });
+            cekSaran.add(c);
+            grup.add(c);
+        }
+        return y;
+    }
+
+    /** pecah teks panjang menjadi beberapa baris (pada spasi) agar tidak terpotong; hasilnya HTML dengan pemisah &lt;br&gt; */
+    private String bungkusSaran(String teks,int lebarHuruf) {
+        teks=teks.replace("&","&amp;").replace("<","&lt;");
+        StringBuilder hasil=new StringBuilder();
+        StringBuilder baris=new StringBuilder();
+        for(String kata:teks.split(" ")){
+            if(baris.length()>0&&baris.length()+1+kata.length()>lebarHuruf){
+                hasil.append(baris).append("<br>");
+                baris.setLength(0);
+            }
+            if(baris.length()>0){
+                baris.append(" ");
+            }
+            baris.append(kata);
+        }
+        return hasil.append(baris).toString();
+    }
+
+    private void pindahCekSaran(java.awt.event.KeyEvent evt,int urut) {
+        int k=evt.getKeyCode();
+        if(k==java.awt.event.KeyEvent.VK_ENTER||k==java.awt.event.KeyEvent.VK_DOWN||k==java.awt.event.KeyEvent.VK_PAGE_DOWN){
+            if(urut+1<cekSaran.size()){
+                cekSaran.get(urut+1).requestFocus();
+            }else{
+                SaranLain.requestFocus();
+            }
+        }else if(k==java.awt.event.KeyEvent.VK_UP||k==java.awt.event.KeyEvent.VK_PAGE_UP){
+            if(urut>0){
+                cekSaran.get(urut-1).requestFocus();
+            }else{
+                HasilSkrining.requestFocus();
+            }
+        }
+    }
+
+    /** dari HasilSkrining : lanjut (ENTER/bawah) ke ceklis saran pertama, atau kembali (atas) ke komponen sebelumnya */
+    private void pindahKeSaran(java.awt.event.KeyEvent evt,java.awt.Component kiri) {
+        int k=evt.getKeyCode();
+        if(k==java.awt.event.KeyEvent.VK_ENTER||k==java.awt.event.KeyEvent.VK_DOWN||k==java.awt.event.KeyEvent.VK_PAGE_DOWN){
+            cekSaran.get(0).requestFocus();
+        }else if(k==java.awt.event.KeyEvent.VK_UP||k==java.awt.event.KeyEvent.VK_PAGE_UP){
+            kiri.requestFocus();
+        }
+    }
+
+    /** ceklis -> isi Saran : butir yang dicentang (satu baris per butir) lalu saran lain */
+    private void saranDariCeklis() {
+        if(sinkronSaran){
+            return;
+        }
+        StringBuilder sb=new StringBuilder();
+        for(widget.CekBox c:cekSaran){
+            if(c.isSelected()){
+                if(sb.length()>0){
+                    sb.append("\n");
+                }
+                sb.append((String)c.getClientProperty("saran"));
+            }
+        }
+        String lain=SaranLain.getText().trim();
+        if(!lain.equals("")){
+            if(sb.length()>0){
+                sb.append("\n");
+            }
+            sb.append(lain);
+        }
+        sinkronSaran=true;
+        try {
+            Saran.setText(sb.toString());
+        } finally {
+            sinkronSaran=false;
+        }
+        perbaruiPilihSemuaSaran();
+    }
+
+    /** isi Saran -> ceklis : baris yang sama persis dengan butir menjadi tercentang, baris lain (data lama) masuk ke "Saran lain" */
+    private void ceklisDariSaran() {
+        if(sinkronSaran||cekSaran.isEmpty()||SaranLain==null){
+            return;
+        }
+        sinkronSaran=true;
+        try {
+            java.util.Set<String> baris=new java.util.LinkedHashSet<>();
+            StringBuilder lain=new StringBuilder();
+            for(String b:Saran.getText().split("\\r?\\n")){
+                if(b.trim().equals("")){
+                    continue;
+                }
+                baris.add(b.trim());
+            }
+            java.util.Set<String> terpakai=new java.util.HashSet<>();
+            for(widget.CekBox c:cekSaran){
+                String t=(String)c.getClientProperty("saran");
+                boolean ada=baris.contains(t);
+                c.setSelected(ada);
+                if(ada){
+                    terpakai.add(t);
+                }
+            }
+            for(String b:baris){
+                if(!terpakai.contains(b)){
+                    if(lain.length()>0){
+                        lain.append(" ");
+                    }
+                    lain.append(b);
+                }
+            }
+            SaranLain.setText(lain.toString());
+        } finally {
+            sinkronSaran=false;
+        }
+        perbaruiPilihSemuaSaran();
+    }
+
+    private void perbaruiPilihSemuaSaran() {
+        boolean std=true,tin=true;
+        for(widget.CekBox c:cekSaran){
+            if(c.getName().startsWith("SaranStandar")){
+                std=std&&c.isSelected();
+            }else{
+                tin=tin&&c.isSelected();
+            }
+        }
+        ChkSaranStandar.setSelected(std);
+        ChkSaranTinggi.setSelected(tin);
+    }
+
+    /** saran belum diisi : tampilkan pesan lalu arahkan ke ceklis pertama */
+    private void saranKosong() {
+        JOptionPane.showMessageDialog(null,"Maaf, saran tidak boleh kosong...!!! Silahkan centang minimal satu saran/tindakan atau isi saran lain.");
+        cekSaran.get(0).requestFocus();
+    }
+
+    /** kolom saran di tabel harus cukup panjang untuk butir yang dicentang (skrip SQL mengubahnya menjadi text) */
+    private boolean saranMuat() {
+        if(Saran.getText().length()>batasSaran){
+            JOptionPane.showMessageDialog(null,"Saran terpilih ("+Saran.getText().length()+" karakter) melebihi kapasitas kolom saran di database ("+batasSaran+" karakter).\n"+
+                    "Jalankan dulu skrip SQL 03_ubah_kolom_saran_menjadi_text.sql, atau kurangi butir yang dicentang.");
+            return false;
+        }
+        return true;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

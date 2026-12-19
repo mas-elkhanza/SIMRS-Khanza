@@ -1,18 +1,25 @@
 SQL KHUSUS CABANG rsam
 ======================
-Isi folder ini hanya modifikasi database yang dipakai kode cabang rsam
-(RM Bedah/Anestesi, penandaan lokasi luka, surat persetujuan/penolakan tindakan,
-Pemberi Informasi).
+Isi folder ini hanya modifikasi database yang dipakai kode cabang rsam.
 
-URUTAN
+URUTAN (jalankan berurutan menurut nomor folder, lalu nama berkas)
   1_bedah_anestesi/01_tabel_baru.sql
-      skor_padss_pasca_anestesi, penandaan_lokasi_luka_goresan + 4 kolom hak akses di tabel user
   1_bedah_anestesi/02_persetujuan_pasien_penandaan.sql
-      antripenandaanlokasiluka, bukti_penandaan_lokasi_luka
+  1_bedah_anestesi/03_jam_persetujuan_penandaan.sql
+      RM Bedah/Anestesi, penandaan lokasi luka (+ jam persetujuan), hak akses user
   2_surat_persetujuan/04_jam_persetujuan_penolakan_tindakan.sql
-      kolom waktu_persetujuan pada tabel bukti persetujuan/penolakan tindakan
+  2_surat_persetujuan/05_jam_persetujuan_umum_dan_penolakan_tindakan.sql
   2_surat_persetujuan/persetujuan_penolakan_tindakan.sql
-      hubungan_penerima_informasi ditambah Suami/Istri
+      kolom waktu_persetujuan pada surat persetujuan umum/penolakan; Suami/Istri
+  3_perencanaan_pulang/06_perencanaan_pulang_dewasa_kebidanan.sql
+      7 kolom perencanaan pulang pada penilaian awal keperawatan ranap dewasa dan kebidanan
+  4_pencegahan_jatuh/01_tabel_pelaksanaan_pencegahan_jatuh.sql
+  4_pencegahan_jatuh/02_hak_akses_user.sql
+  4_pencegahan_jatuh/03_ubah_kolom_saran_menjadi_text.sql
+      6 tabel pelaksanaan_pencegahan_jatuh_*, hak akses user, kolom saran jadi TEXT
+  5_handover/01_tabel_handover.sql
+  5_handover/02_hak_akses_user.sql
+      tabel handover dan validasi_handover, hak akses user
   6_pemberi_informasi/01_pemberi_informasi.sql
       pemberi_informasi dan jenis_pemberi_informasi (Dokter/Perawat)
 
@@ -34,6 +41,6 @@ CATATAN PENTING
   hanya berisi sik.sql dari repo, skrip itu akan gagal sampai tabel tersebut
   dibuat (misalnya dari sik.sql resmi yang lebih baru).
 
-BELUM DIJALANKAN DI CABANG INI (tidak dipakai kode rsam)
-  Perencanaan pulang, pencegahan jatuh, handover, filter kamar ranap,
-  pilihan Metode edukasi tambahan. Ada di cabang rsph.
+TIDAK DIPAKAI CABANG INI
+  Filter kamar ranap (mapping_kelompok_ranap) dan pilihan Metode edukasi tambahan
+  (8_pelaksanaan_edukasi) hanya ada di cabang rsph.

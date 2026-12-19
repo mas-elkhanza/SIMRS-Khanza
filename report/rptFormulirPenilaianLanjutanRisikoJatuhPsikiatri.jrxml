@@ -412,7 +412,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="134" splitType="Stretch">
+		<band height="134" splitType="Prevent">
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="85" y="77" width="467" height="11" forecolor="#000000" backcolor="#F0F0DC" uuid="39d654c1-a0e6-4081-be04-e48415c7a484"/>
 				<box>
@@ -426,7 +426,7 @@
 				<text><![CDATA[TOTAL]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy hh:mm:ss">
-				<reportElement positionType="Float" x="2" y="0" width="81" height="130" uuid="e45c241b-0ddf-46c8-9c14-441abf008377">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="2" y="0" width="81" height="130" uuid="e45c241b-0ddf-46c8-9c14-441abf008377">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -452,7 +452,7 @@
 				<textFieldExpression><![CDATA[$F{penilaian_jatuhedmonson_nilai1}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement positionType="Float" x="84" y="0" width="1" height="134" uuid="fe0debe5-13d1-441c-89e8-ed19c7eeecaa">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="84" y="0" width="1" height="134" uuid="fe0debe5-13d1-441c-89e8-ed19c7eeecaa">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -461,7 +461,7 @@
 				</graphicElement>
 			</line>
 			<line>
-				<reportElement positionType="Float" x="0" y="0" width="1" height="134" uuid="bee9aaaa-199f-42e0-8828-3cbdf5a8e539">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="1" height="134" uuid="bee9aaaa-199f-42e0-8828-3cbdf5a8e539">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -470,7 +470,7 @@
 				</graphicElement>
 			</line>
 			<line>
-				<reportElement positionType="Float" x="551" y="0" width="1" height="134" uuid="556b7791-1090-4673-94d9-efe13381d163">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="551" y="0" width="1" height="134" uuid="556b7791-1090-4673-94d9-efe13381d163">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -650,13 +650,21 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Hasil Skrining : "+$F{hasil_skrining}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement positionType="Float" x="88" y="113" width="460" height="20" uuid="b67e9aaf-7270-4df2-b506-a25a309555aa"/>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="88" y="113" width="34" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="76f9460c-9313-5acb-aa9c-a4b051d6ff5b"/>
 				<textElement verticalAlignment="Top">
-					<font fontName="Tahoma" size="7"/>
+					<font fontName="Tahoma" size="7" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Saran : "+$F{saran}]]></textFieldExpression>
+				<text><![CDATA[Saran :]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="124" y="113" width="424" height="20" uuid="b67e9aaf-7270-4df2-b506-a25a309555aa"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single" leftIndent="7" firstLineIndent="-7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{saran}==null||$F{saran}.trim().equals(""))?"":"\u2022 "+$F{saran}.trim().replaceAll("\\s*\\r?\\n\\s*","\n\u2022 ")]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement positionType="Float" x="85" y="111" width="467" height="1" uuid="6e89a754-17e6-4fc9-a44c-d081e584c718">

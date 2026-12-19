@@ -296,7 +296,15 @@ public class DlgUser extends javax.swing.JDialog {
                 "[M]Penandaan Lokasi Luka",
                 "[M]Catatan Durante Anestesi",
                 "[M]Catatan Observasi Ruang Pulih",
-                "[M]Skor PADSS Pasca Anestesi"
+                "[M]Skor PADSS Pasca Anestesi",
+                "[M]Pelaksanaan Pencegahan Jatuh Dewasa",
+                "[M]Pelaksanaan Pencegahan Jatuh Anak",
+                "[M]Pelaksanaan Pencegahan Jatuh Lansia",
+                "[M]Pelaksanaan Pencegahan Jatuh Neonatus",
+                "[M]Pelaksanaan Pencegahan Jatuh Geriatri",
+                "[M]Pelaksanaan Pencegahan Jatuh Psikiatri",
+                "[M]Handover Pasien (SBAR)",
+                "[M]Validasi Handover"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -627,6 +635,14 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class,
                 java.lang.Boolean.class,
                 java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
+                java.lang.Boolean.class,
                 java.lang.Boolean.class
              };
              @Override
@@ -640,7 +656,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1231;i++) {
+        for (i = 0; i < 1239;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0:
@@ -3787,6 +3803,30 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1230:
                     column.setPreferredWidth(165);
                     break;
+                case 1231:
+                    column.setPreferredWidth(215);
+                    break;
+                case 1232:
+                    column.setPreferredWidth(199);
+                    break;
+                case 1233:
+                    column.setPreferredWidth(215);
+                    break;
+                case 1234:
+                    column.setPreferredWidth(231);
+                    break;
+                case 1235:
+                    column.setPreferredWidth(231);
+                    break;
+                case 1236:
+                    column.setPreferredWidth(239);
+                    break;
+                case 1237:
+                    column.setPreferredWidth(160);
+                    break;
+                case 1238:
+                    column.setPreferredWidth(135);
+                    break;
                 default:
                     column.setPreferredWidth(133);
                     break;
@@ -4218,7 +4258,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -4249,7 +4289,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -5527,7 +5567,15 @@ public class DlgUser extends javax.swing.JDialog {
                     "penandaan_lokasi_luka='"+tbUser.getValueAt(i,1227).toString()+"',"+
                     "catatan_durante_anestesi='"+tbUser.getValueAt(i,1228).toString()+"',"+
                     "catatan_observasi_ruang_pulih='"+tbUser.getValueAt(i,1229).toString()+"',"+
-                    "skor_padss_pasca_anestesi='"+tbUser.getValueAt(i,1230).toString()+"'")==true){
+                    "skor_padss_pasca_anestesi='"+tbUser.getValueAt(i,1230).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_dewasa='"+tbUser.getValueAt(i,1231).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_anak='"+tbUser.getValueAt(i,1232).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_lansia='"+tbUser.getValueAt(i,1233).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_neonatus='"+tbUser.getValueAt(i,1234).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(i,1235).toString()+"',"+
+                    "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(i,1236).toString()+"',"+
+                    "handover='"+tbUser.getValueAt(i,1237).toString()+"',"+
+                    "validasi_handover='"+tbUser.getValueAt(i,1238).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -7042,7 +7090,15 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "penandaan_lokasi_luka='"+tbUser.getValueAt(barisdicopy,1227).toString()+"',"+
                                         "catatan_durante_anestesi='"+tbUser.getValueAt(barisdicopy,1228).toString()+"',"+
                                         "catatan_observasi_ruang_pulih='"+tbUser.getValueAt(barisdicopy,1229).toString()+"',"+
-                                        "skor_padss_pasca_anestesi='"+tbUser.getValueAt(barisdicopy,1230).toString()+"'");
+                                        "skor_padss_pasca_anestesi='"+tbUser.getValueAt(barisdicopy,1230).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_dewasa='"+tbUser.getValueAt(barisdicopy,1231).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_anak='"+tbUser.getValueAt(barisdicopy,1232).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_lansia='"+tbUser.getValueAt(barisdicopy,1233).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_neonatus='"+tbUser.getValueAt(barisdicopy,1234).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_geriatri='"+tbUser.getValueAt(barisdicopy,1235).toString()+"',"+
+                                        "pelaksanaan_pencegahan_jatuh_psikiatri='"+tbUser.getValueAt(barisdicopy,1236).toString()+"',"+
+                                        "handover='"+tbUser.getValueAt(barisdicopy,1237).toString()+"',"+
+                                        "validasi_handover='"+tbUser.getValueAt(barisdicopy,1238).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -7384,7 +7440,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.satu_sehat_mapping_kptl_tindakan_ranap,user.satu_sehat_mapping_kptl_tindakan_radiologi,user.satu_sehat_mapping_kptl_tindakan_laborat,user.satu_sehat_mapping_kptl_tindakan_operasi,"+
                             "user.satu_sehat_mapping_kptl_tarif_kamar,user.checklist_kriteria_keluar_isolasi,user.satu_sehat_tanda_tangan_elektronik,user.satu_sehat_kirim_composition,"+
                             "user.ringkasan_hutang_vendor_inventaris,user.ringkasan_beban_hutang_lain,user.set_resep_per_cara_bayar,user.skrining_tolac,user.admisi_skoring_tolac,user.monitoring_tolac,"+
-                            "user.hasil_persalinan_tolac,user.laporan_reaksi_transfusi,user.penilaian_grace_scor,user.penilaian_bishop_scor,user.penandaan_lokasi_luka,user.catatan_durante_anestesi,user.catatan_observasi_ruang_pulih,user.skor_padss_pasca_anestesi from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.hasil_persalinan_tolac,user.laporan_reaksi_transfusi,user.penilaian_grace_scor,user.penilaian_bishop_scor,user.penandaan_lokasi_luka,user.catatan_durante_anestesi,user.catatan_observasi_ruang_pulih,user.skor_padss_pasca_anestesi,user.pelaksanaan_pencegahan_jatuh_dewasa,user.pelaksanaan_pencegahan_jatuh_anak,user.pelaksanaan_pencegahan_jatuh_lansia,user.pelaksanaan_pencegahan_jatuh_neonatus,user.pelaksanaan_pencegahan_jatuh_geriatri,user.pelaksanaan_pencegahan_jatuh_psikiatri,user.handover,user.validasi_handover from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -8629,7 +8685,15 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("penandaan_lokasi_luka"),
                                            rs.getBoolean("catatan_durante_anestesi"),
                                            rs.getBoolean("catatan_observasi_ruang_pulih"),
-                                           rs.getBoolean("skor_padss_pasca_anestesi")
+                                           rs.getBoolean("skor_padss_pasca_anestesi"),
+                                           rs.getBoolean("pelaksanaan_pencegahan_jatuh_dewasa"),
+                                           rs.getBoolean("pelaksanaan_pencegahan_jatuh_anak"),
+                                           rs.getBoolean("pelaksanaan_pencegahan_jatuh_lansia"),
+                                           rs.getBoolean("pelaksanaan_pencegahan_jatuh_neonatus"),
+                                           rs.getBoolean("pelaksanaan_pencegahan_jatuh_geriatri"),
+                                           rs.getBoolean("pelaksanaan_pencegahan_jatuh_psikiatri"),
+                                           rs.getBoolean("handover"),
+                                           rs.getBoolean("validasi_handover")
                                         });
                                     }   
                                 } catch (Exception e) {
@@ -9862,7 +9926,15 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("penandaan_lokasi_luka"),
                                        rs.getBoolean("catatan_durante_anestesi"),
                                        rs.getBoolean("catatan_observasi_ruang_pulih"),
-                                       rs.getBoolean("skor_padss_pasca_anestesi")
+                                       rs.getBoolean("skor_padss_pasca_anestesi"),
+                                       rs.getBoolean("pelaksanaan_pencegahan_jatuh_dewasa"),
+                                       rs.getBoolean("pelaksanaan_pencegahan_jatuh_anak"),
+                                       rs.getBoolean("pelaksanaan_pencegahan_jatuh_lansia"),
+                                       rs.getBoolean("pelaksanaan_pencegahan_jatuh_neonatus"),
+                                       rs.getBoolean("pelaksanaan_pencegahan_jatuh_geriatri"),
+                                       rs.getBoolean("pelaksanaan_pencegahan_jatuh_psikiatri"),
+                                       rs.getBoolean("handover"),
+                                       rs.getBoolean("validasi_handover")
                                     });
                                 }                                             
                              }

@@ -114,6 +114,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
+        initCeklisNeonatus();
         ChkInput.setSelected(false);
         isForm();
         jam();
@@ -1214,7 +1215,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnSimpanActionPerformed(null);
         }else{
-            Valid.pindah(evt,Evaluasi3,BtnBatal);
+            pindahDariSimpanNeo(evt);
         }
 }//GEN-LAST:event_BtnSimpanKeyPressed
 
@@ -1553,7 +1554,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPetugasActionPerformed
 
     private void BtnPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPetugasKeyPressed
-       Valid.pindah(evt,Tanggal,Intervensi1);
+       pindahKeCekNeo(evt,Tanggal);
     }//GEN-LAST:event_BtnPetugasKeyPressed
 
     private void Intervensi6KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Intervensi6KeyPressed
@@ -1695,6 +1696,141 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
             });
             dialog.setVisible(true);
         });
+    }
+
+    // ======================= CEKLIS (menggantikan pilihan Ya/Tidak) =======================
+    // ComboBox Ya/Tidak lama tetap dipakai sebagai penampung nilai (simpan, ganti, tabel, riwayat tidak berubah, nilai disimpan "Ya"/"Tidak");
+    // petugas mengisinya lewat kotak centang : centang = "Ya", tidak dicentang = "Tidak". Isi ComboBox (mis. dari data lama) mengubah centang.
+    private final java.util.List<widget.CekBox> cekNeo=new java.util.ArrayList<>();
+    private boolean sinkronNeo=false;
+
+    private void initCeklisNeonatus() {
+        final widget.ComboBox[] kombo={Intervensi1,Intervensi2,Intervensi3,Intervensi4,Intervensi5,Intervensi6,Intervensi7,Intervensi8,Intervensi9,
+            Edukasi1,Edukasi2,Edukasi3,Edukasi4,Edukasi5,Sasaran1,Sasaran2,Sasaran3,Sasaran4,Evaluasi1,Evaluasi2,Evaluasi3};
+        String[] teks={
+            "Pasang Gelang Risiko Jatuh","Edukasi Orang Tua/Keluarga","Dekatkan Box Bayi Dengan Ibu","Orientasi Ruangan Pada Orang Tua/Keluarga",
+            "Pastikan Lantai & Alas Kaki Tidak Licin","Pastikan Selalu Ada Pendamping","Bila Dirawat Dalam Inkubator, Pastikan Semua Jendela Terkunci",
+            "Kontrol Rutin Oleh Perawat/Bidan","Pasang Tanda Risiko Jatuh Pada Box/Inkubator",
+            "Tempatkan Bayi Pada Tempat Yang Aman","Segera Istirahat Apabila Merasa Lelah & Tempatkan Bayi Pada Boxnya","Cara Membedong Bayi",
+            "Libatkan Keluarga Untuk Mendampingi/Segera Panggil Perawat/Bidan Jika Diperlukan","Teknik Menggendong Bayi",
+            "Bapak","Ibu","Keluarga","Wali Lainnya",
+            "Memahami & Mampu Menjelaskan Kembali","Perlu Edukasi Ulang","Mampu Mendemonstrasikan"};
+        int[] bagian={9,5,4,3};
+        javax.swing.JComponent[] judul={jLabel53,jLabel54,jLabel55,jLabel56};
+        javax.swing.JComponent[][] garis={{jSeparator1,jSeparator2},{jSeparator3,jSeparator4},{jSeparator5,jSeparator6},{jSeparator7,jSeparator8}};
+        java.util.Set<java.awt.Component> pertahankan=new java.util.HashSet<>();
+        for(javax.swing.JComponent j:judul){
+            pertahankan.add(j);
+        }
+        for(javax.swing.JComponent[] g:garis){
+            pertahankan.add(g[0]);
+            pertahankan.add(g[1]);
+        }
+        for(java.awt.Component c:FormInput.getComponents()){
+            if(c.getY()>=65&&!pertahankan.contains(c)){
+                c.setVisible(false);
+            }
+        }
+        int y=70;
+        int k=0;
+        for(int b=0;b<bagian.length;b++){
+            judul[b].setBounds(10,y,400,23);
+            garis[b][0].setBounds(0,y,810,1);
+            garis[b][1].setBounds(0,y,810,1);
+            y+=26;
+            boolean sebaris=b>=2;
+            int lebarKolom=b==2?150:290;
+            for(int i=0;i<bagian[b];i++){
+                final int urut=k;
+                final widget.ComboBox kb=kombo[k];
+                final widget.CekBox c=new widget.CekBox();
+                c.setName("CekNeo"+(k+1));
+                c.setFont(new java.awt.Font("Tahoma",0,11));
+                c.setOpaque(false);
+                c.setText(teks[k]);
+                c.setSelected("Ya".equals(String.valueOf(kb.getSelectedItem())));
+                FormInput.add(c);
+                if(sebaris){
+                    c.setBounds(40+i*lebarKolom,y,lebarKolom-6,23);
+                }else{
+                    c.setBounds(40,y,740,23);
+                    y+=24;
+                }
+                c.addActionListener(new java.awt.event.ActionListener() {
+                    @Override public void actionPerformed(java.awt.event.ActionEvent e) {
+                        if(!sinkronNeo){
+                            sinkronNeo=true;
+                            try {
+                                kb.setSelectedItem(c.isSelected()?"Ya":"Tidak");
+                            } finally {
+                                sinkronNeo=false;
+                            }
+                        }
+                    }
+                });
+                kb.addActionListener(new java.awt.event.ActionListener() {
+                    @Override public void actionPerformed(java.awt.event.ActionEvent e) {
+                        if(!sinkronNeo){
+                            sinkronNeo=true;
+                            try {
+                                c.setSelected("Ya".equals(String.valueOf(kb.getSelectedItem())));
+                            } finally {
+                                sinkronNeo=false;
+                            }
+                        }
+                    }
+                });
+                c.addKeyListener(new java.awt.event.KeyAdapter() {
+                    @Override public void keyPressed(java.awt.event.KeyEvent evt) {
+                        pindahCekNeo(evt,urut);
+                    }
+                });
+                cekNeo.add(c);
+                k++;
+            }
+            if(sebaris){
+                y+=24;
+            }
+            y+=8;
+        }
+        FormInput.setPreferredSize(new Dimension(FormInput.getPreferredSize().width,y+6));
+    }
+
+    private void pindahCekNeo(java.awt.event.KeyEvent evt,int urut) {
+        int kode=evt.getKeyCode();
+        if(kode==java.awt.event.KeyEvent.VK_ENTER||kode==java.awt.event.KeyEvent.VK_DOWN||kode==java.awt.event.KeyEvent.VK_PAGE_DOWN){
+            if(urut+1<cekNeo.size()){
+                cekNeo.get(urut+1).requestFocus();
+            }else{
+                BtnSimpan.requestFocus();
+            }
+        }else if(kode==java.awt.event.KeyEvent.VK_UP||kode==java.awt.event.KeyEvent.VK_PAGE_UP){
+            if(urut>0){
+                cekNeo.get(urut-1).requestFocus();
+            }else{
+                BtnPetugas.requestFocus();
+            }
+        }
+    }
+
+    /** dari tombol petugas : lanjut (ENTER/bawah) ke ceklis pertama, atau kembali (atas) ke komponen sebelumnya */
+    private void pindahKeCekNeo(java.awt.event.KeyEvent evt,java.awt.Component kiri) {
+        int kode=evt.getKeyCode();
+        if(kode==java.awt.event.KeyEvent.VK_ENTER||kode==java.awt.event.KeyEvent.VK_DOWN||kode==java.awt.event.KeyEvent.VK_PAGE_DOWN){
+            cekNeo.get(0).requestFocus();
+        }else if(kode==java.awt.event.KeyEvent.VK_UP||kode==java.awt.event.KeyEvent.VK_PAGE_UP){
+            kiri.requestFocus();
+        }
+    }
+
+    /** dari tombol Simpan : atas kembali ke ceklis terakhir, bawah/ENTER ke tombol Baru */
+    private void pindahDariSimpanNeo(java.awt.event.KeyEvent evt) {
+        int kode=evt.getKeyCode();
+        if(kode==java.awt.event.KeyEvent.VK_UP||kode==java.awt.event.KeyEvent.VK_PAGE_UP){
+            cekNeo.get(cekNeo.size()-1).requestFocus();
+        }else if(kode==java.awt.event.KeyEvent.VK_ENTER||kode==java.awt.event.KeyEvent.VK_DOWN||kode==java.awt.event.KeyEvent.VK_PAGE_DOWN){
+            BtnBatal.requestFocus();
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1909,7 +2045,7 @@ public final class RMPenilaianRisikoJatuhNeonatus extends javax.swing.JDialog {
         Evaluasi2.setSelectedItem("Ya");
         Evaluasi3.setSelectedItem("Ya");
         Tanggal.setDate(new Date());
-        Intervensi1.requestFocus();
+        cekNeo.get(0).requestFocus();
     } 
 
     private void getData() {

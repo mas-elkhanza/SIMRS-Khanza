@@ -272,6 +272,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         initComponents();
         initRawatJalan();
         initMenuBedahAnestesi();
+        initCariMenu();
 
         this.setLocation(8,1);
         setSize(885,674);
@@ -11447,17 +11448,18 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         if(ChkAccor.isSelected()==true){
             ChkAccor.setVisible(false);
             PanelAccor.setPreferredSize(new Dimension(205,HEIGHT));
-            FormMenu.setVisible(true);  
+            FormMenu.setVisible(true); aturCariMenuTampil(true);  
             ChkAccor.setVisible(true);
         }else if(ChkAccor.isSelected()==false){
             ChkAccor.setVisible(false);
             PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
-            FormMenu.setVisible(false);
+            FormMenu.setVisible(false); aturCariMenuTampil(false);
             ChkAccor.setVisible(true);
         }
     }
     
     public void isCek(){
+        bersihkanCariMenu();
         tinggi=0;
         BtnSimpan.setEnabled(akses.gettindakan_ralan());
         BtnHapus.setEnabled(akses.gettindakan_ralan());
@@ -13480,6 +13482,169 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         TabRawat.setSelectedIndex(3);
     }
     
+    // ======================= KOTAK CARI FORM (kiri atas, di atas daftar tombol form/menu) =======================
+    // Ketik sebagian nama menu (mis. "resep", "lab", "resume") : tombol yang tidak cocok disembunyikan.
+    // Beberapa kata = semua kata harus ada (mis. "input obat"). Hapus teks / tekan Esc = semua tombol kembali.
+    // Enter = buka menu bila hasil tinggal satu; bila masih banyak, fokus pindah ke hasil pertama (tekan Enter/Spasi untuk membuka).
+    // Tombol yang memang tidak boleh diakses user (hak akses) tidak pernah ikut ditampilkan oleh pencarian.
+    private javax.swing.JPanel PanelCariMenu;
+    private widget.TextBox TCariMenu;
+    private java.util.Map<java.awt.Component,Boolean> izinMenu=null;
+    private int tinggiMenuAsli=0;
+    private boolean sedangBersihkanCariMenu=false;
+
+    private void initCariMenu(){
+        TCariMenu=new widget.TextBox(){
+            @Override
+            protected void paintComponent(java.awt.Graphics g){
+                super.paintComponent(g);
+                if(getText().length()==0&&!isFocusOwner()){
+                    java.awt.Graphics2D g2=(java.awt.Graphics2D)g.create();
+                    g2.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING,java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                    g2.setColor(new java.awt.Color(140,140,140));
+                    g2.setFont(getFont().deriveFont(java.awt.Font.ITALIC));
+                    java.awt.FontMetrics fm=g2.getFontMetrics();
+                    g2.drawString("Cari form...",getInsets().left+3,(getHeight()+fm.getAscent()-fm.getDescent())/2);
+                    g2.dispose();
+                }
+            }
+        };
+        TCariMenu.setName("TCariMenu");
+        TCariMenu.setToolTipText("Cari form : ketik nama form. Esc = hapus, Enter = buka form (bila hasil tinggal satu)");
+        TCariMenu.addFocusListener(new java.awt.event.FocusAdapter(){
+            @Override public void focusGained(java.awt.event.FocusEvent e){ TCariMenu.repaint(); }
+            @Override public void focusLost(java.awt.event.FocusEvent e){ TCariMenu.repaint(); }
+        });
+        TCariMenu.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e){ saringMenu(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e){ saringMenu(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e){ saringMenu(); }
+        });
+        TCariMenu.addKeyListener(new java.awt.event.KeyAdapter(){
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e){
+                if(e.getKeyCode()==java.awt.event.KeyEvent.VK_ESCAPE){
+                    TCariMenu.setText("");
+                }else if(e.getKeyCode()==java.awt.event.KeyEvent.VK_ENTER){
+                    bukaHasilCariMenu(true);
+                }else if(e.getKeyCode()==java.awt.event.KeyEvent.VK_DOWN){
+                    bukaHasilCariMenu(false);
+                }
+            }
+        });
+        PanelCariMenu=new javax.swing.JPanel(new java.awt.BorderLayout());
+        PanelCariMenu.setName("PanelCariMenu");
+        PanelCariMenu.setBackground(new java.awt.Color(255,255,255));
+        PanelCariMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(3,3,3,3));
+        PanelCariMenu.setPreferredSize(new java.awt.Dimension(205,30));
+        PanelCariMenu.add(TCariMenu,java.awt.BorderLayout.CENTER);
+        PanelAccor.add(PanelCariMenu,java.awt.BorderLayout.PAGE_START);
+        PanelAccor.revalidate();
+    }
+
+    private void aturCariMenuTampil(boolean tampil){
+        if(PanelCariMenu!=null){
+            PanelCariMenu.setVisible(tampil);
+        }
+    }
+
+    private void saringMenu(){
+        if(sedangBersihkanCariMenu||TCariMenu==null){
+            return;
+        }
+        String q=TCariMenu.getText().trim().toLowerCase();
+        if(q.equals("")){
+            pulihkanMenu();
+            return;
+        }
+        java.awt.Component[] semua=FormMenu.getComponents();
+        if(izinMenu==null){
+            // simpan dulu siapa saja yang boleh tampil menurut hak akses (isCek)
+            izinMenu=new java.util.IdentityHashMap<java.awt.Component,Boolean>();
+            for(java.awt.Component c:semua){
+                izinMenu.put(c,c.isVisible());
+            }
+            tinggiMenuAsli=FormMenu.getPreferredSize().height;
+        }
+        String[] kata=q.split("\\s+");
+        int tinggiBaru=10;
+        int jumlah=0;
+        for(java.awt.Component c:semua){
+            boolean cocok=izinMenu.get(c)!=null&&izinMenu.get(c).booleanValue();
+            if(cocok){
+                String teks=(c instanceof javax.swing.AbstractButton)?((javax.swing.AbstractButton)c).getText().toLowerCase():"";
+                for(String k:kata){
+                    if(!teks.contains(k)){
+                        cocok=false;
+                        break;
+                    }
+                }
+            }
+            c.setVisible(cocok);
+            if(cocok){
+                jumlah++;
+                tinggiBaru=tinggiBaru+c.getPreferredSize().height+1;
+            }
+        }
+        FormMenu.setPreferredSize(new Dimension(195,tinggiBaru));
+        FormMenu.revalidate();
+        FormMenu.repaint();
+        ScrollMenu.getVerticalScrollBar().setValue(0);
+        TCariMenu.setForeground(jumlah==0?new java.awt.Color(200,0,0):java.awt.Color.BLACK);
+        TCariMenu.setToolTipText(jumlah==0?"Tidak ada form yang cocok":jumlah+" form ditemukan. Esc = hapus, Enter = buka form (bila hasil tinggal satu)");
+    }
+
+    /** kembalikan semua tombol menu seperti sebelum pencarian */
+    private void pulihkanMenu(){
+        if(izinMenu==null){
+            return;
+        }
+        for(java.util.Map.Entry<java.awt.Component,Boolean> e:izinMenu.entrySet()){
+            e.getKey().setVisible(e.getValue().booleanValue());
+        }
+        izinMenu=null;
+        FormMenu.setPreferredSize(new Dimension(195,tinggiMenuAsli));
+        FormMenu.revalidate();
+        FormMenu.repaint();
+        TCariMenu.setForeground(java.awt.Color.BLACK);
+        TCariMenu.setToolTipText("Cari form : ketik nama form. Esc = hapus, Enter = buka form (bila hasil tinggal satu)");
+    }
+
+    /** dipanggil di awal isCek() : hapus pencarian supaya hak akses diterapkan pada tombol yang utuh */
+    private void bersihkanCariMenu(){
+        if(TCariMenu==null){
+            return;
+        }
+        sedangBersihkanCariMenu=true;
+        try{
+            pulihkanMenu();
+            TCariMenu.setText("");
+        }finally{
+            sedangBersihkanCariMenu=false;
+        }
+    }
+
+    private void bukaHasilCariMenu(boolean langsungBuka){
+        javax.swing.AbstractButton pertama=null;
+        int jumlah=0;
+        for(java.awt.Component c:FormMenu.getComponents()){
+            if(c.isVisible()&&c instanceof javax.swing.AbstractButton){
+                jumlah++;
+                if(pertama==null){
+                    pertama=(javax.swing.AbstractButton)c;
+                }
+            }
+        }
+        if(pertama==null){
+            return;
+        }
+        if(langsungBuka&&jumlah==1){
+            pertama.doClick();
+        }else{
+            pertama.requestFocusInWindow();
+        }
+    }
+
     private void initRawatJalan(){
         BtnSkorBromagePascaAnestesi = new widget.Button();
         BtnSkorBromagePascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
